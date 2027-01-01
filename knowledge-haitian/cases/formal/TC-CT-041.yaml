@@ -1,0 +1,47 @@
+id: TC-CT-041
+title: "基差多商品合同·期货合约一致性约束与基差必填"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-041"
+  confidence: high
+preconditions:
+  - "品类「多晶硅」下已维护商品「多晶硅（致密料）」「多晶硅（颗粒料）」及期货合约「多晶硅2601」「多晶硅2605」"
+  - "贸易方式=内贸、货物类型=完税现货可正常选择"
+data:
+  needs: ["两行商品明细的基差合同", "期货合约字典"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗选择合同类型=基差，填写贸易方式=内贸、货物类型=完税现货后切换到「商品明细」页签"
+  - action: "点击「新增明细」填写第 1 行：商品=多晶硅（致密料）、数量=20、暂定价=11866.56、基差价=185.5，选择期货合约=多晶硅2601；再点击「新增明细」填写第 2 行：商品=多晶硅（颗粒料）、数量=17.25、暂定价=12000、基差价=185.5，查看第 2 行期货合约显示"
+  - action: "将第 2 行期货合约改选为「多晶硅2605」，查看第 1 行期货合约显示；再点击「新增明细」填写第 3 行商品，查看第 3 行期货合约显示"
+  - action: "清空第 2 行期货合约后点击「保存草稿」，观察页面提示与草稿列表"
+  - action: "补齐第 2 行期货合约，清空第 2 行基差价后点击「保存草稿」，观察页面提示与草稿列表"
+assertions:
+  - kind: ui
+    expr: "第 2 行期货合约为空时点击「保存草稿」被拦截并提示必填，不生成草稿 TT；第 2 行基差价为空时同样被拦截并提示必填（基差合同合约月与基差价均必填）"
+    oracle: {kind: rule, ref: "rule:ContractOrder.baseDiff.requiredWhenBasePrice", note: "基差合同合约月 domain_code 与基差价 base_diff_price 必填；REQ-01-01"}
+  - kind: ui
+    expr: "同一基差合同各商品明细期货合约强一致：选任一行全表同步、改任一行同步全表、新增行继承既有合约"
+    oracle: {kind: rule, ref: "rule:ContractOrder.domainCode.sameInOneContract", note: "12-28 实测确认"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]

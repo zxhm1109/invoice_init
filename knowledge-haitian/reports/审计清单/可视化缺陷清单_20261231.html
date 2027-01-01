@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>缺陷清单 20261231</title><style>body{font-family:"Microsoft YaHei",sans-serif;margin:24px;color:#1f2937}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #e5e7eb;padding:6px 10px;text-align:left}th{background:#f8fafc}
+.card{border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;margin:10px 0}.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#f1f5f9;margin-right:6px}.mono{font-family:Consolas,monospace;font-size:12px;color:#475569}
+.as{margin-top:6px;padding:6px 10px;background:#f8fafc;border-radius:6px;font-size:13px}.lab{color:#64748b;font-size:12px;margin-right:4px}</style></head><body>
+<h1>海天恒创 CTRM 一期 · 缺陷清单（20261231）</h1><p class="meta">共 40 条 OPEN 缺陷 · 证据目录 caselib/reports/ui/full-par-20261231</p>
+<h2>清单</h2><table><tr><th>编号</th><th>模块</th><th>严重度</th><th>标题</th><th>状态</th></tr><tr><td>BUG-20261231-001</td><td>HT-UI-CT-PUR-LIST</td><td>低</td><td><a href="#HT-UI-CT-PUR-LIST">海天采购合同列表查询与 DB 真源一致性（UI 可见性）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-002</td><td>HT-UI-CT-PUR-CREATE</td><td>低</td><td><a href="#HT-UI-CT-PUR-CREATE">海天采购一口价合同 UI 真实提交（主数据取自 haitian-ctrm）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-003</td><td>基础主数据</td><td>中</td><td><a href="#TC-MD-014">品牌与型号规格维护及停用后不可被新单引用</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-004</td><td>基础主数据</td><td>中</td><td><a href="#TC-MD-016">合约月新增/编辑/删除与品类期货代码组合生成期货合约</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-005</td><td>基础主数据</td><td>中</td><td><a href="#TC-MD-025">REQ-10-11 仓库库位管理与停用强校在库归零</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-006</td><td>合同管理</td><td>高</td><td><a href="#TC-CT-003">合同创建·字段联动必填校验（贸易方式全集×货物类型×三类合同类型必填清单）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-007</td><td>合同管理</td><td>中</td><td><a href="#TC-CT-019">OA 双节点回调·首次 APPROVAL 即生效、ARCHIVE 补归档、页面禁止提前审核</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-008</td><td>合同管理</td><td>中</td><td><a href="#TC-CT-047">多商品合同·账单核销与尾量关闭（按行货款账单独立核销、超额拦截、保证金原路退回）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-009</td><td>合同管理</td><td>中</td><td><a href="#TC-CT-049">合同列表·数据隔离与越权拦截（角色权限∩业务范围）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-010</td><td>合同管理</td><td>中</td><td><a href="#TC-CT-096">CR-009 仓单 WT 经仓（货转/过户）与不经仓（背靠背）双模式</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-011</td><td>合同管理</td><td>高</td><td><a href="#TC-CT-099">CR-003 合同主子表 +24/+4 字段补齐与 TT→合同 1:1 镜像（含 contractTemplateOwn</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-012</td><td>合同管理</td><td>高</td><td><a href="#TC-CT-101">多商品合同按行拆分逐行扣减与子合同作废后原合同逐行 can_operate_num/can_deliver_num 精确</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-013</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-001">期现申请新增·按合同订单发起</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-014</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-002">期现申请新增·无合同发起</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-015</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-003">期现申请新增·四类业务类型与成交方式</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-016</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-005">成交录入与成交提交（无磅单）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-017</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-006">期现成交自动分配与手动分配/超限拦截</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-018</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-007">无合同发起成交后分配与多订单未预设比例分配</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-019</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-008">分配量控制与已完成态不可调整</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-020</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-009">成交分配后生成定价 TT〔外部:OA〕与作废边界</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-021</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-012">期现申请新增必填与按合同订单发起锁定可操作量</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-022</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-014">成交录入未提交可改与提交后不可再改成交信息</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-023</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-015">分配量控制（超本次成交量/未选合同/分配量为 0 拦截）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-024</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-016">成交价量三处一致与已完成态不可补成交/改价量/调整关联</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-025</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-017">待成交作废释放锁定量与已成交禁作废</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-026</td><td>期现管理</td><td>中</td><td><a href="#TC-FP-018">期货成交独立列表新增/导入/编辑/逻辑删除与期现申请解耦</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-027</td><td>期现管理</td><td>高</td><td><a href="#TC-FP-028">期现一次性成交与自动分配直达 30 / 手动分配 20 禁作废</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-028</td><td>期现管理</td><td>低</td><td><a href="#TC-FP-029">独立期货成交列表 dbt_future_deal 不与期现申请单关联及状态拦截</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-029</td><td>库存管理</td><td>高</td><td><a href="#TC-ST-012">库存变更状态机主链路（跨仓 1:N 分批入库 / 同仓一步直达 40 已完成）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-030</td><td>库存管理</td><td>高</td><td><a href="#TC-ST-019">库存变更新增建单校验（跨库场景/货物属性/实时库存/库位）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-031</td><td>客商与账户</td><td>高</td><td><a href="#TC-CU-043">客户现金账户划转负数/0 金额与跨客户/跨主体/跨品类拦截</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-032</td><td>组织权限</td><td>高</td><td><a href="#TC-RG-001">RG-08 点转反申请单</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-033</td><td>组织权限</td><td>中</td><td><a href="#TC-RG-003">RG-13 收款归集（流水认领多账单）</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-034</td><td>组织权限</td><td>中</td><td><a href="#TC-RG-010">TC-RG-010 RG-22 公司主体业务线/多公司</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-035</td><td>系统管理</td><td>中</td><td><a href="#TC-SY-004">SSO 免登跳转与验签字段</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-036</td><td>系统管理</td><td>中</td><td><a href="#TC-SY-007">TC-SY-007 平台裁剪：报表下线/FTRM 隐藏/脏菜单清理</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-037</td><td>系统管理</td><td>中</td><td><a href="#TC-SY-028">一期裁剪 FTRM 后端接口 /priceApply /hedgeApply /commandTicket 拒绝</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-038</td><td>端到端</td><td>高</td><td><a href="#TC-E2E-04">TC-E2E-04 E2E-04 标准仓单跨卖方合并付款</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-039</td><td>端到端</td><td>高</td><td><a href="#TC-E2E-06">TC-E2E-06 E2E-06 复杂资金核销+伴生还款+提现</a></td><td>OPEN</td></tr><tr><td>BUG-20261231-040</td><td>端到端</td><td>高</td><td><a href="#TC-E2E-07">TC-E2E-07 E2E-07 销项开票申请/销项发票解耦+红冲+导入</a></td><td>OPEN</td></tr></table>
+<h2>明细（可直接按复现步骤人工复现）</h2><div class="card" id="BUG-20261231-001"><div class="ch"><b>BUG-20261231-001</b><span class="tag" style="background:#f1f5f9;color:#475569">低</span><span class="tag">HT-UI-CT-PUR-LIST</span><span class="mono">HT-UI-CT-PUR-LIST / 用例 HT-UI-CT-PUR-LIST</span></div>
+<div class="as"><b>海天采购合同列表查询与 DB 真源一致性（UI 可见性）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/HT-UI-CT-PUR-LIST.png；caselib/reports/ui/full-par-20261231/evidence/HT-UI-CT-PUR-LIST.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-002"><div class="ch"><b>BUG-20261231-002</b><span class="tag" style="background:#f1f5f9;color:#475569">低</span><span class="tag">HT-UI-CT-PUR-CREATE</span><span class="mono">HT-UI-CT-PUR-CREATE / 用例 HT-UI-CT-PUR-CREATE</span></div>
+<div class="as"><b>海天采购一口价合同 UI 真实提交（主数据取自 haitian-ctrm）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/HT-UI-CT-PUR-CREATE.png；caselib/reports/ui/full-par-20261231/evidence/HT-UI-CT-PUR-CREATE.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-003"><div class="ch"><b>BUG-20261231-003</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">基础主数据</span><span class="mono">TC-MD-014 / 用例 TC-MD-014</span></div>
+<div class="as"><b>品牌与型号规格维护及停用后不可被新单引用</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-MD-014.png；caselib/reports/ui/full-par-20261231/evidence/TC-MD-014.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-004"><div class="ch"><b>BUG-20261231-004</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">基础主数据</span><span class="mono">TC-MD-016 / 用例 TC-MD-016</span></div>
+<div class="as"><b>合约月新增/编辑/删除与品类期货代码组合生成期货合约</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-MD-016.png；caselib/reports/ui/full-par-20261231/evidence/TC-MD-016.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-005"><div class="ch"><b>BUG-20261231-005</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">基础主数据</span><span class="mono">TC-MD-025 / 用例 TC-MD-025</span></div>
+<div class="as"><b>REQ-10-11 仓库库位管理与停用强校在库归零</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-MD-025.png；caselib/reports/ui/full-par-20261231/evidence/TC-MD-025.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-006"><div class="ch"><b>BUG-20261231-006</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">合同管理</span><span class="mono">TC-CT-003 / 用例 TC-CT-003</span></div>
+<div class="as"><b>合同创建·字段联动必填校验（贸易方式全集×货物类型×三类合同类型必填清单）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;HTAI-TEST-* 主数据集已就绪；测试账号有合同录入权限&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-003.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-003.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-007"><div class="ch"><b>BUG-20261231-007</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">合同管理</span><span class="mono">TC-CT-019 / 用例 TC-CT-019</span></div>
+<div class="as"><b>OA 双节点回调·首次 APPROVAL 即生效、ARCHIVE 补归档、页面禁止提前审核</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;3 条已提交待审批 TT（订单 1、2、3），各自合同均为待生效；OA 总开关与场景开关均开启&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-019.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-019.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-008"><div class="ch"><b>BUG-20261231-008</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">合同管理</span><span class="mono">TC-CT-047 / 用例 TC-CT-047</span></div>
+<div class="as"><b>多商品合同·账单核销与尾量关闭（按行货款账单独立核销、超额拦截、保证金原路退回）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;生效中多商品基差合同：第 1 行多晶硅（致密料）20 吨、11866.56 元/吨、237331.20 元；第 2 行多晶硅（颗粒料）17.25 吨、12000.00 元/吨、207000.00 元；合计 37.25 吨、444331.20 元、保证金 22216.56 元&quot;；&quot;已通过一张提货单完成提货与结算：第 1 行提货 10 吨、货款 118665.60 元；第 2 行提货 8 吨、货款 96000.00 元；提货单已完成，剩余可提量为第 1 行 10 吨、第 2 行 9.25 吨&quot;；&quot;客户账户有足额现金用于货款核销&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-047.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-047.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-009"><div class="ch"><b>BUG-20261231-009</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">合同管理</span><span class="mono">TC-CT-049 / 用例 TC-CT-049</span></div>
+<div class="as"><b>合同列表·数据隔离与越权拦截（角色权限∩业务范围）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;角色甲：业务范围=甲公司+品类多晶硅+采购，名下生效中采购合同 1 条&quot;；&quot;角色乙：业务范围=乙公司（或品类不含多晶硅），名下生效中合同 1 条&quot;；&quot;两角色账号的业务范围配置互不重叠&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-049.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-049.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-010"><div class="ch"><b>BUG-20261231-010</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">合同管理</span><span class="mono">TC-CT-096 / 用例 TC-CT-096</span></div>
+<div class="as"><b>CR-009 仓单 WT 经仓（货转/过户）与不经仓（背靠背）双模式</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-096.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-096.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-011"><div class="ch"><b>BUG-20261231-011</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">合同管理</span><span class="mono">TC-CT-099 / 用例 TC-CT-099</span></div>
+<div class="as"><b>CR-003 合同主子表 +24/+4 字段补齐与 TT→合同 1:1 镜像（含 contractTemplateOwner）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-099.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-099.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-012"><div class="ch"><b>BUG-20261231-012</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">合同管理</span><span class="mono">TC-CT-101 / 用例 TC-CT-101</span></div>
+<div class="as"><b>多商品合同按行拆分逐行扣减与子合同作废后原合同逐行 can_operate_num/can_deliver_num 精确还原</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CT-101.png；caselib/reports/ui/full-par-20261231/evidence/TC-CT-101.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-013"><div class="ch"><b>BUG-20261231-013</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-001 / 用例 TC-FP-001</span></div>
+<div class="as"><b>期现申请新增·按合同订单发起</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在生效中基差合同订单 1 条：可点价量 42.5 吨&quot;；&quot;测试账号有期现申请权限&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-001.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-001.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-014"><div class="ch"><b>BUG-20261231-014</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-002 / 用例 TC-FP-002</span></div>
+<div class="as"><b>期现申请新增·无合同发起</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在可分配合同订单 1 条：可点价量 52.5 吨&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-002.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-002.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-015"><div class="ch"><b>BUG-20261231-015</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-003 / 用例 TC-FP-003</span></div>
+<div class="as"><b>期现申请新增·四类业务类型与成交方式</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;品类、合约月、合同订单等基础数据已备&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-003.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-003.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-016"><div class="ch"><b>BUG-20261231-016</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-005 / 用例 TC-FP-005</span></div>
+<div class="as"><b>成交录入与成交提交（无磅单）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在待成交期现申请 1 条&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-005.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-005.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-017"><div class="ch"><b>BUG-20261231-017</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-006 / 用例 TC-FP-006</span></div>
+<div class="as"><b>期现成交自动分配与手动分配/超限拦截</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;待成交期现申请：全量成交单（本次成交量 42.5 吨、合同订单可点价量 42.5 吨）&quot;；&quot;部分成交单（本次成交量 27.5 吨、合同订单可点价量 42.5 吨）&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-006.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-006.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-018"><div class="ch"><b>BUG-20261231-018</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-007 / 用例 TC-FP-007</span></div>
+<div class="as"><b>无合同发起成交后分配与多订单未预设比例分配</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;无合同发起成交单 1 条：成交待分配、成交量 42.5 吨&quot;；&quot;多订单未预设比例单 1 条：成交待分配、成交量 52.5 吨，关联 3 条合同订单（可点价量各 27.5 吨）&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-007.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-007.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-019"><div class="ch"><b>BUG-20261231-019</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-008 / 用例 TC-FP-008</span></div>
+<div class="as"><b>分配量控制与已完成态不可调整</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;成交待分配单 1 条：本次成交量 27.5 吨、单条合同订单可点价量 42.5 吨&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-008.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-008.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-020"><div class="ch"><b>BUG-20261231-020</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-009 / 用例 TC-FP-009</span></div>
+<div class="as"><b>成交分配后生成定价 TT〔外部:OA〕与作废边界</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;已完成成交分配的期现申请 1 条（分配 42.5 吨、成交价 11866.56 元/吨）&quot;；&quot;待成交期现申请 1 条（锁定合同可点价量 18.75 吨）&quot;；&quot;OA 开关分别开启与关闭&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-009.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-009.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-021"><div class="ch"><b>BUG-20261231-021</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-012 / 用例 TC-FP-012</span></div>
+<div class="as"><b>期现申请新增必填与按合同订单发起锁定可操作量</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-012.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-012.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-022"><div class="ch"><b>BUG-20261231-022</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-014 / 用例 TC-FP-014</span></div>
+<div class="as"><b>成交录入未提交可改与提交后不可再改成交信息</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-014.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-014.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-023"><div class="ch"><b>BUG-20261231-023</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-015 / 用例 TC-FP-015</span></div>
+<div class="as"><b>分配量控制（超本次成交量/未选合同/分配量为 0 拦截）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-015.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-015.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-024"><div class="ch"><b>BUG-20261231-024</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-016 / 用例 TC-FP-016</span></div>
+<div class="as"><b>成交价量三处一致与已完成态不可补成交/改价量/调整关联</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-016.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-016.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-025"><div class="ch"><b>BUG-20261231-025</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-017 / 用例 TC-FP-017</span></div>
+<div class="as"><b>待成交作废释放锁定量与已成交禁作废</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-017.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-017.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-026"><div class="ch"><b>BUG-20261231-026</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">期现管理</span><span class="mono">TC-FP-018 / 用例 TC-FP-018</span></div>
+<div class="as"><b>期货成交独立列表新增/导入/编辑/逻辑删除与期现申请解耦</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;测试账号具备相应操作权限且基础主数据已就绪&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-018.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-018.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-027"><div class="ch"><b>BUG-20261231-027</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">期现管理</span><span class="mono">TC-FP-028 / 用例 TC-FP-028</span></div>
+<div class="as"><b>期现一次性成交与自动分配直达 30 / 手动分配 20 禁作废</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-028.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-028.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-028"><div class="ch"><b>BUG-20261231-028</b><span class="tag" style="background:#f1f5f9;color:#475569">低</span><span class="tag">期现管理</span><span class="mono">TC-FP-029 / 用例 TC-FP-029</span></div>
+<div class="as"><b>独立期货成交列表 dbt_future_deal 不与期现申请单关联及状态拦截</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-FP-029.png；caselib/reports/ui/full-par-20261231/evidence/TC-FP-029.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-029"><div class="ch"><b>BUG-20261231-029</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">库存管理</span><span class="mono">TC-ST-012 / 用例 TC-ST-012</span></div>
+<div class="as"><b>库存变更状态机主链路（跨仓 1:N 分批入库 / 同仓一步直达 40 已完成）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在启用中调出仓与调入仓在库、库存变更多明细主从结构（含跨库场景 1）&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-ST-012.png；caselib/reports/ui/full-par-20261231/evidence/TC-ST-012.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-030"><div class="ch"><b>BUG-20261231-030</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">库存管理</span><span class="mono">TC-ST-019 / 用例 TC-ST-019</span></div>
+<div class="as"><b>库存变更新增建单校验（跨库场景/货物属性/实时库存/库位）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;已维护两个启用中的物理仓「海天一仓」「海天二仓」（同公司主体、同品类 豆粕）；「海天一仓」维护启用库位「A-01」且豆粕完税现货在库 8 吨；商品「玉米」不属于品类「豆粕」&quot;；&quot;测试账号有库存变更操作权限&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-ST-019.png；caselib/reports/ui/full-par-20261231/evidence/TC-ST-019.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-031"><div class="ch"><b>BUG-20261231-031</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">客商与账户</span><span class="mono">TC-CU-043 / 用例 TC-CU-043</span></div>
+<div class="as"><b>客户现金账户划转负数/0 金额与跨客户/跨主体/跨品类拦截</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-CU-043.png；caselib/reports/ui/full-par-20261231/evidence/TC-CU-043.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-032"><div class="ch"><b>BUG-20261231-032</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">组织权限</span><span class="mono">TC-RG-001 / 用例 TC-RG-001</span></div>
+<div class="as"><b>RG-08 点转反申请单</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在生效中合同&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-RG-001.png；caselib/reports/ui/full-par-20261231/evidence/TC-RG-001.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-033"><div class="ch"><b>BUG-20261231-033</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">组织权限</span><span class="mono">TC-RG-003 / 用例 TC-RG-003</span></div>
+<div class="as"><b>RG-13 收款归集（流水认领多账单）</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在银行收款流水与多张账单&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-RG-003.png；caselib/reports/ui/full-par-20261231/evidence/TC-RG-003.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-034"><div class="ch"><b>BUG-20261231-034</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">组织权限</span><span class="mono">TC-RG-010 / 用例 TC-RG-010</span></div>
+<div class="as"><b>TC-RG-010 RG-22 公司主体业务线/多公司</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-RG-010.png；caselib/reports/ui/full-par-20261231/evidence/TC-RG-010.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-035"><div class="ch"><b>BUG-20261231-035</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">系统管理</span><span class="mono">TC-SY-004 / 用例 TC-SY-004</span></div>
+<div class="as"><b>SSO 免登跳转与验签字段</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：&quot;存在 OA 门户与本地账号&quot;
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-SY-004.png；caselib/reports/ui/full-par-20261231/evidence/TC-SY-004.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-036"><div class="ch"><b>BUG-20261231-036</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">系统管理</span><span class="mono">TC-SY-007 / 用例 TC-SY-007</span></div>
+<div class="as"><b>TC-SY-007 平台裁剪：报表下线/FTRM 隐藏/脏菜单清理</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-SY-007.png；caselib/reports/ui/full-par-20261231/evidence/TC-SY-007.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-037"><div class="ch"><b>BUG-20261231-037</b><span class="tag" style="background:#fef3c7;color:#b45309">中</span><span class="tag">系统管理</span><span class="mono">TC-SY-028 / 用例 TC-SY-028</span></div>
+<div class="as"><b>一期裁剪 FTRM 后端接口 /priceApply /hedgeApply /commandTicket 拒绝</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：见用例 YAML preconditions
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-SY-028.png；caselib/reports/ui/full-par-20261231/evidence/TC-SY-028.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-038"><div class="ch"><b>BUG-20261231-038</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">端到端</span><span class="mono">TC-E2E-04 / 用例 TC-E2E-04</span></div>
+<div class="as"><b>TC-E2E-04 E2E-04 标准仓单跨卖方合并付款</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-E2E-04.png；caselib/reports/ui/full-par-20261231/evidence/TC-E2E-04.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-039"><div class="ch"><b>BUG-20261231-039</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">端到端</span><span class="mono">TC-E2E-06 / 用例 TC-E2E-06</span></div>
+<div class="as"><b>TC-E2E-06 E2E-06 复杂资金核销+伴生还款+提现</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-E2E-06.png；caselib/reports/ui/full-par-20261231/evidence/TC-E2E-06.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div><div class="card" id="BUG-20261231-040"><div class="ch"><b>BUG-20261231-040</b><span class="tag" style="background:#fee2e2;color:#dc2626">高</span><span class="tag">端到端</span><span class="mono">TC-E2E-07 / 用例 TC-E2E-07</span></div>
+<div class="as"><b>TC-E2E-07 E2E-07 销项开票申请/销项发票解耦+红冲+导入</b></div>
+<div class="as"><span class="lab">复现步骤</span><pre style="white-space:pre-wrap;margin:4px 0">1. 前置：测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作</pre></div>
+<div class="as"><span class="lab">预期</span> </div>
+<div class="as"><span class="lab">实际</span> </div>
+<div class="as"><span class="lab">证据</span> caselib/reports/ui/full-par-20261231/ui/TC-E2E-07.png；caselib/reports/ui/full-par-20261231/evidence/TC-E2E-07.json</div>
+<div class="as"><span class="lab">回归标准</span> </div></div></body></html>

@@ -1,0 +1,48 @@
+id: TC-CU-031
+title: "银行账户编辑·同归属账号唯一与外币账户（USD）及历史快照隔离"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.3 独立银行账户状态与默认操作矩阵（编辑行）/ §1.3 独立银行账户表（currency 支持外币）"
+  confidence: high
+preconditions:
+  - "同一公司主体下已存在 2 条启用中银行账户（A 为默认且被历史付款单引用，B 为非默认）"
+  - "该主体下尚无 USD 外币账户"
+data:
+  needs: ["启用中账户 A（默认、被引用）与 B", "历史付款单快照", "USD 币种字典"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理
+steps:
+  - action: "编辑账户 B 将 account_no 改为与账户 A 相同后保存；再改为全新账号并修改 account_name/bank_code 后保存"
+  - action: "编辑被历史单据引用的账户 A 的 account_name 与 bank_name 后保存，查询历史付款单上的银行账户快照"
+  - action: "为该主体新增 USD 外币账户（currency=USD），再按 currency=USD 与 CNY 分别调下拉接口核对过滤"
+  - action: "编辑账户 A 的 currency 由 CNY 改为 USD 后保存，观察是否允许及提示"
+assertions:
+  - kind: ui
+    expr: "编辑时 account_no 与同归属其他账户重复被拦截并提示；改为合法值后保存成功且 account_name/bank_code 更新生效"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵（编辑行）", note: "反向·编辑唯一 / 正向·编辑生效"}
+  - kind: ui
+    expr: "被引用账户 A 编辑后，历史付款单银行账户快照不变（仅影响后续新建单据）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响（历史已生成单据）", note: "正向·快照隔离"}
+  - kind: ui
+    expr: "USD 外币账户创建成功；下拉接口按 currency 过滤返回对应币种账户；已用账户直接改币种被拦截或需按系统策略确认（实测登记）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.3 独立银行账户表（currency）/ §2.4 银行账户下拉接口", note: "正向·外币 / 反向·改币种"}
+exec: []
+exec_note: "编辑接口未暴露（当前后端仅 query/getById/save/select×2）；currency 过滤参数未实现。开发提测后回填。"
+pending: true
+pending_ref: "银行账户编辑接口与 currency 过滤未开发"
+owner: "
+updated: "2026-12-29"
+tags: [CU, 银行账户, 编辑, 外币, 快照隔离, 正向反向, defect-regression]

@@ -1,0 +1,30 @@
+{
+ "caseId": "TC-BL-012",
+ "module": "HT-BL",
+ "title": "\"降级本地通过与 OA 关闭下付款主链路\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "降级模式下本地审核通过付款主链路",
+   "ui": "{route: '/payment/pay/payment', buttons: ['支付', '确定'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "OA 关闭后付款主链路与打标核对",
+   "ui": "{route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-BL-012-A1 跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销",
+   "expected": "跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-BL-012.png"
+}

@@ -1,0 +1,56 @@
+id: TC-BL-015
+title: CBS 收款流水同步/导入按流水号判重
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-07-06
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /finance/bank-satement/receive
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4.6 账单与资金财务
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+  - action: "CBS 收款流水同步/导入"
+    ui: {route: '/finance/bank-satement/receive', buttons: ['导入', '确定'], fields: []}
+  - action: "按流水号判重核对（重复导入不重复入账）"
+    ui: {route: '/finance/bank-satement/receive', buttons: [], fields: []}
+assertions:
+- kind: ui
+  expr: 同步/导入成功、按流水号判重无重复流水，待归集状态正确
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务
+    note: REQ-07-06
+- kind: ui
+  expr: 重复流水号不重复建流水；覆盖仅补银行明细不重置已认领、不重复核销
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务
+    note: 判重/负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- BL
+

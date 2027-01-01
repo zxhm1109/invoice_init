@@ -1,0 +1,53 @@
+id: UT-CU-002
+title: "独立银行账户唯一默认与停用清默认事务约束"
+layer: unit
+domain: customer
+module: CU
+type: 数据一致性
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-09-08
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "owner_type=1主体/2客户 银行账户数据集"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "对同一 (owner_type,owner_id) 新增首条启用账户"
+- action: "尝试并发将两条账户同时设为 is_default=1"
+- action: "停用当前默认账户后检查默认标记"
+assertions:
+- kind: field
+  expr: "账户脱离业务线，owner_type=1公司主体/2客户；首条启用账户自动 is_default=1，同一归属下 account_no 去首尾空格后唯一"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§3 独立银行账户
+    note: "CR-008"
+- kind: field
+  expr: "同一 (owner_type,owner_id) 最多 1 条 status=1 且 is_default=1；停用默认账户自动清默认，启用不恢复默认"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§3 独立银行账户
+    note: "唯一默认事务"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

@@ -1,0 +1,1774 @@
+{
+  "total": 197,
+  "updated": [
+    {
+      "id": "TC-A11Y-01",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-01.yaml"
+    },
+    {
+      "id": "TC-A11Y-02",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-02.yaml"
+    },
+    {
+      "id": "TC-A11Y-03",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-03.yaml"
+    },
+    {
+      "id": "TC-A11Y-04",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-04.yaml"
+    },
+    {
+      "id": "TC-A11Y-05",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-05.yaml"
+    },
+    {
+      "id": "TC-A11Y-06",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-A11Y-06.yaml"
+    },
+    {
+      "id": "TC-BL-001",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-001.yaml"
+    },
+    {
+      "id": "TC-BL-002",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-002.yaml"
+    },
+    {
+      "id": "TC-BL-003",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-003.yaml"
+    },
+    {
+      "id": "TC-BL-004",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-004.yaml"
+    },
+    {
+      "id": "TC-BL-005",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-005.yaml"
+    },
+    {
+      "id": "TC-BL-006",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-006.yaml"
+    },
+    {
+      "id": "TC-BL-007",
+      "routes": [
+        "/payment/sales",
+        "/payment/purchase"
+      ],
+      "file": "cases/formal/TC-BL-007.yaml"
+    },
+    {
+      "id": "TC-BL-008",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-008.yaml"
+    },
+    {
+      "id": "TC-BL-009",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-009.yaml"
+    },
+    {
+      "id": "TC-BL-010",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-010.yaml"
+    },
+    {
+      "id": "TC-BL-011",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-011.yaml"
+    },
+    {
+      "id": "TC-BL-012",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-012.yaml"
+    },
+    {
+      "id": "TC-BL-013",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-BL-013.yaml"
+    },
+    {
+      "id": "TC-BL-014",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-014.yaml"
+    },
+    {
+      "id": "TC-BL-015",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-BL-015.yaml"
+    },
+    {
+      "id": "TC-CP-01",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-01.yaml"
+    },
+    {
+      "id": "TC-CP-02",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-02.yaml"
+    },
+    {
+      "id": "TC-CP-03",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-03.yaml"
+    },
+    {
+      "id": "TC-CP-04",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-04.yaml"
+    },
+    {
+      "id": "TC-CP-05",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-05.yaml"
+    },
+    {
+      "id": "TC-CP-06",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-06.yaml"
+    },
+    {
+      "id": "TC-CP-07",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-07.yaml"
+    },
+    {
+      "id": "TC-CP-08",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-08.yaml"
+    },
+    {
+      "id": "TC-CP-09",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-09.yaml"
+    },
+    {
+      "id": "TC-CP-10",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-10.yaml"
+    },
+    {
+      "id": "TC-CP-11",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-11.yaml"
+    },
+    {
+      "id": "TC-CP-12",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-CP-12.yaml"
+    },
+    {
+      "id": "TC-CT-001",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-001.yaml"
+    },
+    {
+      "id": "TC-CT-002",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-002.yaml"
+    },
+    {
+      "id": "TC-CT-003",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-003.yaml"
+    },
+    {
+      "id": "TC-CT-004",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-004.yaml"
+    },
+    {
+      "id": "TC-CT-005",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-005.yaml"
+    },
+    {
+      "id": "TC-CT-006",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-006.yaml"
+    },
+    {
+      "id": "TC-CT-007",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-007.yaml"
+    },
+    {
+      "id": "TC-CT-008",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-008.yaml"
+    },
+    {
+      "id": "TC-CT-009",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-009.yaml"
+    },
+    {
+      "id": "TC-CT-010",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-010.yaml"
+    },
+    {
+      "id": "TC-CT-011",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-011.yaml"
+    },
+    {
+      "id": "TC-CT-012",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-012.yaml"
+    },
+    {
+      "id": "TC-CT-013",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-013.yaml"
+    },
+    {
+      "id": "TC-CT-014",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-014.yaml"
+    },
+    {
+      "id": "TC-CT-015",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-015.yaml"
+    },
+    {
+      "id": "TC-CT-016",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-016.yaml"
+    },
+    {
+      "id": "TC-CT-017",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-017.yaml"
+    },
+    {
+      "id": "TC-CT-018",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-018.yaml"
+    },
+    {
+      "id": "TC-CT-019",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-019.yaml"
+    },
+    {
+      "id": "TC-CT-020",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-020.yaml"
+    },
+    {
+      "id": "TC-CT-021",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-021.yaml"
+    },
+    {
+      "id": "TC-CT-022",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-022.yaml"
+    },
+    {
+      "id": "TC-CT-023",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-023.yaml"
+    },
+    {
+      "id": "TC-CT-024",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-024.yaml"
+    },
+    {
+      "id": "TC-CT-025",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-025.yaml"
+    },
+    {
+      "id": "TC-CT-026",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-026.yaml"
+    },
+    {
+      "id": "TC-CT-027",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-027.yaml"
+    },
+    {
+      "id": "TC-CT-028",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-028.yaml"
+    },
+    {
+      "id": "TC-CT-029",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-029.yaml"
+    },
+    {
+      "id": "TC-CT-030",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-030.yaml"
+    },
+    {
+      "id": "TC-CT-031",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-031.yaml"
+    },
+    {
+      "id": "TC-CT-032",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-032.yaml"
+    },
+    {
+      "id": "TC-CT-033",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-033.yaml"
+    },
+    {
+      "id": "TC-CT-034",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-034.yaml"
+    },
+    {
+      "id": "TC-CT-035",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-035.yaml"
+    },
+    {
+      "id": "TC-CT-036",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-036.yaml"
+    },
+    {
+      "id": "TC-CT-037",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-037.yaml"
+    },
+    {
+      "id": "TC-CT-038",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-038.yaml"
+    },
+    {
+      "id": "TC-CT-039",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-039.yaml"
+    },
+    {
+      "id": "TC-CT-040",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-040.yaml"
+    },
+    {
+      "id": "TC-CT-041",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-041.yaml"
+    },
+    {
+      "id": "TC-CT-042",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-042.yaml"
+    },
+    {
+      "id": "TC-CT-043",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-043.yaml"
+    },
+    {
+      "id": "TC-CT-044",
+      "routes": [
+        "/contract/pricing",
+        "/contract/sale/pricing/create",
+        "/contract/sale/pricing/detail"
+      ],
+      "file": "cases/formal/TC-CT-044.yaml"
+    },
+    {
+      "id": "TC-CT-045",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-045.yaml"
+    },
+    {
+      "id": "TC-CT-046",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-046.yaml"
+    },
+    {
+      "id": "TC-CT-047",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-047.yaml"
+    },
+    {
+      "id": "TC-CT-048",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-048.yaml"
+    },
+    {
+      "id": "TC-CT-049",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-049.yaml"
+    },
+    {
+      "id": "TC-CT-050",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-050.yaml"
+    },
+    {
+      "id": "TC-CT-051",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-CT-051.yaml"
+    },
+    {
+      "id": "TC-CU-001",
+      "routes": [
+        "/setting/client_manage",
+        "/setting/customer",
+        "/setting/customer-detail"
+      ],
+      "file": "cases/formal/TC-CU-001.yaml"
+    },
+    {
+      "id": "TC-CU-002",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-CU-002.yaml"
+    },
+    {
+      "id": "TC-CU-003",
+      "routes": [
+        "/setting/client_manage",
+        "/setting/customer",
+        "/setting/customer-detail"
+      ],
+      "file": "cases/formal/TC-CU-003.yaml"
+    },
+    {
+      "id": "TC-CU-004",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-CU-004.yaml"
+    },
+    {
+      "id": "TC-CU-005",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-CU-005.yaml"
+    },
+    {
+      "id": "TC-CU-006",
+      "routes": [
+        "/setting/client_manage",
+        "/setting/customer",
+        "/setting/customer-detail"
+      ],
+      "file": "cases/formal/TC-CU-006.yaml"
+    },
+    {
+      "id": "TC-CU-007",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-CU-007.yaml"
+    },
+    {
+      "id": "TC-CU-008",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-CU-008.yaml"
+    },
+    {
+      "id": "TC-DH-001",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-001.yaml"
+    },
+    {
+      "id": "TC-DH-002",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-002.yaml"
+    },
+    {
+      "id": "TC-DH-003",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-003.yaml"
+    },
+    {
+      "id": "TC-DH-004",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-004.yaml"
+    },
+    {
+      "id": "TC-DH-005",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-005.yaml"
+    },
+    {
+      "id": "TC-DH-006",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-006.yaml"
+    },
+    {
+      "id": "TC-DH-007",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-007.yaml"
+    },
+    {
+      "id": "TC-DH-008",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-008.yaml"
+    },
+    {
+      "id": "TC-DH-009",
+      "routes": [
+        "/delivery/sale",
+        "/delivery/purchase"
+      ],
+      "file": "cases/formal/TC-DH-009.yaml"
+    },
+    {
+      "id": "TC-DH-010",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-010.yaml"
+    },
+    {
+      "id": "TC-DH-011",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-011.yaml"
+    },
+    {
+      "id": "TC-DH-012",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-012.yaml"
+    },
+    {
+      "id": "TC-DH-013",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-DH-013.yaml"
+    },
+    {
+      "id": "TC-E2E-01",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-E2E-01.yaml"
+    },
+    {
+      "id": "TC-E2E-02",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-E2E-02.yaml"
+    },
+    {
+      "id": "TC-E2E-03",
+      "routes": [
+        "/delivery",
+        "/delivery/sale",
+        "/delivery/apply"
+      ],
+      "file": "cases/formal/TC-E2E-03.yaml"
+    },
+    {
+      "id": "TC-E2E-04",
+      "routes": [
+        "/payment/pay",
+        "/payment/payment",
+        "/payment/payment-detail"
+      ],
+      "file": "cases/formal/TC-E2E-04.yaml"
+    },
+    {
+      "id": "TC-E2E-05",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-E2E-05.yaml"
+    },
+    {
+      "id": "TC-E2E-06",
+      "routes": [
+        "/payment",
+        "/payment/payOrder",
+        "/payment/sales"
+      ],
+      "file": "cases/formal/TC-E2E-06.yaml"
+    },
+    {
+      "id": "TC-E2E-07",
+      "routes": [
+        "/finance/invoice",
+        "/finance/output",
+        "/finance/addInvoice"
+      ],
+      "file": "cases/formal/TC-E2E-07.yaml"
+    },
+    {
+      "id": "TC-E2E-08",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-E2E-08.yaml"
+    },
+    {
+      "id": "TC-FP-001",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-001.yaml"
+    },
+    {
+      "id": "TC-FP-002",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-002.yaml"
+    },
+    {
+      "id": "TC-FP-003",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-003.yaml"
+    },
+    {
+      "id": "TC-FP-004",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-004.yaml"
+    },
+    {
+      "id": "TC-FP-005",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-005.yaml"
+    },
+    {
+      "id": "TC-FP-006",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-006.yaml"
+    },
+    {
+      "id": "TC-FP-007",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-007.yaml"
+    },
+    {
+      "id": "TC-FP-008",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-008.yaml"
+    },
+    {
+      "id": "TC-FP-009",
+      "routes": [
+        "/ftrm/pricingManger",
+        "/ftrm/pricingList",
+        "/ftrm/pricing/detail"
+      ],
+      "file": "cases/formal/TC-FP-009.yaml"
+    },
+    {
+      "id": "TC-FP-010",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-010.yaml"
+    },
+    {
+      "id": "TC-FP-011",
+      "routes": [
+        "/ftrm",
+        "/ftrm/strategy",
+        "/ftrm/plans"
+      ],
+      "file": "cases/formal/TC-FP-011.yaml"
+    },
+    {
+      "id": "TC-IN-001",
+      "routes": [
+        "/finance",
+        "/finance/account",
+        "/finance/customer"
+      ],
+      "file": "cases/formal/TC-IN-001.yaml"
+    },
+    {
+      "id": "TC-IN-002",
+      "routes": [
+        "/finance/output",
+        "/finance/income"
+      ],
+      "file": "cases/formal/TC-IN-002.yaml"
+    },
+    {
+      "id": "TC-IN-003",
+      "routes": [
+        "/finance/invoice",
+        "/finance/output",
+        "/finance/addInvoice"
+      ],
+      "file": "cases/formal/TC-IN-003.yaml"
+    },
+    {
+      "id": "TC-IN-004",
+      "routes": [
+        "/finance/invoice",
+        "/finance/output",
+        "/finance/addInvoice"
+      ],
+      "file": "cases/formal/TC-IN-004.yaml"
+    },
+    {
+      "id": "TC-IN-005",
+      "routes": [
+        "/finance/invoice",
+        "/finance/output",
+        "/finance/addInvoice"
+      ],
+      "file": "cases/formal/TC-IN-005.yaml"
+    },
+    {
+      "id": "TC-IN-006",
+      "routes": [
+        "/finance",
+        "/finance/account",
+        "/finance/customer"
+      ],
+      "file": "cases/formal/TC-IN-006.yaml"
+    },
+    {
+      "id": "TC-IN-007",
+      "routes": [
+        "/finance/invoice",
+        "/finance/output",
+        "/finance/addInvoice"
+      ],
+      "file": "cases/formal/TC-IN-007.yaml"
+    },
+    {
+      "id": "TC-IN-008",
+      "routes": [
+        "/finance",
+        "/finance/account",
+        "/finance/customer"
+      ],
+      "file": "cases/formal/TC-IN-008.yaml"
+    },
+    {
+      "id": "TC-MD-002",
+      "routes": [
+        "/setting/goods",
+        "/setting/category"
+      ],
+      "file": "cases/formal/TC-MD-002.yaml"
+    },
+    {
+      "id": "TC-MD-003",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-MD-003.yaml"
+    },
+    {
+      "id": "TC-MD-004",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-MD-004.yaml"
+    },
+    {
+      "id": "TC-MD-005",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-MD-005.yaml"
+    },
+    {
+      "id": "TC-MD-006",
+      "routes": [
+        "/setting",
+        "/setting/common",
+        "/setting/goods"
+      ],
+      "file": "cases/formal/TC-MD-006.yaml"
+    },
+    {
+      "id": "TC-PERF-01",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-PERF-01.yaml"
+    },
+    {
+      "id": "TC-PERF-02",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-PERF-02.yaml"
+    },
+    {
+      "id": "TC-PERF-03",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-PERF-03.yaml"
+    },
+    {
+      "id": "TC-PERF-04",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-PERF-04.yaml"
+    },
+    {
+      "id": "TC-PERF-05",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-PERF-05.yaml"
+    },
+    {
+      "id": "TC-REL-01",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-01.yaml"
+    },
+    {
+      "id": "TC-REL-02",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-02.yaml"
+    },
+    {
+      "id": "TC-REL-03",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-03.yaml"
+    },
+    {
+      "id": "TC-REL-04",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-04.yaml"
+    },
+    {
+      "id": "TC-REL-05",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-05.yaml"
+    },
+    {
+      "id": "TC-REL-06",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-REL-06.yaml"
+    },
+    {
+      "id": "TC-RG-001",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-001.yaml"
+    },
+    {
+      "id": "TC-RG-002",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-002.yaml"
+    },
+    {
+      "id": "TC-RG-003",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-003.yaml"
+    },
+    {
+      "id": "TC-RG-004",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-004.yaml"
+    },
+    {
+      "id": "TC-RG-005",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-005.yaml"
+    },
+    {
+      "id": "TC-RG-006",
+      "routes": [
+        "/contract",
+        "/contract/sale",
+        "/contract/list"
+      ],
+      "file": "cases/formal/TC-RG-006.yaml"
+    },
+    {
+      "id": "TC-RG-007",
+      "routes": [
+        "/setting/client_manage",
+        "/setting/customer",
+        "/setting/customer-detail"
+      ],
+      "file": "cases/formal/TC-RG-007.yaml"
+    },
+    {
+      "id": "TC-RG-008",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-RG-008.yaml"
+    },
+    {
+      "id": "TC-RG-009",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-RG-009.yaml"
+    },
+    {
+      "id": "TC-RG-010",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-RG-010.yaml"
+    },
+    {
+      "id": "TC-ST-001",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-001.yaml"
+    },
+    {
+      "id": "TC-ST-002",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-002.yaml"
+    },
+    {
+      "id": "TC-ST-003",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-003.yaml"
+    },
+    {
+      "id": "TC-ST-004",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-004.yaml"
+    },
+    {
+      "id": "TC-ST-005",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-005.yaml"
+    },
+    {
+      "id": "TC-ST-006",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-006.yaml"
+    },
+    {
+      "id": "TC-ST-007",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-007.yaml"
+    },
+    {
+      "id": "TC-ST-008",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-008.yaml"
+    },
+    {
+      "id": "TC-ST-009",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-009.yaml"
+    },
+    {
+      "id": "TC-ST-010",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-010.yaml"
+    },
+    {
+      "id": "TC-ST-011",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-011.yaml"
+    },
+    {
+      "id": "TC-ST-012",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-012.yaml"
+    },
+    {
+      "id": "TC-ST-013",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-013.yaml"
+    },
+    {
+      "id": "TC-ST-014",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-014.yaml"
+    },
+    {
+      "id": "TC-ST-015",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-015.yaml"
+    },
+    {
+      "id": "TC-ST-016",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-016.yaml"
+    },
+    {
+      "id": "TC-ST-017",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-017.yaml"
+    },
+    {
+      "id": "TC-ST-018",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-018.yaml"
+    },
+    {
+      "id": "TC-ST-019",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-019.yaml"
+    },
+    {
+      "id": "TC-ST-020",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-020.yaml"
+    },
+    {
+      "id": "TC-ST-021",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/inoutbound"
+      ],
+      "file": "cases/formal/TC-ST-021.yaml"
+    },
+    {
+      "id": "TC-ST-022",
+      "routes": [
+        "/warehouse",
+        "/warehouse/query",
+        "/warehouse/allot"
+      ],
+      "file": "cases/formal/TC-ST-022.yaml"
+    },
+    {
+      "id": "TC-SY-002",
+      "routes": [
+        "/system/user",
+        "/customer",
+        "/customer/user"
+      ],
+      "file": "cases/formal/TC-SY-002.yaml"
+    },
+    {
+      "id": "TC-SY-003",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-003.yaml"
+    },
+    {
+      "id": "TC-SY-005",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-005.yaml"
+    },
+    {
+      "id": "TC-SY-006",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-006.yaml"
+    },
+    {
+      "id": "TC-SY-006A",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-006A.yaml"
+    },
+    {
+      "id": "TC-SY-006B",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-006B.yaml"
+    },
+    {
+      "id": "TC-SY-006C",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-006C.yaml"
+    },
+    {
+      "id": "TC-SY-007",
+      "routes": [
+        "/system/role",
+        "/system/permission",
+        "/system/menu"
+      ],
+      "file": "cases/formal/TC-SY-007.yaml"
+    },
+    {
+      "id": "TC-SY-008",
+      "routes": [
+        "/system",
+        "/system/user",
+        "/system/company"
+      ],
+      "file": "cases/formal/TC-SY-008.yaml"
+    },
+    {
+      "id": "TC-WL-001",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-001.yaml"
+    },
+    {
+      "id": "TC-WL-002",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-002.yaml"
+    },
+    {
+      "id": "TC-WL-003",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-003.yaml"
+    },
+    {
+      "id": "TC-WL-004",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-004.yaml"
+    },
+    {
+      "id": "TC-WL-005",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-005.yaml"
+    },
+    {
+      "id": "TC-WL-006",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-006.yaml"
+    },
+    {
+      "id": "TC-WL-007",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-007.yaml"
+    },
+    {
+      "id": "TC-WL-008",
+      "routes": [
+        "/logistics",
+        "/logistics/waybill",
+        "/logistics/waybill-update"
+      ],
+      "file": "cases/formal/TC-WL-008.yaml"
+    }
+  ]
+}

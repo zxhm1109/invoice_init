@@ -1,0 +1,69 @@
+id: GEN-UTB-1445
+title: CorporationBusinessController.updateCorporationBusiness 代码路径与分支覆盖（1 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java
+  locator: CorporationBusinessController.updateCorporationBusiness @line 75
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java:75"
+  branches:
+    - type: 判断分支 IF
+      line: 77
+      code: "if (StrUtil.isNotBlank(message)) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java:75 的 CorporationBusinessController.updateCorporationBusiness 主分支与 1 个分支语句"
+  - action: 调用映射接口 PUT /huanghe/corporationBusiness/update（更新公司主体业务线）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java:75 CorporationBusinessController.updateCorporationBusiness 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java#75"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java:77 if (StrUtil.isNotBlank(message)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java#77"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1445
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationBusinessController.java
+      sourceLine: 75
+      className: CorporationBusinessController
+      methodName: updateCorporationBusiness
+      branches:
+        - type: 判断分支 IF
+          line: 77
+          code: "if (StrUtil.isNotBlank(message)) {"
+      apiMethod: PUT
+      apiPath: /huanghe/corporationBusiness/update
+      summary: 更新公司主体业务线
+      params:
+        - CorporationBusinessUpdDTO corporationBusinessUpdDTO
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

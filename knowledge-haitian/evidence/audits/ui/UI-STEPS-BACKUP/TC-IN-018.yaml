@@ -1,0 +1,43 @@
+id: TC-IN-018
+title: "OA 驳回/失败回调与降级态手工补录发票号"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 OA 转诺税通开票与回调"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["开票中开票申请", "OA 驳回回调", "OA 关闭降级开关"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "触发 OA 驳回/失败回调"
+  - action: "在 OA 关闭降级态下本地审核通过并手工补录发票号"
+  - action: "OA 恢复后核对是否重复开票"
+assertions:
+  - kind: ui
+    expr: "OA 驳回回调仅回审批驳回状态→申请回审核驳回、无发票生成、不扣量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.3 OA 转诺税通开票与回调", note: "反向·驳回无副作用"}
+  - kind: ui
+    expr: "降级态跳过推 OA、本地审核通过置开票中并打标降级本地通过、手工补录发票号；恢复后按需补推不重复开票"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.3 OA 转诺税通开票与回调", note: "正向·降级补录"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, OA降级, 正向反向]

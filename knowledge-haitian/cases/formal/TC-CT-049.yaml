@@ -1,0 +1,53 @@
+id: TC-CT-049
+title: "合同列表·数据隔离与越权拦截（角色权限∩业务范围）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-05"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-049"
+  confidence: high
+preconditions:
+  - "角色甲：业务范围=甲公司+品类多晶硅+采购，名下生效中采购合同 1 条"
+  - "角色乙：业务范围=乙公司（或品类不含多晶硅），名下生效中合同 1 条"
+  - "两角色账号的业务范围配置互不重叠"
+data:
+  needs: ["业务范围互不重叠的两个角色账号", "各自名下 1 条生效中合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销本次生成的单据与数据、恢复初始角色与合同状态
+steps:
+  - action: "以角色甲登录进入「合同-采购-合同」台账列表，查询合同条数与列表内容"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "在甲会话中按乙公司合同编号搜索列表，并尝试直接打开乙公司合同详情链接"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "切换以角色乙登录，进入「同一列表」列表查询合同条数与内容，并打开本角色合同的 6 个页签"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "甲台账仅显示其业务范围内合同 1 条，乙公司合同不出现在列表与搜索结果中"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 数据隔离"}
+  - kind: ui
+    expr: "甲直接打开乙公司合同详情链接被拦截或提示无权限/无数据，不能查看或操作乙合同"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 越权拦截（负向）"}
+  - kind: ui
+    expr: "乙台账仅显示乙公司合同 1 条，甲公司合同不可见；乙合同的 6 个页签数据完整且不出现甲公司合同数据"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 双向隔离与页签串显"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 数据隔离, 评审增补]
+

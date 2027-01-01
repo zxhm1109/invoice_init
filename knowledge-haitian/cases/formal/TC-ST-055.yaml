@@ -1,0 +1,56 @@
+id: TC-ST-055
+title: "库存·调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）"
+layer: ui
+domain: inventory
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["第 87 条审核系统内不走 OA、作废仅未出库前三态", "合并后「库存变更」沿用原调拨单边界：审核系统内不走 OA", "仅未出库前三态（草稿/待审核/审核驳回）可作废、调拨中/已完成 禁作废"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】按场景关注点逐项执行业务操作：第 87 条审核系统内不走 OA、作废仅未出库前三态；合并后「库存变更」沿用原调拨单边界：审核系统内不走 OA；仅未出库前三态（草稿/待审核/审核驳回）可作废、调拨中/已完成 禁作废；见 §3.4 与 TC-ST-018；涉及新增/编辑的操作完成保存或提交"
+    ui: {route: '/warehouse/query', buttons: [], fields: ['库存'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）」场景执行后：第 87 条审核系统内不走 OA、作废仅未出库前三态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「第 87 条审核系统内不走 OA、作废仅」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）」场景执行后：合并后「库存变更」沿用原调拨单边界：审核系统内不走 OA"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「合并后「库存变更」沿用原调拨单边界：审核」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）」场景执行后：仅未出库前三态（草稿/待审核/审核驳回）可作废、调拨中/已完成 禁作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「仅未出库前三态（草稿/待审核/审核驳回）」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「调拨单审核驳回/作废是否走 OA 与拦截 已关闭（D-34）」场景执行后：见 §3.4 与 TC-ST-018"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「见 §3.4 与 TC-ST-018」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：断言/步骤为修订日志或已关闭说明，不可判定（外部评审 P0-1）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: ''
+owner: "
+updated: 2026-12-29
+tags: [ST, 场景补充草案, 正向]
+

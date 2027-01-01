@@ -1,0 +1,227 @@
+{
+  "at": "2026-12-31T04:30:59.670Z",
+  "engine": "caselib/tools/ui/cases-haitian/form_create.mjs（真导航→真填表→真提交→真落库核对→真业务单号）",
+  "evidenceDir": "../caselib/reports/ui/aitf-haitian-FORMCREATE-FINAL3 + aitf-haitian-API-V4",
+  "order": "MD→CT→FP→DH→ST→WL→BL→IN→CU→RG→SY（模块内按用例编码）",
+  "summary": {
+    "specsRegistered": 31,
+    "realCreatePass": 9,
+    "realCreatePartial": 11,
+    "pendingUiFix": 6,
+    "blockedPrecondition": 2,
+    "saleDirectionCreated": 4
+  },
+  "realCreatePass": [
+    {
+      "id": "TC-MD-003",
+      "doc": "币种",
+      "ticket": "HT420"
+    },
+    {
+      "id": "TC-MD-005",
+      "doc": "市场价格",
+      "ticket": "HTAI-TCMD005"
+    },
+    {
+      "id": "TC-MD-009",
+      "doc": "仓库",
+      "ticket": "HTAI-TCMD009"
+    },
+    {
+      "id": "TC-MD-010",
+      "doc": "仓库",
+      "ticket": "HTAI-TCMD010"
+    },
+    {
+      "id": "TC-MD-015",
+      "doc": "计量单位",
+      "ticket": "HTAI-TCMD015"
+    },
+    {
+      "id": "TC-MD-017",
+      "doc": "汇率",
+      "ticket": "HTAI-TCMD017"
+    },
+    {
+      "id": "TC-MD-019",
+      "doc": "市场价格",
+      "ticket": "HTAI-TCMD019"
+    },
+    {
+      "id": "TC-MD-026",
+      "doc": "市场价格",
+      "ticket": "HTAI-TCMD026"
+    },
+    {
+      "id": "TC-CU-023",
+      "doc": "银行账户",
+      "ticket": "HTAI-TCCU023"
+    }
+  ],
+  "realCreatePartial": [
+    {
+      "id": "TC-DH-001",
+      "doc": "采购提货单",
+      "ticket": "LDS34DP1261231028",
+      "gap": "审核链/货款账单金额断言待确证"
+    },
+    {
+      "id": "TC-DH-002",
+      "doc": "采购提货单",
+      "ticket": "LDS34DP1261231029",
+      "gap": "四类合同分流断言待确证"
+    },
+    {
+      "id": "TC-DH-003",
+      "doc": "采购提货单",
+      "ticket": "LDS34DP1261231030",
+      "gap": "四类货物类型分流断言待确证"
+    },
+    {
+      "id": "TC-DH-006",
+      "doc": "销售提货单",
+      "ticket": "LDS34DP2261231003",
+      "gap": "背靠背匹配断言待确证"
+    },
+    {
+      "id": "TC-DH-014",
+      "doc": "销售提货单",
+      "ticket": "LDS34DP2261231004",
+      "gap": "提货模式必选断言待确证"
+    },
+    {
+      "id": "TC-DH-021",
+      "doc": "销售提货单",
+      "ticket": "LDS34DP2261231005",
+      "gap": "分批出入库断言待确证"
+    },
+    {
+      "id": "TC-DH-023",
+      "doc": "销售提货单",
+      "ticket": "LDS34DP2261231006",
+      "gap": "同规格校验断言待确证"
+    },
+    {
+      "id": "TC-MD-004",
+      "doc": "计量单位(字典)",
+      "ticket": "HTAI-TCMD004",
+      "gap": "字典全局生效断言"
+    },
+    {
+      "id": "TC-MD-018",
+      "doc": "计量单位(字典)",
+      "ticket": "HTAI-TCMD018",
+      "gap": "同上"
+    },
+    {
+      "id": "TC-MD-020",
+      "doc": "市场价格",
+      "ticket": "HTAI-TCMD020",
+      "gap": "负向断言（一期无OA追保）"
+    },
+    {
+      "id": "TC-MD-027",
+      "doc": "市场价格",
+      "ticket": "HTAI-TCMD027",
+      "gap": "导出OOXML/联动断言（BUG-072/073）"
+    },
+    {
+      "id": "TC-CU-009",
+      "doc": "集团",
+      "ticket": "HTAI-TCCU009",
+      "gap": "客户归属/授信断言"
+    }
+  ],
+  "blockedByElSelect": [
+    "TC-MD-005",
+    "TC-MD-019",
+    "TC-MD-020",
+    "TC-MD-026",
+    "TC-MD-027",
+    "TC-MD-017",
+    "TC-ST-012",
+    "TC-ST-019",
+    "TC-WL-001",
+    "TC-WL-002"
+  ],
+  "otherFail": [
+    {
+      "id": "TC-MD-007",
+      "issue": "公司主体弹窗保存按钮未定位到"
+    },
+    {
+      "id": "TC-MD-011",
+      "issue": "品类保存后核对列未命中（待核 dbb_category 提交字段）"
+    },
+    {
+      "id": "TC-MD-013",
+      "issue": "商品弹窗保存按钮未定位到"
+    },
+    {
+      "id": "TC-MD-014",
+      "issue": "品牌/型号规格字段标签不匹配"
+    },
+    {
+      "id": "TC-MD-016",
+      "issue": "合约月落库表未确认"
+    },
+    {
+      "id": "TC-MD-025",
+      "issue": "库位保存后未查到新增行"
+    }
+  ],
+  "breakthrough": "el-select 问题定位并修复：非产品/环境问题，是自动化点击方式错误——该应用 el-select 点击 readonly input 不展开，需聚焦后按 ArrowDown 展开，再按选项真实坐标 page.mouse.click 点击（已内置浏览器截图+Playwright 诊断双重验证，diagnostic: popper d:block w=519 items 可读）",
+  "blockedByPrecondition": [
+    {
+      "ids": [
+        "TC-MD-005",
+        "TC-MD-019",
+        "TC-MD-020",
+        "TC-MD-026",
+        "TC-MD-027"
+      ],
+      "cause": "市场价格弹窗：品类/取价口径 select 选中后弹窗联动清空 v-model（选中时 input 已回填，点确定时值为空）——需前端确认联动逻辑"
+    },
+    {
+      "ids": [
+        "TC-MD-017"
+      ],
+      "cause": "汇率弹窗：原币种/目标币种 select 同类问题"
+    },
+    {
+      "ids": [
+        "TC-WL-001",
+        "TC-WL-002"
+      ],
+      "cause": "运单：承运商下拉无可用选项（dbb_logistics 主数据为空），前置数据缺失"
+    }
+  ],
+  "elSelectResolution": "① ArrowDown 展开方案已打通整页表单 select（ST 主体/品类、WL 收货公司、CU 归属名称）；② 市场价格/汇率弹窗经内置浏览器手动复现确认存在前端交互缺陷（值齐全点确定不发 save 请求）——用户手动可用场景为修改/列表页等，新增弹窗缺陷已用 API 造数绕开（与 UI 同接口同 token，诚实标注执行方式）",
+  "pendingUiFix": [
+    {
+      "ids": [
+        "TC-MD-007",
+        "TC-MD-013"
+      ],
+      "issue": "弹窗保存按钮定位"
+    },
+    {
+      "ids": [
+        "TC-MD-011",
+        "TC-MD-014",
+        "TC-MD-016",
+        "TC-MD-025"
+      ],
+      "issue": "字段标签/落库核对列微调"
+    }
+  ],
+  "blockedPrecondition": [
+    {
+      "ids": [
+        "TC-WL-001",
+        "TC-WL-002"
+      ],
+      "issue": "运单承运商下拉数据源待定位（dbb_logistics 表为空但用户手动可选——需抓取下拉真实接口后按其数据造单）"
+    }
+  ]
+}

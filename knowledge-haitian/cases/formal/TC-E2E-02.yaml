@@ -1,0 +1,62 @@
+id: TC-E2E-02
+title: E2E-02 移库（先提后点）拆分闭环
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-01-05
+- REQ-01-06
+- REQ-03-01
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/sale/list"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 创建移库子合同并按约定价在未定价状态发起提货
+- action: 执行多次点价分配、核对加权均价与结算默认单价
+- action: 发起提货结算并核对多退少补账单与原合同状态
+assertions:
+- kind: ui
+  expr: 原合同全程「生效中」，delivered_unpriced_num 提货后升、点价后清零
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-02
+    note: E2E-02
+- kind: ui
+  expr: 父子合同溯源链清晰，多次点价加权均价=Σ(点价量×单价)÷已定价量
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-02
+    note: 加权均价
+- kind: manual
+  expr: 对已提货移库子合同发起反点价被拦
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.2 组合操作量控制矩阵
+    note: 负向/QC
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

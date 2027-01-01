@@ -1,0 +1,47 @@
+id: TC-MD-019
+title: "市场价格台账删除无边界与 Excel 导入取价口径以源数据为准"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-10]
+routes: ["/setting/common/marketPrice"]
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.3 市场价格台账"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已被盯市引用的市场价格", "标准导入模板含取价口径列"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "删除已被盯市/BI 引用的价格记录"
+    ui: {route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}
+  - action: "按标准模板 Excel 导入含取价口径的价格"
+    ui: {route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}
+  - action: "重复导入同一模板核对覆盖/校验与失败行级提示"
+    ui: {route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "已引用价格亦可直接删除、无删除前置（删除无边界任意操作）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.3 市场价格台账", note: "正向·删除无边界"}
+  - kind: ui
+    expr: "导入取价口径随源数据以源数据为准；重复导入按覆盖/校验处理、失败给行级错误提示，导入失败不影响手工维护"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.3 市场价格台账", note: "正向+反向·导入边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, MD, 市场价格]
+

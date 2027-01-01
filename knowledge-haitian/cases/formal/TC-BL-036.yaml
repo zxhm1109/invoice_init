@@ -1,0 +1,36 @@
+id: "TC-BL-036"
+title: "CR-010 50 其他流水状态栏隔离、权限点与统计排除"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P2"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06", "REQ-11-01"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§4.1 状态机 / §4.2 状态栏隔离 / §7.1 TC-12", confidence: "high"}
+preconditions: ["财务专员账号（有 bank_flow:other:view）", "普通业务/贸易员账号（无该权限点）", "status=50 流水若干与 status=10~40 流水若干"]
+data: {needs: ["两类账号", "50/10~40 流水"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "分别以两类账号登录查看收款/付款流水列表状态栏与统计汇总"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "财务账号切至「其他流水」Tab 查看 filter_reason 列与可用操作"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "状态栏划分为全部业务流水(仅含 10/20/30/40，默认选中)｜待认领｜部分认领｜已认领｜无需认领｜其他流水(50 独立分隔 Tab)；50 其他流水与 40 无需认领语义区分（40=已确认业务流水、50=非业务/未识别待确认）"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.1 dbp_bank_flow.status 全量状态机", note: "CR-010 状态机"}
+  - kind: "ui"
+    expr: "全部业务流水、首页待办计数、业务对账汇总与常规导出强制排除 status=50；其他流水 Tab 挂权限点 bank_flow:other:view（默认仅财务专员与系统管理员可见，普通业务/贸易员不可见且统计口径不含 50）；其他流水列表展示过滤原因列，隐藏「认领」「标记无需认领」业务操作"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.2 其他流水状态栏隔离与核心操作", note: "CR-010 TC-12"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

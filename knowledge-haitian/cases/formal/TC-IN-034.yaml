@@ -1,0 +1,36 @@
+id: "TC-IN-034"
+title: "导入预览与智能过滤（默认勾选/标灰/手勾覆盖）"
+layer: "ui"
+domain: "invoice"
+module: IN
+type: "功能"
+priority: "P2"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-08-01"]
+routes: ["/finance/invoice/income"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.7 发票管理（07 V1.1 导入预览智能过滤）", confidence: "high"}
+preconditions: ["混合样例文件：业务货款专票/未建档销方票（如餐饮、加油站）/状态或风险异常票/普票服务费票（仓储费、加油）各若干"]
+data: {needs: ["混合发票文件"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "上传混合文件进入导入预览与筛选弹窗，核对顶部汇总统计"
+    ui: {route: '/finance/invoice/income', buttons: ['导入'], fields: [], unresolved: true}
+  - action: "手动勾选部分默认过滤票后确认导入，核对落库范围与状态"
+    ui: {route: '/finance/invoice/income', buttons: ['确认导入'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "预览弹窗顶部汇总展示解析总张数/默认勾选(可导入)/重复跳过/默认过滤(非货款或异常)"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 预览汇总"}
+  - kind: "ui"
+    expr: "默认勾选仅限：购方匹配我司主体+销方匹配 CTRM 供应商+发票状态=正常+风险等级=正常+专票且非明显费用类；未建档销方标红「未建档客商」、状态/风险异常、普票或服务费用票默认不勾选标灰；财务手勾覆盖后确认导入批量生成 10 待分配主子表"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 智能过滤"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "IN", "导入预览"]

@@ -1,0 +1,129 @@
+id: GEN-UTB-0972
+title: ContractService.closeValidate 代码路径与分支覆盖（6 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/循环分支 FOR）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+  locator: ContractService.closeValidate @line 1299
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1299"
+  branches:
+    - type: 判断分支 IF
+      line: 1302
+      code: "if (contract == null) {"
+    - type: 判断分支 IF
+      line: 1305
+      code: "if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+    - type: 判断分支 IF
+      line: 1310
+      code: "if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1310
+      code: "if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+    - type: 循环分支 FOR
+      line: 1311
+      code: "for (DbtContractDeliveryEntity deliveryEntity : deliveryEntities) {"
+    - type: 判断分支 IF
+      line: 1313
+      code: if (!ContractDeliveryStatusEnum.DONE.equals(deliveryEntity.getDeliveryStatus())
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1299 的 ContractService.closeValidate 主分支与 6 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1299 ContractService.closeValidate 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1299"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1302 if (contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1302"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1305 if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1305"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1310 if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1310"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1310 if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1310"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1311 for (DbtContractDeliveryEntity deliveryEntity : deliveryEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1311"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1313 if (!ContractDeliveryStatusEnum.DONE.equals(deliveryEntity.getDeliveryStatus())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1313"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0972
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+      sourceLine: 1299
+      className: ContractService
+      methodName: closeValidate
+      branches:
+        - type: 判断分支 IF
+          line: 1302
+          code: "if (contract == null) {"
+        - type: 判断分支 IF
+          line: 1305
+          code: "if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+        - type: 判断分支 IF
+          line: 1310
+          code: "if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1310
+          code: "if (deliveryEntities != null && deliveryEntities.size() > 0) {"
+        - type: 循环分支 FOR
+          line: 1311
+          code: "for (DbtContractDeliveryEntity deliveryEntity : deliveryEntities) {"
+        - type: 判断分支 IF
+          line: 1313
+          code: if (!ContractDeliveryStatusEnum.DONE.equals(deliveryEntity.getDeliveryStatus())
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

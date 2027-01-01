@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-134",
+  "type": "产品缺陷",
+  "severity": "高",
+  "title": "账单核销弹窗抛出未捕获 JS 异常（JS_ERROR Sf），核销/创建应付链路被阻断",
+  "caseIds": ["TC-BL-003", "TC-BL-004", "TC-BL-005", "TC-BL-018", "TC-BL-019", "TC-BL-020", "TC-BL-022", "TC-E2E-06", "TC-RG-003"],
+  "discoveredIn": "RQ-20261230-ZJ-003",
+  "actual": "采购/销售账单页行级「操作→核销」点击后「账单核销」弹窗（PayCommonDialog）打开即抛出未捕获 JS 异常 JS_ERROR Sf（后端无 5xx，全部请求 200），弹窗内「确认支付」「创建应付」无法提交（submit=null），核销链路整体被阻断；步骤真源复测中 24 条 FAIL 的主要根因均为此异常。",
+  "expected": "账单核销弹窗无未捕获 JS 异常；按核销来源矩阵（货款←保证金/授信/余额/现金；保证金/其他款项←授信/余额/现金；授信还款←仅现金）可完成核销/创建应付。",
+  "evidence": ["caselib/reports/ui/aitf-haitian-RQ-20261230-ZJ-003/TC-BL-004-page-facts.json", "caselib/reports/ui/aitf-haitian-RQ-20261230-ZJ-003/evidence/TC-BL-004.json", "campaigns/RQ-20261230-ZJ-003/2-execute/result.json"],
+  "repro": "登录 trial-ctrm → 账单-采购账单 → 任一待核销账单「操作→核销」→ 打开弹窗观察控制台 Sf 异常与提交按钮可用性。",
+  "retestCriteria": "1) 打开账单核销弹窗控制台无 JS 异常；2) 至少一条真实账单完成核销/创建应付且 DB 落账（pay_status 变化）；3) 受影响 9+ 条用例复测按真实观测裁决。",
+  "owner": "开发/前端账单核销弹窗",
+  "nextAction": "前端定位 PayCommonDialog Sf 异常（疑似字典 pay_order_item_pay_way 渲染失败）；修复后新轮次复测资金模块。",
+  "status": "OPEN"
+}

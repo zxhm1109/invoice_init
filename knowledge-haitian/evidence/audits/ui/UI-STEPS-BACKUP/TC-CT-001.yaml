@@ -1,0 +1,51 @@
+id: TC-CT-001
+title: "TT 新增表单·主表字段完整性与落库"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-001"
+  confidence: high
+preconditions:
+  - "已维护商品「多晶硅」（关联仓库 海天物理仓）、采购主体「海天采购主体」、客户「华东测试客户」、业务员「测试业务员」及币别、税率字典"
+  - "测试账号有合同录入权限"
+data:
+  needs: ["内贸完税现货商品", "物理仓", "采购主体", "客户", "主表字段取值"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗依次填写贸易方式=内贸、货物类型=完税现货、采销=采购、主体=海天采购主体、客户=华东测试客户、业务员=测试业务员、商品=多晶硅、申请数量=42.5、单价=11866.56、币别=人民币、税率=13%、提货地点=海天物理仓、付款方式=银行转账、合同模板归属=我方、定金释放方式=按比例冲抵"
+  - action: "点击「保存草稿」后打开该草稿 TT 详情查询主表各字段显示值"
+  - action: "清空「申请数量」后再次点击「保存草稿」，观察页面提示与草稿列表"
+assertions:
+  - kind: ui
+    expr: "草稿 TT 详情主表 15 个字段均可填写保存，显示值与填写一致：申请数量 42.5、单价 11866.56、税率 13%、提货地点 海天物理仓"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "清空申请数量后保存被拦截并提示必填，草稿 TT 申请数量保持 42.5 不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "保存草稿后「合同-采购-合同」列表无该 TT 对应合同记录（草稿 TT 不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 15 条"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

@@ -1,0 +1,47 @@
+id: TC-DH-022
+title: "出入库与结算分段操作与确认提货完成边界"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-05, REQ-03-06]
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 待提货主操作（按提货类型分）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["至少一次有效出入库的经仓提货单", "已完成匹配的背靠背提货单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "完成第一批出入库后不发起结算、直接核对单据状态
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: false}
+  - action: "在任意批次出入库后发起结算并核对结算不回滚已完成出入库"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "无有效出入库的经仓提货单点确认提货完成"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "出入库与结算为两个分隔的操作动作，完成出入库不强制结算、结算可在任意批次出入库后发起"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "正向·分段"}
+  - kind: ui
+    expr: "经仓提货单无任何有效出入库时不能确认提货完成"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "反向·确认前置"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, DH, 分段, 正向反向, defect-regression]
+

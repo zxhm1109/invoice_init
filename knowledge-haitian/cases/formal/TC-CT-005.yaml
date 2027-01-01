@@ -1,0 +1,50 @@
+id: TC-CT-005
+title: "合同创建·贸易形式×货物类型组合校验（合法 6 组合 + 非法 12 组合拦截）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# 2026-12-31 全量人工评审合并（R-011：005+006 合并为一条，正向+反向一体；R-010：走生命周期至生效）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-005+006 合并"
+  confidence: high
+preconditions:
+  - "HTAI-TEST-* 主数据集已就绪；测试账号有合同录入权限"
+data:
+  needs: ["HTAI-TEST-主数据集", "贸易方式×货物类型合法 6 组合", "非法 12 组合清单"]
+  pool: synthetic
+  refs: ["TC-MD 数据准备用例（R-065）"]
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理
+steps:
+  - action: "[正向·合法 6 组合] 逐一选择 6 个合法贸易形式×货物类型组合，各完成全字段录入并点击「保存草稿」"
+    ui: {route: '/contract/purchase/list', buttons: ['合同创建', '保存草稿'], fields: ['贸易方式', '货物类型'], unresolved: false}
+  - action: "[反向·非法 12 组合] 逐一选择 12 个非法组合（如内贸×海运提单、转口×仓单等，以需求真源清单为准），点击「保存草稿」验证拦截"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['贸易方式', '货物类型'], unresolved: false}
+  - action: "[正向·生效链] 对任一合法组合的草稿 TT 执行 提交 → 审核通过，核对合同生效中（R-010 生命周期链）"
+    ui: {route: '/contract/purchase/apply', buttons: ['提交', '审核通过'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 6 个合法组合均可保存草稿成功，TT 详情组合字段回显一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·合法组合"}
+  - kind: ui
+    expr: "[反向·拦截即预期] 12 个非法组合逐一被拦截并提示组合非法，不生成草稿 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·非法组合拦截"}
+  - kind: ui
+    expr: "[正向·生命周期] 合法组合 TT 提交→审核通过后合同=生效中（R-010）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·生效链"}
+exec: []
+exec_note: "合法/非法组合清单以《合同管理数据结构与业务流程说明_20261230》贸易形式矩阵为准；原 TC-CT-006 退役并入本用例（R-011）。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同, 组合校验, 评审重写-20261231]

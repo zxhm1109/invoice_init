@@ -1,0 +1,501 @@
+{
+  "id": "HT-UI-PRICING-HEAL",
+  "type": "ui",
+  "source": "haitian-ctrm-frontend",
+  "priority": "P1",
+  "input": {
+    "requirement_clear": true,
+    "deps_modeled": true,
+    "execution_mode": "real",
+    "generation_mode": "rules",
+    "requirement": "海天 PricingApplyDialog 定价申请弹窗提交按钮定位漂移自动升级至 L1 data-qa 定位",
+    "snapshot": {
+      "nodes": [
+        {
+          "selector": "[data-qa=\"pricing-submit-btn\"]",
+          "role": "button",
+          "name": "提交申请",
+          "visible": true
+        },
+        {
+          "selector": "[data-qa=\"pricing-cancel-btn\"]",
+          "role": "button",
+          "name": "取消",
+          "visible": true
+        }
+      ]
+    },
+    "ui_steps": [
+      {
+        "action": "click",
+        "locator": "[data-qa=\"pricing-submit-btn\"]",
+        "role": "button",
+        "name": "提交申请"
+      }
+    ],
+    "priority": "P1"
+  },
+  "created_at": "2026-12-26T04:57:31.692678+00:00",
+  "status": "ACCEPTED",
+  "resume_keys": [],
+  "state": {
+    "task_id": "HT-UI-PRICING-HEAL",
+    "task_type": "ui",
+    "priority": "P1",
+    "input": {
+      "requirement_clear": true,
+      "deps_modeled": true,
+      "execution_mode": "real",
+      "generation_mode": "rules",
+      "requirement": "海天 PricingApplyDialog 定价申请弹窗提交按钮定位漂移自动升级至 L1 data-qa 定位",
+      "snapshot": {
+        "nodes": [
+          {
+            "selector": "[data-qa=\"pricing-submit-btn\"]",
+            "role": "button",
+            "name": "提交申请",
+            "visible": true
+          },
+          {
+            "selector": "[data-qa=\"pricing-cancel-btn\"]",
+            "role": "button",
+            "name": "取消",
+            "visible": true
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "action": "click",
+          "locator": "[data-qa=\"pricing-submit-btn\"]",
+          "role": "button",
+          "name": "提交申请"
+        }
+      ],
+      "priority": "P1"
+    },
+    "parsed_requirement": {
+      "summary": "海天 PricingApplyDialog 定价申请弹窗提交按钮定位漂移自动升级至 L1 data-qa 定位",
+      "clarity": "rules"
+    },
+    "explore_mode": "skip",
+    "plan": {
+      "source": "rules",
+      "case_count": 1
+    },
+    "candidates": [
+      {
+        "case_id": "TC-HT-UI-PRICING-HEAL-001",
+        "case": {
+          "id": "TC-HT-UI-PRICING-HEAL-001",
+          "title": "UI 核心链路",
+          "precondition": "环境可用，前置数据由用例通过真实 API 自建",
+          "steps": [
+            "click .step-actions > el-button:nth-child(4)"
+          ],
+          "expected": "所有定位器均来自可访问性快照且可见",
+          "priority": "P1",
+          "source": "rules:ui"
+        },
+        "framework": "playwright",
+        "code": "async def test_ui(page):\n    await page.click('.step-actions > el-button:nth-child(4)')\n",
+        "version": 1,
+        "allowed_scope": [
+          "script"
+        ],
+        "touched": [
+          "script"
+        ],
+        "steps": [
+          {
+            "action": "click",
+            "locator": "[data-qa=\"pricing-submit-btn\"]",
+            "role": "button",
+            "name": "提交申请"
+          }
+        ],
+        "meta": {
+          "snapshot_locs": [
+            "[data-qa=\"pricing-submit-btn\"]",
+            "[data-qa=\"pricing-cancel-btn\"]"
+          ],
+          "locators": [
+            "[data-qa=\"pricing-submit-btn\"]"
+          ],
+          "self_heal": false,
+          "self_heal_confidence": 0.0,
+          "locator_health": {
+            "health_index": 100.0,
+            "ok": true,
+            "recommend_data_qa": false,
+            "tier_distribution": {
+              "L1": 1,
+              "L2": 0,
+              "L3": 0,
+              "L4": 0,
+              "L5": 0
+            },
+            "brittle_locators": [],
+            "items": [
+              {
+                "locator": "[data-qa=\"pricing-submit-btn\"]",
+                "tier": "L1",
+                "score": 100,
+                "label": "test-id/accessibility-id",
+                "brittle": false
+              }
+            ],
+            "recommendation": "定位健康度良好 (100.0 >= 65.0)，层级分布={'L1': 1, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0}"
+          }
+        }
+      }
+    ],
+    "gate_results": [
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UI-PRICING-HEAL-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "88B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UI-PRICING-HEAL-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "88B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UI-PRICING-HEAL-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "88B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          },
+          {
+            "gate_id": "ui_locator_health_pyramid",
+            "layer": "ui",
+            "passed": true,
+            "detail": "定位健康度良好 (100.0 >= 65.0)，层级分布={'L1': 1, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0}"
+          },
+          {
+            "gate_id": "ui_locator_resolvable",
+            "layer": "ui",
+            "passed": true,
+            "detail": "定位器可解析"
+          },
+          {
+            "gate_id": "ui_no_fixed_sleep",
+            "layer": "ui",
+            "passed": true,
+            "detail": "无固定等待"
+          },
+          {
+            "gate_id": "ui_no_silent_skip",
+            "layer": "ui",
+            "passed": true,
+            "detail": "无静默跳步/删断言/吞异常"
+          },
+          {
+            "gate_id": "ui_self_heal_confidence",
+            "layer": "ui",
+            "passed": true,
+            "detail": "未触发自愈"
+          },
+          {
+            "gate_id": "ui_snapshot_grounding",
+            "layer": "ui",
+            "passed": true,
+            "detail": "1 个定位器均来自可访问性快照"
+          }
+        ]
+      }
+    ],
+    "gate_failures": 0,
+    "exec_seq": [
+      "pass"
+    ],
+    "exec_count": 2,
+    "exec_result": {
+      "status": "pass",
+      "failure_class": "pass",
+      "log_ref": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\work\\HT-UI-PRICING-HEAL\\ui\\last-exec.json",
+      "detail": {
+        "heals": [],
+        "steps": [
+          {
+            "action": "click",
+            "locator": "[data-qa=\"pricing-submit-btn\"]",
+            "role": "button",
+            "name": "提交申请"
+          }
+        ],
+        "locator_health": {
+          "health_index": 100.0,
+          "ok": true,
+          "recommend_data_qa": false,
+          "tier_distribution": {
+            "L1": 1,
+            "L2": 0,
+            "L3": 0,
+            "L4": 0,
+            "L5": 0
+          },
+          "brittle_locators": [],
+          "items": [
+            {
+              "locator": "[data-qa=\"pricing-submit-btn\"]",
+              "tier": "L1",
+              "score": 100,
+              "label": "test-id/accessibility-id",
+              "brittle": false
+            }
+          ],
+          "recommendation": "定位健康度良好 (100.0 >= 65.0)，层级分布={'L1': 1, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0}"
+        },
+        "case_id": "TC-HT-UI-PRICING-HEAL-001"
+      },
+      "metrics": {
+        "snapshot_locs": [
+          "[data-qa=\"pricing-submit-btn\"]",
+          "[data-qa=\"pricing-cancel-btn\"]"
+        ],
+        "locators": [
+          "[data-qa=\"pricing-submit-btn\"]"
+        ],
+        "self_heal": false,
+        "self_heal_confidence": 0.0,
+        "locator_health": {
+          "health_index": 100.0,
+          "ok": true,
+          "recommend_data_qa": false,
+          "tier_distribution": {
+            "L1": 1,
+            "L2": 0,
+            "L3": 0,
+            "L4": 0,
+            "L5": 0
+          },
+          "brittle_locators": [],
+          "items": [
+            {
+              "locator": "[data-qa=\"pricing-submit-btn\"]",
+              "tier": "L1",
+              "score": 100,
+              "label": "test-id/accessibility-id",
+              "brittle": false
+            }
+          ],
+          "recommendation": "定位健康度良好 (100.0 >= 65.0)，层级分布={'L1': 1, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0}"
+        }
+      },
+      "assertion_diff": "",
+      "stack": "",
+      "duration_ms": 0.82,
+      "token_cost": 0,
+      "self_heal_record": null
+    },
+    "failure_class": "pass",
+    "repair_round": 0,
+    "tokens": 0,
+    "budget": 40000,
+    "budget_exceeded": false,
+    "status": "ACCEPTED",
+    "reason": "",
+    "human_decision": null,
+    "idempotency_key": "",
+    "events": [
+      {
+        "node": "fetch",
+        "ts": 1798261051.983,
+        "detail": {
+          "tokens": 0,
+          "budget": 40000
+        }
+      },
+      {
+        "node": "route_explore",
+        "ts": 1798261052.067,
+        "detail": {
+          "mode": "skip"
+        }
+      },
+      {
+        "node": "plan",
+        "ts": 1798261052.15,
+        "detail": {
+          "tokens": 0
+        }
+      },
+      {
+        "node": "generate",
+        "ts": 1798261052.242,
+        "detail": {
+          "tokens": 0,
+          "source": "rules",
+          "attempt": 0
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261052.325,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261052.642,
+        "detail": {
+          "status": "self_healed",
+          "failure_class": "self_healed"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261052.725,
+        "detail": {
+          "failure_class": "self_healed"
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261052.809,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261053.051,
+        "detail": {
+          "status": "pass",
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261053.175,
+        "detail": {
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "post_gate",
+        "ts": 1798261053.301,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "accept",
+        "ts": 1798261053.406,
+        "detail": {}
+      }
+    ]
+  },
+  "reason": ""
+}

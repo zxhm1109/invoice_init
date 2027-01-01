@@ -1,0 +1,40 @@
+id: "TC-ST-061"
+title: "库存变更同仓自动分支·审核通过 1 出 + 1 入直达 40 已完成"
+layer: "ui"
+domain: "inventory"
+module: ST
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-05-02", "REQ-05-06"]
+routes: ["/warehouse/warrant"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.5 仓储与库存（同仓自动分支）", confidence: "high"}
+preconditions: ["同仓不同库位（或不同货物属性）存在可用实时库存", "库位已启用"]
+data: {needs: ["同仓库位 A/B", "在库库存"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "新建库存变更单，调出仓与调入仓相同、调出库位 A 与调入库位 B 不同（或货物属性不同），填写调出数量并提交审核"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "审核通过，在出入库单与库存台账查询自动生成的源出库单与目标入库单及在库量"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "[核对] 对照断言 1..3 逐项取证：1) 同仓 out_stock_id == in_stock_id 审核通过事务内自动；2) 无 35 调拨中、无调拨在途、无调拨入库操作；账货守恒且出入库单永久生效不冲红；3) 同仓变更单不关联物流运单"
+assertions:
+  - kind: "ui"
+    expr: "同仓 out_stock_id == in_stock_id 审核通过事务内自动生成 1 张源出库单（-Q）+ 1 张目标入库单（+Q），直达 40 已完成"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "05 定稿同仓分支"}
+  - kind: "ui"
+    expr: "无 35 调拨中、无调拨在途、无调拨入库操作；账货守恒且出入库单永久生效不冲红"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 库存变更状态机", note: "05 定稿"}
+  - kind: "ui"
+    expr: "同仓变更单不关联物流运单"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "05 定稿"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "ST", "05定稿"]

@@ -1,0 +1,36 @@
+id: "TC-BL-038"
+title: "CR-010 当日→历史明细覆盖保护与 Excel 导入复用校验拦截"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P2"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§4.2 覆盖保护 / §3.5 Excel 复用校验 / §7.1 TC-11", confidence: "high"}
+preconditions: ["当日明细(detail_type=1)流水 1 笔：先落 50、人工转入 10（或已进 20/30）", "当日明细流水 1 笔：仍停留 50", "命中黑名单/未建档客商的 Excel 导入行"]
+data: {needs: ["当日/历史明细报文", "Excel 导入文件"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "次日 CBS 拉取历史明细(detail_type=2)覆盖两条当日流水，核对状态变化"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "使用标准 Excel 模板导入含黑名单/未建档客商行的文件，观察预校验弹窗"
+    ui: {route: '/finance/account/bank-satement', buttons: ['导入'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "历史明细按 transactionSerialNumber 覆盖仅更新银行明细字段与余额并置 detail_type=2：人工从 50 转 10（含已进 20/30）的流水严禁重跑过滤打回 50；仍停留 50 的可随覆盖顺带重跑过滤（补建档客商自动转 10，否则保持 50）"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.2 其他流水状态栏隔离与核心操作", note: "CR-010 TC-11"}
+  - kind: "ui"
+    expr: "Excel 导入复用同一 BankFlowFilterService：命中 L2 黑名单或未建档客商的行在导入预校验弹窗标红拦截（提示具体原因），禁止直接导入 10 待认领；补充建档后重新导入可放行，Excel 通道不成为非业务流水绕过口"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.5 Excel 模板导入复用校验规则", note: "CR-010 Excel 通道"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

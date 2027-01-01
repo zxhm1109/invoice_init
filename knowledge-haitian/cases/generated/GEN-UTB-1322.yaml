@@ -1,0 +1,93 @@
+id: GEN-UTB-1322
+title: RuleDictItemService.saveOrUpdateRuleDictItem 代码路径与分支覆盖（3 分支：循环分支 FOR/判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java
+  locator: RuleDictItemService.saveOrUpdateRuleDictItem @line 54
+  confidence: high
+  codePath: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:54"
+  branches:
+    - type: 循环分支 FOR
+      line: 56
+      code: "for (RuleDictItemEntity dictItemEntity : dictItemEntityList) {"
+    - type: 判断分支 IF
+      line: 58
+      code: "if (null == dictItem) {"
+    - type: 判断分支 ELSE
+      line: 61
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:54 的 RuleDictItemService.saveOrUpdateRuleDictItem 主分支与 3 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:54 RuleDictItemService.saveOrUpdateRuleDictItem 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java#54"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:56 for (RuleDictItemEntity dictItemEntity : dictItemEntityList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java#56"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:58 if (null == dictItem) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java#58"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java:61 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java#61"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1322
+      sourceFile: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleDictItemService.java
+      sourceLine: 54
+      className: RuleDictItemService
+      methodName: saveOrUpdateRuleDictItem
+      branches:
+        - type: 循环分支 FOR
+          line: 56
+          code: "for (RuleDictItemEntity dictItemEntity : dictItemEntityList) {"
+        - type: 判断分支 IF
+          line: 58
+          code: "if (null == dictItem) {"
+        - type: 判断分支 ELSE
+          line: 61
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

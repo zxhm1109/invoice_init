@@ -1,0 +1,38 @@
+# 方法单测模板 —— 复制后改名 UT-<域码>-NNN.yaml
+# unit/api 层无 req 时必须写 no_req_reason，否则视为不可追溯
+id: UT-CT-001
+title: 定金按公式计算（每吨定金=定金率×单价÷100）
+layer: unit
+domain: contract
+type: 契约
+priority: P0
+status: draft
+maturity: draft
+basis: 源码
+req: []
+no_req_reason: 纯计算规则，需求条目未单列；已由 R-CT-002.rules 引用，源码可核对
+routes: []
+source:
+  file: evidence/code/EV-CODE-20261211-001.json
+  locator: ContractService#calcDeposit
+  confidence: high
+preconditions: []
+data:
+  needs: []
+  pool: none
+  refs: []
+  cleanup: ""
+steps:
+  - action: 以定金率 10、单价 3260 调用定金计算方法
+expect:
+  - 每吨定金=326
+assertions:
+  - kind: field
+    expr: depositPerTon=326
+    oracle:
+      kind: rule
+      ref: rule:deposit=rate*price/100
+exec: []
+owner: ""
+updated: 2026-12-11
+tags: [计算规则]

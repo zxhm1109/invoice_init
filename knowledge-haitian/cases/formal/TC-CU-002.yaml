@@ -1,0 +1,47 @@
+id: TC-CU-002
+title: "交易所客商导入与字段集"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；CR-009 期货交易所类型客商"
+  confidence: high
+preconditions:
+  - "存在期货交易所客商数据"
+data:
+  needs: ["交易所客商"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[核对] 对照断言 1..3 逐项取证：1) 期货交易所作为「期货交易所」类型客商直接手工录入 dbb_customer，配置；2) 非「期货交易所」类型客商不可被选为仓单合同资金对象或交易所出入金对象；导入必填缺；3) 非交易所客商不可被选为期货交易所付款对象；导入必填缺失行被拒"
+  - action: "手工将期货交易所维护为客商入库"
+  - action: "核对与普通客商的字段差异"
+assertions:
+  - kind: ui
+    expr: "期货交易所作为「期货交易所」类型客商直接手工录入 dbb_customer，配置默认银行账户，可供仓单 WT 合同按 exchange_code 过滤选取与银行流水 customer_id 关联承载交易所身份"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "02 V1.1 / CR-009"}
+  - kind: ui
+    expr: "非「期货交易所」类型客商不可被选为仓单合同资金对象或交易所出入金对象；导入必填缺失行被拒"
+    oracle: {kind: rule, ref: "rule:Customer.exchangeType.requiredForDepositWithdraw", note: "CR-009"}
+  - kind: ui
+    expr: "非交易所客商不可被选为期货交易所付款对象；导入必填缺失行被拒"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～07）", note: "客商类型约束/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]

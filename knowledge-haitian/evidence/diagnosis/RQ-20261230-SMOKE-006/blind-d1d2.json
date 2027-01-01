@@ -1,0 +1,121 @@
+[
+ {
+  "caseId": "TC-BL-004",
+  "category": "FORM_GAP",
+  "confidence": 0.55,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-BL-008",
+  "category": "FORM_GAP",
+  "confidence": 0.6,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-BL-012",
+  "category": "FORM_GAP",
+  "confidence": 0.5,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-CU-003",
+  "category": "NAV",
+  "confidence": 0.85,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-DH-004",
+  "category": "FORM_GAP",
+  "confidence": 0.75,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-DH-005",
+  "category": "FORM_GAP",
+  "confidence": 0.6,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-DH-006",
+  "category": "FORM_GAP",
+  "confidence": 0.7,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-IN-002",
+  "category": "PRODUCT",
+  "confidence": 0.7,
+  "reason": "发票匹配弹「请求的接口不存在」，manualMatchAsync 疑缺失",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-IN-007",
+  "category": "NAV",
+  "confidence": 0.6,
+  "reason": "销项用例落在采购发票页",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-MD-001",
+  "category": "FORM_GAP",
+  "confidence": 0.85,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-RG-001",
+  "category": "CASE_DEF",
+  "confidence": 0.75,
+  "reason": "计划 reverse 路由与实际合同创建动作错配",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-ST-005",
+  "category": "CASE_DEF",
+  "confidence": 0.7,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-ST-012",
+  "category": "FORM_GAP",
+  "confidence": 0.8,
+  "reason": "截图证伪台账：库存变更单表单存在",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-ST-019",
+  "category": "FORM_GAP",
+  "confidence": 0.9,
+  "reason": "截图见完整变更表单+保存草稿/提交审核",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-SY-002",
+  "category": "CASE_DEF",
+  "confidence": 0.8,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-WL-002",
+  "category": "FORM_GAP",
+  "confidence": 0.85,
+  "reason": "",
+  "evidenceCited": ""
+ },
+ {
+  "caseId": "TC-WL-006",
+  "category": "FORM_GAP",
+  "confidence": 0.9,
+  "reason": "",
+  "evidenceCited": ""
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "BUG-20261230-136",
+  "type": "用例集质量",
+  "severity": "高",
+  "title": "138 条空壳占位用例：oracle 标注「场景覆盖差异扫描补充草案」，修订日志/已关闭说明被切成断言",
+  "caseIds": ["TC-CT-052~094", "TC-ST-036~060", "TC-DH-029~051", "TC-IN-023~031", "TC-CU-032~040", "TC-WL-018~024", "TC-RG-017~023", "TC-FP-020~025", "TC-SY-021~025", "TC-MD-021~024"],
+  "discoveredIn": "外部评审 20261230（reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md）",
+  "actual": "knowledge-haitian/cases/formal/ 中 grep『场景覆盖差异扫描补充草案』命中 138 条 YAML（与评审 427 条人读版的 32.3% 占位一致）；抽查 TC-ST-058 断言为『§2/§3.1 已改』『2026-12-23 明确库存去掉库位的品类开关』、TC-DH-047 断言为『此前…表述作废』、TC-CT-093 为已关闭的电子合同字段级用例——均为无 REQ 追溯、无具体步骤的模板占位。全量 UI 469 条中这 138 条大多 BLOCKED（STEP_DETAIL_INSUFFICIENT），是步骤覆盖低的重要构成。",
+  "expected": "按评审整改清单：①已关闭/纯修订日志类条目标注 status: retired 并附评审依据；②有效增量场景按 V2.0+requirements/source 重写为具备前置数据、具体操作路径、可判定断言与准确 REQ 追溯的可执行用例；③人读版同步 V1.2。",
+  "evidence": [
+    "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md",
+    "reports/评审输入/核心用例集评审意见核对与处置_20261230.md",
+    "cases/formal/TC-ST-058.yaml",
+    "cases/formal/TC-DH-047.yaml",
+    "cases/formal/TC-CT-093.yaml"
+  ],
+  "repro": "grep -l '场景覆盖差异扫描补充草案' cases/formal/*.yaml | wc -l  → 138；抽查上述三条 YAML 的 assertions.expr。",
+  "retestCriteria": "1) 知识库『场景覆盖差异扫描补充草案』oracle 标注数=0；2) retired 条目 100% 附 retired_reason 与评审依据；3) 重写条目 100% 具备前置/结构化 ui 步骤/可判定断言/REQ 追溯；4) 重写条目经真实 UI 轮次执行后按真实观测裁决。",
+  "owner": "用例整改",
+  "nextAction": "待用户确认处置顺序与 3 项口径拍板后执行；不依赖拍板的 retired 清理可先行。",
+  "status": "OPEN"
+}

@@ -1,0 +1,52 @@
+id: API-HT-006
+title: 外贸出口现货转海运提单仓与出口出库记录
+layer: api
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-002, R-HT-003, R-HT-005]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "matrix_6_scenarios[4] / inventory_change_actions[3,4]"
+  confidence: high
+preconditions:
+  - 物理仓存在完税现货数量 Q
+  - 存在海运提单虚拟仓
+data:
+  needs: [出口合同, 完税现货, 海运提单仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销单据
+steps:
+  - action: 以贸易方式「外贸出口」、货物属性「海运提单」创建合同
+  - action: 提交库存变更单办理现货转海运提单
+  - action: 查询完税现货在库与海运提单在库
+  - action: 创建销售侧运单并发运，查询在途
+  - action: 办理出口出库数量 Q1，查询海运提单在库
+expect:
+  - 现货转海运提单后完税现货在库-Q、海运提单在库+Q
+  - 销售运单发运不影响在途
+  - 出口出库后海运提单在库=Q-Q1
+assertions:
+  - kind: state
+    expr: 现货转海运提单后完税现货在库减少Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[3]"}
+  - kind: state
+    expr: 现货转海运提单后海运提单在库增加Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[3]"}
+  - kind: state
+    expr: 销售侧运单发运不影响在途数量
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[3]"}
+  - kind: state
+    expr: 出口出库后海运提单在库数量记录为Q-Q1
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [外贸出口, 海运提单, pair_with:UI-HT-006]

@@ -1,0 +1,54 @@
+id: API-ST-003
+title: "库存变更单三轴防空转与同仓/跨仓接口契约"
+layer: api
+domain: inventory
+module: ST
+type: 契约
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-05-06
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "库存变更单请求体"
+  - "三轴坐标与实时库存"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "POST /huanghe/Warrant/save 提交同仓与跨仓变更单"
+- action: "提交三轴相同（防空转）与超实时库存报文"
+- action: "审核通过后核对同仓/跨仓出入库单生成与在途"
+assertions:
+- kind: http
+  expr: "合法同仓/跨仓报文返回 200 code=0；三轴相同、超实时库存、属性与仓型不兼容返回 400 且不落库"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.4 库存变更单（含调拨）
+    note: "防空转"
+- kind: body
+  expr: "同仓自动生成 1 出+1 入直达 40；跨仓仅生成 1 调出出库单进 35 调拨中，1:N 调拨入库在途归 0 转 40"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.4 库存变更单（含调拨）
+    note: "自动判定"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L2接口契约

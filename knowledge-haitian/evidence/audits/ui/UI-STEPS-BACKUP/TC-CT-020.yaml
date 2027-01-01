@@ -1,0 +1,50 @@
+id: TC-CT-020
+title: "双审批通过·合同生效中与初始保证金账单"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-020"
+  confidence: high
+preconditions:
+  - "客户「华东测试客户」保证金比例=5%"
+  - "合同：数量 42.5 吨、单价 11866.56 元/吨，合同总金额 504328.80 元"
+data:
+  needs: ["待生效合同", "客户保证金比例 5%"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "提交 TT 并完成 OA 与页面两路审批通过，进入合同详情查询合同状态"
+  - action: "进入「合同账单」页签查询合同账户与初始保证金账单"
+assertions:
+  - kind: ui
+    expr: "两路审批均通过后合同状态=生效中，并生成合同账户"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "自动生成初始保证金账单 1 条，金额=504328.80×5%=25216.44 元（金额保留 2 位小数）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 第 35 条"}
+  - kind: ui
+    expr: "双审批未全部通过前不生成初始保证金账单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

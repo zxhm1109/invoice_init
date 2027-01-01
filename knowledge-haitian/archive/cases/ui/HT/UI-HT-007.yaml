@@ -1,0 +1,45 @@
+id: UI-HT-007
+title: 跨库调拨的调出与入库界面操作
+layer: ui
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-006]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[5,6]"
+  confidence: high
+preconditions:
+  - 测试账号已登录且有调拨权限
+  - 源仓有商品在库、目标仓可用
+data:
+  needs: [源仓在库商品, 目标仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销调拨
+steps:
+  - action: 进入库存变更单页选择「跨库调拨」，选择源仓与目标仓录入数量并提交发运
+  - action: 查看源仓在库与调拨在途
+  - action: 将调拨运单完结
+  - action: 在目标仓办理调拨入库确认
+  - action: 查看目标仓在库与调拨在途
+expect:
+  - 发运后源仓在库减少、调拨在途增加
+  - 完结入库后目标仓在库增加、调拨在途回落
+assertions:
+  - kind: ui
+    expr: 调拨发运后源仓在库数量减少、调拨在途数量增加
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[0]"}
+  - kind: ui
+    expr: 运单完结及目标仓入库后目标仓在库数量增加、调拨在途回落
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [跨库调拨, pair_with:API-HT-007]

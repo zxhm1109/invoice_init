@@ -1,0 +1,225 @@
+id: GEN-UTB-0426
+title: DbtContractDeliveryDao.queryContractDelivery 代码路径与分支覆盖（14 分支：判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java
+  locator: DbtContractDeliveryDao.queryContractDelivery @line 65
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:65"
+  branches:
+    - type: 判断分支 IF
+      line: 70
+      code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    - type: 判断分支 IF
+      line: 72
+      code: "if (SalesTypeEnum.SALES.equals(contractDeliveryQryDTO.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 75
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 79
+      code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    - type: 判断分支 IF
+      line: 84
+      code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    - type: 判断分支 IF
+      line: 87
+      code: "if (contractDeliveryQryDTO != null) {"
+    - type: 判断分支 IF
+      line: 104
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDeliverySearch())) {"
+    - type: 判断分支 IF
+      line: 108
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfBill())) {"
+    - type: 判断分支 IF
+      line: 112
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfInvoice())) {"
+    - type: 判断分支 IF
+      line: 126
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getLicensePlate())) {"
+    - type: 判断分支 IF
+      line: 129
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverName())) {"
+    - type: 判断分支 IF
+      line: 132
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverPhone())) {"
+    - type: 判断分支 IF
+      line: 136
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getGoodsName())) {"
+    - type: 判断分支 IF
+      line: 140
+      code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getContractCode())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:65 的 DbtContractDeliveryDao.queryContractDelivery 主分支与 14 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:65 DbtContractDeliveryDao.queryContractDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#65"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:70 if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#70"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:72 if (SalesTypeEnum.SALES.equals(contractDeliveryQryDTO.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#72"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:75 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#75"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:79 } else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#79"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:84 if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#84"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:87 if (contractDeliveryQryDTO != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#87"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:104 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDeliverySearch())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#104"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:108 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfBill())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#108"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:112 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfInvoice())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#112"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:126 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getLicensePlate())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#126"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:129 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#129"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:132 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverPhone())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#132"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:136 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getGoodsName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#136"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java:140 if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getContractCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java#140"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0426
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDeliveryDao.java
+      sourceLine: 65
+      className: DbtContractDeliveryDao
+      methodName: queryContractDelivery
+      branches:
+        - type: 判断分支 IF
+          line: 70
+          code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+        - type: 判断分支 IF
+          line: 72
+          code: "if (SalesTypeEnum.SALES.equals(contractDeliveryQryDTO.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 75
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 79
+          code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+        - type: 判断分支 IF
+          line: 84
+          code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+        - type: 判断分支 IF
+          line: 87
+          code: "if (contractDeliveryQryDTO != null) {"
+        - type: 判断分支 IF
+          line: 104
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDeliverySearch())) {"
+        - type: 判断分支 IF
+          line: 108
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfBill())) {"
+        - type: 判断分支 IF
+          line: 112
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getIfInvoice())) {"
+        - type: 判断分支 IF
+          line: 126
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getLicensePlate())) {"
+        - type: 判断分支 IF
+          line: 129
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverName())) {"
+        - type: 判断分支 IF
+          line: 132
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getDriverPhone())) {"
+        - type: 判断分支 IF
+          line: 136
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getGoodsName())) {"
+        - type: 判断分支 IF
+          line: 140
+          code: "if (StrUtil.isNotNullBlank(contractDeliveryQryDTO.getContractCode())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

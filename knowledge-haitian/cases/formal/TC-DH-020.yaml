@@ -1,0 +1,45 @@
+id: TC-DH-020
+title: "编辑边界：仅草稿/审核驳回态可编辑，其余状态拦截"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-02]
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 审核与驳回"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["草稿/审核驳回提货单", "待审核/待提货/结算中/已完成提货单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在草稿与审核驳回态修改基础信息｜入口=/delivery/sale/apply｜按钮=「驳回」"
+    ui: {route: '/delivery/sale/apply', buttons: ['驳回'], fields: [], unresolved: false}
+  - action: "在待审核、待提货、结算中、已完成态尝试界面编辑并更新接口｜入口=/delivery/sale/apply｜按钮=「结算确认」"
+    ui: {route: '/delivery/sale/apply', buttons: ['结算确认'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "草稿与审核驳回态基础信息可编辑且修改留痕"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "正向·允许编辑"}
+  - kind: ui
+    expr: "其余状态编辑入口不可用，接口被拒绝且不脏写"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "反向·状态拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, DH, 编辑边界, 正向反向]
+

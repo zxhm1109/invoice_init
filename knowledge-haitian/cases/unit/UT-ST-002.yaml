@@ -1,0 +1,59 @@
+id: UT-ST-002
+title: "库存变更三轴防空转不变量与同仓/跨仓自动判定"
+layer: unit
+domain: inventory
+module: ST
+type: 状态机
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-05-06
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "启用仓库/库位/货物属性三轴数据集"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "构造明细 (out_stock_id,out_location_id,out_bu_code) = (in_stock_id,in_location_id,in_bu_code) 保存"
+- action: "构造同仓 out_stock_id==in_stock_id 但库位/属性不同的变更单并审核通过"
+- action: "构造跨仓 out_stock_id!=in_stock_id 的变更单并审核通过，再分批调拨入库"
+assertions:
+- kind: field
+  expr: "三轴防空转不变量 (out_stock_id,out_location_id,out_bu_code) != (in_stock_id,in_location_id,in_bu_code) 每条明细强制满足"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.4 库存变更单（含调拨）
+    note: "唯一防空转"
+- kind: field
+  expr: "同仓审核通过事务内自动生成 1 张源出库单 + 1 张目标入库单并直达 40 已完成（无在途）"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.4 库存变更单（含调拨）
+    note: "一步直达"
+- kind: field
+  expr: "跨仓审核通过仅生成 1 张调出仓出库单进入 35 调拨中，1:N 分批调拨入库在途归 0 自动流转 40 已完成"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.4 库存变更单（含调拨）
+    note: "两步在途"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

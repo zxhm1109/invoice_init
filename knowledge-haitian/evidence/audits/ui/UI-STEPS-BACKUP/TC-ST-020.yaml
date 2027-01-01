@@ -1,0 +1,51 @@
+id: TC-ST-020
+title: "库存变更跨库场景（场景 1）端到端（出库→在途→手动一次全部入库/库位/作废拦截）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /warehouse
+  - /warehouse/query
+  - /warehouse/allot
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 仓储与库存（REQ-05-01～10） / TC-ST-020"
+  confidence: high
+preconditions:
+  - "「海天一仓」多晶硅完税现货在库 10 吨（有库存库位）；「海天二仓」为启用中物理仓且维护启用库位「B-01」（0 库存）；两仓同公司主体、同品类"
+  - "测试账号有库存变更与出入库查看权限"
+data:
+  needs: ["库存变更单（场景 1）10 吨", "有库存调出库位", "0 库存启用入库库位"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增库存变更单：change_scene=1 调拨改仓，调出仓=海天一仓、调入仓=海天二仓、商品=多晶硅、货物属性=完税现货、数量=10、调出库位选有库存库位，提交审核并执行审核通过，查询单据状态、出库单与调拨在途量"
+  - action: "在调拨中手动操作调拨入库：实入数量=10（一次全部入库）、入库库位选「B-01」（0 库存启用库位）提交，查调入仓在库、在途量与单据状态"
+  - action: "对已完成库存变更单尝试作废，并查看是否存在冲红入口"
+assertions:
+  - kind: ui
+    expr: "审核通过后单据流转调拨中并生成 1 张调出仓出库单（海天一仓在库减少 10 吨），调拨在途量显示 10 吨、此步无调入仓入库单"
+    oracle: {kind: rule, ref: "rule:StockAllocate.inTransit.transitOnlyWhileMoving", note: "用户 2026-12-25 补充裁决"}
+  - kind: ui
+    expr: "手动入库 10 吨（一次全部入库不分批）生成 1 张调入仓入库单、B-01 库位在库增加 10 吨、调拨在途量归 0、单据自动流转已完成（0 库存的启用库位可作为入库库位选择）"
+    oracle: {kind: rule, ref: "rule:StockAllocate.complete.autoOnFullReceipt", note: "用户 2026-12-25 两条裁决"}
+  - kind: ui
+    expr: "已完成库存变更单作废被拦截、无冲红入口，错调需另建反向库存变更单（调出仓与调入仓对调）"
+    oracle: {kind: rule, ref: "rule:StockAllocate.invalid.preOutboundOnly", note: "用户 2026-12-25 补充裁决"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, ST, 库存变更]

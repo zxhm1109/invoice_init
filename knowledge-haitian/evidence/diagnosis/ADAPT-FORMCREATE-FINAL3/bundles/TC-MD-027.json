@@ -1,0 +1,47 @@
+{
+ "caseId": "TC-MD-027",
+ "module": "MD",
+ "title": "\"BUG-072/073 市场价格导出/下载 .xlsx 标准 OOXML 文件头与选品类联动带出交易所编码/计量单位\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "在市场价格页选择品类，观察自动带出的 exchange_code 与计量单位",
+   "ui": "(无)"
+  },
+  {
+   "index": 2,
+   "action": "执行市场价格导出与下载模板，校验生成 .xlsx 文件头与可解析性",
+   "ui": "(无)"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "API 造数（POST /huanghe/marketPrice/save，与 UI 同接口同 token）",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对 + UI 列表核验",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-027-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "API 造数失败：http=200 resp={\"success\":false,\"message\":\"该报价日期、品类、期货合约、取价口径已存在市场价格记录\",\"code\":506,\"data\":null,\"pageNum\":0,\"pageSize\":0,\"totalCount\":0,\"totalPage\":0}"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

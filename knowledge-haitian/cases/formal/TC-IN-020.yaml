@@ -1,0 +1,47 @@
+id: TC-IN-020
+title: "销项发票导入按发票号覆盖与作废保护"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-03]
+routes: ["/finance/invoice/invoiceDetailPurchase/invoice"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 销项发票落库与红冲"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["标准 Excel 导入的销项发票", "已关联开票申请的销项发票", "未关联的手工导入发票"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按发票号码导入销项发票执行覆盖/补全，并按开票申请单号初次关联匹配"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "对已关联开票申请的销项发票尝试界面与作废"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+  - action: "对未关联手工导入发票执行作废并核对已开票量额释放"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "标准 Excel 导入支持按发票号码覆盖/补全已有销项发票、按开票申请单号/销售提货订单号初次关联匹配（07 V1.1）并完结对应开票申请，自动建主子表+票面附件并回写已开票量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "正向·仅补录"}
+  - kind: ui
+    expr: "已关联开票申请的销项发票界面与两层禁作废；仅未关联手工导入发票可作废并释放已开票量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "反向·作废保护"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [核心用例, IN, 销项落库, 正向反向]
+

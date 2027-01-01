@@ -1,0 +1,12 @@
+[
+  {
+    "id": "RQ-RQ-DEMO-002",
+    "title": "创建一口价采购合同（回归复查）",
+    "feature": "创建一口价采购合同",
+    "text": "P0 创建一口价采购合同",
+    "ref": "需求文档 v1",
+    "featureId": "FEAT-F307743990",
+    "priority": "P0",
+    "status": "draft"
+  }
+]

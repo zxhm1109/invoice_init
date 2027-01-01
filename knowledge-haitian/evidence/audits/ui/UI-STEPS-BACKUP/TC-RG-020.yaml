@@ -1,0 +1,44 @@
+id: TC-RG-020
+title: "回归·部分量控制"
+layer: ui
+domain: 回归
+module: RG
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: draft
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["申请量 ≤ 合同可操作量（呼应合同方案 §4 量控制）", "超量拦截、不脏写"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "打开「部分量控制」对应功能页面，按场景要求准备前置数据并进入操作状态"
+  - action: "按场景关注点逐项执行业务操作：申请量 ≤ 合同可操作量（呼应合同方案 §4 量控制）；超量拦截、不脏写；涉及新增/编辑的操作完成保存或提交"
+  - action: "核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+assertions:
+  - kind: ui
+    expr: "按「部分量控制」场景执行后：申请量 ≤ 合同可操作量（呼应合同方案 §4 量控制）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「申请量 ≤ 合同可操作量（呼应合同方案 」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「部分量控制」场景执行后：超量拦截、不脏写"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「超量拦截、不脏写」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: 2026-12-29
+tags: [RG, 场景补充草案, 正向]

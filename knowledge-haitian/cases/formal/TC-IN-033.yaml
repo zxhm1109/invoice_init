@@ -1,0 +1,38 @@
+id: "TC-IN-033"
+title: "折扣负数行自动合并与导入幂等防重"
+layer: "ui"
+domain: "invoice"
+module: IN
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-08-01"]
+routes: ["/finance/invoice/income"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.7 发票管理（07 V1.1 折扣行合并/幂等防重）", confidence: "high"}
+preconditions: ["含折扣行（数量与单价均空且金额<0）的成品油/促销类发票样例文件", "系统中已存在同票号非作废进项发票 1 张", "系统中已存在 90 已作废同票号进项发票 1 张"]
+data: {needs: ["含折扣行发票文件", "已导发票/已作废发票"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "导入含折扣负数行发票并核对明细合并结果"
+    ui: {route: '/finance/invoice/income', buttons: ['导入'], fields: [], unresolved: true}
+  - action: "整批重复导入含已存在票号的文件，观察跳过汇总提示"
+    ui: {route: '/finance/invoice/income', buttons: ['导入'], fields: [], unresolved: true}
+  - action: "对已作废(90)同票号发票重新导入并核对覆盖"
+    ui: {route: '/finance/invoice/income', buttons: ['导入'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "折扣行（数量与单价均为空且金额<0）的金额/税额/价税合计自动合并冲减至紧邻上一条商品明细行，不产生无数量孤立负行；主表 tax_total = SUM(明细行 total_amount) 严格守恒"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 折扣行合并"}
+  - kind: "ui"
+    expr: "按 (sales_type=1, invoice_number) 幂等防重：已存在且 status!=90 自动跳过并汇总提示「已存在跳过 N 张」不阻断整批；原记录为 90 已作废允许重新导入覆盖"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 幂等防重"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "IN", "折扣行", "幂等防重"]

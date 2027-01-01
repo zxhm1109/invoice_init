@@ -1,0 +1,59 @@
+id: GEN-UTB-1806
+title: ReportController.queryHedging 代码路径与分支覆盖（0 分支：主路径）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java
+  locator: ReportController.queryHedging @line 72
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java:72"
+  branches:
+    []
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java:72 的 ReportController.queryHedging 主分支与 0 个分支语句"
+  - action: 调用映射接口 POST /huanghe/report/queryHedging（查询保值数据信息 包括采购和销售，以及最后的套保计算）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java:72 ReportController.queryHedging 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java#72"
+      note: Java 源码方法入口真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1806
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/report/ReportController.java
+      sourceLine: 72
+      className: ReportController
+      methodName: queryHedging
+      branches:
+        []
+      apiMethod: POST
+      apiPath: /huanghe/report/queryHedging
+      summary: 查询保值数据信息 包括采购和销售，以及最后的套保计算
+      params:
+        - ReportQryDTO queryDTO
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

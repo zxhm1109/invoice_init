@@ -1,0 +1,29 @@
+{
+ "caseId": "TC-SY-002",
+ "module": "HT-SY",
+ "title": "\"权限交集模型/台账数据隔离/账号启停\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "以不同角色登录检查功能与数据范围",
+   "ui": "{route: '/system/role', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "查询各模块台账",
+   "ui": "{route: '/system/menu', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "停用账号后尝试登录与发起业务｜入口=/customer/user｜按钮=「新增用户」/「新增」｜控件=「账号」",
+   "ui": "{route: '/customer/user', buttons: ['新增用户', '新增'], fields: ['账号'], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-SY-002.png"
+}

@@ -1,0 +1,47 @@
+id: TC-CU-007
+title: "额度两级控制/授信核销与还款/并用额度拆分"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；06 资金管理 V1.1 额度并用"
+  confidence: high
+preconditions:
+  - "存在授信账户与货款账单"
+data:
+  needs: ["控到集团/控到客户", "保证金＋授信并用"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别按控集团/控客户控制额度"
+  - action: "货款用授信核销并检查伴生还款账单与额度归还"
+  - action: "保证金与授信并用核销"
+assertions:
+  - kind: ui
+    expr: "集团/客户两级金额单维控制、先到为准；授信核销货款→1:1 伴生授信还款账单→核销归还额度；降级态允许管理员应急调整留痕"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "06 V1.1 两级额度控制"}
+  - kind: ui
+    expr: "货款/补款允许保证金与授信按需手动并用并填写各自金额，不存在自动拆分顺序问题"
+    oracle: {kind: rule, ref: "rule:Fund.useMarginAndCreditManual", note: "06 V1.1"}
+  - kind: ui
+    expr: "核销金额超过可用授信额度时被拦，额度与账单状态不变；超额占用不落账"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～07）", note: "授信上限/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]

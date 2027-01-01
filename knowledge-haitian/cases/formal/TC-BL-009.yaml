@@ -1,0 +1,52 @@
+id: TC-BL-009
+title: "多应付合并付款与付款申请单字段"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-07-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/payment/pay/payment"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；06 资金管理 V1.1 合并付款"
+  confidence: high
+preconditions:
+  - "存在多张待付款应付单"
+data:
+  needs: ["同主体同客户同币种应付", "不同主体/客户/币种应付"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "勾选多张同主体同客户同币种应付合并付款"
+    ui: {route: '/payment/pay/payment', buttons: ['合并支付', '确定'], fields: [], unresolved: false}
+  - action: "勾选不同主体/不同币种应付尝试合并（应被拦截），并勾选同主体同币种不同客户应付验证可合并"
+    ui: {route: '/payment/pay/payment', buttons: ['合并支付', '确定'], fields: [], unresolved: false}
+  - action: "核对付款申请单其余字段"
+    ui: {route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "勾选 1~N 张待支付应付合并发起付款：校验 同主体+同币种，放开同客户限制（跨客户可合并）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "不同主体/不同币种应付尝试合并被拦截；付款中应付防重不重复发起"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "付款申请单与应付置 20 支付中；OA 通过回调或手动录入付款结果后置 30 已支付并核销原账单"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, BL]
+
+

@@ -1,0 +1,46 @@
+id: TC-RG-004
+title: "RG-14 提现（客户账户直建提现账单，独立提现菜单已移除）"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-14]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.11 存量功能回归 RG-14"
+  confidence: high
+preconditions:
+  - "存在客户现金账户与可核销资金；独立采购/销售提现菜单已移除（菜单裁剪见 TC-SY-007）"
+data:
+  needs: ["客户现金账户", "可核销资金/流水"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在客户账户内发起提现，核对直接生成付款/提现账单（不再经独立采购/销售提现菜单）"
+  - action: "核对提现账单的核销与收支方向、仅认领流水"
+assertions:
+  - kind: ui
+    expr: "提现由客户账户直接生成付款/提现账单并走账单核销流程、仅支持认领流水、不支持其他账户核销，收支方向正确；独立采购/销售提现菜单不可达"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-14；口径按用户 2026-12-25 客户账户直建、菜单移除"}
+  - kind: ui
+    expr: "非法/重复输入被拦截且账户余额与流水笔数不变（RG-14 负向）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-14 负向"}
+exec: []
+exec_note: "存量回归场景；参数与入口待提测按当前版本填入 exec。原采销两侧独立提现菜单已移除，口径按客户账户直建提现账单。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, RG]

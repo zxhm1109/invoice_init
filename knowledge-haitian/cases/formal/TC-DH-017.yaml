@@ -1,0 +1,47 @@
+id: TC-DH-017
+title: "按提货方式带出与经仓/不经仓提货地点差异"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-01]
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 提货单新增（按类型）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["自提/配送/货转/仓单过户四类合同", "商品关联仓库与启用仓"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按四类提货方式新增核对提货方式只读继承合同｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}
+  - action: "库存提货（经仓）核对提货地点与货转仓库取值范围"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "背靠背提货（不经仓）核对交提货地是否不要求填写"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "自提/配送/货转/仓单过户由合同只读带出、提货单不可临时修改；库存提货时提货地点从商品关联仓库带出、货转仓库仅可选启用仓"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "正向·带出与仓库取值"}
+  - kind: ui
+    expr: "背靠背提货（不经仓）不选择交提货地，不因缺少提货地点被拦"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "反向·不经仓地点"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, DH, 提货方式, 正向反向]
+

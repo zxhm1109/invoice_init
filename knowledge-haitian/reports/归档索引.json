@@ -1,0 +1,669 @@
+{
+  "generatedAt": "2026-12-30T04:40:22.837Z",
+  "activeRound": "RQ-20261230-B01-FP",
+  "moved": [
+    {
+      "from": "evidence/case-evidence-index.json",
+      "to": "evidence/audits/ui/case-evidence-index.json",
+      "sha256": "8b5bf487d3eb33e3985bf09f6720acf084f110875f392c39df955338319405c5",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/CASE-QUALITY-REVIEW-AITF.json",
+      "to": "evidence/audits/ui/CASE-QUALITY-REVIEW-AITF.json",
+      "sha256": "79701f3eddad7e5cbb0bf423ef18647d786afd1ad8267d21894e1a03d7af1e7a",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/CASE-QUALITY-REVIEW-AITF.md",
+      "to": "evidence/audits/ui/CASE-QUALITY-REVIEW-AITF.md",
+      "sha256": "47285493a2b680071737746c509653fe138c7c21c14cacaf4276f0e4ddfe0c99",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/CASE-QUALITY-REVIEW.json",
+      "to": "evidence/audits/ui/CASE-QUALITY-REVIEW.json",
+      "sha256": "b1794e454d3b1e216e12c0cd24a263e0e7040308246c52c128073df3a8091326",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/CASE-ROUTES-UPDATE.json",
+      "to": "evidence/audits/ui/CASE-ROUTES-UPDATE.json",
+      "sha256": "0c7fad779164ab11eae7ec433a237eee082d9aae2b76e6a5fe5d0a66bab7f407",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "TC-CU-006.pseudo-ticket.bak.json",
+      "to": "evidence/audits/ui/TC-CU-006.pseudo-ticket.bak.json",
+      "sha256": "944266e06eb30849a459dd4238bb2f99ed5d3bb0accf103f8fad4a7d447173f0",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "TC-SY-007.false-green.bak.json",
+      "to": "evidence/audits/ui/TC-SY-007.false-green.bak.json",
+      "sha256": "fc5876ec86e46b3483ac64bd1b62af60b5f1aa85a21eb87e6c36cf6f32feec67",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-CONTROL-CATALOG.json",
+      "to": "evidence/audits/ui/UI-CONTROL-CATALOG.json",
+      "sha256": "2816a7a9e08d63d37c5429dbb0463ab4a1a23cc3d2dad2a837e9a4a36fea32b1",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-CONTROL-CATALOG.md",
+      "to": "evidence/audits/ui/UI-CONTROL-CATALOG.md",
+      "sha256": "74472ac61289523c4ab1ad72db84009f324f7a3dc0400b98dec6682e34df362f",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-FULL-CHECKLIST.json",
+      "to": "evidence/audits/ui/UI-FULL-CHECKLIST.json",
+      "sha256": "2922ebecec0e930763a6793971fddc91b5e3220adca31e059874874a9c7126d0",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-FULL-CHECKLIST.md",
+      "to": "evidence/audits/ui/UI-FULL-CHECKLIST.md",
+      "sha256": "2bdd616d537ccc6ce9964ef7d851788e72366defb86ec25d70c50ae234e916a4",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-STEP-CLARITY.json",
+      "to": "evidence/audits/ui/UI-STEP-CLARITY.json",
+      "sha256": "62136d5ee3c185f70e79e76a9470721b5f469b98a10e554889d829d0ba26ce0d",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-STEP-CLARITY.md",
+      "to": "evidence/audits/ui/UI-STEP-CLARITY.md",
+      "sha256": "cc340be8acbba63cca91ce1fe43f8f38c61a1abdf1f807b7bc899dcd2d4f7210",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-STEPS-BACKUP",
+      "to": "evidence/audits/ui/UI-STEPS-BACKUP",
+      "kind": "UI 步骤与用例质量审计（目录）"
+    },
+    {
+      "from": "evidence/UI-STEPS-ENRICHMENT.json",
+      "to": "evidence/audits/ui/UI-STEPS-ENRICHMENT.json",
+      "sha256": "50ac4c237b029b261aa2685b267d2f06d820d9587b337277a82ccbff40ad34ef",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "evidence/UI-STEPS-ENRICHMENT.md",
+      "to": "evidence/audits/ui/UI-STEPS-ENRICHMENT.md",
+      "sha256": "8c30b80685085757056089e5d4fedd856266220b315f8844fe209adf54d306f0",
+      "kind": "UI 步骤与用例质量审计"
+    },
+    {
+      "from": "baseline-index.json",
+      "to": "evidence/bindings/baseline-index.json",
+      "sha256": "b30701ede68ba4e5c77f20a76607b286757fc65fbd0c9707cc68207a43dbf616",
+      "kind": "用例绑定与基线索引"
+    },
+    {
+      "from": "bindings-haitian-full.json",
+      "to": "evidence/bindings/bindings-haitian-full.json",
+      "sha256": "b410fde965e9b1658c4132051f51e10123851cfbf8049decd56451ea7075b65f",
+      "kind": "用例绑定与基线索引"
+    },
+    {
+      "from": "bindings-haitian.json",
+      "to": "evidence/bindings/bindings-haitian.json",
+      "sha256": "3ddadfcd07a1a110e413906d87a7ad85265a442d40a74c22c3d4575560736452",
+      "kind": "用例绑定与基线索引"
+    },
+    {
+      "from": "BUG-20261230-126.json",
+      "to": "evidence/defects/BUG-20261230-126.json",
+      "sha256": "701cd67aef6486192e5b277c00464f6e948adaa5ee24c3fa0093cf5f970c32ca",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "BUG-20261230-127.json",
+      "to": "evidence/defects/BUG-20261230-127.json",
+      "sha256": "089a99c1bc3a8955329c297e2d7e47bf4f2f60e316b5024d7fd61a0310442213",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "BUG-20261230-128.json",
+      "to": "evidence/defects/BUG-20261230-128.json",
+      "sha256": "5da40f0d8d52ff25bd4c8a4556773603e91b0cad268443709b4b10d996666d84",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "BUG-20261230-129.json",
+      "to": "evidence/defects/BUG-20261230-129.json",
+      "sha256": "577e6c5b65648ec0b61f523efcd2d1844640a6c4813aad26823d06c484688ecc",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "BUG-20261230-130.json",
+      "to": "evidence/defects/BUG-20261230-130.json",
+      "sha256": "f54a9831d5d8d07dc2328534d0966745d1e824e6cb1d071907057e119fcce3be",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/CASE-REVIEW-DECISIONS-20261228.md",
+      "to": "evidence/defects/CASE-REVIEW-DECISIONS-20261228.md",
+      "sha256": "965e8e44c73edc10bb1c57aa387a5117cc2646e14b9fb97b81a356a9e6285d75",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/DEFECT-BATCH-20261230-B.json",
+      "to": "evidence/defects/DEFECT-BATCH-20261230-B.json",
+      "sha256": "7286b071e7bed3e555d0eb9e53f3598d59399c5e994fd48b4000903aadce1f0e",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/DEFECT-BATCH-20261230.json",
+      "to": "evidence/defects/DEFECT-BATCH-20261230.json",
+      "sha256": "a4edc0178ad33a2066aa38cb2b936b294a8626f8a0b6a615e14766f36014c278",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/DEFECT-REGISTER.json",
+      "to": "evidence/defects/DEFECT-REGISTER.json",
+      "sha256": "19ba4cd9b77c863b174dc09d3e02f369f9f9f44dcbd4cd0d755fb4f09450ee93",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/DEFECT-REGISTER.md",
+      "to": "evidence/defects/DEFECT-REGISTER.md",
+      "sha256": "e900ea80ed9b3cbffc79a83da5c3b4e60a9d62786b0a0d33302d4b864b212459",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/ENV-REGRESSION-20261229-RQ501.md",
+      "to": "evidence/defects/ENV-REGRESSION-20261229-RQ501.md",
+      "sha256": "e82fb8ac0ba2372db1c0e82e780a8c79d281a70f68523125da51d7620d1e054f",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/FP-UI-UNREACHABLE-20261229.md",
+      "to": "evidence/defects/FP-UI-UNREACHABLE-20261229.md",
+      "sha256": "dd24a57a54eee3b1a5e85cc918182a1b58ccdd16e942be7a9f9ac8564b53b61b",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/MODULE-EXEC-ISSUES.json",
+      "to": "evidence/defects/MODULE-EXEC-ISSUES.json",
+      "sha256": "d46846fdcb1eb82b004e37ffa7ec69aaf020656695486f40d0023bacec9b9423",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/MODULE-EXEC-ISSUES.md",
+      "to": "evidence/defects/MODULE-EXEC-ISSUES.md",
+      "sha256": "2bef1433889c2c7668f63c916e2bb595e7a4759c90c551f27d76ae253ad96f21",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/MODULE-EXEC-LEDGER.json",
+      "to": "evidence/defects/MODULE-EXEC-LEDGER.json",
+      "sha256": "396fcfde45ad39e66be855e4a315ba4d6293763c76131b9a2e6275303bc84867",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/MODULE-UI-GAP-20261229.md",
+      "to": "evidence/defects/MODULE-UI-GAP-20261229.md",
+      "sha256": "0a13ce2ab50d7a1e62419ea557cf022274455eb5948cb18545e98ff055dde19e",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/PLATFORM-ISSUES-20261229.md",
+      "to": "evidence/defects/PLATFORM-ISSUES-20261229.md",
+      "sha256": "154c8bf6e185bd2b5621233decbb6eb1524e16b75267bf260bc6cfdb72fa1be6",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/POSITIVE-COVERAGE-GAP-20261229.md",
+      "to": "evidence/defects/POSITIVE-COVERAGE-GAP-20261229.md",
+      "sha256": "e0dcff39a20e92a099100628ada2ef5b4463e223dd9a9f652ec52a12b5bc41f5",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/REQ09-CASE-REVIEW-20261229.md",
+      "to": "evidence/defects/REQ09-CASE-REVIEW-20261229.md",
+      "sha256": "504ab9ef9205ee638a5ae984c55c3b7c4a10ce3ac854fa28d41f40e13c5b60cd",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/TICKET-VERIFY.json",
+      "to": "evidence/defects/TICKET-VERIFY.json",
+      "sha256": "4bf143cdea241494d304b73bca447639ca458f173a9c2a321de16c5c6da2df16",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "evidence/TICKET-VERIFY.md",
+      "to": "evidence/defects/TICKET-VERIFY.md",
+      "sha256": "38ce32b6ab3b24fe79673ac9dc68521de534c4532ee28ac417ddeaf4a8234271",
+      "kind": "缺陷台账与核查产物"
+    },
+    {
+      "from": "audit-serve.log",
+      "to": "evidence/logs/audit-serve.log",
+      "sha256": "087e3c811ceb0b232cc2684569c7085005d1f7024951b6115bbb3fbdac653975",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-801.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-801.log",
+      "sha256": "4dd62696b5f626292569996c4e3fee974b1da3157ce51df546b9cf19e0554cf6",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-802.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-802.log",
+      "sha256": "2cf7e7614f0e52a62310a98e8c416b22907fba0a6ac1b2da29c294b6156ad294",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-803.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-803.log",
+      "sha256": "dc39fda2b5d7ebc1ab81db288d3ae4c08541d383ba124fd3451294825b1d04b2",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-804.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-804.log",
+      "sha256": "68089e757dda6a36147524b686ee3343e19a267d49f870869ac9fd5dbfc0da7b",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-805.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-805.log",
+      "sha256": "d0bc53c135fa1cd3f5c36c8177eedb4f85e64b18e2ac6c08ab748c2d4e438c20",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9101-FP.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9101-FP.log",
+      "sha256": "e6386e7ec7663fea30f421126d5c6d6e0215135151b24a016de6ac4fae7052ef",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9102-RG.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9102-RG.log",
+      "sha256": "f8c5e2484340528c2c704b0c5d77797cb27ce8cf51e205919083402ec298d135",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9103-WL.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9103-WL.log",
+      "sha256": "3eb283a307b497c4b66563a2b3218bac92db9e98714deb55d542fc9fcafd36b2",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9104-IN.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9104-IN.log",
+      "sha256": "643cebb86b3d611e4ea15f441c34f188c462ba64e8f2b97be835cba779755ef1",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9105-DH.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9105-DH.log",
+      "sha256": "890b3839923a8a77a9939caa113d3402b24d5574a7a8a007d12e33ba7aaea726",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9106-CU.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9106-CU.log",
+      "sha256": "70619e0847acc3dfb0ce5b12bd242a4d3f0f3cfb3bc600c82f0a2ffb14a3b9f3",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9107-BL.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9107-BL.log",
+      "sha256": "3ab2ce148fd710f1e16b59fb569b77a04b02d14fe531d5dc0a6ee457f30ca820",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9108-ST.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9108-ST.log",
+      "sha256": "162891030c767c51933cc0763989f5e9ce3aec03eb53cf0f8848dd063513c2fa",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9109-SY.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9109-SY.log",
+      "sha256": "2dca29b86bde228488919ec24c29b1364b3f067c1723a3871fd1c07711d19185",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9201-FP.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9201-FP.log",
+      "sha256": "3b1b62d541b790a4892332d561595f191058937048d434f307203aa49843a216",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9202-RG.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9202-RG.log",
+      "sha256": "ba3e694329683868145342e932c1165cdead9d82065b0be09252593b76e9dbe1",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9203-WL.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9203-WL.log",
+      "sha256": "bca9086d9c7f8f5c87472c1cc41d7abde13eb8b5a4ab873036e8350ff13f104f",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9204-IN.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9204-IN.log",
+      "sha256": "997807e1b64ff2a3b92d06ab781f5dff9cd9f46298455b65489e74de6b6528ed",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9205-DH.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9205-DH.log",
+      "sha256": "f4871c9860b0b36e79f38237bae98440659d71640ddd09be0c3a1bc269deeaa6",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9206-CU.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9206-CU.log",
+      "sha256": "ac08ba4abd4cc511b03e91b58b8ed35aa14ae196b971a81f93ac85327816b005",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9207-BL.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9207-BL.log",
+      "sha256": "a6b9559bfdb05e0b2d5b005476be31d403484b03f7071fa1c9b7059d33494d21",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9208-ST.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9208-ST.log",
+      "sha256": "8d75ee30f93806afbde01bc34d780c46fbb3985b09636a8ccc0123b5eb705c15",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9209-SY.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9209-SY.log",
+      "sha256": "23408339d8f0e0634388c226756aaaa46c93b99ad5184501542274298aad0f3e",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9301-CT.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9301-CT.log",
+      "sha256": "e37d7a44f6ca10c0f79857c984d07bfa3ef2759f0d84c7ce3b94773172144c61",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261229-9302-MD.log",
+      "to": "evidence/logs/ROUND-RQ-20261229-9302-MD.log",
+      "sha256": "f47cc1e8d1c509210d298dc909a70c1508238e86f1864cebb7c9c4d567953251",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-001.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-001.log",
+      "sha256": "e7f5cb4531aba71d7ce804da632a6b2b4e1d7dd15816a2a3114b0e5ef43c9aaf",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-002.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-002.log",
+      "sha256": "a33ce21d100ec8c39ed1bb6df28672a1fbd42f24cb1344f3e762e9f948f462e7",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-003.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-003.log",
+      "sha256": "471511f3c750cffd1b0e0676e3799e3e5309650c35938e3524976a160ce89b2c",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-004.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-004.log",
+      "sha256": "110b6f3d601bb08946ad264a4a4371e425b941fd170c5c97b64f7c0f5e97180e",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-005.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-005.log",
+      "sha256": "971d7b92e5198bd9730d2b3ec7756366c1fcef3429f680812df9be118fce036c",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-006.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-006.log",
+      "sha256": "ebeb063676f7ef83caa3ef99248dd25a46c612d7273cc28a0aa280e63308659d",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-007.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-007.log",
+      "sha256": "11847a195105d27197f9eb7ec769e5540deba193582e0147c0f7c26400036b97",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-008.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-008.log",
+      "sha256": "8768418cf4c5daccc775b47f0881a399e2d106ef6cc9197b1b8f6ecfee9f85a2",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-009.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-009.log",
+      "sha256": "f6fa331a47528357e9a86cc8e7cde2f84b4935718e533b79e47065706316add7",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-010.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-010.log",
+      "sha256": "4237be355ace0e5f768a95f58fc04e11b31af1590c63a38f7d28b5f92d5018f1",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-011.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-011.log",
+      "sha256": "9c16fef1ede262595b800d6ce57852a6e5a5f56781f7e2ac5ca29eaecd9846af",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-012.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-012.log",
+      "sha256": "51d290c5d614fb83784a48127e6830e2b71325d38976a3527a760f705501d06b",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-013.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-013.log",
+      "sha256": "e7c6a84c1625f6ff5afad2d7dedd1e4ad589c456d93616d2058abecd5de46e6c",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-B01-FP.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-B01-FP.log",
+      "sha256": "af6e4a7e033d1da86b6ac6c830333441f8ae5fbae84f8d0c68ddd92f25178341",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-FULL-001.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-FULL-001.log",
+      "sha256": "4d42aa08d362aea429a60d595dc8b967d40807c9abdd3f5a3b6d6f01d6205934",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-FULL-002.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-FULL-002.log",
+      "sha256": "fc03bf3fbf1640d9bf87fffce005e9fc0bd763bc83fcef0d6a5ee4a94f6c7cc1",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-FULL-003.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-FULL-003.log",
+      "sha256": "eed73727f0e939281d3268b1438dd75d5cd14cf0f0d784565a138f3c63c66208",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-FULL-004.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-FULL-004.log",
+      "sha256": "d867458e1b4acf99aff853eb31747272fd069d81feb2d153fc0daad41328d8ba",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-STRUCT-001.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-STRUCT-001.log",
+      "sha256": "17a0c06d3255a7320837148b9cc62f26053f1c3e10c19276010e98ba383b9f21",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-STRUCT-002.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-STRUCT-002.log",
+      "sha256": "95be584b5f8b4eb7730635b29de6c9c47041a7378029621aee594723d13f91dd",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-STRUCT-003.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-STRUCT-003.log",
+      "sha256": "2580370a49008f2563ab84dc9062604ebd1b859bf16cc391bccc19aed6e98af8",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/ROUND-RQ-20261230-UI-STRUCT-004.log",
+      "to": "evidence/logs/ROUND-RQ-20261230-UI-STRUCT-004.log",
+      "sha256": "6c3ebd9a48100c823610e2afd57edacac5dda4d9a2d0aedea74c85e53ef85733",
+      "kind": "轮次执行日志"
+    },
+    {
+      "from": "evidence/DB-HAITIAN-SCHEMA-20261217.json",
+      "to": "evidence/probes/DB-HAITIAN-SCHEMA-20261217.json",
+      "sha256": "e12d54f2d27f747dc3f55d637eac25a2c008b5a749308fb69483d4571941814a",
+      "kind": "只读实测探针快照"
+    },
+    {
+      "from": "evidence/DB-HAITIAN-TABLES-20261217.json",
+      "to": "evidence/probes/DB-HAITIAN-TABLES-20261217.json",
+      "sha256": "6bdf7ef2065fd21a99a687dcd668761a377fa0afe4a361174ec6500e1613e522",
+      "kind": "只读实测探针快照"
+    },
+    {
+      "from": "evidence/EV-HAITIAN-INV-20261214.json",
+      "to": "evidence/probes/EV-HAITIAN-INV-20261214.json",
+      "sha256": "16e7eb271adc9db60fc2975149999ed38e7e0041c91cad078c6fec3bf557d61a",
+      "kind": "只读实测探针快照"
+    },
+    {
+      "from": "evidence/EV-HAITIAN-PERMISSIONS-20261217.json",
+      "to": "evidence/probes/EV-HAITIAN-PERMISSIONS-20261217.json",
+      "sha256": "d65534148b768cba14292b1a322e73a544747a886097b2468e0347b904c7368a",
+      "kind": "只读实测探针快照"
+    },
+    {
+      "from": "evidence/EV-HAITIAN-SWAGGER-20261217.json",
+      "to": "evidence/probes/EV-HAITIAN-SWAGGER-20261217.json",
+      "sha256": "c07715c42b2cfd61413f281ea6a346d2ff3e807781e61c077c41ca03e9fe5522",
+      "kind": "只读实测探针快照"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_可视化缺陷清单.html",
+      "to": "reports/审计清单/海天恒创CTRM一期_可视化缺陷清单.html",
+      "sha256": "b77471176eab1852a18f91feda03e4a47d3a28b588de6d91afc3a982ffa664e9",
+      "kind": "可视化审计清单"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_全量UI逐条核对打勾清单.html",
+      "to": "reports/审计清单/海天恒创CTRM一期_全量UI逐条核对打勾清单.html",
+      "sha256": "363ca13369fb0eeb378eda56a6a090f503ccb0f1d701848aaa779210d9319243",
+      "kind": "可视化审计清单"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_UI步骤清晰度审计.html",
+      "to": "reports/审计清单/海天恒创CTRM一期_UI步骤清晰度审计.html",
+      "sha256": "53f23faa5b2069f953604b0fafc0d641a3905e466ecbe70f2295c9cfb824b7f7",
+      "kind": "可视化审计清单"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_合同模块全量测试_RQ-20261229-501.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_合同模块全量测试_RQ-20261229-501.html",
+      "sha256": "2714086c4729f91e8b7e985dfa7e41d692e97bbb7fc2b648de3fa1c277b03156",
+      "kind": "轮次执行报告"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_期现合同定价UI真执行_RQ-20261229-704.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_期现合同定价UI真执行_RQ-20261229-704.html",
+      "sha256": "aba001dbdafb98dafb297f81b17a09e351bb5b0d06f07c036e668c1d00bc8c64",
+      "kind": "轮次执行报告"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_期现模块全量测试_RQ-20261229-502.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_期现模块全量测试_RQ-20261229-502.html",
+      "sha256": "fbb3ffc3aec97da33073f81c967660280b4dfe7d12206c0b1060ef2fc6f31266",
+      "kind": "轮次执行报告"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_期现模块UI复测_RQ-20261229-505.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_期现模块UI复测_RQ-20261229-505.html",
+      "sha256": "2bdbd486e184f4517ec16ac1ddc69883cff5c61438f7f9e974f646d04571fcbb",
+      "kind": "轮次执行报告"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_用例级证据复用验证_RQ-20261229-805.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_用例级证据复用验证_RQ-20261229-805.html",
+      "sha256": "fefb6336255bc0122661ff537e7920b06eccef674244adf3842ae1f2e178f1cd",
+      "kind": "轮次执行报告"
+    },
+    {
+      "from": "reports/海天恒创CTRM一期_FP整改终验报告_RQ-20261230-009.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_FP整改终验报告_RQ-20261230-009.html",
+      "sha256": "5afe9adda3a17516f2729878f655f85aa102c9fa235296df30fbcd5b8a37d478",
+      "kind": "轮次执行报告"
+    }
+  ],
+  "skipped": [],
+  "conflicts": [
+    {
+      "from": "baseline-index.json",
+      "to": "evidence/bindings/baseline-index.json",
+      "reason": "目标已存在且内容不同，需人工确认"
+    }
+  ],
+  "migrations": [
+    {
+      "from": "reports/海天恒创CTRM一期_全量UI测试可视化报告_完整版_20261230.html",
+      "to": "reports/执行报告/海天恒创CTRM一期_全量UI测试可视化报告_完整版_20261230.html",
+      "sha256": "ebd8e842d8ac0dec66be49036aa86f28660f3712c0a42b5a8a2375f0a4908ba0",
+      "at": "2026-12-31T01:49:13.573Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    },
+    {
+      "from": "reports/UI-全量执行结果清晰化报告_20261230.md",
+      "to": "reports/审计清单/UI-全量执行结果清晰化报告_20261230.md",
+      "sha256": "1baca6539ba8afe1ac24089b184d524de718e2b5419ccf1263962d00e9822ea6",
+      "at": "2026-12-31T01:49:13.575Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    },
+    {
+      "from": "evidence/audits/UI-FULL-REPORT-20261230.json",
+      "to": "evidence/audits/ui/UI-FULL-REPORT-20261230.json",
+      "sha256": "2103a42a0a64e1751ec1fa6cbb3701964f9cffaeab65d6c780e1ea15f1a9e3bd",
+      "at": "2026-12-31T01:49:13.575Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    },
+    {
+      "from": "evidence/audits/ELEMENT-AUTOFIX-20261230.json",
+      "to": "evidence/audits/ui/ELEMENT-AUTOFIX-20261230.json",
+      "sha256": "8bc0bc0f195b41001fcdb173ec8108c41af6222d959fcdfe6b87bd0d1662bf25",
+      "at": "2026-12-31T01:49:13.575Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    },
+    {
+      "from": "evidence/audits/UI-SHOTS-B64-20261230.json",
+      "to": "evidence/audits/ui/UI-SHOTS-B64-20261230.json",
+      "sha256": "9bfdb958b523ee74761befa373e0e74673328d0b2332baea972336ac65e3ba03",
+      "at": "2026-12-31T01:49:13.575Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    },
+    {
+      "from": "evidence/audits/UI-SHOTS-ELEMENT-RETEST-20261230.json",
+      "to": "evidence/audits/ui/UI-SHOTS-ELEMENT-RETEST-20261230.json",
+      "sha256": "17bc9fd59487040aad5a8dcfb119b53b7be2f9cb7fd4407c407ac467a827e3ee",
+      "at": "2026-12-31T01:49:13.575Z",
+      "reason": "2026-12-31 按归档规范归位（轮子过程产物平铺纠正）"
+    }
+  ]
+}

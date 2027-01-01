@@ -1,0 +1,56 @@
+id: TC-CU-020
+title: "客商主档新增（企业/个人）证件校验与开票默认规则"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02, REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§1.2 客商主档表 / §2.2 客商主档状态与操作矩阵"
+  confidence: high
+preconditions:
+  - "测试账号具备客商主档新增权限，基础集团/币种/客商类型字典已就绪"
+  - "准备 1 条企业客商与 1 条个人客商测试资料（含 18 位身份证号、统一社会信用代码）"
+  - "已存在 1 条企业客商（占用 customer_code 与 credit_code 各 1 个值）"
+data:
+  needs: ["企业客商资料（含 credit_code）", "个人客商资料（含 id_card_no）", "客户类型字典", "既有企业客商的 customer_code/credit_code"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向] 新增企业客商（customer_nature=1），填写 customer_code/customer_name/credit_code，留空 id_card_no、填写 group_id 后保存"
+  - action: "[反向] 新增个人客商（customer_nature=2），填写 customer_code/customer_name/id_card_no，尝试填写 credit_code 与 group_id、选择专票并保存"
+  - action: "[正向] 对个人客商留空 id_card_no 或填写 17 位身份证号再次保存，观察页面提示"
+  - action: "[正向] 再新增企业客商：分别使用已存在的 customer_code、已存在的 credit_code、留空 credit_code 三种方式保存，观察页面提示"
+  - action: "[正向] 新增企业客商并将发票类型选为增值税专用发票、留空 tax_no 后保存；再补填 tax_no 与开票地址/电话后保存，核对 invoice_name 默认值"
+assertions:
+  - kind: ui
+    expr: "[反向] 企业客商开增值税专用发票时 tax_no 必填，留空保存被拦截并提示；补填后保存成功，invoice_name 默认取 customer_name"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）", note: "反向·企业专票税号必填 / 正向·开票默认"}
+  - kind: ui
+    expr: "[正向] 企业客商新增成功后 status=1、is_black=0，credit_code 必填且全局唯一，id_card_no 留空"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "正向·企业建档"}
+  - kind: ui
+    expr: "[正向] 个人客商新增成功后 id_card_no 为 18 位且全局唯一、credit_code 放行可空、group_id 隐藏并强制置空、invoice_type 默认 2（普票）、invoice_name 默认取 customer_name、开普票放行 tax_no 可空"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）", note: "正向·个人建档与开票默认"}
+  - kind: ui
+    expr: "[反向] 个人客商 id_card_no 留空、非 18 位或与既有个人重复时新增被拦截并提示，不生成客商档案"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·证件必填与唯一"}
+  - kind: ui
+    expr: "[反向] 企业客商 customer_code 重复（uk_customer_code）、credit_code 重复或留空时新增均被拦截并提示，不生成客商档案"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）", note: "反向·编码与信用代码必填唯一"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：CR-003 客商性质改造未落地——\n· dbb_customer 无 customer_nature/id_card_no 列；dbb_contact 表不存在；后端无 customerNature 引用。\n· 本用例整体不可执行，置 pending 等待开发提测；提测后由代码分析回填 exec 并转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "客商性质（企业/个人）改造未开发（相关字段与联系人子表未建立）——本用例整体待开发提测后转可执行"
+owner: "
+updated: "2026-12-29"
+tags: [核心用例, CU, 客商主档, 个人企业改造, 正向反向]

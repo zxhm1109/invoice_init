@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 门禁 1：全量测试 + 分支/行覆盖 ≥80%（core/adapters/bin 全量，fail-closed）
+      # 门禁 2：契约一致性机检（B7）——契约字段漂移必须测试失败
+      # 安全用例（B1/B2/B3/B4/B5/B8/S1-S7）包含在全量测试中，不单独跑
+      - run: npm install --no-fund --no-audit
+      - run: npm run coverage
+      - run: npm run contract:check

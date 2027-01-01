@@ -1,0 +1,65 @@
+{
+ "caseId": "TC-WL-002",
+ "module": "WL",
+ "title": "\"手动关联提货订单（ref_biz_type=1、不自动生成、不反向改动）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "在草稿运单上手动关联该提货订单（业务类型=提货订单）并保存，查关联显示",
+   "ui": "{route: '/logistics/waybill', buttons: ['新增'], fields: ['承运商'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "查提货单详情的关联运单信息与提货单状态",
+   "ui": "{route: '/delivery/sale/deliveryOrder', buttons: [], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /logistics/waybill",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^提交$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [],
+ "blockReason": "表单级建单被 el-select 控件阻塞：表单提示：请输入｜字段值=[{\"label\":\"运单类型:\",\"value\":\"1\"},{\"label\":\"关联业务:\",\"value\":\"1\"},{\"label\":\"采销类型:\",\"value\":\"1\"},{\"label\":\"收货公司:\",\"value\":\"上海甜头菜电子商务有限公司\"},{\"label\":\"收货联系人:\",\"value\":\"HTAI\"},{\"label\":\"收货联系人电话:",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

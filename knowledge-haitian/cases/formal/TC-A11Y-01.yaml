@@ -1,0 +1,54 @@
+id: TC-A11Y-01
+title: 全键盘走通合同创建
+layer: ui
+domain: system
+module: SY
+type: 可用性
+priority: P3
+criticality: C
+core: false
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-01-01
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 无障碍
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 按 WCAG 2.1 AA 执行 Tab/Shift+Tab/Enter/Esc 完成内贸现货 TT 创建，焦点可见且顺序与视觉一致
+- action: 归档自动扫描报告与人工核对记录
+assertions:
+- kind: manual
+  expr: Tab/Shift+Tab/Enter/Esc 完成内贸现货 TT 创建，焦点可见且顺序与视觉一致：满足 WCAG 2.1 AA 判据
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 无障碍
+    note: WCAG 2.1 AA
+- kind: manual
+  expr: axe critical/serious=0；键盘/读屏主链无不可达节点（负向）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 无障碍
+    note: 负向
+exec: []
+exec_note: 参考级非功能用例，已移出一期核心准出基线（约 80 人内部桌面业务系统，WCAG 2.1 AA / axe-core / NVDA 读屏不作一期验收门槛）；仅设计基线，未实测。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags: [非功能参考, 不进自动执行,
+- V2.0补建
+- 非功能-无障碍
+- 未实测
+- 参考级（移出核心准出基线）

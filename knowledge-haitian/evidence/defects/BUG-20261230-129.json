@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-129",
+  "type": "平台缺陷",
+  "severity": "低",
+  "title": "模块前置数据校验失败 actual 仅写「0 条」，缺少对象语义",
+  "caseIds": ["TC-ST-001~061"],
+  "discoveredIn": "RQ-20261230-UI-FULL-004",
+  "actual": "HT-ST 模块 60 条 BLOCKED 用例的 `-DATA 在库库存明细非空` 前置断言 actual='0 条'，单独看 actual 无业务对象说明；全量 UI 打勾清单将这 60 条判为「失败原因不可读或残留原始布尔堆砌」。",
+  "expected": "前置数据校验断言 actual 必须带模块数据标签，如「在库库存明细非空：0 条」，使失败原因在报告与打勾清单中可独立阅读。",
+  "evidence": ["evidence/audits/ui/UI-FULL-CHECKLIST.json", "caselib/tools/ui/cases-haitian/kb_all_cases.mjs:145"],
+  "repro": "执行任一 HT-ST 用例，检查 2-execute/result.json 中 `*-DATA` 断言 actual。",
+  "retestCriteria": "1) MODULE_DB_CHECK 断言 actual 以 `${modChk.label}：` 开头；2) 后续新轮次 HT-ST 用例无「0 条」孤立 actual；3) 打勾清单 readableFailures=469/469。",
+  "owner": "AITF 测试平台",
+  "nextAction": "已修复执行器 actual 模板；004 历史证据的同类断言名含「在库库存明细非空」且 expected='>0'，打勾审计按「断言名+expected+actual」整体判可读性。",
+  "status": "FIXED"
+}

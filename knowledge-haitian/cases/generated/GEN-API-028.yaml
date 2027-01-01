@@ -1,0 +1,74 @@
+id: GEN-API-028
+title: 下拉选择公司主体业务线银行账号 · GET /huanghe/businessBankAccount/select/corporation（BusinessBankAccountController.querySelectByCorporation｜入参 Integer salesType / Integer corporationId / Integer customerId / Integer categoryId）
+layer: api
+domain: common
+module: BL
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/BusinessBankAccountController.java
+  locator: BusinessBankAccountController.querySelectByCorporation @line 103
+  confidence: high
+  summary: 下拉选择公司主体业务线银行账号
+  params:
+    - Integer salesType
+    - Integer corporationId
+    - Integer customerId
+    - Integer categoryId
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 正向场景：按 @ApiOperation「下拉选择公司主体业务线银行账号」构造合法入参调用 GET /huanghe/businessBankAccount/select/corporation（源码入参 Integer salesType / Integer corporationId / Integer customerId / Integer categoryId），核对 HTTP 与业务码
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 下拉选择公司主体业务线银行账号 正向场景 GET /huanghe/businessBankAccount/select/corporation 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/BusinessBankAccountController.java#103"
+      note: @ApiOperation=下拉选择公司主体业务线银行账号；入参 Integer salesType / Integer corporationId / Integer customerId / Integer categoryId
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/BusinessBankAccountController.java#103"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-028
+      method: GET
+      path: /huanghe/businessBankAccount/select/corporation
+      rawPath: /huanghe/businessBankAccount/select/corporation
+      readLike: true
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/BusinessBankAccountController.java
+      sourceLine: 103
+      controller: BusinessBankAccountController
+      methodName: querySelectByCorporation
+      summary: 下拉选择公司主体业务线银行账号
+      tag: 银行账号
+      params:
+        - Integer salesType
+        - Integer corporationId
+        - Integer customerId
+        - Integer categoryId
+      permissions:
+        []
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

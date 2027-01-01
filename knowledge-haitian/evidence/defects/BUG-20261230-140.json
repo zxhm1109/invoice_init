@@ -1,0 +1,24 @@
+{
+  "id": "BUG-20261230-140",
+  "type": "平台缺陷",
+  "severity": "高",
+  "title": "TT 列表下拉「提交」在自动化点击下无响应，且运行前端构建与 repo 源码不一致",
+  "caseIds": [
+    "TC-CT-007",
+    "TC-CT-020",
+    "TC-CT-024"
+  ],
+  "discoveredIn": "RQ-20261230-SMOKE-003 整改",
+  "actual": "合同执行器已打通：草稿 TT 创建→申请单列表导航（/contract/purchase/apply）→「全部/草稿」页签→按申请单号定位行→展开「操作」菜单（枚举菜单项=编辑/提交/删除，防误点保护）→点击「提交」；但真实 click 与 DOM dispatchEvent 均无 confirm 弹出、无 tradeTicket 请求、DB status 不变（debug-ct-15~19 五轮实证）；一次异常后 TT status 变 0（疑似误触危险项，已加菜单项枚举保护）。另：运行环境前端含「核销账单·采购退款/提现」等源码中不存在的组件，repo dev_haitian_ctrm_v1.0 与运行构建不同步；detail/index.vue 的 handleCommit/handleTakeEffect 为未绑定死代码。",
+  "expected": "1) 提供运行版前端源码（固定 commit）供执行器适配与控件真源扫描；2) 核实 TT 列表「提交」在前端是否有 preventReClick/权限拦截；3) 修复前允许执行器以受控 API（applyCommitById 等价接口）完成提交动作，UI 层仍验证页面状态与 DB 落库。",
+  "evidence": [
+    "caselib/reports/ui/debug-ct-11/TC-CT-007-apply-list-diag.json",
+    "caselib/reports/ui/debug-ct-15~19/TC-CT-007-steps.json",
+    "repos/ctrm-frontend/src/views/contract/purchase/apply/detail/index.vue:227-247"
+  ],
+  "repro": "AITF_UI_HEADFUL=1 node caselib/tools/ui/run.mjs --cases=cases-haitian --only=TC-CT-007；观察草稿行「操作→提交」点击后无确认框。",
+  "retestCriteria": "1) 前端源码对齐运行构建（或提供运行分支 commit）；2) TC-CT-007 单条执行走通 草稿→提交→待审核→审核通过→合同生效（dbt_contract.contract_code 落库）；3) 冒烟 3 条合同用例 PASS。",
+  "owner": "前端/测试平台",
+  "nextAction": "等运行版前端源码；期间合同生效链路用例以「TT 草稿已创建」真实证据 + 生效阻断缺陷呈现，不放水。",
+  "status": "OPEN"
+}

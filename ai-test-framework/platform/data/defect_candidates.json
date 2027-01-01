@@ -1,0 +1,12 @@
+[
+  {
+    "id": "DC-4a7919f1",
+    "source": "haitian:RQ-20261224-002",
+    "task_id": "HT-UT-CFG",
+    "detail": "DEF-TC-CT-013（海天合同模块草稿 TT 冒烟失败）：steps/impls/tt_flow.mjs 调用 PUT /huanghe/tradeTicket/update 返回 HTTP 404，草稿明细数量仍为 100 未更新为 60，导致冒烟停机且其余 43 条用例 BLOCKED。",
+    "status": "确认",
+    "note": "与海天 RQ-20261224-002 报告及 TradeTicketController.java 源码核对一致。",
+    "created_at": 1798261060.343,
+    "updated_at": 1798261060.536
+  }
+]

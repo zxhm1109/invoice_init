@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "rounds": [
+    {
+      "module": "FP",
+      "id": "RQ-20261229-9101-FP",
+      "at": "2026-12-29T12:13:38.100Z",
+      "wall_s": 2.6,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 53 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "RG",
+      "id": "RQ-20261229-9102-RG",
+      "at": "2026-12-29T12:13:40.843Z",
+      "wall_s": 2.7,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 19 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "WL",
+      "id": "RQ-20261229-9103-WL",
+      "at": "2026-12-29T12:13:43.487Z",
+      "wall_s": 2.6,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 31 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "IN",
+      "id": "RQ-20261229-9104-IN",
+      "at": "2026-12-29T12:13:46.027Z",
+      "wall_s": 2.5,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 53 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "DH",
+      "id": "RQ-20261229-9105-DH",
+      "at": "2026-12-29T12:13:48.573Z",
+      "wall_s": 2.5,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 83 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "CU",
+      "id": "RQ-20261229-9106-CU",
+      "at": "2026-12-29T12:13:51.112Z",
+      "wall_s": 2.5,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 97 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "BL",
+      "id": "RQ-20261229-9107-BL",
+      "at": "2026-12-29T12:13:53.528Z",
+      "wall_s": 2.4,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 84 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "ST",
+      "id": "RQ-20261229-9108-ST",
+      "at": "2026-12-29T12:13:56.084Z",
+      "wall_s": 2.6,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "失败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 98 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "SY",
+      "id": "RQ-20261229-9109-SY",
+      "at": "2026-12-29T12:13:58.492Z",
+      "wall_s": 2.4,
+      "exit": 1,
+      "summary": null,
+      "reuse": null,
+      "timings": null,
+      "resultFile": null,
+      "error": "败（exit=2）：✗ 未绑定任何可执行实现，轮次无可执行用例（库内命中 131 条，bindings 命中 0 条）。\r\n用例必须真跑，不允许空转。请先为知识库用例补真实实现并生成 bindings，再导入。\r\n\r\n    at cli (file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:42:43)\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:68:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "FP",
+      "id": "RQ-20261229-9201-FP",
+      "at": "2026-12-29T12:18:21.884Z",
+      "wall_s": 238.7,
+      "exit": 0,
+      "summary": {
+        "PASS": 28,
+        "FAIL": 17,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 2,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 47,
+        "reused": 0,
+        "fresh": 47,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 19,
+            "api": 28
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 19,
+          "FINGERPRINT_CHANGED_OR_NON_PASS": 28
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 233225,
+        "by_layer_ms": {
+          "ui": 190429,
+          "api": 3540
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9201-FP/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "RG",
+      "id": "RQ-20261229-9202-RG",
+      "at": "2026-12-29T12:21:31.743Z",
+      "wall_s": 189.9,
+      "exit": 0,
+      "summary": {
+        "PASS": 0,
+        "FAIL": 0,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 12,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 12,
+        "reused": 0,
+        "fresh": 12,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 12
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 12
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 185127,
+        "by_layer_ms": {
+          "ui": 174826
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9202-RG/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "WL",
+      "id": "RQ-20261229-9203-WL",
+      "at": "2026-12-29T12:26:11.925Z",
+      "wall_s": 280.2,
+      "exit": 0,
+      "summary": {
+        "PASS": 6,
+        "FAIL": 0,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 18,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 24,
+        "reused": 0,
+        "fresh": 24,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 17,
+            "api": 7
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 24
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 275086,
+        "by_layer_ms": {
+          "ui": 257265,
+          "api": 427
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9203-WL/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "IN",
+      "id": "RQ-20261229-9204-IN",
+      "at": "2026-12-29T12:36:25.324Z",
+      "wall_s": 613.4,
+      "exit": 0,
+      "summary": {
+        "PASS": 19,
+        "FAIL": 2,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 23,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 44,
+        "reused": 0,
+        "fresh": 44,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 23,
+            "api": 21
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 44
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 608111,
+        "by_layer_ms": {
+          "ui": 569839,
+          "api": 4122
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9204-IN/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "DH",
+      "id": "RQ-20261229-9205-DH",
+      "at": "2026-12-29T12:44:46.791Z",
+      "wall_s": 501.5,
+      "exit": 0,
+      "summary": {
+        "PASS": 20,
+        "FAIL": 11,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 29,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 60,
+        "reused": 0,
+        "fresh": 60,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 29,
+            "api": 21,
+            "unit": 10
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 60
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 495969,
+        "by_layer_ms": {
+          "ui": 440973,
+          "api": 6632,
+          "unit": 89
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9205-DH/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "CU",
+      "id": "RQ-20261229-9206-CU",
+      "at": "2026-12-29T12:52:18.721Z",
+      "wall_s": 451.9,
+      "exit": 1,
+      "summary": {
+        "PASS": 54,
+        "FAIL": 4,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 19,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 77,
+        "reused": 0,
+        "fresh": 77,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 20,
+            "api": 57
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 77
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 447031,
+        "by_layer_ms": {
+          "ui": 374064,
+          "api": 8246
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9206-CU/2-execute/result.json",
+      "error": "e/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:101\r\nif (rL0.l0?.blocking?.length) throw new Error(`报告 L0 阻塞：${rL0.l0.blocking.join(',')}`);\r\n                                    ^\r\n\r\nError: 报告 L0 阻塞：R05\r\n    at file:///F:/workbuddy_workfile/spaces/2026_11_18_14-32-23/qa/knowledge-haitian/tools/run_round.mjs:101:37\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.4\r\n"
+    },
+    {
+      "module": "BL",
+      "id": "RQ-20261229-9207-BL",
+      "at": "2026-12-29T13:03:48.651Z",
+      "wall_s": 689.9,
+      "exit": 0,
+      "summary": {
+        "PASS": 50,
+        "FAIL": 5,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 29,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 84,
+        "reused": 0,
+        "fresh": 84,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 29,
+            "api": 55
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 84
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 683927,
+        "by_layer_ms": {
+          "ui": 588638,
+          "api": 27107
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9207-BL/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "ST",
+      "id": "RQ-20261229-9208-ST",
+      "at": "2026-12-29T13:24:31.884Z",
+      "wall_s": 1243.2,
+      "exit": 0,
+      "summary": {
+        "PASS": 35,
+        "FAIL": 2,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 36,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 73,
+        "reused": 0,
+        "fresh": 73,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 36,
+            "api": 37
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 73
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 1237423,
+        "by_layer_ms": {
+          "ui": 1171854,
+          "api": 10324
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9208-ST/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "SY",
+      "id": "RQ-20261229-9209-SY",
+      "at": "2026-12-29T13:34:05.490Z",
+      "wall_s": 573.6,
+      "exit": 0,
+      "summary": {
+        "PASS": 60,
+        "FAIL": 11,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 55,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 126,
+        "reused": 0,
+        "fresh": 126,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 56,
+            "api": 70
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 126
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 566454,
+        "by_layer_ms": {
+          "ui": 453472,
+          "api": 22494
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9209-SY/2-execute/result.json",
+      "error": null
+    },
+    {
+      "module": "CT",
+      "id": "RQ-20261229-9301-CT",
+      "at": "2026-12-29T14:02:49.994Z",
+      "wall_s": 1650.7,
+      "exit": 0,
+      "summary": {
+        "PASS": 656,
+        "FAIL": 29,
+        "DEFECT": 0,
+        "SKIP": 0,
+        "BLOCKED": 1,
+        "UNVERIFIED": 0,
+        "INCOMPLETE": 0,
+        "UNBOUND": 0
+      },
+      "reuse": {
+        "enabled": true,
+        "envOk": true,
+        "envDigest": "b806e97014c27285",
+        "total": 686,
+        "reused": 0,
+        "fresh": 686,
+        "byLayer": {
+          "reused": {},
+          "fresh": {
+            "ui": 54,
+            "api": 97,
+            "unit": 535
+          }
+        },
+        "reasons": {
+          "NO_PRIOR_EVIDENCE": 682,
+          "FINGERPRINT_CHANGED_OR_NON_PASS": 4
+        },
+        "rate": 0,
+        "registered": 0
+      },
+      "timings": {
+        "total_ms": 1632464,
+        "by_layer_ms": {
+          "ui": 944172,
+          "api": 40890,
+          "unit": 17412
+        },
+        "execution_mode": "serial"
+      },
+      "resultFile": "campaigns/RQ-20261229-9301-CT/2-execute/result.json",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+id: TC-REL-02
+title: OA 回调乱序/重复注入与业务一致性
+layer: api
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-04
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 可靠性
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 按 §3.7 可靠性故障注入矩阵执行 注入驳回先于通过、通过先于审批完成、同 requestID 并发重复≥3 次；核对无重复核销/开票
+- action: 记录恢复前后数据快照与 RTO 实测值
+assertions:
+- kind: manual
+  expr: 注入驳回先于通过、通过先于审批完成、同 requestID 并发重复≥3 次；核对无重复核销/开票：结果按恢复一致性断言模板判定，RTO 与数据零丢失满足 §3.7 目标
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 可靠性
+    note: 可靠性演练
+- kind: manual
+  expr: 故障注入期间失败不锁单、恢复后无脏状态与重复资金/开票动作（负向）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 可靠性
+    note: 负向
+exec: []
+exec_note: 日常 UI P0 故障降级回归由 TC-SY-006A/006B/018 承接；本用例属 api/ops 层。 接口层故障注入/恢复演练。 未实测，须负责人确认 SLO 后执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags: [非功能参考, 不进自动执行,
+- V2.0补建
+- 非功能-可靠性
+- 未实测
+- api/ops

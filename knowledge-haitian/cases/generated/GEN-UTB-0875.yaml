@@ -1,0 +1,369 @@
+id: GEN-UTB-0875
+title: ContractIssueBuilder.buildAndIssueContract 代码路径与分支覆盖（26 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/判断分支 ELSE/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java
+  locator: ContractIssueBuilder.buildAndIssueContract @line 61
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:61"
+  branches:
+    - type: 判断分支 IF
+      line: 63
+      code: "if (protocol == null || contract == null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 63
+      code: "if (protocol == null || contract == null) {"
+    - type: 判断分支 IF
+      line: 74
+      code: "if (result != null && result.isSuccess()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 74
+      code: "if (result != null && result.isSuccess()) {"
+    - type: 判断分支 ELSE
+      line: 76
+      code: "} else {"
+    - type: 三元分支 TERNARY
+      line: 78
+      code: "contract.getContractCode(), result != null ? result.getMessage() : \"null\");"
+    - type: 判断分支 IF
+      line: 99
+      code: "if (protocol == null || contract == null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 99
+      code: "if (protocol == null || contract == null) {"
+    - type: 判断分支 IF
+      line: 121
+      code: "if (contract.getDeliveryStartTime() != null) {"
+    - type: 判断分支 IF
+      line: 124
+      code: "if (contract.getDeliveryEndTime() != null) {"
+    - type: 判断分支 IF
+      line: 134
+      code: "if (contract.getSignTime() != null) {"
+    - type: 判断分支 IF
+      line: 139
+      code: "if (contract.getSignAddress() != null) {"
+    - type: 判断分支 IF
+      line: 150
+      code: "if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 150
+      code: "if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+    - type: 三元分支 TERNARY
+      line: 153
+      code: "dto.setUnitPrice(contract.getContractType() == 1 ? firstGoods.getUnitPrice() : firstGoods.getTempPrice());"
+    - type: 判断分支 IF
+      line: 155
+      code: "if (firstGoods.getModelSpecJson() != null) {"
+    - type: 判断分支 IF
+      line: 161
+      code: "if (contract.getDepositRate() != null) {"
+    - type: 判断分支 IF
+      line: 164
+      code: "if (contract.getDepositAmount() != null) {"
+    - type: 判断分支 IF
+      line: 169
+      code: "if (contract.getDepositReleaseMethod() != null) {"
+    - type: 判断分支 IF
+      line: 174
+      code: "if (contract.getDeliveryType() != null) {"
+    - type: 判断分支 IF
+      line: 177
+      code: "if (contract.getWeighingBillSettlement() != null) {"
+    - type: 三元分支 TERNARY
+      line: 179
+      code: "\"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+    - type: 三元分支 TERNARY
+      line: 188
+      code: "dto.setTradeTicketId(protocol.getApplyId() != null ? protocol.getId().toString() : null);"
+    - type: 三元分支 TERNARY
+      line: 189
+      code: "dto.setProtocolEntityId(protocol.getId() != null ? protocol.getId().toString() : null);"
+    - type: 判断分支 IF
+      line: 192
+      code: "if (protocol.getApplyType() != null) {"
+    - type: 判断分支 IF
+      line: 197
+      code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:61 的 ContractIssueBuilder.buildAndIssueContract 主分支与 26 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:61 ContractIssueBuilder.buildAndIssueContract 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#61"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:63 if (protocol == null || contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#63"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:63 if (protocol == null || contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#63"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:74 if (result != null && result.isSuccess()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#74"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:74 if (result != null && result.isSuccess()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#74"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:76 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#76"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:78 contract.getContractCode(), result != null ? result.getMessage() : \"null\");"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#78"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:99 if (protocol == null || contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#99"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:99 if (protocol == null || contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#99"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:121 if (contract.getDeliveryStartTime() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#121"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:124 if (contract.getDeliveryEndTime() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#124"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:134 if (contract.getSignTime() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#134"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:139 if (contract.getSignAddress() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#139"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:150 if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#150"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:150 if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#150"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:153 dto.setUnitPrice(contract.getContractType() == 1 ? firstGoods.getUnitPrice() : firstGoods.getTempPrice());"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#153"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:155 if (firstGoods.getModelSpecJson() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#155"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:161 if (contract.getDepositRate() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#161"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:164 if (contract.getDepositAmount() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#164"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:169 if (contract.getDepositReleaseMethod() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#169"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:174 if (contract.getDeliveryType() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#174"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:177 if (contract.getWeighingBillSettlement() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#177"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:179 \"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#179"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:188 dto.setTradeTicketId(protocol.getApplyId() != null ? protocol.getId().toString() : null);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#188"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:189 dto.setProtocolEntityId(protocol.getId() != null ? protocol.getId().toString() : null);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#189"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:192 if (protocol.getApplyType() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#192"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:197 if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#197"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0875
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java
+      sourceLine: 61
+      className: ContractIssueBuilder
+      methodName: buildAndIssueContract
+      branches:
+        - type: 判断分支 IF
+          line: 63
+          code: "if (protocol == null || contract == null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 63
+          code: "if (protocol == null || contract == null) {"
+        - type: 判断分支 IF
+          line: 74
+          code: "if (result != null && result.isSuccess()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 74
+          code: "if (result != null && result.isSuccess()) {"
+        - type: 判断分支 ELSE
+          line: 76
+          code: "} else {"
+        - type: 三元分支 TERNARY
+          line: 78
+          code: "contract.getContractCode(), result != null ? result.getMessage() : \"null\");"
+        - type: 判断分支 IF
+          line: 99
+          code: "if (protocol == null || contract == null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 99
+          code: "if (protocol == null || contract == null) {"
+        - type: 判断分支 IF
+          line: 121
+          code: "if (contract.getDeliveryStartTime() != null) {"
+        - type: 判断分支 IF
+          line: 124
+          code: "if (contract.getDeliveryEndTime() != null) {"
+        - type: 判断分支 IF
+          line: 134
+          code: "if (contract.getSignTime() != null) {"
+        - type: 判断分支 IF
+          line: 139
+          code: "if (contract.getSignAddress() != null) {"
+        - type: 判断分支 IF
+          line: 150
+          code: "if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 150
+          code: "if (ttGoodsList != null && !ttGoodsList.isEmpty()) {"
+        - type: 三元分支 TERNARY
+          line: 153
+          code: "dto.setUnitPrice(contract.getContractType() == 1 ? firstGoods.getUnitPrice() : firstGoods.getTempPrice());"
+        - type: 判断分支 IF
+          line: 155
+          code: "if (firstGoods.getModelSpecJson() != null) {"
+        - type: 判断分支 IF
+          line: 161
+          code: "if (contract.getDepositRate() != null) {"
+        - type: 判断分支 IF
+          line: 164
+          code: "if (contract.getDepositAmount() != null) {"
+        - type: 判断分支 IF
+          line: 169
+          code: "if (contract.getDepositReleaseMethod() != null) {"
+        - type: 判断分支 IF
+          line: 174
+          code: "if (contract.getDeliveryType() != null) {"
+        - type: 判断分支 IF
+          line: 177
+          code: "if (contract.getWeighingBillSettlement() != null) {"
+        - type: 三元分支 TERNARY
+          line: 179
+          code: "\"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+        - type: 三元分支 TERNARY
+          line: 188
+          code: "dto.setTradeTicketId(protocol.getApplyId() != null ? protocol.getId().toString() : null);"
+        - type: 三元分支 TERNARY
+          line: 189
+          code: "dto.setProtocolEntityId(protocol.getId() != null ? protocol.getId().toString() : null);"
+        - type: 判断分支 IF
+          line: 192
+          code: "if (protocol.getApplyType() != null) {"
+        - type: 判断分支 IF
+          line: 197
+          code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,43 @@
+id: TC-IN-020
+title: "销项发票导入仅补录无覆盖与作废保护"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-03]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 销项发票落库与红冲"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["标准 Excel 导入的销项发票", "已关联开票申请的销项发票", "未关联的手工导入发票"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按发票号码导入销项发票，重复导入核对不覆盖"
+  - action: "对已关联开票申请的销项发票尝试界面与直调作废"
+  - action: "对未关联手工导入发票执行作废并核对已开票量额释放"
+assertions:
+  - kind: ui
+    expr: "标准 Excel 导入仅补录、按发票号码匹配、无覆盖，自动建主子表+票面附件并回写已开票量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "正向·仅补录"}
+  - kind: ui
+    expr: "已关联开票申请的销项发票界面与直调两层禁作废；仅未关联手工导入发票可作废并释放已开票量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "反向·作废保护"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, 销项落库, 正向反向]

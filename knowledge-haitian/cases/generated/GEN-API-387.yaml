@@ -1,0 +1,68 @@
+id: GEN-API-387
+title: 条件查询财务审核 · POST /huanghe/payExamineLog/query（PayExamineLogController.queryPayExamineLog｜入参 QueryDTO<PayExamineLogQryDTO> queryDTO）
+layer: api
+domain: common
+module: BL
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/pay/PayExamineLogController.java
+  locator: PayExamineLogController.queryPayExamineLog @line 42
+  confidence: high
+  summary: 条件查询财务审核
+  params:
+    - QueryDTO<PayExamineLogQryDTO> queryDTO
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 正向场景：按 @ApiOperation「条件查询财务审核」构造合法入参调用 POST /huanghe/payExamineLog/query（源码入参 QueryDTO<PayExamineLogQryDTO> queryDTO），核对 HTTP 与业务码
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 条件查询财务审核 正向场景 POST /huanghe/payExamineLog/query 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/pay/PayExamineLogController.java#42"
+      note: @ApiOperation=条件查询财务审核；入参 QueryDTO<PayExamineLogQryDTO> queryDTO
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/pay/PayExamineLogController.java#42"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-387
+      method: POST
+      path: /huanghe/payExamineLog/query
+      rawPath: /huanghe/payExamineLog/query
+      readLike: true
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/pay/PayExamineLogController.java
+      sourceLine: 42
+      controller: PayExamineLogController
+      methodName: queryPayExamineLog
+      summary: 条件查询财务审核
+      tag: 财务审核
+      params:
+        - QueryDTO<PayExamineLogQryDTO> queryDTO
+      permissions:
+        []
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

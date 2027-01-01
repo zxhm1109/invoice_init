@@ -1,0 +1,36 @@
+id: "TC-CU-041"
+title: "CR-009 期货交易所类型客商主档建档与过滤"
+layer: "ui"
+domain: "customer"
+module: CU
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-09-01"]
+routes: ["/setting/client_manage/customer"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.8 客商与账户体系（REQ-09-01～08）", confidence: "high"}
+preconditions: ["具备客商主档维护权限"]
+data: {needs: ["期货交易所客商", "银行启用默认账户"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "在客商主档新建客商类型=期货交易所、交易所编码=DCE 的客商并维护启用默认银行账户"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "在 WT 仓单合同资金对象下拉与交易所出入金流水客商下拉查询可选范围，停用该交易所客商后复查"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "期货交易所可作为独立客商类型录入 dbb_customer，并按 exchange_code（DCE/ZCE/SHFE/GFEX）识别"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～08）", note: "06 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "WT 合同资金对象=2 与交易所出入金流水仅可选启用中的交易所客商；停用后拦新单下拉、存量业务不变"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "01 定稿全域启停 + CR-009"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CU", "CR-009"]

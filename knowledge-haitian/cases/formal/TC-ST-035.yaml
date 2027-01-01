@@ -1,0 +1,49 @@
+id: TC-ST-035
+title: "质检单自动归档留档与严禁物理删除、归零后反查去向"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "05_仓储与物流管理 V1.0 定稿：通用质检单（CR-006）一期暂不做，出入库单与库存变更单不做质检单关联/透传及拦截；库存查询、盘点与附件溯源由 TC-ST-003/007/025/027/028 承接"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-30 定稿口径裁决；genmini 评审报告 P0-3 / P1-1 / P0-8"
+maturity: draft
+basis: 需求
+req: [REQ-05-10]
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["在库大于0与已归零的质检单", "下游销售出库单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在库时核对质检单状态，出库归零后核对状态变化与历史记录保留"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "按绑定垛位号与入出库时间段从出入库记录反查下游去向"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "尝试物理删除历史质检单"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "质检单状态实时读关联垛位在库量，大于0为在库、等于0为已出库归档；归零后按垛位号与时间段可反查下游销售出库去向"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "正向·归档与反查"}
+  - kind: ui
+    expr: "严禁物理删除历史质检单，物理删除入口不可用且被拒"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "反向·历史留档"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, ST, 归档留档, 正向反向]
+

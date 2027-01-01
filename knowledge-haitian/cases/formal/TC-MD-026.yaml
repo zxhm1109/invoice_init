@@ -1,0 +1,41 @@
+id: "TC-MD-026"
+title: "市场价格台账 dbb_market_price 唯一键与取价校验"
+layer: "ui"
+domain: "master"
+module: MD
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-10-10"]
+routes: ["/setting/common/marketPrice"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.9 基础主数据与市场价格（08 定稿）", confidence: "high"}
+preconditions: ["品类与期货合约主数据已备"]
+data: {needs: ["价格日期", "品类", "取价来源类型 1/2"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "录入无期货合约的市场价格记录（price_source_type=3，现货市场参考价），再以同日期+同品类+同 domain_code+同来源类型重复录入"
+    ui: {route: '/setting/common/marketPrice', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "录入价格=0、负数与 5 位小数各 1 条，观察校验"
+    ui: {route: '/setting/common/marketPrice', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "分别以 price_source_type=1/2 缺期货合约录入，观察拦截；编辑已录入价格并逻辑删除，核对仅台账维护边界"
+    ui: {route: '/setting/common/marketPrice', buttons: ['新增', '修改', '删除'], fields: [], unresolved: false}
+assertions:
+  - kind: "ui"
+    expr: "唯一键 (price_date, category_id, domain_code, price_source_type, delete_ts) 生效，重复录入被拦；无合约时 domain_code 存空字符串而非 NULL"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "08 定稿"}
+  - kind: "ui"
+    expr: "price_source_type=1/2 必填期货合约且缺失被拦；市场价格 >0 且最多 4 位小数，0/负数/5 位小数均被拦"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "08 定稿"}
+  - kind: "ui"
+    expr: "本期仅台账维护，不含 BI 视图与风控联动入口"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "08 定稿边界"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "MD", "08定稿"]

@@ -1,0 +1,41 @@
+id: "TC-BL-028"
+title: "CR-009 资金对象全链继承与货票流/资金流锚点分离"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-06-01", "REQ-07-02"]
+routes: ["/finance/bill", "/finance/pay/apply"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.6 账单与资金财务（CR-009 资金对象）", confidence: "high"}
+preconditions: ["仓单 WT 合同资金对象已选交易所客商", "交易所客商启用默认银行账户已维护"]
+data: {needs: ["资金对象=交易所的 WT 合同", "交易对手方客商"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "对资金对象为交易所的 WT 合同模拟 OA APPROVAL 生效，查询合同账户与初始保证金账单的客商字段"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+  - action: "进入应付单与付款申请单，查询实际付款对象与默认银行账户带出值"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "在该合同下游提货单与销项开票申请查询客户/购方字段"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "合同账户、客户现金账户、账单、应付、付款申请与收付款流水 customer_id 统一继承 fund_customer_id（交易所客商）"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "06 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "银行账户按 CR-008 自动带出资金对象启用默认账户；付款申请实际付款对象默认带出应付单资金对象，可改选 LC 受益人/特殊代付方"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "06 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "提货单与进销项发票购/销方始终锚定交易对手方，不随资金对象切至交易所"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.7 发票管理（REQ-08-01～06）", note: "货票流与资金流解耦"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "BL", "CR-009"]

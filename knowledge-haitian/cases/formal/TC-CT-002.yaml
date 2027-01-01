@@ -1,0 +1,57 @@
+id: TC-CT-002
+title: "TT 新增表单·商品明细字段完整性与落库"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "R-007（2026-12-31 人工评审）：001 全字段+多商品重写后已覆盖明细行落库验证；行级专属断言并入 TC-CT-001；retired_ref: 人读版V1.6_全量人工评审意见台账 R-007"
+retired_ref: "reports/评审输入/人读版V1.6_全量人工评审意见台账_20261231.md"
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-002"
+  confidence: high
+preconditions:
+  - "商品「豆粕」已维护型号规格「张家港,喜盈盈,45%,片65kg」「张家港,喜盈盈,45%,片65kg」、包装规格「免洗」、期货合约「M2708」"
+data:
+  needs: ["两份商品明细", "型号规格", "包装规格"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向] 进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗填写主表贸易方式=内贸、货物类型=完税现货后切换到「商品明细」页签"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "[正向] 点击「新增明细」填写第 1 行：商品=豆粕、型号规格=张家港,喜盈盈,45%,片65kg、包装规格=免洗、数量=23.75、单价=11866.56、税率=13%、基差价=185.5、期货合约=M2708"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+  - action: "[正向] 点击「新增明细」填写第 2 行：商品=豆粕、型号规格=张家港,喜盈盈,45%,片65kg、包装规格=免洗、数量=13.5、单价=12015.8、税率=13%"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+  - action: "[正向] 点击「保存草稿」后打开 TT 详情查询商品明细"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "[反向] 点击「新增明细」添加第 3 行且不填数量、单价并点击「保存草稿」｜入口=/contract/sale/list｜按钮=「保存草稿」/「合同创建」/「提交」｜控件=「数量」/「单价」"
+    ui: {route: '/contract/sale/list', buttons: ['保存草稿', '合同创建', '提交'], fields: ['数量', '单价'], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 两行商品明细保存成功且字段显示一致：第 1 行数量 23.75、单价 11866.56、基差价 185.5、期货合约 M2708；第 2 行数量 13.5、单价 12015.8"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "[正向] 商品明细合计数量显示 37.25 吨，与主表申请数量一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "[反向] 第 3 行未填数量、单价时保存被拦截并提示必填，不生成第 3 行明细"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [retired-mapping: 并入 TC-CT-001（R-007：001 全字段+多商品已覆盖明细行落库；行级反向场景随 001）,核心用例, CT, 合同]
+

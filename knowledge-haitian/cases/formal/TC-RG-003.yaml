@@ -1,0 +1,53 @@
+id: TC-RG-003
+title: "RG-13 收款归集（流水认领多账单）"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-13]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/bank-satement/receive"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在银行收款流水与多张账单"
+data:
+  needs: ["银行流水", "多张账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "一笔流水按金额认领多个账单（收款流水新增后归集认领）"
+    ui: {route: '/finance/bank-satement/receive', buttons: [], fields: [], unresolved: false}
+  - action: "撤销归集/认领走反向认领，正确落账"
+    ui: {route: '', buttons: [], fields: [], unresolved: false}
+  - action: "认领结果与账单核销核对"
+    ui: {route: '/payment/payOrder/sales', buttons: ['核销', '确认支付'], fields: []}
+assertions:
+  - kind: ui
+    expr: "一笔流水按金额认领多个账单：银行流水页直接拆分认领，Σ认领额≤流水金额"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "撤销/逆流程：已核销账单按 4 步铁律处理，流水认领记录直接扣减关联量并回退流水状态（无自动解除认领、不加红冲记录）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "认领与撤销后账单核销状态、流水剩余额、账户余额三方勾稽一致"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, RG, defect-regression]
+
+
+

@@ -1,0 +1,44 @@
+id: TC-FP-014
+title: "成交录入未提交可改与提交后不可再改成交信息"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-02]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 成交与分配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待成交期现申请", "成交价量/成交方式"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "录入成交信息但不提交并修改"
+  - action: "提交成交进入成交待分配"
+  - action: "在成交待分配态尝试修改成交价量"
+assertions:
+  - kind: ui
+    expr: "成交录入未提交可修改；提交完成后进成交待分配、不可再改成交信息（无磅单）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.2 成交与分配", note: "正向+反向·提交锁定"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, 成交]

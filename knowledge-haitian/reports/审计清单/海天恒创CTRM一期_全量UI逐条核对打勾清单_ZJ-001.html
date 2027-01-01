@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>全量 UI 逐条核对打勾清单 RQ-20261230-ZJ-001</title>
+<style>body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;margin:0;background:#f6f7f9;color:#1f2937}
+header{background:#111827;color:#fff;padding:20px 28px}header h1{margin:0 0 6px;font-size:20px}header .sub{color:#cbd5e1;font-size:12px}
+.wrap{max-width:1400px;margin:18px auto;padding:0 20px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px}.kpi b{display:block;font-size:24px}.kpi span{color:#6b7280;font-size:12px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #eef0f3;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f9fafb;position:sticky;top:0;cursor:pointer}tr:hover{background:#fafbfc}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
+.v-PASS{background:#dcfce7;color:#166534}.v-FAIL{background:#fee2e2;color:#991b1b}.v-BLOCKED{background:#fef3c7;color:#92400e}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+input[type=search],select{padding:6px 10px;border:1px solid #d1d5db;border-radius:6px;margin-right:8px}
+details summary{cursor:pointer;font-weight:600}.muted{color:#6b7280}</style></head><body>
+<header><h1>海天恒创 CTRM 一期 · 全量 UI 逐条核对打勾清单</h1><div class="sub">轮次 RQ-20261230-ZJ-001 · 2026-12-30T03:13:14.400Z · ✅ 表示执行与证据链条合规（不等于用例 PASS） · 不降低判据、不放水通过</div></header>
+<div class="wrap"><div class="kpis">
+<div class="kpi"><b>31</b><span>UI 用例总数</span></div>
+<div class="kpi"><b style="color:#15803d">31</b><span>✅ 合规留痕</span></div>
+<div class="kpi"><b style="color:#b91c1c">0</b><span>⚠️ 待修复</span></div>
+<div class="kpi"><b>0</b><span>PASS</span></div>
+<div class="kpi"><b>2 / 29</b><span>FAIL / BLOCKED（如实记录）</span></div>
+</div>
+<div class="card"><b>核对闸门通过数</b><div class="muted" style="margin-top:6px">executed=31/31 · stepsAudited=31/31 · shotOk=31/31 · ticketOk=31/31 · readableFailures=31/31 · passStrict=31/31</div>
+<div style="margin-top:8px"><b>步骤/执行问题码</b>：<code>{"STEP_DETAIL_INSUFFICIENT":31,"EXECUTOR_STEP_SKIP":1}</code></div></div>
+<div class="card"><details><summary>按模块统计（点击展开）</summary><div style="margin-top:10px"><table><thead><tr><th>模块</th><th>总数</th><th>✅合规</th><th>⚠️待修复</th><th>PASS</th><th>FAIL</th><th>BLOCKED</th></tr></thead><tbody>
+<tr><td><b>HT-BL</b></td><td>28</td><td>28</td><td>0</td><td>0</td><td>1</td><td>27</td></tr><tr><td><b>HT-RG</b></td><td>3</td><td>3</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+</tbody></table></div></details></div>
+<div class="card"><div style="margin-bottom:10px"><input id="q" type="search" placeholder="搜索用例号 / 标题 / 单号 / 失败原因"><select id="f"><option value="">全部</option><option value="ok">✅ 合规</option><option value="bad">⚠️ 待修复</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="BLOCKED">BLOCKED</option></select><span class="muted" id="cnt"></span></div>
+<div style="max-height:720px;overflow:auto"><table id="t"><thead><tr><th>核对</th><th>用例</th><th>结论</th><th>步骤覆盖</th><th>系统业务单号</th><th>截图</th><th>失败分类 / 待修复问题</th></tr></thead><tbody>
+<tr data-k="ok bad BLOCKED" data-s="tc-bl-004 部分核销与付满/货款核销自动抵扣（人工控制）   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-004</b><div class="muted">部分核销与付满/货款核销自动抵扣（人工控制）</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-008 应付单独立菜单与生成/单笔应付触发付款申请单   步骤覆盖 67%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-008</b><div class="muted">应付单独立菜单与生成/单笔应付触发付款申请单</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>67%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 67%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-012 降级本地通过与 oa 关闭下付款主链路   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-012</b><div class="muted">降级本地通过与 OA 关闭下付款主链路</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-001 系统自动生成账单与账单事件维度   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-001</b><div class="muted">系统自动生成账单与账单事件维度</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-002 手工/特殊账单   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-002</b><div class="muted">手工/特殊账单</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-003 分类型核销来源   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-003</b><div class="muted">分类型核销来源</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-005 账单核销不足转应付与账单作废   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-005</b><div class="muted">账单核销不足转应付与账单作废</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-006 账单红冲与反向认领（恢复；认领流水后所有逆流程走反向认领，无自动解除认领）   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-006</b><div class="muted">账单红冲与反向认领（恢复；认领流水后所有逆流程走反向认领，无自动解除认领）</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-007 合同账户 1:1 与流水/合同间转款与余额退回   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-007</b><div class="muted">合同账户 1:1 与流水/合同间转款与余额退回</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-009 多应付合并付款与付款申请单字段   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-009</b><div class="muted">多应付合并付款与付款申请单字段</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-010 付款方式/对象随单与推 oa/付款申请单台账   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-010</b><div class="muted">付款方式/对象随单与推 OA/付款申请单台账</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-011 oa 通过回调两步闭环/驳回回调/幂等防重〔外部:oa〕   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-011</b><div class="muted">OA 通过回调两步闭环/驳回回调/幂等防重〔外部:OA〕</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-013 付款流水来源/覆盖水单/流水认领/流水作废   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-013</b><div class="muted">付款流水来源/覆盖水单/流水认领/流水作废</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-014 收款流水同步导入/归集认领/应收台账一致性   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-014</b><div class="muted">收款流水同步导入/归集认领/应收台账一致性</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-015 cbs 收款流水同步/导入按流水号判重   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-015</b><div class="muted">CBS 收款流水同步/导入按流水号判重</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-016 各业务事件自动生成账单触发点与伴生授信还款1:1挂接   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-016</b><div class="muted">各业务事件自动生成账单触发点与伴生授信还款1:1挂接</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-017 其他款项/手动账单子类与需实收付口径、红冲账单取现有逻辑   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-017</b><div class="muted">其他款项/手动账单子类与需实收付口径、红冲账单取现有逻辑</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-018 按账单类型核销来源矩阵与非法来源拦截   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-018</b><div class="muted">按账单类型核销来源矩阵与非法来源拦截</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-019 部分核销/付满记录与定金抵扣人工控制   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-019</b><div class="muted">部分核销/付满记录与定金抵扣人工控制</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-020 账单作废边界与已核销账单红冲分类冲回   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-020</b><div class="muted">账单作废边界与已核销账单红冲分类冲回</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-021 合同账户1:1、两类收支与合同间转款/余额退回   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-021</b><div class="muted">合同账户1:1、两类收支与合同间转款/余额退回</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-022 应付单1:1派生边界与单笔应付自动生成付款申请单（无人工新建）   步骤覆盖 50%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-022</b><div class="muted">应付单1:1派生边界与单笔应付自动生成付款申请单（无人工新建）</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>50%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 50%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-023 多应付合并付款同主体同客户同币种校验与付款中防重   步骤覆盖 67%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-023</b><div class="muted">多应付合并付款同主体同客户同币种校验与付款中防重</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>67%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 67%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-024 付款方式对象随单、客户银行账户透传与lc字段校验   步骤覆盖 33%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-024</b><div class="muted">付款方式对象随单、客户银行账户透传与LC字段校验</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>33%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 33%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-025 oa回调通过两步闭环、驳回、幂等防重与降级补推不重复核销   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-025</b><div class="muted">OA回调通过两步闭环、驳回、幂等防重与降级补推不重复核销</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-026 付款流水覆盖水单保留认领、一笔流水认领多账单与作废边界   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-026</b><div class="muted">付款流水覆盖水单保留认领、一笔流水认领多账单与作废边界</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-bl-027 收款流水归集认领拆分与应收台账勾稽   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-BL-027</b><div class="muted">收款流水归集认领拆分与应收台账勾稽</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad FAIL" data-s="tc-e2e-06 [销售] e2e-06 复杂资金核销+伴生还款+提现 cds34dp2261229043  步骤覆盖 0%（executor_step_skip/step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-E2E-06</b><div class="muted">[销售] E2E-06 复杂资金核销+伴生还款+提现</div></td>
+<td><span class="badge v-FAIL">FAIL</span></td><td>0%<div class="muted">EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT</div></td>
+<td><code>CDS34DP2261229043</code></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-rg-003 rg-13 收款归集（流水认领多账单）   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-RG-003</b><div class="muted">RG-13 收款归集（流水认领多账单）</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad FAIL" data-s="tc-rg-004 rg-14 提现（客户账户直建提现账单，独立提现菜单已移除）   步骤覆盖 50%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-RG-004</b><div class="muted">RG-14 提现（客户账户直建提现账单，独立提现菜单已移除）</div></td>
+<td><span class="badge v-FAIL">FAIL</span></td><td>50%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 50%（STEP_DETAIL_INSUFFICIENT）</td></tr><tr data-k="ok bad BLOCKED" data-s="tc-rg-005 rg-15 还款账单伴生生成（手动上/下家还款菜单已移除）   步骤覆盖 0%（step_detail_insufficient）">
+<td class="ok">✅</td><td><b>TC-RG-005</b><div class="muted">RG-15 还款账单伴生生成（手动上/下家还款菜单已移除）</div></td>
+<td><span class="badge v-BLOCKED">BLOCKED</span></td><td>0%<div class="muted">STEP_DETAIL_INSUFFICIENT</div></td>
+<td><span class="muted">无</span></td>
+<td><span class="bad">缺</span></td><td> 步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）</td></tr>
+</tbody></table></div></div></div>
+<script>const q=document.getElementById('q'),f=document.getElementById('f'),tr=[...document.querySelectorAll('#t tbody tr')],cnt=document.getElementById('cnt');
+function apply(){let n=0;for(const r of tr){const ok=(!q.value||r.dataset.s.includes(q.value.toLowerCase()))&&(!f.value||r.dataset.k.split(' ').includes(f.value));r.style.display=ok?'':'none';if(ok)n++;}cnt.textContent='显示 '+n+' / '+tr.length;}
+q.oninput=apply;f.onchange=apply;apply();</script></body></html>

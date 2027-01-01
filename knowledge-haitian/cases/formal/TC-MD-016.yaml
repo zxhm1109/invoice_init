@@ -1,0 +1,47 @@
+id: TC-MD-016
+title: "合约月新增/编辑/删除与品类期货代码组合生成期货合约"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-07]
+routes: ["/setting/basic/category"]
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["合约月", "品类期货代码"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增合约月并与品类期货代码组合生成期货合约｜入口=/setting/basic/category｜按钮=「新增」"
+    ui: {route: '/setting/basic/category', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "编辑合约月保存｜入口=/setting/common/goods｜按钮=「修改」"
+    ui: {route: '/setting/common/goods', buttons: ['修改'], fields: [], unresolved: false}
+  - action: "删除未被引用合约月与尝试删除已引用合约月"
+    ui: {route: '/setting/common/goods', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "合约月与品类期货代码组合生成正确期货合约（如 M2605），可供基差合同/期现申请/市场价格选用"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "正向·组合生成"}
+  - kind: ui
+    expr: "合约月编辑与未引用删除成功；已引用合约月删除被拦截或按引用规则处理"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "反向·删除边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, MD, 合约月]
+

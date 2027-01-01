@@ -1,0 +1,42 @@
+id: TC-ST-025
+title: "四维汇总与五维库位视图切换及在库总吨数一致"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-09]
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 实时库存查询（在库口径 + 库位视图；在途口径暂缓）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["四维汇总与五维库位视图数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在四维汇总视图按主体+仓库+商品+货物属性核对在库总吨数"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "切换到五维库位视图逐库位核对在库吨数，汇总后与四维总吨数比对"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "四维汇总与五维库位视图并列且切换正确、在库总吨数一致，库位视图展示仓库/库位/商品/货物属性/在库吨数"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.1 实时库存查询（在库口径 + 库位视图；在途口径暂缓）", note: "正向·双视图"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, ST, 查询视图]
+

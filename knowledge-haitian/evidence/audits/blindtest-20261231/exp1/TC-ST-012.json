@@ -1,0 +1,128 @@
+{
+ "caseId": "TC-ST-012",
+ "module": "ST",
+ "title": "\"库存变更状态机主链路（跨仓 1:N 分批入库 / 同仓一步直达 40 已完成）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "新增跨仓库存变更单保存为草稿并提交审核至待审核",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出仓', '调入仓', '商品', '数量'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "审核通过进入调拨中，检查自动生成调出仓出库单与调拨在途量",
+   "ui": "{route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "在调拨中分 3 次手动操作调拨入库（1:N 分批），检查生成调入仓入库单与在途归 0",
+   "ui": "{route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 4,
+   "action": "检查单据自动完成至已完成",
+   "ui": "{route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "新增跨仓库存变更单保存为草稿并提交审核至待审核",
+   "clicked": [
+    "新增"
+   ],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "审核通过进入调拨中，检查自动生成调出仓出库单与调拨在途量",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_DETAIL_INSUFFICIENT：前端控件真源目录未匹配到本步骤可执行控件，未发起猜测性点击",
+   "messages": []
+  },
+  {
+   "index": 3,
+   "action": "在调拨中分 3 次手动操作调拨入库（1:N 分批），检查生成调入仓入库单与在途归 0",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 2 未成功，本步骤停止执行",
+   "messages": []
+  },
+  {
+   "index": 4,
+   "action": "检查单据自动完成至已完成",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 2 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-ST-012-A1 跨仓主链路按状态机流转：草稿(10)→待审核(20)→调拨中(35)→已完成(40)；审核通过（加锁复核）自动生成且仅生成 1 张调出",
+   "expected": "跨仓主链路按状态机流转：草稿(10)→待审核(20)→调拨中(35)→已完成(40)；审核通过（加锁复核）自动生成且仅生成 1 张调出仓出库单（-Q、调拨在途 +Q）、不生成调入仓入库单；调拨中支持 1:N 分批调拨入库（每批生成调入仓入库单 +q、在途 −q），累计实入达调出量时在途归 0 自动流转已完成、超额入库被",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，ST 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=1次[新增] 真实请求=3条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%,0%,0%；断言原文=\"跨仓主链路按状态机流转：草稿(10)→待审核(20)→调拨中(35)→已完成(40)；审核通过（加锁复核）自动生成且仅生成 1 张调出仓出库单（-Q、调拨在途 +Q）、不生成调入仓\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "知识库业务断言未取得可确证证据（1 条；真实交互=1步，DB变化=0；STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，ST 业务单据未实际创建（属执行器覆盖缺口或步骤需细化））",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/stockHouse/select?stockType=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=warrant_status&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/Warrant/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"warrant_status\",\"totalUrl\":\"Warrant/total\",\"totalParams\":{},\"salesType\":null,\"futureType\":null,\"warrantType\":null,\"selectValue\":\"\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/Warrant/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=warrant_status&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:59:30%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/Warrant/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"warrant_status\",\"totalUrl\":\"Warrant/total\",\"totalParams\":{},\"salesType\":null,\"futureType\":null,\"warrantType\":null,\"selectValue\":\"\"}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-ST-012.png"
+}

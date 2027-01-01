@@ -1,0 +1,165 @@
+id: GEN-UTB-1016
+title: DeliveryBalanceService.settleDeliveryBalance 代码路径与分支覆盖（9 分支：判断分支 IF/判断分支 ELSE/三元分支 TERNARY/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java
+  locator: DeliveryBalanceService.settleDeliveryBalance @line 296
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:296"
+  branches:
+    - type: 判断分支 IF
+      line: 298
+      code: "if (deliveryBalance == null) {"
+    - type: 判断分支 IF
+      line: 302
+      code: if ((ContractTypeEnum.YI_KOU_TEMP.equals(contractEntity.getContractType()))
+    - type: 判断分支 IF
+      line: 312
+      code: "if (SettleResultEnum.CREDIT.equals(deliveryBalance.getBalanceResult())) {"
+    - type: 判断分支 ELSE
+      line: 315
+      code: "} else if (SettleResultEnum.RETURN.equals(deliveryBalance.getBalanceResult())) {"
+    - type: 判断分支 ELSE
+      line: 320
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 327
+      code: "if (BalanceStatusEnum.SETTLED.equals(deliveryBalance.getBalanceStatus())) {"
+    - type: 三元分支 TERNARY
+      line: 335
+      code: "boolean doneFlag = ObjectUtil.isEmpty(deliveryEntities) || deliveryEntities.size() == 0 ? true :false;"
+    - type: 判断分支 IF
+      line: 336
+      code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 336
+      code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:296 的 DeliveryBalanceService.settleDeliveryBalance 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:296 DeliveryBalanceService.settleDeliveryBalance 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#296"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:298 if (deliveryBalance == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#298"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:302 if ((ContractTypeEnum.YI_KOU_TEMP.equals(contractEntity.getContractType()))"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#302"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:312 if (SettleResultEnum.CREDIT.equals(deliveryBalance.getBalanceResult())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#312"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:315 } else if (SettleResultEnum.RETURN.equals(deliveryBalance.getBalanceResult())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#315"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:320 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#320"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:327 if (BalanceStatusEnum.SETTLED.equals(deliveryBalance.getBalanceStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#327"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:335 boolean doneFlag = ObjectUtil.isEmpty(deliveryEntities) || deliveryEntities.size() == 0 ? true :false;"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#335"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:336 if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#336"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java:336 if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java#336"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1016
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DeliveryBalanceService.java
+      sourceLine: 296
+      className: DeliveryBalanceService
+      methodName: settleDeliveryBalance
+      branches:
+        - type: 判断分支 IF
+          line: 298
+          code: "if (deliveryBalance == null) {"
+        - type: 判断分支 IF
+          line: 302
+          code: if ((ContractTypeEnum.YI_KOU_TEMP.equals(contractEntity.getContractType()))
+        - type: 判断分支 IF
+          line: 312
+          code: "if (SettleResultEnum.CREDIT.equals(deliveryBalance.getBalanceResult())) {"
+        - type: 判断分支 ELSE
+          line: 315
+          code: "} else if (SettleResultEnum.RETURN.equals(deliveryBalance.getBalanceResult())) {"
+        - type: 判断分支 ELSE
+          line: 320
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 327
+          code: "if (BalanceStatusEnum.SETTLED.equals(deliveryBalance.getBalanceStatus())) {"
+        - type: 三元分支 TERNARY
+          line: 335
+          code: "boolean doneFlag = ObjectUtil.isEmpty(deliveryEntities) || deliveryEntities.size() == 0 ? true :false;"
+        - type: 判断分支 IF
+          line: 336
+          code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 336
+          code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && doneFlag) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,47 @@
+id: TC-BL-020
+title: "账单作废边界与已核销账单红冲分类冲回"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.2 账单核销"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["未核销未生应付账单", "已核销账单含现金/保证金/授信来源", "已认领流水逆流程场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】对未核销且未生应付账单作废、对已核销或已生应付账单尝试作废"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对已核销账单红冲核对按支付方式分类冲回客户账户/合同保证金/合同预付款/授信额度"
+    ui: {route: '/finance/account/customer', buttons: [], fields: ['客户'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对认领流水后的逆流程核对反向认领与流水可用余额恢复"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "仅未核销且未生应付账单可作废；已核销或已生应付禁作废、走红冲"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "正向+反向·作废边界"}
+  - kind: ui
+    expr: "红冲按支付方式分类冲回对应账户/保证金/预付款/授信余额或额度；认领流水后逆流程均走反向认领冲回、无自动解除认领，反向认领后流水可用余额恢复"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "正向·红冲与反向认领"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 作废与红冲, 正向反向]
+

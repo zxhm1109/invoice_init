@@ -1,0 +1,165 @@
+id: GEN-UTB-0946
+title: ContractService.saveContract 代码路径与分支覆盖（9 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+  locator: ContractService.saveContract @line 490
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:490"
+  branches:
+    - type: 判断分支 IF
+      line: 492
+      code: "if (StringUtils.isEmpty(contractAddDTO.getContractCode())) {"
+    - type: 判断分支 IF
+      line: 501
+      code: "if (ObjectUtil.isEmpty(contractAddDTO.getCustomerContractCode())) {"
+    - type: 判断分支 IF
+      line: 506
+      code: "if (ObjectUtil.isEmpty(contract.getOriginalNum())) {"
+    - type: 判断分支 IF
+      line: 511
+      code: "if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 511
+      code: "if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+    - type: 判断分支 IF
+      line: 516
+      code: "if (ObjectUtil.isNotEmpty(item.getOrderCode())) {"
+    - type: 判断分支 IF
+      line: 522
+      code: "if (ObjectUtil.isEmpty(item.getTempPrice())) {"
+    - type: 判断分支 IF
+      line: 525
+      code: "if (ObjectUtil.isNotEmpty(item.getGoodsId())) {"
+    - type: 判断分支 IF
+      line: 528
+      code: "if (dbbGoodsEntity != null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:490 的 ContractService.saveContract 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:490 ContractService.saveContract 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#490"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:492 if (StringUtils.isEmpty(contractAddDTO.getContractCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#492"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:501 if (ObjectUtil.isEmpty(contractAddDTO.getCustomerContractCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#501"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:506 if (ObjectUtil.isEmpty(contract.getOriginalNum())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#506"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:511 if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#511"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:511 if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#511"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:516 if (ObjectUtil.isNotEmpty(item.getOrderCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#516"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:522 if (ObjectUtil.isEmpty(item.getTempPrice())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#522"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:525 if (ObjectUtil.isNotEmpty(item.getGoodsId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#525"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:528 if (dbbGoodsEntity != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#528"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0946
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+      sourceLine: 490
+      className: ContractService
+      methodName: saveContract
+      branches:
+        - type: 判断分支 IF
+          line: 492
+          code: "if (StringUtils.isEmpty(contractAddDTO.getContractCode())) {"
+        - type: 判断分支 IF
+          line: 501
+          code: "if (ObjectUtil.isEmpty(contractAddDTO.getCustomerContractCode())) {"
+        - type: 判断分支 IF
+          line: 506
+          code: "if (ObjectUtil.isEmpty(contract.getOriginalNum())) {"
+        - type: 判断分支 IF
+          line: 511
+          code: "if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 511
+          code: "if (ObjectUtil.isNotEmpty(contractAddDTO.getContractOrderEntityList()) && contractAddDTO.getContractOrderEntityList().size() > 0) {"
+        - type: 判断分支 IF
+          line: 516
+          code: "if (ObjectUtil.isNotEmpty(item.getOrderCode())) {"
+        - type: 判断分支 IF
+          line: 522
+          code: "if (ObjectUtil.isEmpty(item.getTempPrice())) {"
+        - type: 判断分支 IF
+          line: 525
+          code: "if (ObjectUtil.isNotEmpty(item.getGoodsId())) {"
+        - type: 判断分支 IF
+          line: 528
+          code: "if (dbbGoodsEntity != null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

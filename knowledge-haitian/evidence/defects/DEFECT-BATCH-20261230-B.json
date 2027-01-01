@@ -1,0 +1,82 @@
+[
+  {
+    "id": "BUG-20261230-112",
+    "type": "平台证据缺陷",
+    "severity": "严重",
+    "status": "FIXED",
+    "title": "UI 套件自动生成 REQ:<hash>:<caseId> 伪单号，冒充业务单据号（历史 2355 条、PASS 56 条）",
+    "discoveredIn": "RQ-20261229-704 / RQ-20261229-805 / RQ-20261229-9301-CT",
+    "caseIds": ["TC-FP-001", "TC-FP-005", "TC-FP-007", "TC-DH-001", "TC-CU-012"],
+    "actual": "lib/suite.mjs 在用例未创建单据时生成 REQ:<sha12>:<caseId>，例如 REQ:16409bdee50f:TC-FP-005；系统搜索框查不到；704/805 24 条 UI 中 20 条伪单号、7 条 PASS 全为伪单号；9301-CT 53 条 UI PASS 中 47 条仅 AI 标记而非系统单号",
+    "expected": "未创建或未能确证业务单据时 ticket 为空并独立给出 evidenceRef（证据编号），报告明确显示「无真实业务单据」；UI PASS 必须具备系统可查真实单号，由 R05 机检强制拦截",
+    "evidence": [
+      "qa/knowledge-haitian/evidence/TICKET-VERIFY.md",
+      "qa/caselib/tools/ui/lib/suite.mjs",
+      "ai-test-framework/core/review.mjs"
+    ],
+    "repro": "执行 FP 或 DH 模块任意 UI 用例后查看 result.json 的 ticket 字段，并在被测系统按该单号查询",
+    "retestCriteria": "新轮次 UI 用例不存在 REQ:/EVIDENCE: 开头的 ticket；所有 UI PASS 的 ticket 均可在 haitian-ctrm 的 dbt_contract.customer_contract_code/contract_code、dbt_contract_delivery.delivery_no、dbt_delivery_bill.code 等真源列查到；TICKET-VERIFY 中 PASS 但单号异常=0",
+    "owner": "AITF 测试平台",
+    "nextAction": "已修复 suite.mjs / review.mjs / ui_result.mjs / 报告展示；待按模块复测验证"
+  },
+  {
+    "id": "BUG-20261230-113",
+    "type": "测试执行器缺陷",
+    "severity": "严重",
+    "status": "FIXED",
+    "title": "期现（合同定价）与非合同模块 UI 执行器未逐条按知识库 steps 执行，且存在假绿判据与无语义失败文案",
+    "discoveredIn": "RQ-20261229-704 / RQ-20261229-9201-FP / RQ-20261229-9207-BL",
+    "caseIds": ["TC-FP-001", "TC-FP-005", "TC-BL-004", "TC-RG-001"],
+    "actual": "fp_ui.mjs:176 只要页面可达+业务查询200+断言含「定价」即判 PASS（未创建申请单）；失败 actual 仅输出「页面可达=true；业务查询200=false；提示=[无]」；interact() 全局点几个按钮而不按 yaml.steps 逐条执行；kb_all_cases.mjs 对多数业务步骤 0 次交互",
+    "expected": "逐条按 yaml.steps 执行并产出 stepCoverage；失败结论明确分类为申请单未实际创建/页面报错/表单校验拦截/字段不正确/步骤未执行，附真实请求、提示与 DB 变化；禁止凭页面 200 假绿",
+    "evidence": [
+      "qa/caselib/tools/ui/cases-haitian/fp_ui.mjs",
+      "qa/caselib/tools/ui/cases-haitian/kb_form_actions.mjs",
+      "qa/caselib/tools/ui/cases-haitian/ui_failure.mjs",
+      "campaigns/RQ-20261229-704/2-execute/evidence/TC-FP-001.json"
+    ],
+    "repro": "检查 RQ-20261229-704 的 TC-FP-001/005 证据，断言 actual 为「页面可达=true；业务查询200=false；提示=[无]」，且无申请单创建请求",
+    "retestCriteria": "复测轮次中每条 UI 用例产出 *-step-coverage.json；失败断言的 actual 以可读分类开头（PAGE_ERROR/NOT_CREATED/FIELD_MISMATCH/STEP_NOT_EXECUTED）；无「页面可达=true；业务查询200=」原始布尔堆砌；不存在仅凭查询 200 判 PASS 的 FP 用例",
+    "owner": "AITF 测试平台",
+    "nextAction": "已重写 fp_ui.mjs / kb_all_cases.mjs 并新增 ui_failure.mjs / kb_form_actions.mjs；待按模块复测"
+  },
+  {
+    "id": "BUG-20261230-114",
+    "type": "假绿与单号错配",
+    "severity": "严重",
+    "status": "FIXED",
+    "title": "合同创建把草稿 TT（contract_code=null）判为正式合同 PASS，并将 HTAI 标记当业务单号",
+    "discoveredIn": "RQ-20261229-9301-CT",
+    "caseIds": ["TC-CT-007", "TC-CT-001", "TC-CT-020"],
+    "actual": "contract_ui.mjs:444 detail.dbRow = ctRows[0] || dbRows[0]；当 dbt_contract 无行时回退到 dbt_trade_ticket 草稿（id=5340, contract_code=null, unit_price=0, contract_num=0）仍判「真实合同创建 PASS」，并以 HTAI-RQ202612299301CT-PUR-TC-CT-007-S1 作 ticket，该标记未在 dbt_contract 落库",
+    "expected": "合同创建成功必须以 dbt_contract 中 contract_code 非空行确证；ticket 只写系统单号 CDS...，HTAI 标记另列 aiMark；仅草稿 TT 时判失败并说明「申请单已保存但未生成正式合同」",
+    "evidence": [
+      "campaigns/RQ-20261229-9301-CT/2-execute/evidence/TC-CT-007.json",
+      "qa/knowledge-haitian/evidence/TICKET-VERIFY.md",
+      "qa/caselib/tools/ui/cases-haitian/contract_ui.mjs"
+    ],
+    "repro": "核对 RQ-20261229-9301-CT 的 TC-CT-007 PASS 证据中 id=5340 行，并在 dbt_contract 按 HTAI-RQ202612299301CT-PUR-TC-CT-007-S1 查询",
+    "retestCriteria": "复测合同模块时，所有「真实合同创建 PASS」用例的 dbt_contract 行存在且 contract_code 非空；ticket 中不含 HTAI- 前缀；草稿 TT 不再被当作合同创建成功",
+    "owner": "AITF 测试平台",
+    "nextAction": "已修复 contract_ui.mjs 的 dbRow/ticket/failureReason 逻辑；待合同模块复测"
+  },
+  {
+    "id": "BUG-20261230-115",
+    "type": "测试数据污染",
+    "severity": "高",
+    "status": "OPEN",
+    "title": "测试报文缺必填字段导致 haitian-ctrm 真实库写入 135 条 LDnullnullnull* 异常提货单号",
+    "discoveredIn": "RQ-20261229-9205-DH / RQ-20261229-9301-CT",
+    "caseIds": ["API-DH-001", "GEN-DIR-001", "GEN-DIR-002"],
+    "actual": "dbt_contract_delivery 中 delivery_no 为 LDnullnullnull261229033 等带字面 null 的单号共 135 条，contract_code/sales_type 亦为 null，系统页面按正常单号检索不到",
+    "expected": "任何 API/UI 创建提货单前必须从真源补齐合同编码、销售方向等必填字段；不得写进含字面 null 的单号",
+    "evidence": [
+      "qa/knowledge-haitian/evidence/TICKET-VERIFY.json",
+      "SELECT id,delivery_no FROM dbt_contract_delivery WHERE delivery_no LIKE '%null%'"
+    ],
+    "repro": "在 haitian-ctrm 执行 SELECT COUNT(*) FROM dbt_contract_delivery WHERE delivery_no LIKE '%null%'",
+    "retestCriteria": "新增测试执行后该计数不增长；定位并修正产生 LDnullnullnull* 的 payload；经运维确认后清理历史测试脏数据",
+    "owner": "开发/测试平台联合",
+    "nextAction": "定位 LD 单号生成链路并补齐必填真源；与运维确认脏数据清理窗口"
+  }
+]

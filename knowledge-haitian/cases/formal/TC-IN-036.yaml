@@ -1,0 +1,41 @@
+id: "TC-IN-036"
+title: "销项 OA FINAL 单次回调幂等与个人客户普票放行（CR-003 联动）"
+layer: "ui"
+domain: "invoice"
+module: IN
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-08-03", "REQ-09-08"]
+routes: ["/finance/invoice/invoiceDetailPurchase/invoice"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.7 发票管理（07 V1.1 FINAL 回调/个人普票）", confidence: "high"}
+preconditions: ["企业客户蓝字开票申请（已审核通过推 OA，40 开票中）", "个人客户(customer_nature=2)蓝字开票申请草稿", "同一 requestId 的重复回调报文", "OA 降级开关开启环境（对照场景）"]
+data: {needs: ["OA 回调报文", "个人客户档案"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "个人客户创建普票开票申请并提交推 OA，核对购方税号/开户行放行"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: ['提交'], fields: ['购方税号', '开户行'], unresolved: true}
+  - action: "OA 归档后调 POST /api/oa/callback(callbackStage=FINAL) 并重复发送同 requestId+callbackStage 报文"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+  - action: "核对销项发票台账落库、票面 PDF 附件与已开票量额回写"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "个人客户(customer_nature=2)默认 invoice_type=2 普票、购方抬头默认个人姓名，发起个人普票申请及推 OA/诺税通时放行购方税号与开户行非必填校验"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.2 销项开票申请", note: "07 V1.1 CR-003 联动"}
+  - kind: "ui"
+    expr: "OA 通过经 FINAL 单次回调一次性回传审批结果+发票号码+票面 PDF：申请置 50 已开票、自动落独立销项发票台账(source_type=1 主子表+提货匹配+票面附件)；以 requestId+callbackStage 幂等，重复回调不重复生成发票、不重复回写量额"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.2 销项开票申请", note: "07 V1.1 FINAL 幂等"}
+  - kind: "ui"
+    expr: "回调驳回/失败退 30 审核驳回并记录审批意见；OA 降级态本地通过打标 is_degrade_approved=1 支持手工补录发票号/票面或按申请单号 Excel 导入关联完结"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.7 发票管理（REQ-08-01～06）", note: "07 V1.1 驳回与降级"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "IN", "FINAL 回调", "个人普票"]

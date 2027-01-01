@@ -1,0 +1,47 @@
+id: TC-BL-026
+title: "付款流水覆盖水单保留认领、一笔流水认领多账单与作废边界"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.6 付款流水"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已认领的OA回调或手录水单", "CBS同流水号真实流水", "一笔银行流水与多张账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】CBS查到同流水号真实流水覆盖补全银行明细并核对已认领核销关系"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】将一笔流水按金额认领多张账单并核对Σ认领额与未认领部分继续认领"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对已认领流水与同步流水尝试作废、对未认领手录水单作废"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "覆盖水单按流水号补全银行明细并保留已认领核销关系、不重复核销；一笔流水可认领多账单（多对多）、Σ认领额不超过流水金额、未认领部分可继续认领，回单挂同一流水"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.6 付款流水", note: "正向·覆盖与认领"}
+  - kind: ui
+    expr: "Σ认领额超过流水金额被拦；付款流水不可删，仅未认领手录水单可作废，已认领或同步流水禁作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.6 付款流水", note: "反向·金额与作废边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 付款流水, 正向反向]
+

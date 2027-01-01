@@ -1,0 +1,64 @@
+{
+  "tag": "EV-HAITIAN-INV-20261214",
+  "captured": "2026-12-14",
+  "sources": [
+    "F:/work/cases/海天CTRM_多贸易形式模型与库表改造方案261214.docx · 正文+2内嵌图（负责人提供，业务最新需求）",
+    "qa/evidence/REQ_海天_多贸易形式模型与库表改造方案_20261214.txt · docx正文纯文本导出",
+    "qa/evidence/海天需求图1.png · 不同贸易方式产生库存关系图",
+    "qa/evidence/海天需求图2.png · 经仓/不经仓业务流程大图"
+  ],
+  "scope_note": "本轮范围=提货库存改造（合同字段联动/提货/运单/库存）；海天合同主体改造为另一块最大改造，需求待负责人提供，本证据不覆盖。负责人裁决：docx 为业务真源，库表字段仅参考。",
+  "authority": "业务真源=docx；源码 doc/海天方案/开发设计方案/08-库存三级台账改造方案.md 口径冲突，不作测试依据",
+  "trade_modes": [
+    {"value": "1", "name": "内贸", "bu_code_initial": "ST/WT"},
+    {"value": "2", "name": "外贸一般进口(完税)", "bu_code_initial": "ST"},
+    {"value": "3", "name": "外贸保税进口", "bu_code_initial": "BD"},
+    {"value": "4", "name": "外贸出口", "bu_code_initial": "BL"},
+    {"value": "5", "name": "转口贸易", "bu_code_initial": "BL"}
+  ],
+  "bu_codes": [
+    {"value": "ST", "name": "完税现货"},
+    {"value": "WT", "name": "标准仓单"},
+    {"value": "BD", "name": "保税货"},
+    {"value": "BL", "name": "海运提单"}
+  ],
+  "matrix_6_scenarios": [
+    {"no": 1, "scene": "内贸现货", "trade_mode": "1", "bu_code": "ST", "inventory": "经仓:采购运单在途(完结扣减)+入库单ST在库(出库扣减);不经仓背靠背:无出入库无在库,看合同台账与头寸"},
+    {"no": 2, "scene": "标准仓单", "trade_mode": "1", "bu_code": "WT", "inventory": "入库交割库WT在库,出库扣减,库存变更单WT↔ST互转"},
+    {"no": 3, "scene": "外贸一般进口", "trade_mode": "2", "bu_code": "ST", "inventory": "海运采购运单在途(完结扣减)+清关入库ST在库(出库扣减)"},
+    {"no": 4, "scene": "外贸保税进口", "trade_mode": "3", "bu_code": "BD", "inventory": "海运采购运单在途+进区入库BD在库(出库扣减),库存变更单BD→ST转现货"},
+    {"no": 5, "scene": "外贸出口", "trade_mode": "4", "bu_code": "BL", "inventory": "ST经库存变更单ST→BL进海运提单仓,出口出库扣减(销售侧运单不影响在途)"},
+    {"no": 6, "scene": "外贸转口", "trade_mode": "5", "bu_code": "BL", "inventory": "不经仓:无出入库无在库,直接背靠背核销,看合同台账与头寸"}
+  ],
+  "inventory_definition": {
+    "in_transit": "商品关联的非销售侧运单(采购运单/跨库调拨运单):运单生效/发运增加在途,完结扣减;销售侧运单不影响在途",
+    "in_stock": "关联入库单与出库单:入库增加在库,出库扣减在库,按主体+仓库(物理/保税/交割/出口提单)+规格+bu_code聚合",
+    "no_warehouse": "不经仓(内贸背靠背/外贸转口):不生成出入库单,不入库存表,无在库库存;无我方非销售运单时亦无在途;直接看合同台账与BI头寸"
+  },
+  "inventory_change_actions": [
+    {"no": 1, "path": "经仓采购", "action": "采购运单发运(自提承运/进口海运)", "doc": "采购侧运单", "in_transit": "+Q", "in_stock": "0"},
+    {"no": 2, "path": "经仓采购", "action": "采购运单完结", "doc": "运单完结", "in_transit": "-Q", "in_stock": "0"},
+    {"no": 3, "path": "经仓采购", "action": "采购入库(自提/配送/货转/仓单过户/清关进区)", "doc": "入库单", "in_transit": "0", "in_stock": "+Q"},
+    {"no": 4, "path": "经仓销售", "action": "销售出库(自提/配送/货转/仓单/出口)", "doc": "出库单(销售运单不影响在途)", "in_transit": "0", "in_stock": "-Q"},
+    {"no": 5, "path": "仓内变更", "action": "库存变更单同仓改属性(WT↔ST/BD→ST/ST→BL)", "doc": "库存变更单→出库单+入库单", "in_transit": "0", "in_stock": "原形态-Q,目标形态+Q"},
+    {"no": 6, "path": "仓内变更", "action": "跨库调拨调出发运", "doc": "出库单+调拨运单", "in_transit": "+Q(调拨运单)", "in_stock": "-Q(调出仓出库)"},
+    {"no": 7, "path": "仓内变更", "action": "跨库调拨运单完结/目标仓入库", "doc": "运单完结/入库单", "in_transit": "-Q(运单完结)", "in_stock": "+Q(目标仓入库)"},
+    {"no": 8, "path": "仓内盘点", "action": "仓库盘点(盘盈/盘亏)", "doc": "盘点单→入库单/出库单", "in_transit": "0", "in_stock": "+ΔQ/-ΔQ"}
+  ],
+  "required_fields": {
+    "contract": "contract_code(14位)/sales_type/trade_mode/bu_code(联动)/corporation_code/buyer_id/seller_id/category_id/owner_id/currency/stock_id/delivery期/weight_tolerance_rate(默认2‰)/is_delivery;bu_code=WT时exchange_code必填",
+    "contract_order": "goods_id/category_id/brand_id/model_spec/package_spec/num/unit/tax_rate;price_type;基差合同时domain_code+base_diff_price必填",
+    "stockhouse": "聚合唯一键=主体+仓库+规格+bu_code;两口径数量由单据实时聚合禁止手填"
+  },
+  "dict_extensions": {
+    "bu_code": "现ST/WT → 增BD/BL",
+    "trade_mode": "无 → 1内贸/2一般进口/3保税进口/4出口/5转口",
+    "stock_type": "现1内部/2外部 → 3保税仓/4交割库/5海运提单虚拟仓",
+    "delivery_method": "现1自提/2配送/3货转 → 4仓单过户",
+    "stock_in_out_type": "补保税转现货、现货转提单出入库"
+  },
+  "new_tables_reference_only": ["dbt_delivery_entrust", "dbt_delivery_entrust_detail", "dbt_delivery_confirm_detail"],
+  "source_confidence": "high",
+  "status": "captured",
+  "notes": "库表字段仅为业务参考，改造在 haitian-ctrm 源码均未落地(trade_mode/BD/BL/3新表不存在,BuCodeEnum仅ST/WT)，禁止据此写db断言；断言挂rule/spec。"
+}

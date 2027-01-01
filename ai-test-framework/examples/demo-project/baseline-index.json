@@ -1,0 +1,36 @@
+{
+  "features": {
+    "FEAT-F307743990": {
+      "name": "创建一口价采购合同",
+      "status": "baseline",
+      "fingerprint": "fe5bd3db4432c7dedd6ea646f6d8114254c5c290c36e19cfe6decf9acbb6b0ba",
+      "sourceParts": [
+        {
+          "source": "examples/demo-project/backend/FixedPriceController.java",
+          "hash": "0095524179c3506ff4f02c363719cbf2fa591ec229b8e158a0ad45b5c3b4db60"
+        },
+        {
+          "source": "examples/demo-project/db/schema.sql",
+          "hash": "a2a42e5143ac7aae8b1b071c1b017ca2e049af031ee74796318a00d5e63bc79f"
+        },
+        {
+          "source": "examples/demo-project/frontend/routes.js",
+          "hash": "fc07764e448703ecd0754e289851a8ad9477fec8a2cf1643c08dba661c000a98"
+        }
+      ],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-743990-01",
+            "file": "campaigns/RQ-DEMO-001/1-plan/cases/TC-743990-01.case.json",
+            "verdict": "PASS"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-22T02:46:08.706Z"
+    }
+  }
+}

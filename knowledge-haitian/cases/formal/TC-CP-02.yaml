@@ -1,0 +1,53 @@
+id: TC-CP-02
+title: 兼容性矩阵 Edge 企业锁定版 × 1920×1080
+layer: ui
+domain: system
+module: SY
+type: 兼容
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-01-01
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 兼容
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 在 Edge 企业锁定版 下按 1920×1080 执行核心链路（合同创建、台账6页签、提货单、库存变更、运单）
+- action: 核对控件、表格、导出与格式，逐格留截图
+assertions:
+- kind: ui
+  expr: Edge 企业锁定版 / 1920×1080：控件可见可点、表格不溢出、导出列齐全、日期金额数量格式一致
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 兼容
+    note: 兼容矩阵
+- kind: ui
+  expr: Edge 企业锁定版 / 1920×1080：1280 宽与弱网下降级无阻断、无 JS 报错（负向）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 兼容
+    note: 降级/负向
+exec: []
+exec_note: 仅设计基线，未实测；须经负责人确认 SLO/标准并在 execute 档显式授权后执行，不得据本用例存在判为通过。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- 非功能-兼容
+- 未实测

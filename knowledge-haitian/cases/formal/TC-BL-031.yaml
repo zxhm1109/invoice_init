@@ -1,0 +1,35 @@
+id: "TC-BL-031"
+title: "付款申请单必选「推 OA 审批」或「手动付款」双模式与支付中手动录入付款结果"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-06-02", "RG-03"]
+routes: ["/payment/pay/payment"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["10 待支付应付单", "推 OA 与手动付款两类付款申请"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "基于应付单发起付款申请，不选择审批/付款模式直接提交"
+  - action: "选择「推 OA 审批」提交，OA 审批通过后核对回调与应付/账单状态"
+  - action: "选择「手动付款」提交，置 20 支付中后手动录入付款结果与银行流水并核对核销"
+assertions:
+  - kind: "ui"
+    expr: "发起付款申请时必须二选一「推 OA 审批」或「手动付款」，未选提交被拦截并提示必选"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "06 V1.1 / BUG-067"}
+  - kind: "ui"
+    expr: "推 OA 模式经 OA 审批通过回调置 30 已支付并核销原账单；手动付款模式在 20 支付中支持手动录入付款结果完结并核销原账单，流水与账单一致"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "06 V1.1 / BUG-067"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "BL", "BUG-067", "06定稿"]

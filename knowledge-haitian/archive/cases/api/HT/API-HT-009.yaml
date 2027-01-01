@@ -1,0 +1,54 @@
+id: API-HT-009
+title: 背靠背提货与外贸转口不产生库存记录
+layer: api
+domain: trade
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-004]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_definition.no_warehouse / matrix_6_scenarios[0,5]"
+  confidence: high
+preconditions:
+  - 存在背靠背提货业务与外贸转口业务样本
+data:
+  needs: [背靠背提货单, 转口合同]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束清理业务数据
+steps:
+  - action: 创建背靠背提货业务并确认
+  - action: 查询是否生成出入库单与在库记录
+  - action: 查询是否生成结算数据
+  - action: 创建外贸转口业务并完成
+  - action: 查询是否生成出入库单与在库记录
+  - action: 查询在途记录
+expect:
+  - 背靠背提货不生成出入库单、无在库记录、直接生成结算数据
+  - 转口业务不生成出入库单、无在库记录、无在途记录
+assertions:
+  - kind: state
+    expr: 背靠背提货不生成入库单与出库单
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[1]"}
+  - kind: state
+    expr: 背靠背提货在库存台账中无在库记录
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[0]"}
+  - kind: state
+    expr: 背靠背提货直接生成结算数据
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[3]"}
+  - kind: state
+    expr: 外贸转口在库存台账中无在库记录
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[2]"}
+  - kind: state
+    expr: 转口业务无我方非销售运单时在途亦无记录
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[4]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [背靠背, 转口, 无库存, pair_with:UI-HT-009]

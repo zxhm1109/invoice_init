@@ -1,0 +1,1743 @@
+{
+ "at": "2026-12-31T10:43:21.700Z",
+ "scanned": 288,
+ "issues": [
+  {
+   "id": "TC-A11Y-02",
+   "mod": "SY",
+   "title": "全键盘走通审批与提货单",
+   "patterns": [
+    {
+     "code": "P1-粗粒度",
+     "desc": "一步压缩保存+打开详情/查询"
+    }
+   ]
+  },
+  {
+   "id": "TC-A11Y-03",
+   "mod": "SY",
+   "title": "台账 6 页签键盘可达与表头语义",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-010",
+   "mod": "BL",
+   "title": "付款方式/对象随单与推 OA/付款申请单台账",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-012",
+   "mod": "BL",
+   "title": "降级本地通过与 OA 关闭下付款主链路",
+   "patterns": [
+    {
+     "code": "P4-命名",
+     "desc": "标题含无磅单/OA 关闭标记"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-015",
+   "mod": "BL",
+   "title": "CBS 收款流水同步/导入按流水号判重",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-018",
+   "mod": "BL",
+   "title": "按账单类型核销来源矩阵与非法来源拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-020",
+   "mod": "BL",
+   "title": "账单作废边界与已核销账单红冲分类冲回",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-023",
+   "mod": "BL",
+   "title": "多应付合并付款同主体同币种校验（放开同客户）与付款中防重",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-BL-032",
+   "mod": "BL",
+   "title": "BUG-056 授信核销货款→还款核销归还额度→父货款账单红冲的授信额度守恒闭环",
+   "patterns": [
+    {
+     "code": "P4-BUG用例",
+     "desc": "标题带 BUG 编号"
+    }
+   ]
+  },
+  {
+   "id": "TC-CP-10",
+   "mod": "SY",
+   "title": "兼容性矩阵 Edge × 合同台账6页签",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-CP-11",
+   "mod": "SY",
+   "title": "兼容性矩阵 Chrome × 提货单与库存变更",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-CT-014",
+   "mod": "CT",
+   "title": "草稿 TT·附件上传与文件类型（过程/归档）",
+   "patterns": [
+    {
+     "code": "P2-生命周期断",
+     "desc": "有提交无审核但断言验生效"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-CT-020",
+   "mod": "CT",
+   "title": "OA 首次 APPROVAL 回调生效·合同生效中与初始保证金账单",
+   "patterns": [
+    {
+     "code": "P1-粗粒度",
+     "desc": "一步压缩保存+打开详情/查询"
+    },
+    {
+     "code": "P2-生命周期断",
+     "desc": "有提交无审核但断言验生效"
+    }
+   ]
+  },
+  {
+   "id": "TC-CT-021",
+   "mod": "CT",
+   "title": "审批不通过·普通 TT 作废并作废关联合同",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CT-042",
+   "mod": "CT",
+   "title": "多商品合同·全量修改（按行修改数量与暂定价、合计重算、修改中互斥拦截）",
+   "patterns": [
+    {
+     "code": "P1-粗粒度",
+     "desc": "一步压缩保存+打开详情/查询"
+    },
+    {
+     "code": "P2-生命周期断",
+     "desc": "有提交无审核但断言验生效"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-009",
+   "mod": "CU",
+   "title": "集团档案新增必填校验与客户归属集团",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-010",
+   "mod": "CU",
+   "title": "客户档案手工导入必填与个人/企业客户类型校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-012",
+   "mod": "CU",
+   "title": "客户停用与黑白名单对下游单据客商选择器的范围控制",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-014",
+   "mod": "CU",
+   "title": "销售提现校验≤可用余额并生成待核销付款账单",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-018",
+   "mod": "CU",
+   "title": "降级态授信额度应急调整与留痕",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-021",
+   "mod": "CU",
+   "title": "客商主档编辑·已有存量单据禁切换 customer_nature（企业↔个人）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-022",
+   "mod": "CU",
+   "title": "客商主档启停与黑白名单正交控制及下游单据引用拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-025",
+   "mod": "CU",
+   "title": "独立银行账户停用自动清默认、停用态禁设默认与启用不自动恢复默认",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-026",
+   "mod": "CU",
+   "title": "银行账户下拉接口仅返回启用账户并按默认排序、不再依赖业务线参数",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-028",
+   "mod": "CU",
+   "title": "客商联系人子表 dbb_contact 必填校验与提货指令手机号/地址复用",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-031",
+   "mod": "CU",
+   "title": "银行账户编辑·同归属账号唯一与外币账户（USD）及历史快照隔离",
+   "patterns": [
+    {
+     "code": "P2-生命周期断",
+     "desc": "有保存无提交但断言验生效"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-CU-043",
+   "mod": "CU",
+   "title": "BUG-055 客户现金账户划转负数/0 金额与跨客户/跨主体/跨品类拦截",
+   "patterns": [
+    {
+     "code": "P4-BUG用例",
+     "desc": "标题带 BUG 编号"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-004",
+   "mod": "DH",
+   "title": "审核通过/驳回分流与编辑边界（仅草稿/驳回可编辑）",
+   "patterns": [
+    {
+     "code": "P12-勾选缺失",
+     "desc": "选合同订单未写勾选操作"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-007",
+   "mod": "DH",
+   "title": "待提货信息编辑与确认提货完成（修改留痕、模式不可改）",
+   "patterns": [
+    {
+     "code": "P2-生命周期断",
+     "desc": "有保存无提交但断言验生效"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-012",
+   "mod": "DH",
+   "title": "附件管理与提货单禁作废（12-31 裁决：取消作废功能）",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-013",
+   "mod": "DH",
+   "title": "提货单禁回退（12-31 裁决：取消回退功能）与 OA 降级主链路",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-014",
+   "mod": "DH",
+   "title": "提货单新增必填与提货模式二选一（经仓/不经仓）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-015",
+   "mod": "DH",
+   "title": "提货单新增申请量超合同可提量拦截与货款账单按总金额生成",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-019",
+   "mod": "DH",
+   "title": "审核驳回分流与可提量、账单按核销状态联动",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-020",
+   "mod": "DH",
+   "title": "编辑边界：仅草稿/审核驳回态可编辑，其余状态拦截",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-023",
+   "mod": "DH",
+   "title": "背靠背匹配同规格校验、采购合同未提量追踪与不经仓无出入库",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-024",
+   "mod": "DH",
+   "title": "待提货执行信息编辑留痕与提货模式选定不可改",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-026",
+   "mod": "DH",
+   "title": "磅差补退款与结算退还合同入口隐藏、不支持再次结算",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-028",
+   "mod": "DH",
+   "title": "附件可追溯与提货单禁作废、禁回退（12-31 裁决）",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-DH-053",
+   "mod": "DH",
+   "title": "BUG-051/052 提货确认单选单仅 70 已完成且改「本次确认数量」联动重算「确认总金额」",
+   "patterns": [
+    {
+     "code": "P4-BUG用例",
+     "desc": "标题带 BUG 编号"
+    }
+   ]
+  },
+  {
+   "id": "TC-E2E-02",
+   "mod": "CT",
+   "title": "E2E-02 移库（先提后点）拆分闭环",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-E2E-08",
+   "mod": "ST",
+   "title": "E2E-08 库存变更（含跨仓调拨、1:N 分批调拨入库）+盘点仓内调账",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-007",
+   "mod": "FP",
+   "title": "无合同发起成交后分配与多订单未预设比例分配",
+   "patterns": [
+    {
+     "code": "P12-勾选缺失",
+     "desc": "选合同订单未写勾选操作"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-008",
+   "mod": "FP",
+   "title": "分配量控制与已完成态不可调整",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-011",
+   "mod": "FP",
+   "title": "期现台账查询与业务范围隔离",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-012",
+   "mod": "FP",
+   "title": "期现申请新增必填与按合同订单发起锁定可操作量",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-014",
+   "mod": "FP",
+   "title": "成交录入未提交可改与提交后不可再改成交信息",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-016",
+   "mod": "FP",
+   "title": "成交价量三处一致与已完成态不可补成交/改价量/调整关联",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-018",
+   "mod": "FP",
+   "title": "期货成交独立台账新增/导入/编辑/逻辑删除与期现申请解耦",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-019",
+   "mod": "FP",
+   "title": "定价 TT OA 审批/降级与传附件附带用印口径",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-029",
+   "mod": "FP",
+   "title": "独立期货成交台账 dbt_future_deal 不与期现申请单关联及状态拦截",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-FP-031",
+   "mod": "FP",
+   "title": "07 发票管理 V1.0 销项 Excel 导入按开票申请单号初次匹配、按发票号覆盖更新",
+   "patterns": [
+    {
+     "code": "P5-归属错",
+     "desc": "标题含他模块主题：发票"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-006",
+   "mod": "IN",
+   "title": "审核通过推 OA 转诺税通与通过/驳回回调/降级态",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-008",
+   "mod": "IN",
+   "title": "进/销项台账查询导出与财务对账一致性",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-011",
+   "mod": "IN",
+   "title": "进项发票取消匹配与已匹配发票作废拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-013",
+   "mod": "IN",
+   "title": "蓝字开票申请分批提交与开票量≤可开票量校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-014",
+   "mod": "IN",
+   "title": "红字开票申请基于有效蓝字发票与红字量上限校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-015",
+   "mod": "IN",
+   "title": "开票申请审核通过/驳回重提与作废边界",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-016",
+   "mod": "IN",
+   "title": "已开票或开票申请在途的提货单禁作废联动",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-018",
+   "mod": "IN",
+   "title": "OA 驳回/失败回调与降级态手工补录发票号",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-019",
+   "mod": "IN",
+   "title": "OA/诺税通联调隔离纪律（测试前缀/0.01元/严禁真实开票）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P10-OA混排",
+     "desc": "标题提 OA 但步骤无 OA 操作（疑似归属 OA 线）"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-020",
+   "mod": "IN",
+   "title": "销项发票导入按发票号覆盖与作废保护",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-IN-022",
+   "mod": "IN",
+   "title": "进/销项台账查询导出业务范围隔离与财务对账一致性",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-005",
+   "mod": "MD",
+   "title": "市场价格台账手工录入/编辑/删除与 Excel 导入（仅台账维护）",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-006",
+   "mod": "MD",
+   "title": "字典扩展对新单字典值合法性与非法值拦截（无历史数据）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-007",
+   "mod": "MD",
+   "title": "公司主体新增/编辑必填校验与重复名称拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-008",
+   "mod": "MD",
+   "title": "公司主体停用后不可新签合同与开票、历史单据可查",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-009",
+   "mod": "MD",
+   "title": "仓库 5 类新增与仓型枚举合法性校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-010",
+   "mod": "MD",
+   "title": "仓库停用前在库须为 0 与启用中仓库才可设为交提货地",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-011",
+   "mod": "MD",
+   "title": "品类新增必填（期货代码/品牌列表）与停用后新单拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-013",
+   "mod": "MD",
+   "title": "商品新增必填（品类/品牌/型号规格/单位）与停用拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-014",
+   "mod": "MD",
+   "title": "品牌与型号规格维护及停用后不可被新单引用",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-015",
+   "mod": "MD",
+   "title": "计量单位新增启停与停用后不被商品及新单据引用",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-017",
+   "mod": "MD",
+   "title": "币种与汇率新增/编辑/启停及已发生业务币种不可物理删",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-019",
+   "mod": "MD",
+   "title": "市场价格台账删除无边界与 Excel 导入取价口径以源数据为准",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-020",
+   "mod": "MD",
+   "title": "市场价格台账附件上传与仅台账维护边界",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-026",
+   "mod": "MD",
+   "title": "市场价格台账 dbb_market_price 唯一键与取价校验",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-MD-027",
+   "mod": "MD",
+   "title": "BUG-072/073 市场价格导出/下载 .xlsx 标准 OOXML 文件头与选品类联动带出交易",
+   "patterns": [
+    {
+     "code": "P4-BUG用例",
+     "desc": "标题带 BUG 编号"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-002",
+   "mod": "RG",
+   "title": "RG-12 客户账户每日快照",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-009",
+   "mod": "SY",
+   "title": "RG-21 租户管理",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-011",
+   "mod": "RG",
+   "title": "RG-08 点转反申请单改单/撤单与部分量超量拦截",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-012",
+   "mod": "RG",
+   "title": "RG-12 客户账户每日快照金额与当日余额一致",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-014",
+   "mod": "RG",
+   "title": "RG-14 提现账单仅认领流水、不支持其他账户核销",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-015",
+   "mod": "RG",
+   "title": "RG-16 银行流水模板导入校验与手录水单作废保护",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-RG-016",
+   "mod": "RG",
+   "title": "RG-18 黑白名单互斥与优先级、RG-21 租户停用数据隔离",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-001",
+   "mod": "ST",
+   "title": "五维唯一键查询与库位编码规则",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-002",
+   "mod": "ST",
+   "title": "在库口径勾稽与库存数 vs 仓库库存对账口径",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-003",
+   "mod": "ST",
+   "title": "双视图展示与禁止手填",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-006",
+   "mod": "ST",
+   "title": "统一库存变更单（场景 2~5）与保税完税税额校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-007",
+   "mod": "ST",
+   "title": "盘点单闭环与禁作废/不冲红",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-008",
+   "mod": "ST",
+   "title": "库存变更单（含调拨 5 类场景、跨仓 1:N 分批入库）审核生效与运单关联",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-009",
+   "mod": "ST",
+   "title": "属性转换矩阵与未生效作废",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-010",
+   "mod": "ST",
+   "title": "仓库停用拦截与归属",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-013",
+   "mod": "ST",
+   "title": "库存变更作废边界与终态不可逆（调拨中/已完成禁作废）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-014",
+   "mod": "ST",
+   "title": "库存变更审核驳回与编辑重提",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-016",
+   "mod": "ST",
+   "title": "库存变更跨仓 1:N 分批调拨入库（实入必填/库位/超额拦截）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-017",
+   "mod": "ST",
+   "title": "库存变更手动入库完毕自动完成（累计实入≥调出量、在途归 0）",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-018",
+   "mod": "ST",
+   "title": "库存变更作废边界（仅未出库前三态）与审核不走 OA",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-020",
+   "mod": "ST",
+   "title": "库存变更跨仓场景（场景 1）端到端（出库→在途→1:N 分批调拨入库/库位/作废拦截）",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-021",
+   "mod": "ST",
+   "title": "盘点生效与并发出入库的账面数基准（盘点期间另有入库单生效，D-39）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-022",
+   "mod": "ST",
+   "title": "库存变更同仓库内移位（biz_scene=2）与纯数量调账边界",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-023",
+   "mod": "ST",
+   "title": "五维垛位唯一键与无品类开关（未用垛位空串聚合不裂行）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-024",
+   "mod": "ST",
+   "title": "在库口径勾稽与禁止手工填报库存",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-025",
+   "mod": "ST",
+   "title": "四维汇总与五维库位视图切换及在库总吨数一致",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-026",
+   "mod": "ST",
+   "title": "出入库单字典补齐、明细落垛位、来源唯一与永久有效不冲红",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-027",
+   "mod": "ST",
+   "title": "出入库单附件溯源与系统文件记录复用",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-030",
+   "mod": "ST",
+   "title": "库存变更保税完税税额与现货转提单、属性转换矩阵校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-031",
+   "mod": "ST",
+   "title": "跨库库存变更与运单明细行关联、同仓场景不生成运单",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-032",
+   "mod": "ST",
+   "title": "库存变更审核加锁复核与库存不足拒绝、仅生成调出仓出库单",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    },
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-061",
+   "mod": "ST",
+   "title": "库存变更同仓自动分支·审核通过 1 出 + 1 入直达 40 已完成",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-ST-063",
+   "mod": "ST",
+   "title": "库存变更三轴防空转不变量与仓型×货物属性兼容强校验",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-001",
+   "mod": "SY",
+   "title": "组织人员 OA 同步与组织降级态",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-002",
+   "mod": "SY",
+   "title": "权限交集模型/台账数据隔离/账号启停",
+   "patterns": [
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-003",
+   "mod": "SY",
+   "title": "4 套 OA 流程与统一回调规律/降级路径为核心流程",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P10-OA混排",
+     "desc": "标题提 OA 但步骤无 OA 操作（疑似归属 OA 线）"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-004",
+   "mod": "SY",
+   "title": "SSO 免登跳转与验签字段",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-005",
+   "mod": "SY",
+   "title": "OA 对接路径（后置待联调）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-006",
+   "mod": "SY",
+   "title": "OA 超时熔断/降级重试与转降级策略（待定观察项 D-29）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-006A",
+   "mod": "SY",
+   "title": "OA 超时熔断：12s 延迟/5xx/断网失败不锁单",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-006B",
+   "mod": "SY",
+   "title": "降级开关真值表（总开关 × 功能开关 4 组合）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-006C",
+   "mod": "SY",
+   "title": "业务附件落库与平台裁剪独立校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-007",
+   "mod": "SY",
+   "title": "平台裁剪：报表下线/FTRM 隐藏/脏菜单清理",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-008",
+   "mod": "SY",
+   "title": "BI 只读视图与 CTRM 实库口径一致",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-010",
+   "mod": "SY",
+   "title": "组织降级态留存量手录与恢复后按编码覆盖对齐",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-011",
+   "mod": "SY",
+   "title": "权限交集模型：角色功能权限与本地业务范围（公司+品类+采销）",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-012",
+   "mod": "SY",
+   "title": "合同六页签及提货/运单/出入库/发票台账按公司数据隔离",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-013",
+   "mod": "SY",
+   "title": "账号启停：停用禁登录与禁发起业务、不影响存量单据",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-015",
+   "mod": "SY",
+   "title": "4 套 OA 流程调 Workflow_save 记 requestid 且不含其他用印",
+   "patterns": [
+    {
+     "code": "P10-OA混排",
+     "desc": "标题提 OA 但步骤无 OA 操作（疑似归属 OA 线）"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-016",
+   "mod": "SY",
+   "title": "OA 统一回调规律：通过带审批与业务结果、驳回仅状态回",
+   "patterns": [
+    {
+     "code": "P10-OA混排",
+     "desc": "标题提 OA 但步骤无 OA 操作（疑似归属 OA 线）"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-017",
+   "mod": "SY",
+   "title": "全局总开关与各功能独立开关真值联动",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-018",
+   "mod": "SY",
+   "title": "降级模式本地登录/手录/审核打标与恢复后补推不重复落账",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-019",
+   "mod": "SY",
+   "title": "业务附件统一落库与文档中心跨单据汇总查询（过程/归档文件、不维护签章与不做契约锁推送）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-020",
+   "mod": "SY",
+   "title": "平台裁剪与 BI 只读视图口径一致性",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-026",
+   "mod": "SY",
+   "title": "OA 回调 /api/oa/callback HMAC-SHA256 验签与时间戳防重放",
+   "patterns": [
+    {
+     "code": "P10-OA混排",
+     "desc": "标题提 OA 但步骤无 OA 操作（疑似归属 OA 线）"
+    }
+   ]
+  },
+  {
+   "id": "TC-SY-028",
+   "mod": "SY",
+   "title": "BUG-022 一期裁剪 FTRM 后端接口 /priceApply /hedgeApply /co",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P4-BUG用例",
+     "desc": "标题带 BUG 编号"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-003",
+   "mod": "WL",
+   "title": "手动关联库存变更（跨库场景 1）到明细行（一运单一明细）",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-004",
+   "mod": "WL",
+   "title": "取消/改关联与跨库运单台账区分（提交后只读）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-005",
+   "mod": "WL",
+   "title": "运单费用录入（仅记录、不参与计算、不生成账单）",
+   "patterns": [
+    {
+     "code": "P2-生命周期断",
+     "desc": "有保存无提交但断言验生效"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-008",
+   "mod": "WL",
+   "title": "已完结禁作废/待发货·在途作废/回单附件/台账查询导出",
+   "patterns": [
+    {
+     "code": "P2-生命周期断",
+     "desc": "有保存无提交但断言验生效"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-009",
+   "mod": "WL",
+   "title": "按物流服务商建运单草稿与必填校验",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-011",
+   "mod": "WL",
+   "title": "运单手动关联库存变更跨库明细行与同仓不关联",
+   "patterns": [
+    {
+     "code": "P13-场景矩阵缺",
+     "desc": "变更/移库场景未展开"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-012",
+   "mod": "WL",
+   "title": "运单取消/改关联边界与费用录入仅记录不计算",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-014",
+   "mod": "WL",
+   "title": "运单编辑边界（待发货及之后编辑入口收口）",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-016",
+   "mod": "WL",
+   "title": "已完结运单禁作废与待发货/在途作废及附件保留",
+   "patterns": [
+    {
+     "code": "P4-直调混入",
+     "desc": "UI 用例含接口直调"
+    },
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P2"
+    }
+   ]
+  },
+  {
+   "id": "TC-WL-017",
+   "mod": "WL",
+   "title": "运单台账查询导出业务范围隔离与关联业务类型筛选",
+   "patterns": [
+    {
+     "code": "P7-级别失配",
+     "desc": "core:true 但 P3"
+    },
+    {
+     "code": "P11-术语台账",
+     "desc": "标题含「台账」应改列表/详情"
+    }
+   ]
+  }
+ ],
+ "dupPairs": [
+  "TC-CP-04↔TC-CP-09 (0.60)",
+  "TC-CP-04↔TC-CP-11 (0.60)",
+  "TC-CP-05↔TC-CP-10 (0.60)",
+  "TC-CP-09↔TC-CP-11 (0.60)"
+ ],
+ "covGaps": [
+  "CU(display:✗,query:✓)",
+  "DH(display:✗,query:✓)",
+  "IN(display:✗,query:✓)",
+  "ST(display:✗,query:✓)",
+  "FP(display:✗,query:✓)",
+  "MD(display:✗,query:✓)",
+  "RG(display:✗,query:✓)",
+  "WL(display:✗,query:✓)"
+ ],
+ "note": "R-064 用户授权 AI 自查；模式来源=R-001~R-063 用户评审提炼；逐条意见将以 R-066 起追加台账"
+}

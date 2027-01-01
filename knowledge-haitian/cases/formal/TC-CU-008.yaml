@@ -1,0 +1,47 @@
+id: TC-CU-008
+title: "预付额度导入维护与提货结算释放"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-07]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；06 资金管理 V1.1 预付额度释放"
+  confidence: high
+preconditions:
+  - "存在采购付款额度"
+data:
+  needs: ["预付额度", "提货结算"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入/维护预付额度并检查采购付款占用控制"
+  - action: "提货结算时检查已占用额度释放"
+  - action: "完成结算审核并检查一次性自动释放"
+assertions:
+  - kind: ui
+    expr: "采购侧付款额度手工导入/维护、额度占用控制采购付款；采购提货单无部分结算，提货单完成结算审核即一次性自动释放已占用预付额度"
+    oracle: {kind: rule, ref: "rule:PrepayAmount.releaseOnSettlementApprove", note: "06 V1.1 / §3.5"}
+  - kind: ui
+    expr: "未完成结算审核前预付保持占用，完成审核后占用归零且释放量等于原占用量"
+    oracle: {kind: rule, ref: "rule:PrepayAmount.releaseOnSettlementApprove", note: "06 V1.1"}
+  - kind: ui
+    expr: "预付额度占用超过剩余额度时被拦；释放量超过已占用量时被拦且额度不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～07）", note: "额度边界/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]

@@ -1,0 +1,55 @@
+id: TC-CT-025
+title: "变更 TT·拆分变更（原合同保持生效，原子合同与保证金划转）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-025"
+  confidence: high
+preconditions:
+  - "原合同生效中：数量 42.5 吨、单价 11866.56 元/吨、保证金 25216.44 元"
+  - "客户保证金比例=5%"
+data:
+  needs: ["生效中原合同", "拆分变更 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表，对原合同行点击「操作」→「变更」进入变更页，填写拆分数量=18.75 吨后点击「提交」
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "经 OA 首次 APPROVAL 回调生效后，进入原合同与子合同详情查询状态、数量、保证金"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "返回「合同-采购-合同」列表，对该原合同行点击「操作」→「变更」，填写拆分数量=52.5 吨（超过原合同可操作量 42.5 吨）后点击「提交」
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "审批通过后生成 1 条子合同（数量 18.75 吨），原合同保持生效中且数量变更为 23.75 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "原合同划转保证金 11124.90 元至子合同（18.75×11866.56×5%）；划转后原合同保证金 14091.54 元、子合同 11124.90 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 / 保证金流转"}
+  - kind: ui
+    expr: "子合同记录父合同编号与溯源关系，可在原合同变更记录中查询"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "拆分数量 52.5 吨超过原合同可操作量时提交被拦截并提示超量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

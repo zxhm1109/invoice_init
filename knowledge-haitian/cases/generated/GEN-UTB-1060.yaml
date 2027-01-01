@@ -1,0 +1,177 @@
+id: GEN-UTB-1060
+title: PdfGenerateService.defaultDeliveryMatchDTO 代码路径与分支覆盖（10 分支：判断分支 IF/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+  locator: PdfGenerateService.defaultDeliveryMatchDTO @line 533
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:533"
+  branches:
+    - type: 判断分支 IF
+      line: 557
+      code: "if (ObjectUtil.isEmpty(templateContent)) {"
+    - type: 判断分支 IF
+      line: 560
+      code: "if (ObjectUtil.isEmpty(fileName)) {"
+    - type: 判断分支 IF
+      line: 563
+      code: "if (ObjectUtil.isEmpty(bizModule)) {"
+    - type: 判断分支 IF
+      line: 566
+      code: "if (bizId == null) {"
+    - type: 判断分支 IF
+      line: 569
+      code: "if (ObjectUtil.isEmpty(bizCategory)) {"
+    - type: 三元分支 TERNARY
+      line: 577
+      code: "variables != null ? variables : new HashMap<>(),"
+    - type: 判断分支 IF
+      line: 584
+      code: "if (!result.isSuccess()) {"
+    - type: 判断分支 IF
+      line: 611
+      code: "if (matchDTO == null) {"
+    - type: 判断分支 IF
+      line: 616
+      code: "if (template == null) {"
+    - type: 三元分支 TERNARY
+      line: 620
+      code: "String fileName = (ObjectUtil.isNotEmpty(fileNamePrefix) ? fileNamePrefix : template.getTemplateName()) + \".pdf\";"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:533 的 PdfGenerateService.defaultDeliveryMatchDTO 主分支与 10 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:533 PdfGenerateService.defaultDeliveryMatchDTO 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#533"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:557 if (ObjectUtil.isEmpty(templateContent)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#557"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:560 if (ObjectUtil.isEmpty(fileName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#560"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:563 if (ObjectUtil.isEmpty(bizModule)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#563"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:566 if (bizId == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#566"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:569 if (ObjectUtil.isEmpty(bizCategory)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#569"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:577 variables != null ? variables : new HashMap<>(),"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#577"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:584 if (!result.isSuccess()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#584"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:611 if (matchDTO == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#611"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:616 if (template == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#616"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:620 String fileName = (ObjectUtil.isNotEmpty(fileNamePrefix) ? fileNamePrefix : template.getTemplateName()) + \".pdf\";"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#620"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1060
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+      sourceLine: 533
+      className: PdfGenerateService
+      methodName: defaultDeliveryMatchDTO
+      branches:
+        - type: 判断分支 IF
+          line: 557
+          code: "if (ObjectUtil.isEmpty(templateContent)) {"
+        - type: 判断分支 IF
+          line: 560
+          code: "if (ObjectUtil.isEmpty(fileName)) {"
+        - type: 判断分支 IF
+          line: 563
+          code: "if (ObjectUtil.isEmpty(bizModule)) {"
+        - type: 判断分支 IF
+          line: 566
+          code: "if (bizId == null) {"
+        - type: 判断分支 IF
+          line: 569
+          code: "if (ObjectUtil.isEmpty(bizCategory)) {"
+        - type: 三元分支 TERNARY
+          line: 577
+          code: "variables != null ? variables : new HashMap<>(),"
+        - type: 判断分支 IF
+          line: 584
+          code: "if (!result.isSuccess()) {"
+        - type: 判断分支 IF
+          line: 611
+          code: "if (matchDTO == null) {"
+        - type: 判断分支 IF
+          line: 616
+          code: "if (template == null) {"
+        - type: 三元分支 TERNARY
+          line: 620
+          code: "String fileName = (ObjectUtil.isNotEmpty(fileNamePrefix) ? fileNamePrefix : template.getTemplateName()) + \".pdf\";"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

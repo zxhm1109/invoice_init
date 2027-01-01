@@ -1,0 +1,43 @@
+id: TC-ST-026
+title: "出入库单字典补齐、明细落垛位、来源唯一与永久有效不冲红"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-02, REQ-05-04, REQ-05-09]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 出/入库单生成与附件"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["经仓提货单", "仓单过户/保税转现货/现货转提单业务"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按经仓提货与三类补齐字典出入库类型生成单据并核对明细垛位号与出入库记录"
+  - action: "尝试手工新增出入库单"
+  - action: "对已生成出入库单尝试界面冲红与接口直调冲红"
+assertions:
+  - kind: ui
+    expr: "仅经仓业务生成入库单+Q/出库单-Q并记出入库记录，字典含仓单过户/保税转现货/现货转提单，明细有垛位必填垛位号无垛位落空值"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.2 出/入库单生成与附件", note: "正向·生成与垛位"}
+  - kind: ui
+    expr: "无手工新增入口，来源仅为提货单操作与变更单/盘点单生效；出入库单界面与接口均无冲红入口、永久有效"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.2 出/入库单生成与附件", note: "反向·来源唯一与不冲红"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 出入库单, 正向反向]

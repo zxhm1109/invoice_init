@@ -1,0 +1,32 @@
+{
+  "name": "haitian-qa-framework",
+  "version": 1,
+  "project": "haitian",
+  "caselib": {
+    "configFile": "../caselib/config/caselib.config.json",
+    "profile": "haitian-full"
+  },
+  "api": {
+    "baseUrl": "http://public.inner.ai-xinke.com/trial-ctrm-api",
+    "tokenHeader": "token",
+    "tokenFile": "../caselib/raw/haitian_auth.json"
+  },
+  "sources": {
+    "frontend": { "dir": "../../repos/ctrm-frontend" },
+    "backend": { "dir": "../../repos/ctrm-backend" },
+    "backendModule": "ctrm-web-huanghe",
+    "tables": { "dir": "../../repos/ctrm-backend" }
+  },
+  "baselineIndexFile": "baseline-index.json",
+  "moduleRegistryFile": "module-registry.json",
+  "stopOnSmokeFail": false,
+  "budget": {
+    "base": 120,
+    "per_case": 20,
+    "per_step": 5,
+    "env_extra": 20,
+    "hard_multiplier": 30,
+    "step_timeout_seconds": 9000
+  },
+  "note": "海天独立复用基线与三源目录；caselib.profile 显式钉死 haitian-full——被测环境身份由本项目自身配置决定，不依赖 caselib 全局 activeProfile，杜绝因 activeProfile=ctrm-full 而误连甲农库/接口的串台风险。API 地址与凭据取海天独立文件 haitian_auth.json。海天未对接 ERP，任何 ERP/YCT 目标一律拒绝。budget 按真实 API/DB/浏览器全量执行耗时标定。"
+}

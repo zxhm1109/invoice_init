@@ -1,0 +1,47 @@
+id: TC-ST-012
+title: "库存变更状态机主链路（跨仓 1:N 分批入库 / 同仓一步直达 40 已完成）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 库存变更状态机 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在启用中调出仓与调入仓在库、库存变更多明细主从结构（含跨库场景 1）"
+data:
+  needs: ["库存变更单", "调出仓出库量", "调入仓入库量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增跨仓库存变更单保存为草稿并提交审核至待审核"
+    ui: {route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出仓', '调入仓', '商品', '数量'], unresolved: false}
+  - action: "审核通过进入调拨中，检查自动生成调出仓出库单与调拨在途量"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "在调拨中分 3 次手动操作调拨入库（1:N 分批），检查生成调入仓入库单与在途归 0"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "检查单据自动完成至已完成"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "跨仓主链路按状态机流转：草稿(10)→待审核(20)→调拨中(35)→已完成(40)；审核通过（加锁复核）自动生成且仅生成 1 张调出仓出库单（-Q、调拨在途 +Q）、不生成调入仓入库单；调拨中支持 1:N 分批调拨入库（每批生成调入仓入库单 +q、在途 −q），累计实入达调出量时在途归 0 自动流转已完成、超额入库被拦；同仓审核通过事务内自动生成 1 出 + 1 入并直达 40 已完成、无在途；已完成为终态不可逆"
+    oracle: {kind: rule, ref: "rule:StockAllocate.complete.autoOnFullReceipt", note: "05 定稿 1:N 分批调拨入库"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, ST, 库存变更, defect-regression]
+

@@ -1,0 +1,75 @@
+{
+ "caseId": "TC-WL-001",
+ "module": "WL",
+ "title": "\"按物流服务商建单〔草稿〕（修复历史建单 Bug）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "进入「物流-运单」按服务商「顺达物流」新建运单：运输方式=公路、车船号=沪A12345、起点=上海港、终点=无锡仓、数量=10 吨，点击保存草稿｜入口=/logistics/waybill｜按钮=「新增」",
+   "ui": "{route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "在运单列表查该草稿运单的状态与各字段",
+   "ui": "{route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "再次按同一服务商新建第 2 张草稿运单（车船号=苏B67890）并保存，查列表草稿条数｜入口=/logistics/waybill｜按钮=「新增」",
+   "ui": "{route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "清空车船号后点击保存草稿",
+   "ui": "{route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /logistics/waybill",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^提交$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [],
+ "blockReason": "表单级建单被 el-select 控件阻塞：表单提示：请输入｜字段值=[{\"label\":\"运单类型:\",\"value\":\"1\"},{\"label\":\"关联业务:\",\"value\":\"1\"},{\"label\":\"采销类型:\",\"value\":\"1\"},{\"label\":\"收货公司:\",\"value\":\"上海甜头菜电子商务有限公司\"},{\"label\":\"收货联系人:\",\"value\":\"HTAI\"},{\"label\":\"收货联系人电话:",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

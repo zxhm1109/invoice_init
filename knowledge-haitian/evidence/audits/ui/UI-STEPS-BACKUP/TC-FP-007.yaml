@@ -1,0 +1,54 @@
+id: TC-FP-007
+title: "无合同发起成交后分配与多订单未预设比例分配"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-02"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-007"
+  confidence: high
+preconditions:
+  - "无合同发起成交单 1 条：成交待分配、成交量 42.5 吨"
+  - "多订单未预设比例单 1 条：成交待分配、成交量 52.5 吨，关联 3 条合同订单（可点价量各 27.5 吨）"
+data:
+  needs: ["成交待分配单 ×2", "多合同订单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对无合同发起成交单在分配环节选择合同订单并填写分配数量=42.5 吨后提交，查询分配记录"
+  - action: "对多订单未预设比例单在分配环节分别填写合同 1=17.5 吨、合同 2=12.5 吨、合同 3=22.5 吨后提交，查询各合同回写"
+assertions:
+  - kind: ui
+    expr: "无合同发起成交单在分配环节选择合同并分配 42.5 吨成功，状态=已完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "多订单未预设比例单按手工分配量分别回写：合同 1=17.5 吨、合同 2=12.5 吨、合同 3=22.5 吨，合计 52.5 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "分配到各合同的价格与成交价格一致，分配记录与合同回写可逐条追溯"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "分配总量超过本次成交量 52.5 吨或所选合同可点价量时提交被拦截并提示"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现]

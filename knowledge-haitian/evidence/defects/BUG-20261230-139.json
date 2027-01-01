@@ -1,0 +1,23 @@
+{
+  "id": "BUG-20261230-139",
+  "type": "产品缺陷",
+  "severity": "低",
+  "title": "TT 列表操作栏缺「审核」入口（审核按钮仅在详情页）",
+  "caseIds": [
+    "TC-CT-007",
+    "TC-CT-020",
+    "TC-CT-024"
+  ],
+  "discoveredIn": "RQ-20261230-SMOKE-003",
+  "actual": "TT 审核入口当前仅存在于详情页（contract/purchase/apply/detail/index.vue currentStatus==2 显示「审核」按钮）；列表行「操作」下拉仅有 提交/编辑/删除，无审核项。",
+  "expected": "按用户 2026-12-30 口径：所有单据操作理论上都应支持在列表操作栏；TT「审核」预期在列表操作栏也有（状态=待审核时），详情页保留兜底。",
+  "evidence": [
+    "repos/ctrm-frontend/src/views/contract/purchase/apply/index.vue:47-56",
+    "repos/ctrm-frontend/src/views/contract/purchase/apply/detail/index.vue:29-44"
+  ],
+  "repro": "创建草稿 TT 并提交 → 列表行「操作」下拉：无审核项；进入详情顶部有「审核」按钮。",
+  "retestCriteria": "列表待审核 TT 行操作栏出现「审核」入口且可完成审核；或产品明确列表不放、仅详情（关闭本缺陷并更新口径记录）。",
+  "owner": "产品确认+开发",
+  "nextAction": "请产品确认列表操作栏审核入口范围；修复后复测。",
+  "status": "OPEN"
+}

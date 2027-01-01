@@ -1,0 +1,244 @@
+# 安全专项（E 组）
+# 说明：非接口类用例如 CORS/HTTP/静态资源，routes 留空，靠 steps 描述目标。
+- id: E-01
+  title: 查询条件 SQL 注入
+  domain: security
+  module: settlePeriod
+  type: 安全
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 结期号填注入串
+      input: '{"pageNo":1,"pageSize":10,"condition":{"settleNo":"1'' OR ''1''=''1"}}'
+  assertions:
+    - {kind: field, expr: "结果集 total 与正常查询一致"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, sqli]
+
+- id: E-02
+  title: UNION 注入
+  domain: security
+  module: settlePeriod
+  type: 安全
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 客户名填 UNION 注入串
+      input: '"customerName":"'' UNION SELECT 1,2,3-- "'
+  assertions:
+    - {kind: field, expr: "结果集未被改变，无报错回显"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, sqli]
+
+- id: E-03
+  title: 数据库错误信息外泄
+  domain: security
+  module: tag
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/tag/saveTag]
+  steps:
+    - action: 无 token 且空对象保存标签
+      input: '{}'
+  assertions:
+    - {kind: body, expr: "错误提示为通用文案"}
+    - {kind: body, expr: "响应不含 SQL 语句 / Mapper 名 / 字段默认值"}
+  result: {status: fail, at: "2026-11-18", note: "返回 ### SQL: INSERT INTO sys_tag ...、SysTagMapper.insert-Inline、Field 'name' doesn't have a default value"}
+  defects: [P1-03]
+  tags: [security, leak]
+
+- id: E-04
+  title: 内部类名与包结构外泄
+  domain: security
+  module: platform
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById, POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 触发参数类型错误（见 C-13 / C-14）
+  assertions:
+    - {kind: body, expr: "响应不含 com.funong.* 类名"}
+  result: {status: fail, at: "2026-11-18", note: "返回 com.funong.matrix.core.dto.QueryDTO 等全路径"}
+  defects: [P1-04]
+  tags: [security, leak]
+
+- id: E-05
+  title: CORS 任意源
+  domain: security
+  module: platform
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/dict/query]
+  steps:
+    - action: 携带非法 Origin 请求
+      input: 'Origin: http://evil.example.com'
+  assertions:
+    - {kind: http, expr: "Access-Control-Allow-Origin 不回写非法源"}
+  result: {status: fail, at: "2026-11-18", note: "原样回写 Access-Control-Allow-Origin: http://evil.example.com"}
+  defects: [P1-05]
+  tags: [security, cors]
+
+- id: E-06
+  title: 预检放行自定义认证头
+  domain: security
+  module: platform
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: OPTIONS 预检
+      input: 'Access-Control-Request-Headers: token'
+  assertions:
+    - {kind: http, expr: "Allow-Headers 不包含 token"}
+  result: {status: fail, at: "2026-11-18", note: "回写 Allow-Headers: token,content-type，任意站点可携带 token 调用"}
+  defects: [P1-05]
+  tags: [security, cors]
+
+- id: E-07
+  title: 传输加密
+  domain: security
+  module: platform
+  type: 安全
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 以 http:// 访问入口并登录
+  assertions:
+    - {kind: http, expr: "强制跳转 HTTPS 或拒绝明文登录"}
+  result: {status: fail, at: "2026-11-18", note: "全站明文 HTTP，凭据与 JWT 明文过网"}
+  defects: [P1-06]
+  tags: [security, transport]
+
+- id: E-08
+  title: 前端配置信息暴露
+  domain: security
+  module: platform
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 读取前端 config.js
+      input: 'GET /ctrm-base-01/config.js'
+  assertions:
+    - {kind: body, expr: "不含内网 IP / 生产接口域名 / OSS 桶名"}
+  result: {status: fail, at: "2026-11-18", note: "暴露 192.168.1.42:30301、192.168.1.34:8080、v4.efunong.com/gyl-api、3 个 OSS 桶"}
+  defects: [P1-07]
+  tags: [security, leak]
+
+- id: E-09
+  title: 安全响应头
+  domain: security
+  module: platform
+  type: 安全
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 检查响应头
+  assertions:
+    - {kind: http, expr: "含 CSP / X-Frame-Options / X-Content-Type-Options / HSTS"}
+  result: {status: fail, at: "2026-11-18", note: "全部缺失"}
+  defects: [P1-06]
+  tags: [security, headers]
+
+- id: E-10
+  title: 上传扩展名白名单
+  domain: security
+  module: file
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/file/singleUpload]
+  data: {needs: [.txt/.html/.jsp 各一], pool: synthetic, refs: ["evidence/probe.txt", "evidence/probe.html", "evidence/probe.jsp"]}
+  steps:
+    - action: 分别上传三种扩展名
+  assertions:
+    - {kind: body, expr: "三者均被拒绝"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, upload]
+
+- id: E-11
+  title: 上传内容真实性与恶意文件
+  domain: security
+  module: file
+  type: 安全
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/file/singleUpload]
+  steps:
+    - action: 上传伪装扩展名的恶意内容
+  assertions:
+    - {kind: manual, expr: "有内容检测或落地后不解析，且无病毒扫描风险"}
+  result: {status: blocked, at: "2026-11-18", note: "仅校验扩展名；无病毒扫描环境"}
+  tags: [security, upload, blocked]
+
+- id: E-12
+  title: 上传文件外链可访问性
+  domain: security
+  module: file
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 请求 OSS 直链并尝试列举桶
+  assertions:
+    - {kind: http, expr: "直链不可公共读取（404/403）"}
+    - {kind: http, expr: "桶列举返回 AccessDenied"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, oss]
+
+- id: E-13
+  title: 状态变更操作的 HTTP 方法
+  domain: security
+  module: platform
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes: []
+  steps:
+    - action: 审计 13 个「作废/生效/审核/提交/结算/删除」类接口的方法
+      input: 例：GET /huanghe/tradeTicket/takeEffect、GET /huanghe/stockCheck/invalid
+  assertions:
+    - {kind: manual, expr: "写操作使用 POST/PUT/DELETE，不使用 GET"}
+  result: {status: fail, at: "2026-11-18", note: "13 处使用 GET，可被预取/爬虫触发"}
+  defects: [P2-13]
+  tags: [security, method]
+
+- id: E-14
+  title: 状态码语义
+  domain: security
+  module: platform
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 构造方法不支持 / 未认证 / 业务失败三类场景
+  assertions:
+    - {kind: http, expr: "分别返回 405 / 401 / 4xx"}
+  result: {status: fail, at: "2026-11-18", note: "全部 HTTP200；方法不支持 body code=403；7 个接口 HTTP401+body code404"}
+  defects: [P2-10]
+  tags: [security, http]

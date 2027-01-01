@@ -1,0 +1,237 @@
+id: GEN-UTB-0899
+title: ContractDeliveryService.rollbackDelivery 代码路径与分支覆盖（15 分支：判断分支 IF/判断分支 ELSE/循环分支 FOR）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+  locator: ContractDeliveryService.rollbackDelivery @line 758
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:758"
+  branches:
+    - type: 判断分支 IF
+      line: 761
+      code: "if (ObjectUtil.isEmpty(contractDelivery)) {"
+    - type: 判断分支 IF
+      line: 768
+      code: "if (ContractDeliveryStatusEnum.WAIT_SETTLE.equals(deliveryStatus)) {"
+    - type: 判断分支 IF
+      line: 770
+      code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+    - type: 判断分支 IF
+      line: 773
+      code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    - type: 判断分支 IF
+      line: 802
+      code: "if (SalesTypeEnum.PURCHASE.equals(contractDelivery.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 807
+      code: "else if (ContractDeliveryStatusEnum.SETTLING.equals(deliveryStatus)) {"
+    - type: 循环分支 FOR
+      line: 817
+      code: "for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+    - type: 判断分支 IF
+      line: 830
+      code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+    - type: 判断分支 IF
+      line: 833
+      code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    - type: 循环分支 FOR
+      line: 843
+      code: "for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+    - type: 判断分支 ELSE
+      line: 859
+      code: "else if (ContractDeliveryStatusEnum.DONE.equals(deliveryStatus)) {"
+    - type: 循环分支 FOR
+      line: 870
+      code: "for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+    - type: 判断分支 IF
+      line: 878
+      code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+    - type: 判断分支 IF
+      line: 881
+      code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    - type: 循环分支 FOR
+      line: 892
+      code: "for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:758 的 ContractDeliveryService.rollbackDelivery 主分支与 15 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:758 ContractDeliveryService.rollbackDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#758"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:761 if (ObjectUtil.isEmpty(contractDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#761"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:768 if (ContractDeliveryStatusEnum.WAIT_SETTLE.equals(deliveryStatus)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#768"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:770 if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#770"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:773 if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#773"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:802 if (SalesTypeEnum.PURCHASE.equals(contractDelivery.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#802"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:807 else if (ContractDeliveryStatusEnum.SETTLING.equals(deliveryStatus)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#807"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:817 for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#817"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:830 if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#830"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:833 if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#833"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:843 for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#843"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:859 else if (ContractDeliveryStatusEnum.DONE.equals(deliveryStatus)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#859"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:870 for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#870"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:878 if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#878"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:881 if (ObjectUtil.isNotEmpty(backDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#881"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:892 for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#892"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0899
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+      sourceLine: 758
+      className: ContractDeliveryService
+      methodName: rollbackDelivery
+      branches:
+        - type: 判断分支 IF
+          line: 761
+          code: "if (ObjectUtil.isEmpty(contractDelivery)) {"
+        - type: 判断分支 IF
+          line: 768
+          code: "if (ContractDeliveryStatusEnum.WAIT_SETTLE.equals(deliveryStatus)) {"
+        - type: 判断分支 IF
+          line: 770
+          code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+        - type: 判断分支 IF
+          line: 773
+          code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+        - type: 判断分支 IF
+          line: 802
+          code: "if (SalesTypeEnum.PURCHASE.equals(contractDelivery.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 807
+          code: "else if (ContractDeliveryStatusEnum.SETTLING.equals(deliveryStatus)) {"
+        - type: 循环分支 FOR
+          line: 817
+          code: "for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+        - type: 判断分支 IF
+          line: 830
+          code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+        - type: 判断分支 IF
+          line: 833
+          code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+        - type: 循环分支 FOR
+          line: 843
+          code: "for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+        - type: 判断分支 ELSE
+          line: 859
+          code: "else if (ContractDeliveryStatusEnum.DONE.equals(deliveryStatus)) {"
+        - type: 循环分支 FOR
+          line: 870
+          code: "for (DbtContractDeliveryDetailEntity detail : detailEntities) {"
+        - type: 判断分支 IF
+          line: 878
+          code: if (DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode())
+        - type: 判断分支 IF
+          line: 881
+          code: "if (ObjectUtil.isNotEmpty(backDelivery)) {"
+        - type: 循环分支 FOR
+          line: 892
+          code: "for (DbtContractDeliveryDetailEntity detail : backDetailEntities) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

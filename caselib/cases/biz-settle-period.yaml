@@ -1,0 +1,248 @@
+# 结算期（settlePeriod）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.1，2026-11-18 执行
+# 数据：结算期 51 条（2026-11-18 基线），客户 1841 等
+- id: BIZ-SP-01
+  title: 空对象创建
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [空 body], pool: synthetic}
+  steps:
+    - action: 提交空对象
+      input: '{}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示缺少客户"}
+  result: {status: pass, at: "2026-11-18", note: "code=506 缺少客户ID"}
+  tags: [biz, negative]
+
+- id: BIZ-SP-02
+  title: 只给客户不给日期
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/save]
+  steps:
+    - action: 只传 customerId
+      input: '{"customerId":1841}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示日期必填"}
+  result: {status: pass, at: "2026-11-18", note: "code=506 结期开始日期和结束日期必填"}
+  tags: [biz, negative]
+
+- id: BIZ-SP-03
+  title: 开始日期晚于结束日期
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [客户], pool: readonly, refs: ["customer:1841"]}
+  steps:
+    - action: 提交倒置日期区间
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示开始不能晚于结束"}
+  result: {status: pass, at: "2026-11-18", note: "code=506 结期开始日期不能晚于结束日期"}
+  tags: [biz, negative]
+
+- id: BIZ-SP-04
+  title: 结期区间完全重叠
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [已有结期的客户与区间], pool: readonly, refs: ["settlePeriod:412"]}
+  steps:
+    - action: 用与 412 完全相同的客户/采销类型/区间创建
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示已存在结期记录"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 该客户相同采销类型、相同结期范围内已存在结期记录"}
+  tags: [biz, negative]
+
+- id: BIZ-SP-05
+  title: 客户 ID 不存在
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [不存在的 customerId], pool: writable, cleanup: "测试产生的 id=414 已删除"}
+  steps:
+    - action: customerId 传 99999999
+  assertions:
+    - {kind: body, expr: "code != 0 且 不落库"}
+  result: {status: fail, at: "2026-11-18", note: "创建成功 id=414"}
+  defects: [B-01]
+  tags: [biz, negative, p0]
+
+- id: BIZ-SP-06
+  title: 客户 ID 为负数
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [负数 customerId], pool: writable, cleanup: "测试产生的 id=415 已删除"}
+  steps:
+    - action: customerId 传 -1
+  assertions:
+    - {kind: body, expr: "code != 0 且 不落库"}
+  result: {status: fail, at: "2026-11-18", note: "创建成功 id=415"}
+  defects: [B-01]
+  tags: [biz, negative, p0]
+
+- id: BIZ-SP-07
+  title: salesType 传非法枚举
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P1
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save]
+  data: {needs: [合法客户], pool: writable, cleanup: "测试产生的 id=416 已删除"}
+  steps:
+    - action: salesType 传 9
+  assertions:
+    - {kind: body, expr: "code != 0 且 不落库"}
+  result: {status: fail, at: "2026-11-18", note: "创建成功 id=416，status=1"}
+  defects: [B-01]
+  tags: [biz, negative]
+
+- id: BIZ-SP-08
+  title: 日期格式非法
+  domain: settle
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save]
+  steps:
+    - action: 日期传 "abc"
+  assertions:
+    - {kind: http, expr: "status == 400"}
+    - {kind: body, expr: "提示参数格式错误，不含 java.time 类型名"}
+  result: {status: fail, at: "2026-11-18", note: "HTTP200 + JSON parse error: Cannot deserialize value of type java.time.LocalDateTime"}
+  defects: [B-02]
+  tags: [biz, contract]
+
+- id: BIZ-SP-09
+  title: 正常创建后回读
+  domain: settle
+  module: settlePeriod
+  type: 功能
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/save, GET /huanghe/settlePeriod/getById]
+  data: {needs: [客户, 不重叠区间], pool: writable, cleanup: "测试产生的 id=413 已删除"}
+  steps:
+    - action: 合法参数创建并用返回 id 回读
+  assertions:
+    - {kind: field, expr: "periodStart / periodEnd / customerId / salesType 与提交一致"}
+  result: {status: pass, at: "2026-11-18", note: "id=413 四项一致"}
+  tags: [biz, smoke, write]
+
+- id: BIZ-SP-10
+  title: 创建后客户名回填
+  domain: settle
+  module: settlePeriod
+  type: 数据一致性
+  priority: P3
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/save, GET /huanghe/settlePeriod/getById]
+  data: {needs: [客户 1841], pool: writable, cleanup: "随 BIZ-SP-09 记录一并删除"}
+  steps:
+    - action: 创建后回读 customerName
+  assertions:
+    - {kind: field, expr: "customerName 等于客户名称"}
+  result: {status: fail, at: "2026-11-18", note: "customerName=null；历史记录 412 为「结期1014」"}
+  defects: [B-03]
+  tags: [biz, data]
+
+- id: BIZ-SP-11
+  title: 已确认记录重复确认
+  domain: settle
+  module: settlePeriod
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/confirm]
+  data: {needs: [已确认结算期], pool: readonly, refs: ["settlePeriod:401"]}
+  steps:
+    - action: 对 status=2 的记录再次确认
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示仅待确认状态可确认"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 仅待确认状态可确认"}
+  tags: [biz, state]
+
+- id: BIZ-SP-12
+  title: 已确认记录修改
+  domain: settle
+  module: settlePeriod
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/update]
+  data: {needs: [已确认结算期], pool: readonly, refs: ["settlePeriod:401"]}
+  steps:
+    - action: 修改已确认记录 memo
+  assertions:
+    - {kind: body, expr: "code != 0 且 memo 未变"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 仅待确认状态可修改"}
+  tags: [biz, state]
+
+- id: BIZ-SP-13
+  title: 已确认记录作废
+  domain: settle
+  module: settlePeriod
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/invalid]
+  data: {needs: [已确认结算期], pool: readonly, refs: ["settlePeriod:401"]}
+  steps:
+    - action: 作废已确认记录
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示仅待确认状态可作废"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 仅待确认状态可作废"}
+  tags: [biz, state]
+
+- id: BIZ-SP-14
+  title: 已确认记录删除
+  domain: settle
+  module: settlePeriod
+  type: 状态机
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/settlePeriod/delete]
+  data: {needs: [已确认结算期], pool: readonly, refs: ["settlePeriod:401"], cleanup: 不可恢复，禁止在存量数据上复现}
+  steps:
+    - action: 删除 status=2 的记录
+  assertions:
+    - {kind: body, expr: "code != 0（与 confirm/update/invalid 一致）"}
+    - {kind: db, expr: "记录仍可被 getById 查到"}
+  result: {status: fail, at: "2026-11-18", note: "code=0 处理成功，记录被物理删除，getById 返回 505"}
+  defects: [B-04]
+  tags: [biz, state, p0, destructive]

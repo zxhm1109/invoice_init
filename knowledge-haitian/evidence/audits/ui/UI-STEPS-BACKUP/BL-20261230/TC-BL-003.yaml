@@ -1,0 +1,46 @@
+id: TC-BL-003
+title: "分类型核销来源"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-03]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment
+  - /payment/payOrder
+  - /payment/sales
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在各类账单与保证金/授信/余额/现金来源"
+data:
+  needs: ["六类账单", "四类来源"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】按账单类型分别用允许来源核销"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: ['账单类型'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】用不允许来源核销（如保证金额核销保证金账单、保证金核销授信还款）"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "货款账单（含补款）←保证金/授信/余额/现金（保证金与授信可并用、保证金只核销货款）；保证金/其他款项账单←授信/余额/现金（支持授信、不接受保证金）；授信还款←仅现金（关联流水）；退款→仅现金；不在允许集合内的来源被拦"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL]
+

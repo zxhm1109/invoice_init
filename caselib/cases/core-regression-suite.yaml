@@ -1,0 +1,345 @@
+# ============================================================
+# 核心回归用例集 v2（按真实业务链路重构）
+# 依据：后端 feature_20260929 / 前端 dev_jianong_delivery 源码实测，非臆测
+# 每条用例 = 链路中的一步，含 前置 / 操作 / 预期结果(具体DB字段) / 源码依据
+# 环境红线：只用 HTTP API + DB直连(192.168.1.20/jianong-ctrm)，禁用 MCP
+# 数据策略：自建数据保留在库供核验，用唯一 memo/编号后缀区分，不自动清理
+# ============================================================
+
+meta:
+  version: 2
+  rebuilt_reason: |
+    v1 错误：手工创建提货单（业务上提货单由下游系统推送，CTRM侧只做"添加提货合同/确认提货/提货结算"）；
+    且未覆盖核心主干链路。v2 按用户指定的两条链路重写。
+  env:
+    http_api: http://public.inner.efunong.com/ctrm-base-01-api
+    web: http://public.inner.efunong.com/ctrm-base-01
+    db: jianong-ctrm@192.168.1.20:3306
+    branches: {backend: feature_20260929, frontend: dev_jianong_delivery}
+  source_paths:
+    backend: F:/ctrm-src/backend
+    frontend: F:/ctrm-src/frontend
+
+enums:
+  sales_type: {1: 采购, 2: 销售}  # 注意DTO注释写反了，以 SalesTypeEnum 为准
+  contract_type: {1: 一口价, 2: 基差, 3: 暂定价, 4: 基差移库, 5: 暂定价移库}
+  contract_status: {0: 草稿, 1: 待生效, 2: 修改中, 4: 定价中, 5: 生效中, 12: 执行完成}
+  tt_status: {1: 草稿, 2: 待出具, 5: 已完成, 6: 已作废}
+  apply_type:
+    1: 新增 ADD
+    2: 修改 REVISE（只改原合同，不生成新合同）
+    3: 拆分 SPLIT（生成新子合同）—— 用户口语"合同变更生成子合同"对应此项
+    4: 点价 PRICE
+    5: 关闭 INVALID
+    6: 转月 MONTH
+    7: 反点价 REBATE_PRICE
+  delivery_status: {1: 草稿, 2: 待付款, 3: 待提货, 4: 待结算, 5: 已完成, 6: 作废, 7: 结算中, 8: 提货中}
+  settle_status: {0: 待结算, 1: 结算中, 2: 已结算}
+  pay_order_ref_biz_type: {1: 保证金, 2: 预付款, 3: 货款, 4: 结算}
+
+# ============================================================
+# 链路A：一口价采购合同全链路
+# 创建一口价合同 → 合同变更 → 保证金 → 预付款 → 提货单加合同 → 确认提货 → 结算
+# ============================================================
+chain_A:
+  - id: A1
+    name: 创建一口价采购合同
+    api: "POST /huanghe/tradeTicket/save"
+    source: "TradeTicketController.java:115-122; TtAddService.java:250-288; ContractService.java:348-363"
+    precondition: 主体S34/品类DP(豆粕)/买方2/卖方1829 主数据存在
+    input_key:
+      applyType: 1
+      salesType: 1                 # 采购（DTO注释写反，实测以枚举为准）
+      ttDetailAddDTO.contractType: 1  # 一口价
+      status: 2                    # 待出具
+      ttGoodsAddDTOList: "≥1条，num>0，unitPrice>0"
+    expected:
+      - "dbt_trade_ticket 新增1行：apply_type=1, sales_type=1, status=2, input_type=1, is_deleted=0；apply_no规则=CAD+主体+品类+采销+6位日期+3位序号"
+      - "dbt_tt_detail 新增1行：apply_id=TT.id, contract_type=1"
+      - "dbt_tt_goods 新增N行：apply_id=TT.id"
+      - "dbt_contract 新增1行：version='01', status=1(待生效), contract_source=1, parent_id=0, root_id=自身id"
+      - "dbt_contract_history 新增1行；dbt_contract_transaction 1行 action=1"
+      - "dbt_protocol 1行：protocol_type=1, protocol_name='新合同协议', apply_type=1"
+    effect_after_takeEffect:
+      - "dbt_trade_ticket.status 2→5；dbt_contract.status 1→5"
+      - "dbp_contract_account 生成合同账户"
+
+  - id: A2
+    name: 合同变更——修改(REVISE)
+    api: "POST /huanghe/tradeTicket/save (applyType=2 + sourceContractId)"
+    source: "TtReviseService.java:216-239; TradeTicketService.java:184"
+    precondition: A1合同 status=5生效
+    input_key: {applyType: 2, sourceContractId: "<A1合同id>"}
+    expected:
+      - "不生成新合同：dbt_contract 无新id行（源码原注释'直接修改原合同，不生成新合同'）"
+      - "原合同 dbt_contract.status 5→2(修改中)，生效后→5"
+      - "dbt_contract_history 新增1行（变更前快照）"
+      - "dbt_contract_transaction 新增1行 ref_biz_type=2"
+      - "dbt_protocol 1行 protocol_name='合同修改协议', apply_id=变更TT.id, contract_id=原合同id"
+      - "dbt_trade_ticket：apply_type=2, source_contract_id=原合同id, status 2→5, approve_status=4"
+    note: 用户口语"合同变更"若指改字段用本例；若要生成子合同用 A2b
+
+  - id: A2b
+    name: 合同变更（applyType=3）生成变更子合同
+    api: "POST /huanghe/tradeTicket/save (applyType=3, status=2, sourceContractId)"
+    source: "前端 handleSaveSubmit.paramsFormat + split/newContract3；后端 TradeTicketService.saveTradeTicket SPLIT 分支"
+    precondition: 独立新建生效合同（0 保证金）status=5 且有可变更量
+    input_key:
+      "payload": "getContractById 返回的合同详情全量（含 parentId/rootId/rentId/contractSource）+ applyType=3 + status=2 + sourceContractId/sourceContractCode + originCustomerContractCode（业务编码原值）+ customerContractCode=''"
+      "ttDetailAddDTO": "含 id=源合同id、paymentType/contractType/金额税额/交提货周期/保证金 0"
+      "ttGoodsAddDTOList": "取源合同 orderEntityList 商品行，num=splitNum=变更量、originalNum=原数量、domainCode/baseDiffPrice=null"
+    expected:
+      - "变更TT落库：apply_type=3、status=5(已完成)、source_contract_id=源合同"
+      - "生成子合同：contract_source=2(变更)、parent_id=源合同、编号后缀-01、contract_num=变更量"
+      - "变更流水 dbt_contract_transaction apply_type=3，change_context 含字段变更详情（合同数量 X→Y 等）"
+      - "源合同 contract_num 扣减变更量（price_order_num 不变）"
+    note: >-
+      2026-11-24 修正：此前用 A1 创建 payload 拼装（缺 getContractById 全量字段与 goods.splitNum/originalNum），
+      返回 505 Index 0 Size 0，被误判为产品缺陷 DEF-SPLIT-API-EMPTY——经 UI「变更」实测成功 + 按前端口径重建 payload 后
+      API 同样成功，该缺陷结论已撤回。另注意：菜单「变更」(applyType=3) 生成子合同 contract_source=2；
+      点价分配内部拆分才产生 contract_source=3。
+
+  - id: A3
+    name: 合同支付保证金
+    api: "POST /huanghe/contract/payDepositAmount"
+    source: "ContractController.java:169-175; ContractService.java:1234-1262"
+    precondition: A1合同生效，无完结状态(12/8/11)
+    input_key: {contractId: "<A1合同id>", depositAmount: ">0", depositRatio: "可选"}
+    expected:
+      - "dbt_contract：deposit_rate/deposit_amount 更新（传比例时 deposit_amount=total_amount×deposit_rate/100）；prepaid_num=contract_num×deposit_rate/100；unit_price=首条订单价"
+      - "dbp_pay_order 新增1行：ref_biz_type=1(保证金), ref_biz_action=1(初始保证金), total_amount=depositAmount, contract_id/ref_biz_id=合同id, ref_biz_no=contractCode, pay_status=1(待核销), pay_order_no=DBP+主体+品类+采销序列"
+      - "核销后 dbp_account_item 流水 biz_type=1(保证金划入)"
+
+  - id: A4
+    name: 合同添加预付款
+    api: "POST /huanghe/contract/payPrepayment"
+    source: "ContractController.java:222-227; ContractService.java:1270-1288"
+    precondition: A1合同生效，有可预付量
+    input_key: {contractId: "<A1合同id>", prepayQuantity: ">0", prepaymentAmount: ">0"}
+    expected:
+      - "dbt_contract.prepaid_num = 本次prepayQuantity（覆盖语义，非累加，ContractService:1281）"
+      - "dbp_pay_order 新增1行：ref_biz_type=2(预付款), ref_biz_action=11(合同预付款), total_amount=prepaymentAmount, prepay_quantity=pay_num=合同prepaidNum, pay_status=1"
+      - "UI回显：可预付数量减少prepayQuantity（网页口径 calcRemainPrepaymentNum）"
+
+  - id: A5
+    name: 提货单添加合同（下游推送提货单后）
+    api: "POST /huanghe/contractDelivery/saveDetail"
+    source: "ContractDeliveryController.java:211-218; ContractDeliveryService.java:752-947; 前端 ContractSelect.vue:323-346, apply/index.vue:83-86"
+    precondition: "下游已推送一张提货单(deliveryStatus=3待提货, hasDetail=0)，已有deliveryId"
+    input_key:
+      deliveryId: "<下游提货单id>"
+      deliveryDetailAddDTOList: "[{contractId, contractOrderId, applyNum, deliveryPrice}]"
+    expected:
+      - "dbt_contract_delivery_detail 新增N行：contract_delivery_id=deliveryId, contract_id, contract_order_id, apply_num, delivery_price, settle_price=deliveryPrice, unit_price=deliveryPrice, delivery_status=3, pay_status=1, invoice_status=1"
+      - "dbt_contract_delivery：apply_num += ΣapplyNum, apply_amount += Σ(applyNum×deliveryPrice), is_matched=3(已匹配), delivery_status=3"
+      - "dbt_contract_order：delivered_num += applyNum, in_transit_num += applyNum"
+      - "dbt_contract.delivered_num += applyNum"
+      - "dbp_pay_order 新增提货款单：ref_biz_type=3"
+      - "dbt_delivery_detail_log 每明细1行 event_type=1(创建)"
+      - "超量抛异常'提货数量不能超出可提货数量!'"
+    note: 提货单不是CTRM手工创建，是下游推送；CTRM只做"添加提货合同"
+
+  - id: A6
+    name: 提货单确认提货（UI执行）
+    layer: API+UI
+    api: "UI: 采购提货单列表「提货」菜单 → $modal.confirm 确定 → confirmBackDelivery(row.id)"
+    source: "delivery/purchase/apply/index.vue:714-725（菜单条件 deliveryStatus=3 && deliveryMode=2 && isMatched=3）；ContractDeliveryService.java:2507-2526"
+    precondition: A5提货单 deliveryStatus=3待提货 且 isMatched=3 且 deliveryMode=2（背靠背）
+    input_key: {deliveryId: "<提货单id>", "本次提货量": ">0"}
+    expected:
+      - "dbt_contract_delivery.delivery_num += 本次量, store_num=本次量, delivery_amount += deliveryNum×settlePrice, delivery_status 3→4(待结算)"
+      - "dbt_contract_delivery_detail：delivery_num += 本次量, delivered_num=store_num=delivery_num（背靠背则明细status→5）"
+      - "dbt_contract_order.in_transit_num -= applyNum, stock_num += deliveryNum"
+      - "销售单生成 dbs_stock_out / 采购单生成 dbs_stock_in 出入库，回写 stock_ref_id"
+      - "背靠背另生成提货委托书PDF、自动建销售提货单、写 back_to_back_json"
+
+  - id: A7
+    name: 提货结算
+    api: "POST /huanghe/contractDelivery/settleApply → settleAudit (或 /settle /batchSettle)"
+    source: "ContractDeliveryService.java:1753-2047; ContractDeliveryController.java:395-431"
+    precondition: A6提货单 deliveryStatus=4待结算
+    input_key: {deliveryId, deliveryDetailId, settleNum, settleAmount, settleMethod}
+    expected:
+      - "结算申请后：明细 settle_status 0→1(结算中), 主单 delivery_status 4→7(结算中)"
+      - "明细 settle_num=请求settleNum, settle_amount=settleAmount(2位), settle_method, weight_tolerance_num=applyNum-settleNum"
+      - "审核通过后：明细 settle_status 1→2(已结算), 主单 delivery_status 7→5(已完成)"
+      - "dbp_pay_order 按短溢：countResult=applyNum×deliveryPrice-settleAmount；>0退款action=6, <0补款action=7, =0平action=5；ref_biz_type=4；平账pay_status=2"
+      - "提货全部结清后 dbt_contract.status→12(执行完成)，触发保证金/预付款退款"
+      - "驳回：明细 settle_status→0, 主单 7→4"
+      - "±0.5吨容差内自动审核通过"
+    caveat: "settleSave 仅更新结算数量金额，不改状态（源码注释明确）——不要用它断言状态流转"
+    regression_guard: "首次结算 settleNum=0 必须 fallback 到 applyNum（当前缺陷：77493c63/6ae381f2 改为 settleNum||0 导致首次结算数量=0）"
+
+# ============================================================
+# 链路B：基差合同 + 点价链路
+# 创建基差合同 → 合同点价 → 提货单加点价合同 → 确认提货
+# ============================================================
+chain_B:
+  - id: B0
+    name: 基差合同暂定价校验（负例）
+    api: "POST /huanghe/tradeTicket/save (contractType=2, tempPrice=0)"
+    source: "TtAddService.java:254-262; TradeService.java"
+    precondition: 主数据存在
+    input_key: {applyType: 1, salesType: 1, "detail.contractType": 2, "goods.tempPrice": 0}
+    expected:
+      - "拒绝创建：返回非成功码，msg 含'未填写暂定价/暂定价'"
+      - "事务回滚：dbt_trade_ticket/dbt_contract 无新增行（customerContractCode 前缀查不到）"
+    regression_guard: "防止基差合同漏填暂定价被放行（历史高频录入缺陷）"
+
+  - id: B1
+    name: 创建基差采购合同
+    api: "POST /huanghe/tradeTicket/save"
+    source: "TtAddService.java:254-262; ContractTypeEnum.java:19-35"
+    precondition: 主数据存在，有期货合约domainCode
+    input_key:
+      applyType: 1
+      salesType: 1
+      ttDetailAddDTO.contractType: 2   # 基差
+      ttGoodsAddDTOList: "[{tempPrice>0 必填, baseDiffPrice, domainCode, unitPrice, num}]"
+    expected:
+      - "dbt_tt_detail.contract_type=2；dbt_contract.contract_type=2"
+      - "dbt_contract_order.temp_price>0（否则抛异常'基差合同提交时，以下商品未填写暂定价'）"
+      - "dbt_contract.domain_code=首个商品合约（TtAddService:117）"
+      - "其余同 A1 的 TT/合同/历史/trace/协议断言"
+
+  - id: B2
+    name: 基差合同点价（核心）
+    api: "POST /huanghe/trade/save → trade/assign → priceApply/allocation → priceApply/deal → trade/deal → protocol/update"
+    source: "TradeService.java:188-288,691-765; PriceApplyService.java:149-232; TradeRebateMonthService.java:202-231; ContractService.java:379-470"
+    precondition: B1基差合同 status=5，可点价量=contract_num-price_order_num>0
+    input_key:
+      "trade/save": {tradeType: 3, contractId, domainCode, applyNum, requestCount, applyPrice, baseDiffPrice, goodsList}
+      "priceApply/deal": {id, dealCount, dealPrice}
+    expected:
+      - "trade/save后：dbt_trade.deal_count=0, domain_code=入参, pricing_owner=2, status=2(待成交)；dbt_contract.price_order_num += applyNum, dbt_contract_order.price_order_num += applyNum（可点价量提前扣减）"
+      - "状态链：dbt_trade.status 2→成交中→5；dbf_price_apply.status 1→2→3(全额)/5(部分)；dbt_contract.status 1→4(定价中)→5"
+      - "成交回调 tradeDeal：dbt_trade.deal_count += dealCount, deal_num += dealNum, deal_aver_price=(旧量×旧均价+本次量×本次价)/新量(2位HALF_UP), 新增dbt_trade_deal记录"
+      - "★价格公式（点价成交生成新合同，createContractByTrade）："
+      - "  新 dbt_contract.contract_type 1(一口价)；order_num=contract_num=dbt_trade.deal_count"
+      - "  新 dbt_contract_order.unit_price = 原base_diff_price + dbt_trade.deal_aver_price（基差+期货成交均价，2位HALF_UP）"
+      - "  新 dbt_contract_order.temp_price = 0；future_price = deal_aver_price；base_diff_price 不变"
+      - "  新合同 total_amount=Σ(num×unit_price), not_tax_amount=total/(100+tax_rate)×100, tax_amount=total-not_tax, deposit_amount=total×deposit_rate/100"
+      - "  原合同数量被扣减(changeContractOrderNum)，dbt_trade.new_contract_id 指向新合同"
+      - "协议生效 protocol/update 后：新合同.status=5, 原合同.status=5, dbt_trade.status=5"
+    caveat:
+      - "dbt_contract.price_type 在点价中不变（全库无setter），不要断言它；改断言 dbt_trade.confirm_price_type"
+      - "TradeService.tradeDeal:730-740 中 tradeDealProtocol 调用被注释；TradePriceService.contractPriceDeal 无有效调用——'点价后改原合同价格/改已提货结算价'是待确认缺陷，不写死预期"
+    note: 价格核心断言=新合同unit_price=基差+期货成交均价，temp_price归零
+
+  - id: B3
+    name: 提货单添加点价合同
+    api: "POST /huanghe/contractDelivery/saveDetail"
+    source: "ContractDeliveryDetailAddDTO.java:180; ContractDeliveryService.java:752-891"
+    precondition: B2点价成交生成的一口价新合同(status=5)，下游已推送提货单
+    input_key: {deliveryId, "deliveryDetailAddDTOList": "[{contractId=点价新合同id, contractOrderId, applyNum, deliveryPrice=成交价}]"}
+    expected:
+      - "dbt_contract_delivery_detail.settle_price=deliveryPrice（一口价取合同订单unit_price=点价成交价），unit_price=deliveryPrice"
+      - "其余同 A5（主单数量金额累加、is_matched=3、delivered_num/in_transit_num、提货款单、日志）"
+    note: 这是点价后合同入提货单的价格断言点——settle_price应等于点价成交价
+
+  - id: B4
+    name: 提货单确认提货（点价合同，UI执行）
+    layer: API+UI
+    api: "UI: 同 A6 口径（「提货」菜单 → 弹窗确定 → confirmBackDelivery）"
+    precondition: B3提货单 deliveryStatus=3 且 isMatched=3
+    expected: 同 A6（delivery_status 3→4，数量/库存/出入库断言）
+
+# ============================================================
+# UI 层用例（回归不再只是接口层：headless Chrome 真实点击）
+# ============================================================
+ui_layer_cases:
+  - id: UI-V1
+    name: 采购合同列表UI可见本次创建合同
+    layer: UI
+    api: "UI: 合同→采购合同列表→筛选「合同编号」(key=customerContractCode)→查询"
+    expected:
+      - "API 造的合同在 UI 列表可搜索命中（造数→渲染打通）"
+      - "列表查询默认带 status=5：断言对象取本运行新建且仍生效的合同（A2b 变更源 QA-CORE-A2B-*）；A1 主合同已被 A2 变更为修改中(2)，不可作断言样本"
+  - id: UI-C1
+    name: 合同变更（UI：变更菜单→拆分页→提交）
+    layer: UI
+    api: "UI: 采购合同列表行菜单「变更」→ purchase-apply-edit(operateType=split&applyType=3) → 填拆分数量 → 提交"
+    expected:
+      - "UI 真实发出 POST /huanghe/tradeTicket/save，applyType=3、status=2、sourceContractId=源合同（网络留痕 net-save.json）"
+      - "页面提示「保存成功」；生成子合同 contract_source=2、编号-01、数量=变更量"
+      - "变更TT apply_type=3 落库"
+    note: 造数走接口（本用例专用 0 保证金生效合同），变更动作全程 headless UI 点击
+  - id: UI-M1
+    name: 合同修改（UI：修改菜单→修改申请→提交）
+    layer: UI
+    api: "UI: 采购合同列表行菜单「修改」→ 合同修改申请弹窗 → 备注填唯一memo → 提交"
+    expected:
+      - "页面提示提交成功；dbt_trade_ticket 按 memo 反查新增 apply_type=2 修改TT"
+      - "合同备注更新为本次 memo"
+      - "变更内容（dbt_contract_transaction.change_context）应记录备注变化：备注 memo 在 CompareFieldService.java:64 比对白名单内；现状恒为「无字段变更」，根因 TtReviseService.java:224 传入的新旧合同是同一对象 sourceContract，属缺陷候选 DEF-CHANGE-CONTEXT-MEMO"
+    note: 「修改」(applyType=2，直接改原合同) 与「变更」(applyType=3，生成子合同) 是两个不同功能，不可混称
+
+
+
+# ============================================================
+# 交叉校验 / 通用回归
+# ============================================================
+cross_checks:
+  - id: X1
+    name: 首次结算口径（采购可填0 / 销售侧只读）
+    api: "UI 批量结算弹窗（purchase/batchSettleDialog.vue:180,244）"
+    source: "batchSettleDialog.vue 结算数量取值 + dbt_contract 销售镜像"
+    expected:
+      - "业务口径（2026-11-25 用户确认）：结算数量允许为 0，取值为 row.settleNum || 0"
+      - "不得把申请量 applyNum 强塞进结算量（会掩盖用户真实输入）"
+      - "销售侧由采购操作自动同步生成，不发起本侧操作，只验证：镜像存在(sales_type=2)/relation_contract_id 双向互指/数量跟随采购侧"
+      - "销售侧金额为独立计价口径，不与采购侧做等值断言"
+    status: 正常通过（原 DEF-FIRST-SETTLE-NUM-0 与 DEF-SALE-SETTLE-FALLBACK 均已于 2026-11-25 撤回）
+  - id: X2
+    name: 可预付数量口径
+    expected: "网页口径 calcRemainPrepaymentNum，不与MCP口径混用；普通提货不减分子，只扣payStatus=2已核销"
+  - id: X3
+    name: 合同来源/销售筛选查询
+    expected: "contractSource=1/2/3/4/5过滤计数各异且结果行值一致；销售合同contractCode/relationCode精确收敛"
+  - id: X4
+    name: 单合同PDF重生成
+    api: "GET /huanghe/agentContract/contract/regeneratePdf"
+    expected: "缺参403 / 非法ID返回false / 有效合同true"
+
+# ============================================================
+# 执行绑定与追溯（用例ID → 脚本 → 证据目录）
+# 统一入口 tools/regression/run_core_regression.mjs：动态新建数据，不硬编码历史ID
+# ============================================================
+execution_binding:
+  entry: tools/regression/run_core_regression.mjs
+  evidence_root: reports/regression
+  run_id_format: "<yyyyMMdd>-<HHmmss>-<后端sha>-<前端sha>[-标签]；证据路径 reports/regression/<日期>/<后端sha_前端sha>/<HHmmss>/"
+  trigger_policy:
+    after_each_commit: "每次提交的功能测试完毕后必须执行一次本回归（硬性，无例外）"
+    on_demand: "手动触发用于验证脚本或排查，触发类型=manual"
+  coverage:
+    chain_A: [A1, A2, A2b, A3, A4, A5, A6, A7]
+    chain_B: [B0, B1, B2, B3, B4]
+    cross_checks: [X1, X2, X3, X4]
+    ui_layer: [UI-V1, UI-C1, UI-M1]   # 另有 A6/B4 由 UI 层真实点击执行（见各用例 api 字段）
+    total_cases: 20
+    baseline_20261125: "80 PASS + 4 DEFECT + 0 SKIP（A2历史快照/B2 temp_price/B2 new_contract_id/UI-M1变更内容；销售侧结算兜底已按「销售只读」口径撤回）"
+    dynamic_data: "合同/点价/提货单全动态造数；先选干净提货单再定合同量；提货单按 delivery_no 三重去重+支付单痕迹过滤"
+  legacy_scripts:
+    # 历史一次性脚本：硬编码了当时的样本ID，仅作单步排障参考，不再作为回归入口
+    tools/chain_a_create.mjs: "A1 新建一口价合同（模板来源已并入统一入口）"
+    tools/chain_a67b.mjs: "A5/A6/A7 单步排障（提货单4919，已并入统一入口）"
+    tools/chain_b.mjs: "B0-B4 首次执行（提货单4892，已并入统一入口）"
+    tools/chain_b3.mjs: "B2/B3/B4 断言补录（历史样本，已并入统一入口）"
+  traceability_fields:
+    - run_id            # 一次执行的唯一标识
+    - case_id           # 用例ID（A1/B2...）
+    - script            # 执行脚本相对路径 + SHA256
+    - created_ids       # 本次新建的合同/TT/点价单/提货单 ID
+    - evidence_files    # 请求响应 json + 截图/日志
+    - assertions        # 每条断言的实际值/期望值/判定
+    - verdict           # PASS/FAIL/SKIP
+    - defect_ref        # FAIL 时关联的缺陷候选编号
+
+execution_policy:
+  - 写操作仅限测试环境 public.inner.efunong.com + 192.168.1.20
+  - 自建数据保留在库，memo/编号加 QA-CORE 标记，报告记录ID与核验SQL
+  - 动态取样：合同新建走业务接口（不硬编码历史ID）；提货单从库中按 delivery_status=3 AND is_matched=2 动态选取，数量需与本次合同匹配
+  - 每步四段留痕：接口请求/响应 + DB断言实际值 + 状态流转 + 源码依据
+  - 失败如实判FAIL，缺陷单列，不伪造通过
+  - 每次提交功能测试后必跑一次统一入口回归（见 execution_binding.trigger_policy）

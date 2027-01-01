@@ -1,0 +1,44 @@
+id: TC-WL-013
+title: "运单提交审核/驳回重提与物流状态和业务状态分离"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-02]
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 审核与编辑"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["草稿运单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "草稿提交审核并审核通过至待发货"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "审核驳回后编辑重提"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "分别记录物流状态与业务状态（签收单盖章）"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "草稿→待审核→审核通过至待发货；驳回→审核驳回可编辑重提；物流状态与业务状态分别记录不合并"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.2 审核与编辑", note: "正向·审核与双状态"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, WL, 审核]
+

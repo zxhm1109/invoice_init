@@ -1,0 +1,53 @@
+id: TC-RG-008
+title: RG-20 站内信/消息模板/标签
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- RG-20
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/new/message"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4.11 存量功能回归
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 查看存量站内信、消息模板与标签
+- action: 触发一条新消息提醒
+assertions:
+- kind: ui
+  expr: 存量站内信/消息模板/标签展示与配置正常
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归
+    note: RG-20
+- kind: ui
+  expr: 新消息提醒触发时机按 D-31 裁决登记（未裁决前不计通过率）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§8 D-31
+    note: 待定/负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: true
+pending_ref: D-31
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- 存量回归
+- RG

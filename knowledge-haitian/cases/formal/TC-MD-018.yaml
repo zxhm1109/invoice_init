@@ -1,0 +1,47 @@
+id: TC-MD-018
+title: "5 组核心字典扩展全局生效与付款方式追加保留原值"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-09, REQ-10-10]
+routes: ["/setting/basic/unit"]
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.2 字典扩展全局生效"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["bu_code/trade_mode/stock_type/delivery_method/stock_in_out_type 扩展值", "D/P T/T 即期远期 LC"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "核对 5 组核心字典扩展值在合同/库存/出入库表单可选"
+    ui: {route: '/setting/basic/unit', buttons: [], fields: [], unresolved: true}
+  - action: "在付款方式追加 D/P、T/T、信用证（即期/远期 LC）"
+    ui: {route: '/setting/basic/unit', buttons: [], fields: [], unresolved: true}
+  - action: "核对追加后原付款方式仍保留"
+    ui: {route: '/setting/basic/unit', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "bu_code(BD/BL)、trade_mode(5类)、stock_type(5类)、delivery_method(仓单过户)、stock_in/out_type(保税转现货/现货转提单)扩展后全局表单生效"
+    oracle: {kind: rule, ref: "rule:BuCodeEnum.valid", note: "正向·字典全局生效"}
+  - kind: ui
+    expr: "付款方式在原值上追加、现有值保留不动，即期/远期 LC 归属信用证大类"
+    oracle: {kind: rule, ref: "rule:Contract.paymentMethod.supplement", note: "正向·追加不改旧值"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, MD, 字典]
+

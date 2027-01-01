@@ -1,0 +1,43 @@
+id: TC-DH-027
+title: "提货委托单/确认单状态流转与跨提货单合并、跨客户拦截"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-09, REQ-03-10]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.5 提货委托单 / 提货确认单"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["同一客户多张提货单下提货订单", "不同客户提货订单", "无关联提货订单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "跨提货单选择同一客户多个提货订单合并新建委托单与确认单"
+  - action: "草稿提交审核生效、按需出具PDF/上传附件/作废"
+  - action: "选择不同客户或无关联提货订单合并新建"
+assertions:
+  - kind: ui
+    expr: "委托单与确认单依附提货订单、支持同一客户跨提货单合并新建，状态草稿→待审核→已生效→已作废，审核驳回退草稿，支持PDF与附件作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.5 提货委托单 / 提货确认单", note: "正向·两单功能一致"}
+  - kind: ui
+    expr: "跨客户合并与无关联提货订单被拦截，作废委托单/确认单不影响提货单状态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.5 提货委托单 / 提货确认单", note: "反向·合并边界与三单独立"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 委托确认单, 正向反向]

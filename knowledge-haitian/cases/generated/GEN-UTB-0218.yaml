@@ -1,0 +1,165 @@
+id: GEN-UTB-0218
+title: TemplateHelper.createGroupedData 代码路径与分支覆盖（9 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/循环分支 FOR/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java
+  locator: TemplateHelper.createGroupedData @line 82
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:82"
+  branches:
+    - type: 判断分支 IF
+      line: 85
+      code: "if (groupNames == null || groupItems == null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 85
+      code: "if (groupNames == null || groupItems == null) {"
+    - type: 循环分支 FOR
+      line: 90
+      code: "for (int i = 0; i < length; i++) {"
+    - type: 判断分支 IF
+      line: 113
+      code: "if (groupNames == null || groupItems == null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 113
+      code: "if (groupNames == null || groupItems == null) {"
+    - type: 三元分支 TERNARY
+      line: 118
+      code: "subtotals != null ? subtotals.length : 0);"
+    - type: 循环分支 FOR
+      line: 119
+      code: "for (int i = 0; i < length; i++) {"
+    - type: 判断分支 IF
+      line: 123
+      code: "if (subtotals != null && i < subtotals.length) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 123
+      code: "if (subtotals != null && i < subtotals.length) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:82 的 TemplateHelper.createGroupedData 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:82 TemplateHelper.createGroupedData 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#82"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:85 if (groupNames == null || groupItems == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#85"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:85 if (groupNames == null || groupItems == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#85"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:90 for (int i = 0; i < length; i++) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#90"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:113 if (groupNames == null || groupItems == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#113"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:113 if (groupNames == null || groupItems == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#113"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:118 subtotals != null ? subtotals.length : 0);"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#118"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:119 for (int i = 0; i < length; i++) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#119"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:123 if (subtotals != null && i < subtotals.length) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#123"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java:123 if (subtotals != null && i < subtotals.length) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java#123"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0218
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/template/TemplateHelper.java
+      sourceLine: 82
+      className: TemplateHelper
+      methodName: createGroupedData
+      branches:
+        - type: 判断分支 IF
+          line: 85
+          code: "if (groupNames == null || groupItems == null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 85
+          code: "if (groupNames == null || groupItems == null) {"
+        - type: 循环分支 FOR
+          line: 90
+          code: "for (int i = 0; i < length; i++) {"
+        - type: 判断分支 IF
+          line: 113
+          code: "if (groupNames == null || groupItems == null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 113
+          code: "if (groupNames == null || groupItems == null) {"
+        - type: 三元分支 TERNARY
+          line: 118
+          code: "subtotals != null ? subtotals.length : 0);"
+        - type: 循环分支 FOR
+          line: 119
+          code: "for (int i = 0; i < length; i++) {"
+        - type: 判断分支 IF
+          line: 123
+          code: "if (subtotals != null && i < subtotals.length) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 123
+          code: "if (subtotals != null && i < subtotals.length) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

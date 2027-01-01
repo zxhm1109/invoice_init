@@ -1,0 +1,50 @@
+id: TC-SY-006
+title: OA 超时熔断/降级重试与转降级策略（待定观察项 D-29）
+layer: ui
+domain: platform
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-05
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 可靠性 / §8 D-29
+  confidence: high
+preconditions:
+- 已定口径由 TC-SY-006A（熔断注入）、TC-SY-006B（开关真值表）、TC-SY-006C（附件落库）、TC-SY-007/008（平台裁剪与 BI）承接
+data:
+  needs:
+  - OA Mock 桩
+  - 降级开关配置
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+- action: 梳理 D-29 待定子项（超时后重试次数/间隔、人工触发熔断、转降级策略优先级）
+- action: 以 OA Mock 桩观察重试行为并记录现状，不据此判通过或失败
+assertions:
+- kind: ui
+  expr: 需求待定（D-29：超时重试/人工触发熔断/转降级策略低优先级待裁决；已定「5~10 秒熔断失败不锁单、降级生效＝全局总开关 && 各功能开关」已拆至 TC-SY-006A/006B）
+  oracle:
+    kind: exploratory
+    ref: —
+    note: 需求待定 D-29
+exec: []
+exec_note: 需求待定观察项（D-29）：不计通过率；待裁决后升级 spec 并回填可判定断言。
+pending: true
+pending_ref: D-29
+owner: ''
+updated: '2026-12-24'
+tags:
+- 核心用例
+- SY
+- 需求待定
+- V2.0拆分保留

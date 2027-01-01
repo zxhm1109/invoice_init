@@ -1,0 +1,34 @@
+id: "TC-CT-101"
+title: "多商品合同按行拆分逐行扣减与子合同作废后原合同逐行 can_operate_num/can_deliver_num 精确还原"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-01-03", "RG-02"]
+routes: ["/contract/purchase/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["含 2 个及以上商品明细的多商品生效合同", "按行拆分 TT"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "对多商品合同按指定商品行拆分出子合同（拆分量小于该行总量），核对原合同每行与子合同每行数量"
+  - action: "作废该子合同，查询原合同各行 can_operate_num、can_deliver_num 与拆分前逐行快照"
+assertions:
+  - kind: "ui"
+    expr: "按行拆分仅扣减所选商品行对应数量，不得对每行误扣总拆分量；各行拆分量之和等于本次总拆分量"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-002 P0 回归"}
+  - kind: "ui"
+    expr: "子合同作废后原合同逐行 can_operate_num / can_deliver_num 精确还原至拆分前快照，无永久丢失"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-002 P0 回归"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "BUG-002", "高危回归"]

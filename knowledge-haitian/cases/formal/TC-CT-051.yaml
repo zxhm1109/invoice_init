@@ -1,0 +1,57 @@
+id: TC-CT-051
+title: "合同编号自动生成与手动修改（第 89 条·抬头/日期/品种/计数/方向五段）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-051"
+  confidence: high
+preconditions:
+  - "品种=豆油（品种代码=Y）、对应期货合约已维护；我方主体宁波海天恒创（NBHC）与海天恒创（成都）（CDHC）可用"
+  - "测试环境当日豆油采购/销售业务计数清零（当日内置编号从 001 起计）；`<TODAY_YYYYMMDD>` 为执行当日日期 YYYYMMDD，跨日执行按实际日期代入，编号断言随日期替换"
+  - "模板归属=我方的客户与模板归属=对方的客户各 1 家"
+data:
+  needs: ["豆油品种与期货合约", "两个我方主体", "我方/对方模板客户各 1 家"]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销本次生成的全部豆油合同与计数、恢复当日计数清零状态
+steps:
+  - action: "以我方主体=宁波海天恒创创建豆油采购合同（模板=我方），填写必填项后提交审核并生效，查合同编号（第 1 笔）"
+  - action: "同日同抬头再创建第 2 笔豆油采购合同生效查编号；再创建第 1 笔豆油销售合同生效查编号"
+  - action: "切换我方主体=海天恒创（成都），先创建第 1 笔豆油采购合同生效查编号，再创建第 2 笔豆油采购合同生效查编号"
+  - action: "对模板=对方的客户创建合同查合同编号字段；手动填写编号 CB-TEST-001 保存"
+  - action: "对我方模板已生成的编号尝试修改后保存，观察是否允许及提示"
+assertions:
+  - kind: ui
+    expr: "我方模板合同编号自动生成=NBHC-<TODAY_YYYYMMDD>-Y-001B（格式：公司抬头-当日日期 YYYYMMDD-品种代码-当日内置编号-买卖方向；采购=B）"
+    oracle: {kind: rule, ref: "rule:Contract.contractNo.format", note: "第 89 条五段格式；日期按执行日代入"}
+  - kind: ui
+    expr: "同日同抬头第 2 笔豆油采购编号=NBHC-<TODAY_YYYYMMDD>-Y-002B（计数递增）；同日第 1 笔豆油销售编号=NBHC-<TODAY_YYYYMMDD>-Y-001S（采购/销售分开计数、互不累计）"
+    oracle: {kind: rule, ref: "rule:Contract.contractNo.seqPerDayCompanyDirection", note: "按日+抬头+品种+买卖方向计数"}
+  - kind: ui
+    expr: "成都主体第 1 笔豆油采购编号=CDHC-<TODAY_YYYYMMDD>-Y-001B、第 2 笔=CDHC-<TODAY_YYYYMMDD>-Y-002B（计数按公司抬头分开，不受宁波 2 笔采购影响）"
+    oracle: {kind: rule, ref: "rule:Contract.contractNo.seqPerDayCompanyDirection", note: "抬头维度分开计数"}
+  - kind: ui
+    expr: "模板=对方的合同不自动生成编号，手动填写 CB-TEST-001 保存成功"
+    oracle: {kind: rule, ref: "rule:Contract.contractNo.autoWhenOurTemplate", note: "我方自动/对方手填"}
+  - kind: ui
+    expr: "需求待定（D-36：我方模板自动生成的编号是否允许修改、编号修改是否仅限对方模板场景待产品确认；确认前不判通过或失败）"
+    oracle: {kind: exploratory, ref: "—", note: "D-36 合同号修改适用范围；确认后补可判定预期并升级 rule"}
+exec: []
+exec_note: "需求待定核心用例（D-36）：编号可修改断言写「需求待定」，待产品确认后补齐预期并升级 rule；其余编号生成/计数断言为已定口径可判定。D-36 已登记正式方案 §8；执行前须清零当日豆油计数并将 <TODAY_YYYYMMDD> 代入执行日。改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-36"
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 合同编号, 第89条, 需求待定]

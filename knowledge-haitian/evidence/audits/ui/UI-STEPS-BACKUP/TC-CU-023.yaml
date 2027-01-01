@@ -1,0 +1,51 @@
+id: TC-CU-023
+title: "独立银行账户新增·脱离业务线直连主体/客户与首条自动默认"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§1.3 独立银行账户表 / §2.3 独立银行账户状态与默认操作矩阵"
+  confidence: high
+preconditions:
+  - "已存在启用中公司主体（dbb_corporation）与客户（dbb_customer），均无既有银行账户"
+  - "测试账号具备银行账户维护权限"
+data:
+  needs: ["公司主体", "客户", "银行账户资料（account_name/bank_name/account_no/bank_code/currency）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对公司主体（owner_type=1）新增首条银行账户，填写 account_name/bank_name/account_no/bank_code（12 位）/currency 后保存，不手工勾选默认"
+  - action: "对同一公司主体新增第 2 条银行账户并勾选设为默认"
+  - action: "对同一公司主体新增第 3 条银行账户，account_no 与第 1 条完全相同；再新增第 4 条，account_no 仅首尾多出空格"
+  - action: "对客户（owner_type=2）新增银行账户，account_no 与公司主体第 1 条相同后保存；再分别留空 account_name/bank_name/account_no/currency 保存"
+assertions:
+  - kind: ui
+    expr: "首条银行账户新增成功后 status=1、is_default=1（首条自动默认），owner_type=1、owner_id=dbb_corporation.id、currency 默认 CNY、bank_code 为 12 位联行号，跨业务线共享"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·首条自动默认"}
+  - kind: ui
+    expr: "第 2 条新增并勾选设为默认后，同一事务自动取消第 1 条默认标记，仅第 2 条 status=1 且 is_default=1，确保唯一默认"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·唯一默认事务互斥"}
+  - kind: ui
+    expr: "同一 (owner_type, owner_id) 下 account_no 重复时新增被拦截并提示；account_no 去除首尾空格后与既有账号相同亦视为重复拦截，均不生成重复银行账户"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.3 独立银行账户表（CR-008/GAP-43）", note: "反向·同归属账号唯一与去空格"}
+  - kind: ui
+    expr: "不同归属对象（公司主体与客户）下相同 account_no 允许分别新增；account_name/bank_name/account_no/currency 任一为空时新增被拦截并提示"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "边界·跨归属允许 / 反向·必填"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-29"
+tags: [核心用例, CU, 独立银行账户, 唯一默认, 资金关键点]

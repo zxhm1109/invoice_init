@@ -1,0 +1,64 @@
+id: UI-HT-003
+title: 合同录入页的交易模式与货物属性选择（合法组合收拢）及必填
+layer: ui
+domain: trade
+type: 功能
+priority: P0
+criticality: B
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-001]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: dict_extensions / matrix_6_scenarios
+  confidence: high
+preconditions:
+  - 测试账号已登录且有合同录入权限
+data:
+  needs: [合同录入权限]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束删除测试合同
+steps:
+  - action: 打开合同录入页，查看交易模式下拉选项
+  - action: 选择交易模式「内贸」，查看货物属性下拉选项
+  - action: 选择交易模式「外贸保税进口」，查看货物属性下拉选项
+  - action: 选择货物属性「标准仓单」，查看是否出现交易所必填提示
+  - action: 不选交易模式直接保存，查看提示
+  - action: 尝试选择「内贸」与「海运提单」非法组合保存，查看结果
+expect:
+  - 交易模式下拉含五类选项
+  - 选「内贸」时货物属性下拉仅出现合法选项（完税现货/标准仓单）
+  - 选「外贸保税进口」时货物属性下拉仅出现保税货
+  - 选标准仓单时交易所字段显示必填
+  - 交易模式或货物属性未选时保存被拒并提示必填
+  - 非法组合（内贸+海运提单）不可选或被拒并提示
+assertions:
+  - kind: ui
+    expr: 交易模式下拉含内贸/外贸一般进口/外贸保税进口/外贸出口/转口贸易五项
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[1]"}
+  - kind: ui
+    expr: 货物属性下拉含完税现货/标准仓单/保税货/海运提单四项
+    oracle: {kind: rule, ref: "rule:BuCodeEnum.valid"}
+  - kind: ui
+    expr: 选择交易模式「内贸」时货物属性下拉仅显示完税现货/标准仓单
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock"}
+  - kind: ui
+    expr: 选择交易模式「外贸保税进口」时货物属性下拉仅显示保税货
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock"}
+  - kind: ui
+    expr: 选择标准仓单时交易所字段显示为必填项
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[4]"}
+  - kind: ui
+    expr: 交易模式与货物属性均未选时保存被拒并提示必填
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[0]"}
+  - kind: ui
+    expr: 非法组合（内贸+海运提单）不可选或被拒并提示
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 收拢口径：负责人 2026-12-17 裁决「贸易形式必须收拢，否则库存没法生成」——断言非法组合被拒/下拉按交易模式联动过滤，推翻 12-15「一期不收拢」。
+owner: ""
+updated: 2026-12-17
+tags: [交易模式, 货物属性, 合法组合, 收拢, pair_with:API-HT-003]

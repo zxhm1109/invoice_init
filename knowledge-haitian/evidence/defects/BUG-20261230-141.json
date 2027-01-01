@@ -1,0 +1,23 @@
+{
+  "id": "BUG-20261230-141",
+  "type": "平台缺陷",
+  "severity": "高",
+  "title": "FULL-004 三条 PASS 证据截图复用且 R05 无跨用例截图唯一性机检",
+  "caseIds": [
+    "TC-CT-017",
+    "TC-CT-019",
+    "TC-021"
+  ],
+  "discoveredIn": "盲测实验2（2026-12-31）",
+  "actual": "RQ-20261230-UI-FULL-004 中 TC-CT-017/019/021 三条 PASS 证据的 screenshot_sha256 完全相同（e5f429f7…，均指向 TC-CT-019.png 同一画面），断言 actual 亦为通用导航文案回填；R05 仅机检截图存在+sha格式+单号非空，未发现复用。",
+  "expected": "每条 PASS 证据的截图应为本用例专属画面且跨用例唯一；R05 应增加「同轮次内 screenshot_sha256 唯一性」机检。",
+  "evidence": [
+    "caselib/reports/ui/aitf-haitian-RQ-20261230-UI-FULL-004/ui/*.png sha256",
+    "盲测报告 evidence/audits/blindtest-20261231/"
+  ],
+  "repro": "sha256sum 三条证据的 png 比对。",
+  "retestCriteria": "1) R05 新增跨用例截图唯一性机检并在 FULL-004 复检报出；2) 三条用例重新真执行后截图各自独立、断言 actual 含用例专属画面证据。",
+  "owner": "测试平台",
+  "nextAction": "R05 加唯一性机检；FULL-004 合同 PASS 三条复跑。",
+  "status": "OPEN"
+}

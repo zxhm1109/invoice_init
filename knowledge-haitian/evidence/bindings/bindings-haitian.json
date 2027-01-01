@@ -1,0 +1,3644 @@
+{
+  "API-CT-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-CT-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-002": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-002"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-003": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-003"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-004": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-004"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-005": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-005"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SEC-006": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SEC-006"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SY-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SY-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SY-101": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SY-101"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-SY-102": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-SY-102"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-002": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-002"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-003": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-003"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-004": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-004"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-005": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-005"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-006": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-006"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-R1-007": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-R1-007"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-BL-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-BL-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-CU-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-CU-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-DH-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-DH-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-FP-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-FP-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-IN-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-IN-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-MD-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-MD-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-ST-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-ST-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "API-WL-001": {
+    "use": [
+      {
+        "use": "HT-API/kb-contract",
+        "args": {
+          "caseId": "API-WL-001"
+        }
+      }
+    ],
+    "note": "真实 HTTP 调用 + DB 断言，按知识库原文逐断言判定"
+  },
+  "UT-CT-001": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-001"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-002": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-002"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-003": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-003"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-004": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-004"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-005": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-005"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-006": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-006"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-007": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-007"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-008": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-008"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-009": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-009"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-010": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-010"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-011": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-011"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-012": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-012"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-013": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-013"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-014": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-014"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-015": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-015"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-016": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-016"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-017": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-017"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-018": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-018"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-019": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-019"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-020": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-020"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-021": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-021"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-CT-022": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-CT-022"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-001": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-001"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-002": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-002"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-003": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-003"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-004": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-004"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-005": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-005"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-006": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-006"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-007": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-007"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-008": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-008"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-009": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-009"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "UT-DH-010": {
+    "use": [
+      {
+        "use": "HT-UT/case",
+        "args": {
+          "utId": "UT-DH-010"
+        }
+      }
+    ],
+    "note": "真实 haitian-ctrm 合同订单数据 + 真实后端 API 响应逐断言核对"
+  },
+  "TC-A11Y-01": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-01"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-A11Y-02": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-02"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-A11Y-03": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-03"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-A11Y-04": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-04"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-A11Y-05": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-05"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-A11Y-06": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-A11Y-06"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-011": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-011"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-012": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-012"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-013": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-013"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-014": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-014"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-BL-015": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-BL-015"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-01": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-01"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-02": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-02"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-03": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-03"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-04": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-04"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-05": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-05"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-06": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-06"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-07": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-07"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-08": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-08"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-09": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-09"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-10": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-10"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-11": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-11"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CP-12": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CP-12"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-011": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-011"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-012": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-012"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-013": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-013"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-014": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-014"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-015": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-015"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-016": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-016"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-017": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-017"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-018": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-018"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-019": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-019"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-020": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-020"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-021": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-021"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-022": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-022"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-023": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-023"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-024": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-024"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-025": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-025"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-026": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-026"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-027": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-027"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-028": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-028"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-029": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-029"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-030": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-030"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-031": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-031"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-032": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-032"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-033": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-033"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-034": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-034"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-035": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-035"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-036": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-036"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-037": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-037"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-038": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-038"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-039": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-039"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-040": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-040"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-041": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-041"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-042": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-042"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-043": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-043"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-044": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-044"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-045": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-045"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-046": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-046"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-047": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-047"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-048": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-048"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-049": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-049"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-050": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-050"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CT-051": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CT-051"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-CU-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-CU-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-011": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-011"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-012": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-012"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-DH-013": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-DH-013"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-01": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-01"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-02": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-02"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-03": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-03"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-04": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-04"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-05": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-05"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-06": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-06"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-07": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-07"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-E2E-08": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-E2E-08"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-FP-011": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-FP-011"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-IN-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-IN-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-MD-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-MD-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-01": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-01"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-02": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-02"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-03": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-03"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-04": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-04"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-05": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-05"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-PERF-06": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-PERF-06"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-01": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-01"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-02": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-02"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-03": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-03"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-04": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-04"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-05": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-05"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-REL-06": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-REL-06"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-RG-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-RG-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-009": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-009"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-010": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-010"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-011": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-011"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-012": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-012"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-013": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-013"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-014": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-014"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-015": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-015"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-016": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-016"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-017": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-017"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-018": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-018"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-019": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-019"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-020": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-020"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-021": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-021"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-ST-022": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-ST-022"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-006A": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-006A"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-006B": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-006B"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-006C": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-006C"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-SY-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-SY-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-001": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-001"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-002": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-002"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-003": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-003"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-004": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-004"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-005": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-005"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-006": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-006"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-007": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-007"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  },
+  "TC-WL-008": {
+    "use": [
+      {
+        "use": "HT-UI/suite",
+        "args": {}
+      },
+      {
+        "use": "HT-UI/result",
+        "args": {
+          "uiId": "TC-WL-008"
+        }
+      }
+    ],
+    "note": "真实浏览器执行知识库 UI 用例，逐步留痕并附真实截图"
+  }
+}

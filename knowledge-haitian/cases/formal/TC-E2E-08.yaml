@@ -1,0 +1,61 @@
+id: TC-E2E-08
+title: E2E-08 库存变更（含跨仓调拨、1:N 分批调拨入库）+盘点仓内调账
+layer: ui
+domain: inventory
+module: ST
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-05-02
+- REQ-05-03
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/inventory"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 创建库存变更单（场景 1 跨库调拨）并审核通过生成调出仓出库单进入调拨中
+- action: 分 3 批手动调拨入库（40+35+25）生成各批调入仓入库单至自动完成
+- action: 创建盘点单审核生效生成出入库，并尝试作废已生效单据
+assertions:
+- kind: ui
+  expr: 库存变更单（含调拨）不依赖 dbs_warrant，同仓审核通过事务内生成 1 出 1 入直达 40 已完成；跨仓审核通过仅生成调出仓出库单 -Q 进入 35 调拨中（调拨在途 +Q），支持 1:N 分批调拨入库、末批在途归 0 自动完成
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存
+    note: 05 定稿同仓/跨仓自动分支与 1:N 分批
+- kind: ui
+  expr: 出入库永久生效无冲红，累计实入≥调出量自动完成、在途归 0
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-08
+    note: E2E-08
+- kind: manual
+  expr: 已生效库存变更（调拨中/已完成）/盘点/出入库作废全部被拦；错调另建反向单据调平
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-08
+    note: 负向/终态不可逆
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: "2026-12-30"
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

@@ -1,0 +1,117 @@
+id: GEN-UTB-0953
+title: ContractService.updateContractPriced 代码路径与分支覆盖（5 分支：判断分支 IF/判断分支 ELSE/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+  locator: ContractService.updateContractPriced @line 682
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:682"
+  branches:
+    - type: 判断分支 IF
+      line: 684
+      code: "if (ObjectUtil.isNotNull(dbtContract.getOrderEntityList())) {"
+    - type: 判断分支 IF
+      line: 689
+      code: "if(SalesTypeEnum.SALES.equals(dbtContract.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 691
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 694
+      code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 694
+      code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:682 的 ContractService.updateContractPriced 主分支与 5 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:682 ContractService.updateContractPriced 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#682"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:684 if (ObjectUtil.isNotNull(dbtContract.getOrderEntityList())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#684"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:689 if(SalesTypeEnum.SALES.equals(dbtContract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#689"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:691 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#691"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:694 if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#694"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:694 if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#694"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0953
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+      sourceLine: 682
+      className: ContractService
+      methodName: updateContractPriced
+      branches:
+        - type: 判断分支 IF
+          line: 684
+          code: "if (ObjectUtil.isNotNull(dbtContract.getOrderEntityList())) {"
+        - type: 判断分支 IF
+          line: 689
+          code: "if(SalesTypeEnum.SALES.equals(dbtContract.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 691
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 694
+          code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 694
+          code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null &&
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

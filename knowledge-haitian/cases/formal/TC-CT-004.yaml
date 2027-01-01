@@ -1,0 +1,57 @@
+id: TC-CT-004
+title: "合同创建·选填与字典字段（付款方式全集/模板归属/计量方法/资金对象/提货方式/银行账户默认规则）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01", "REQ-01-05"]
+# 2026-12-31 全量人工评审更新（R-009 需求增量资金对象；R-017 银行账户默认规则；R-015/016 吸收 TC-CT-010/011）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-004"
+  confidence: high
+preconditions:
+  - "HTAI-TEST-* 主数据集已就绪（含客户默认银行账户、资金对象默认账户、客户业务线配置）"
+data:
+  needs: ["HTAI-TEST-主数据集", "客户默认银行账户", "资金对象默认账户", "付款方式字典全集"]
+  pool: synthetic
+  refs: ["TC-MD 数据准备用例（R-065）"]
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理
+steps:
+  - action: "[正向·资金对象] 合同→采购→合同列表→点「合同创建」：非仓单合同资金对象=交易对手方必选；仓单（WT）合同资金对象可选交易所（CR-009，自需求真源补齐——R-009）"
+    ui: {route: '/contract/purchase/list', buttons: ['合同创建'], fields: ['资金对象'], unresolved: false}
+  - action: "[正向·银行账户默认规则] 不选资金对象时银行账户默认带出客户的默认账户；选择资金对象后银行账户优先带出资金对象的默认账户（R-017）"
+    ui: {route: '/contract/purchase/list', buttons: ['合同创建'], fields: ['客户', '资金对象', '银行账户'], unresolved: false}
+  - action: "[正向·付款方式全集] 付款方式下拉逐一选择 D/P、T/T、即期信用证、远期信用证、银行转账等字典全集，保存后详情回显一致（自 TC-CT-011 并入）"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['付款方式'], unresolved: false}
+  - action: "[正向·提货方式约定] 提货方式（自提/配送/货转/仓单过户）按合同约定选择，保存后详情回显并随链路透传（自 TC-CT-010 并入）"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['提货方式'], unresolved: false}
+  - action: "[正向·模板归属/计量方法] 合同模板归属=我方/对方、计量方法按字典选择，保存后回显一致"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['合同模板归属', '计量方法'], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 非仓单合同资金对象=交易对手方必选且保存成功；仓单（WT）合同资金对象可选交易所（R-009·CR-009 需求增量；产品未实现则如实登记待提测）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "CR-009·资金对象"}
+  - kind: ui
+    expr: "[正向] 银行账户默认=客户默认账户；选择资金对象后优先=资金对象默认账户（R-017）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·银行账户默认规则"}
+  - kind: ui
+    expr: "[正向] 付款方式字典全集逐项可选、保存后回显一致（D/P、T/T、即期/远期 LC 等）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·付款方式"}
+  - kind: ui
+    expr: "[正向] 提货方式四类可选、保存回显一致并随下游链路透传"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·提货方式"}
+exec: []
+exec_note: "资金对象字段产品未实现时（E2E-03/BUG-094 实证），本用例对应步骤如实登记 BLOCKED（待提测），不影响其余字段验证。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同, 选填字段, 资金对象, 评审重写-20261231]

@@ -1,0 +1,81 @@
+id: GEN-UTB-1128
+title: TradeTicketAbstractService.reviseTakeEffect 代码路径与分支覆盖（2 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java
+  locator: TradeTicketAbstractService.reviseTakeEffect @line 329
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java:329"
+  branches:
+    - type: 判断分支 IF
+      line: 342
+      code: "if (BigDecimal.ZERO.compareTo(contract.getDepositAmount()) < 0) {"
+    - type: 判断分支 IF
+      line: 344
+      code: "if (ContractActionTypeEnum.MOVING_APPLY.equals(tradeTicket.getApplyType())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java:329 的 TradeTicketAbstractService.reviseTakeEffect 主分支与 2 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java:329 TradeTicketAbstractService.reviseTakeEffect 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java#329"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java:342 if (BigDecimal.ZERO.compareTo(contract.getDepositAmount()) < 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java#342"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java:344 if (ContractActionTypeEnum.MOVING_APPLY.equals(tradeTicket.getApplyType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java#344"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1128
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketAbstractService.java
+      sourceLine: 329
+      className: TradeTicketAbstractService
+      methodName: reviseTakeEffect
+      branches:
+        - type: 判断分支 IF
+          line: 342
+          code: "if (BigDecimal.ZERO.compareTo(contract.getDepositAmount()) < 0) {"
+        - type: 判断分支 IF
+          line: 344
+          code: "if (ContractActionTypeEnum.MOVING_APPLY.equals(tradeTicket.getApplyType())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

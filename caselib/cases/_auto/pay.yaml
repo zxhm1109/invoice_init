@@ -1,0 +1,5092 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-PAY-001
+  title: 资金-Account-根据ID查询客户账户
+  domain: pay
+  module: Account
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/account/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/account/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/account/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-002
+  title: 资金-Account-客户账户划转
+  domain: pay
+  module: Account
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/account/accountTransfer
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/account/accountTransfer
+    input: '{"query": {}, "body": {"accountId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId": 999999'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/account/accountTransfer
+    query: {}
+    body:
+      accountId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 25
+    result: biz_reject
+- id: API-PAY-003
+  title: 资金-Account-获取客户账户赊销赊购使用额度
+  domain: pay
+  module: Account
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/account/getCreditBalance
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/account/getCreditBalance
+    input: '{"query": {}, "body": {"customerBusinessId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/account/getCreditBalance
+    query: {}
+    body:
+      customerBusinessId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 11
+    result: biz_reject
+- id: API-PAY-004
+  title: 资金-Account-条件查询客户账户
+  domain: pay
+  module: Account
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/account/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/account/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/account/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 57
+    result: ok
+- id: API-PAY-005
+  title: 资金-Account-手动触发生成客户账户每日快照（测试）
+  domain: pay
+  module: Account
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/account/snapshot/generate
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/account/snapshot/generate
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-PAY-006
+  title: 资金-Account-分页查询客户账户快照
+  domain: pay
+  module: Account
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/account/snapshot/query
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/account/snapshot/query
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-PAY-007
+  title: 资金-Account-获取客户账户
+  domain: pay
+  module: Account
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/account/getAccount
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/account/getAccount
+    input: '{"query": {}, "body": {"corporationId": 999999999, "categoryId": 999999999, "customerId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: PUT
+    path: /huanghe/account/getAccount
+    query: {}
+    body:
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 31
+    result: biz_reject
+- id: API-PAY-008
+  title: 资金-AccountItem-根据ID查询客户账户明细
+  domain: pay
+  module: AccountItem
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/accountItem/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/accountItem/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/accountItem/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户明细不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-PAY-009
+  title: 资金-AccountItem-条件查询客户账户明细
+  domain: pay
+  module: AccountItem
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountItem/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountItem/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/accountItem/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少客户账户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: API-PAY-010
+  title: 资金-AccountWithdraw-删除客户账户提现
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/accountWithdraw/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/accountWithdraw/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/accountWithdraw/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 21
+    result: ok
+- id: API-PAY-011
+  title: 资金-AccountWithdraw-根据ID查询客户账户提现
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/accountWithdraw/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/accountWithdraw/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/accountWithdraw/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户提现不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-PAY-012
+  title: 资金-AccountWithdraw-作废申请单
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/accountWithdraw/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/accountWithdraw/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/accountWithdraw/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户提现不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 12
+    result: biz_reject
+- id: API-PAY-013
+  title: 资金-AccountWithdraw-条件查询客户账户提现
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountWithdraw/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountWithdraw/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/accountWithdraw/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 21
+    result: ok
+- id: API-PAY-014
+  title: 资金-AccountWithdraw-新增客户账户提现
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountWithdraw/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountWithdraw/save
+    input: '{"query": {}, "body": {"accountId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId": 999999'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/accountWithdraw/save
+    query: {}
+    body:
+      accountId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【状态】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-PAY-015
+  title: 资金-AccountWithdraw-状态统计
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountWithdraw/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountWithdraw/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/accountWithdraw/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-PAY-016
+  title: 资金-AccountWithdraw-更新客户账户提现
+  domain: pay
+  module: AccountWithdraw
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/accountWithdraw/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/accountWithdraw/update
+    input: '{"query": {}, "body": {"id": 999999999, "accountId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "cu'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: PUT
+    path: /huanghe/accountWithdraw/update
+    query: {}
+    body:
+      id: 999999999
+      accountId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【状态】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-PAY-017
+  title: 资金-BankPayment-删除流水
+  domain: pay
+  module: BankPayment
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/bankPayment/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/bankPayment/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: DELETE
+    path: /huanghe/bankPayment/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：删除失败
+  _probe:
+    code: 505
+    http: 200
+    ms: 25
+    result: biz_reject
+- id: API-PAY-018
+  title: 资金-BankPayment-根据ID查询银行付款流水
+  domain: pay
+  module: BankPayment
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/bankPayment/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/bankPayment/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/bankPayment/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行付款流水不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 33
+    result: biz_reject
+- id: API-PAY-019
+  title: 资金-BankPayment-作废银行付款流水
+  domain: pay
+  module: BankPayment
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/bankPayment/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/bankPayment/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/bankPayment/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行付款流水不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-020
+  title: 资金-BankPayment-流水文件导入
+  domain: pay
+  module: BankPayment
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/bankPayment/import
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankPayment/import
+    input: '{"query": {"file": 1}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Current request is not a multipart request
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Current request is not a multipart request
+  _probe:
+    code: 505
+    http: 200
+    ms: 21
+    result: biz_reject
+- id: API-PAY-021
+  title: 资金-BankPayment-条件查询银行付款流水
+  domain: pay
+  module: BankPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankPayment/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankPayment/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/bankPayment/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-PAY-022
+  title: 资金-BankPayment-状态统计
+  domain: pay
+  module: BankPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankPayment/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankPayment/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/bankPayment/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 9
+    result: ok
+- id: API-PAY-023
+  title: 资金-BankPayment-更新付款流水
+  domain: pay
+  module: BankPayment
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/bankPayment/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/bankPayment/update
+    input: '{"query": {}, "body": {"id": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId": 999999999, "p'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: PUT
+    path: /huanghe/bankPayment/update
+    query: {}
+    body:
+      id: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+      payPaymentId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【金额】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-024
+  title: 资金-BankReceive-删除银行收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/bankReceive/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/bankReceive/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/bankReceive/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 14
+    result: ok
+- id: API-PAY-025
+  title: 资金-BankReceive-作废收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/bankReceive/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/bankReceive/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: DELETE
+    path: /huanghe/bankReceive/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行收款流水不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 10
+    result: biz_reject
+- id: API-PAY-026
+  title: 资金-BankReceive-根据ID查询银行收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/bankReceive/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/bankReceive/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/bankReceive/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行收款流水不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-027
+  title: 资金-BankReceive-流水文件导入
+  domain: pay
+  module: BankReceive
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceive/import
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceive/import
+    input: '{"query": {"file": 1}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Current request is not a multipart request
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Current request is not a multipart request
+  _probe:
+    code: 505
+    http: 200
+    ms: 17
+    result: biz_reject
+- id: API-PAY-028
+  title: 资金-BankReceive-条件查询银行收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceive/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceive/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/bankReceive/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 37
+    result: ok
+- id: API-PAY-029
+  title: 资金-BankReceive-新增银行收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceive/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceive/save
+    input: '{"query": {}, "body": {"corporationId": 999999999, "customerId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/bankReceive/save
+    query: {}
+    body:
+      corporationId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【收款方】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 20
+    result: biz_reject
+- id: API-PAY-030
+  title: 资金-BankReceive-大管家流水同步
+  domain: pay
+  module: BankReceive
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceive/sync
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceive/sync
+    input: '{"query": {}, "body": {"companyId": 999999999, "serialId": 999999999}}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-PAY-031
+  title: 资金-BankReceive-状态统计
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceive/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceive/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/bankReceive/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 24
+    result: ok
+- id: API-PAY-032
+  title: 资金-BankReceive-更新银行收款流水
+  domain: pay
+  module: BankReceive
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/bankReceive/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/bankReceive/update
+    input: '{"query": {}, "body": {"id": 999999999, "corporationId": 999999999, "customerId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: PUT
+    path: /huanghe/bankReceive/update
+    query: {}
+    body:
+      id: 999999999
+      corporationId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【付款账号】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-033
+  title: 资金-BankReceiveEntry-根据ID查询银行收款归集明细
+  domain: pay
+  module: BankReceiveEntry
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/bankReceiveEntry/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/bankReceiveEntry/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/bankReceiveEntry/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行收款归集明细不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 10
+    result: biz_reject
+- id: API-PAY-034
+  title: 资金-BankReceiveEntry-条件查询银行收款归集明细
+  domain: pay
+  module: BankReceiveEntry
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceiveEntry/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceiveEntry/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/bankReceiveEntry/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少收款流水ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 6
+    result: biz_reject
+- id: API-PAY-035
+  title: 资金-BankReceiveEntry-状态统计
+  domain: pay
+  module: BankReceiveEntry
+  type: 可用性
+  priority: P0
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/bankReceiveEntry/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/bankReceiveEntry/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；no_leak；code!=505
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=505
+  exec:
+  - method: POST
+    path: /huanghe/bankReceiveEntry/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=505
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 数据库结构缺失/异常原文外泄
+  _probe:
+    code: 505
+    http: 200
+    ms: 11
+    result: biz_reject
+- id: API-PAY-036
+  title: 资金-ContractAccount-根据合同ID查询合同账户
+  domain: pay
+  module: ContractAccount
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractAccount/getByContractId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractAccount/getByContractId
+    input: '{"query": {"contractId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/contractAccount/getByContractId
+    query:
+      contractId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: API-PAY-037
+  title: 资金-ContractAccount-根据ID查询合同账户
+  domain: pay
+  module: ContractAccount
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractAccount/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractAccount/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/contractAccount/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：合同账户不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-038
+  title: 资金-ContractAccount-合同保证金划转
+  domain: pay
+  module: ContractAccount
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractAccount/contractDepositTransfer
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractAccount/contractDepositTransfer
+    input: '{"query": {}, "body": {"outContractAccountId": 999999999, "inContractAccountId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/contractAccount/contractDepositTransfer
+    query: {}
+    body:
+      outContractAccountId: 999999999
+      inContractAccountId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：划转金额必须大于0
+  _probe:
+    code: 505
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-PAY-039
+  title: 资金-ContractAccount-合同预付款划转
+  domain: pay
+  module: ContractAccount
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractAccount/contractPrepaymentTransfer
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractAccount/contractPrepaymentTransfer
+    input: '{"query": {}, "body": {"outContractAccountId": 999999999, "inContractAccountId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/contractAccount/contractPrepaymentTransfer
+    query: {}
+    body:
+      outContractAccountId: 999999999
+      inContractAccountId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：划转金额必须大于0
+  _probe:
+    code: 505
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-PAY-040
+  title: 资金-ContractAccount-条件查询合同账户
+  domain: pay
+  module: ContractAccount
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractAccount/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractAccount/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/contractAccount/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少客户账户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-041
+  title: 资金-ContractAccount-根据客户账户ID查询合同账户（分页）
+  domain: pay
+  module: ContractAccount
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractAccount/queryByAccountId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractAccount/queryByAccountId
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/contractAccount/queryByAccountId
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少客户账户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-042
+  title: 资金-ContractDeposit-根据ID查询合同保证金明细
+  domain: pay
+  module: ContractDeposit
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractDeposit/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractDeposit/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/contractDeposit/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：合同保证金明细不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: API-PAY-043
+  title: 资金-ContractDeposit-条件查询合同保证金明细
+  domain: pay
+  module: ContractDeposit
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractDeposit/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractDeposit/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/contractDeposit/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少合同账户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-PAY-044
+  title: 资金-ContractPrepayment-根据ID查询合同货款明细
+  domain: pay
+  module: ContractPrepayment
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractPrepayment/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractPrepayment/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/contractPrepayment/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：合同货款明细不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-PAY-045
+  title: 资金-ContractPrepayment-条件查询合同货款明细
+  domain: pay
+  module: ContractPrepayment
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractPrepayment/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractPrepayment/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/contractPrepayment/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少合同账户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-PAY-046
+  title: 资金-Invoice-删除发票管理
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/invoice/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/invoice/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/invoice/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 9
+    result: ok
+- id: API-PAY-047
+  title: 资金-Invoice-删除开票关联（按关联ID）
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/invoice/deleteRelation
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/invoice/deleteRelation
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: DELETE
+    path: /huanghe/invoice/deleteRelation
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：开票关联不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-048
+  title: 资金-Invoice-发票解绑（按发票ID解绑所有关联业务单）
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/invoice/deleteRelationByInvoice
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/invoice/deleteRelationByInvoice
+    input: '{"query": {"invoiceId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/invoice/deleteRelationByInvoice
+    query:
+      invoiceId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: API-PAY-049
+  title: 资金-Invoice-解绑指定发票与提货订单的关联
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/invoice/deleteRelationByInvoiceAndRefBizId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/invoice/deleteRelationByInvoiceAndRefBizId
+    input: '{"query": {"invoiceId": 999999999, "refBizId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/invoice/deleteRelationByInvoiceAndRefBizId
+    query:
+      invoiceId: 999999999
+      refBizId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-PAY-050
+  title: 资金-Invoice-提货订单解绑发票（按提货订单ID解绑所有关联发票）
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/invoice/deleteRelationByRefBizId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/invoice/deleteRelationByRefBizId
+    input: '{"query": {"refBizId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/invoice/deleteRelationByRefBizId
+    query:
+      refBizId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 30
+    result: ok
+- id: API-PAY-051
+  title: 资金-Invoice-手动触发发票完结
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/invoice/complete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/invoice/complete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/invoice/complete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：发票管理不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-PAY-052
+  title: 资金-Invoice-根据ID查询发票管理
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/invoice/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/invoice/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/invoice/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：发票管理不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-PAY-053
+  title: 资金-Invoice-发票自动匹配
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/autoMatch
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/invoice/autoMatch
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-PAY-054
+  title: 资金-Invoice-采购发票列表导出Excel
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/exportPurchase
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/exportPurchase
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: http=200；binary
+  assertions:
+  - kind: http
+    expr: http=200
+  - kind: http
+    expr: binary
+  exec:
+  - method: POST
+    path: /huanghe/invoice/exportPurchase
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 导出/下载类，二进制响应
+  _probe:
+    code: null
+    http: 200
+    ms: 135
+    result: not_json
+- id: API-PAY-055
+  title: 资金-Invoice-手动触发发票自动匹配(无参,自动查可开票+自动匹配,返回匹配详情)
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/manualMatch
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/manualMatch
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/invoice/manualMatch
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 716
+    result: ok
+- id: API-PAY-056
+  title: 资金-Invoice-异步手动触发发票自动匹配(立即返回,后台线程执行)
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/manualMatchAsync
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/invoice/manualMatchAsync
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-PAY-057
+  title: 资金-Invoice-条件查询发票管理
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/invoice/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 71
+    result: ok
+- id: API-PAY-058
+  title: 资金-Invoice-新增发票管理
+  domain: pay
+  module: Invoice
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/save
+    input: '{"query": {}, "body": {"buyerId": 999999999, "sellerId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/invoice/save
+    query: {}
+    body:
+      buyerId: 999999999
+      sellerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 40
+    result: biz_reject
+- id: API-PAY-059
+  title: 资金-Invoice-新增开票关联（一个发票关联多个业务单）
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/saveMultiBusiness
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/saveMultiBusiness
+    input: '{"query": {}, "body": {"invoiceId": 999999999, "refBizId": 999999999, "categoryId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/invoice/saveMultiBusiness
+    query: {}
+    body:
+      invoiceId: 999999999
+      refBizId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【业务关联列表】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 25
+    result: biz_reject
+- id: API-PAY-060
+  title: 资金-Invoice-新增开票关联（业务单关联多个发票）
+  domain: pay
+  module: Invoice
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/saveRelation
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/saveRelation
+    input: '{"query": {}, "body": {"invoiceId": 999999999, "refBizId": 999999999, "categoryId": 999999999}}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-061
+  title: 资金-Invoice-给业财通接口调用，添加蓝票
+  domain: pay
+  module: Invoice
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/sync
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/sync
+    input: '{"query": {}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 15
+    result: biz_reject
+- id: API-PAY-062
+  title: 资金-Invoice-给业财通接口调用，发票红冲|作废
+  domain: pay
+  module: Invoice
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/syncCancel
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/syncCancel
+    input: '{"query": {}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 23
+    result: biz_reject
+- id: API-PAY-063
+  title: 资金-Invoice-状态统计
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/invoice/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/invoice/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/invoice/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-PAY-064
+  title: 资金-Invoice-更新发票管理
+  domain: pay
+  module: Invoice
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/invoice/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/invoice/update
+    input: '{"query": {}, "body": {"id": 999999999, "buyerId": 999999999, "sellerId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/invoice/update
+    query: {}
+    body:
+      id: 999999999
+      buyerId: 999999999
+      sellerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：公司主体不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-065
+  title: 资金-Pay-判断是否已支付
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/pay/isPaid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/pay/isPaid
+    input: '{"query": {"refBizType": 1, "refBizId": 999999999, "refBizNo": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/pay/isPaid
+    query:
+      refBizType: 1
+      refBizId: 999999999
+      refBizNo: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 12
+    result: ok
+- id: API-PAY-066
+  title: 资金-Pay-销售业务_客户账户余额充值：银行收款流水归集
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/bankReceiveEntry
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/bankReceiveEntry
+    input: '{"query": {}, "body": {"bankReceiveId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId": 99'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/pay/bankReceiveEntry
+    query: {}
+    body:
+      bankReceiveId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：银行收款流水不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 12
+    result: biz_reject
+- id: API-PAY-067
+  title: 资金-Pay-确认支付
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/confirm
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/confirm
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/pay/confirm
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+      deliveryDetailId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【支付总金额】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 10
+    result: biz_reject
+- id: API-PAY-068
+  title: 资金-Pay-提货确认支付
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/confirmDelivery
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/confirmDelivery
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/pay/confirmDelivery
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+      deliveryDetailId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【支付总金额】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-069
+  title: 资金-Pay-合同账户提现
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/contractAccountWithdraw
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/contractAccountWithdraw
+    input: '{"query": {}, "body": {"contractId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/pay/contractAccountWithdraw
+    query: {}
+    body:
+      contractId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【合同编号】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 34
+    result: biz_reject
+- id: API-PAY-070
+  title: 资金-Pay-采购业务_客户账户余额充值：应付单付款
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/payPayment
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/payPayment
+    input: '{"query": {}, "body": {"bankId": 999999999, "corporationId": 999999999, "customerId": 999999999, "categoryId": 999999999'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/pay/payPayment
+    query: {}
+    body:
+      bankId: 999999999
+      corporationId: 999999999
+      customerId: 999999999
+      categoryId: 999999999
+      id: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【付款账号】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-071
+  title: 资金-Pay-客户账户和客户赊销赊购额度
+  domain: pay
+  module: Pay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/pre
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/pre
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/pay/pre
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 11
+    result: biz_reject
+- id: API-PAY-072
+  title: 资金-Pay-提货结算款核销保证金和货款
+  domain: pay
+  module: Pay
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/pay/prePayAmount
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/pay/prePayAmount
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/pay/prePayAmount
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 15
+    result: biz_reject
+- id: API-PAY-073
+  title: 资金-PayExamineLog-根据ID查询财务审核
+  domain: pay
+  module: PayExamineLog
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payExamineLog/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payExamineLog/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/payExamineLog/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：财务审核日志不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-PAY-074
+  title: 资金-PayExamineLog-条件查询财务审核
+  domain: pay
+  module: PayExamineLog
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payExamineLog/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payExamineLog/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/payExamineLog/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 17
+    result: ok
+- id: API-PAY-075
+  title: 资金-PayExamineLog-新增财务审核
+  domain: pay
+  module: PayExamineLog
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payExamineLog/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payExamineLog/save
+    input: '{"query": {}, "body": {"referBizId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/payExamineLog/save
+    query: {}
+    body:
+      referBizId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【审核结果】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-076
+  title: 资金-PayOrder-取消订单
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payOrder/closeOrder
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payOrder/closeOrder
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/payOrder/closeOrder
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 12
+    result: biz_reject
+- id: API-PAY-077
+  title: 资金-PayOrder-根据ID查询付款单/查询明细
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payOrder/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payOrder/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/payOrder/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-PAY-078
+  title: 资金-PayOrder-查询合同是否存在正在审批中的保证金付款单
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payOrder/hasPayingDeposit
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payOrder/hasPayingDeposit
+    input: '{"query": {"contractId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/payOrder/hasPayingDeposit
+    query:
+      contractId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 12
+    result: ok
+- id: API-PAY-079
+  title: 资金-PayOrder-分页查询付款单/查询明细
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payOrder/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payOrder/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/payOrder/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 40
+    result: ok
+- id: API-PAY-080
+  title: 资金-PayOrder-保存补款单(贷方方向增加)
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payOrder/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payOrder/save
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/payOrder/save
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【品类ID】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-PAY-081
+  title: 资金-PayOrder-其他账单新增
+  domain: pay
+  module: PayOrder
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payOrder/saveOtherPayOrder
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payOrder/saveOtherPayOrder
+    input: '{"query": {}, "body": {"corporationId": 999999999, "categoryId": 999999999, "customerId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/payOrder/saveOtherPayOrder
+    query: {}
+    body:
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：账单金额必须大于0
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-PAY-082
+  title: 资金-PayOrder-统计状态数量
+  domain: pay
+  module: PayOrder
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payOrder/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payOrder/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/payOrder/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 11
+    result: ok
+- id: API-PAY-083
+  title: 资金-PayOrderItem-根据ID查询账单明细
+  domain: pay
+  module: PayOrderItem
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payOrderItem/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payOrderItem/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/payOrderItem/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单明细不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-084
+  title: 资金-PayOrderItem-条件查询账单明细
+  domain: pay
+  module: PayOrderItem
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payOrderItem/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payOrderItem/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/payOrderItem/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少账单ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 6
+    result: biz_reject
+- id: API-PAY-085
+  title: 资金-PayPayment-根据 ID 查询应付记录
+  domain: pay
+  module: PayPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payPayment/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payPayment/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/payPayment/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-PAY-086
+  title: 资金-PayPayment-重新支付
+  domain: pay
+  module: PayPayment
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payPayment/resetStatus
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payPayment/resetStatus
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/payPayment/resetStatus
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：nested exception is org.apache.ibatis.bu
+  _probe:
+    code: 505
+    http: 200
+    ms: 22
+    result: biz_reject
+- id: API-PAY-087
+  title: 资金-PayPayment-应付记录退回
+  domain: pay
+  module: PayPayment
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payPayment/returnPayment
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payPayment/returnPayment
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/payPayment/returnPayment
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 31
+    result: biz_reject
+- id: API-PAY-088
+  title: 资金-PayPayment-应付记录回调处理
+  domain: pay
+  module: PayPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payPayment/callback
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payPayment/callback
+    input: '{"query": {}, "body": {"customerId": 999999999, "companyId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/payPayment/callback
+    query: {}
+    body:
+      customerId: 999999999
+      companyId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 130
+    result: ok
+- id: API-PAY-089
+  title: 资金-PayPayment-合并支付
+  domain: pay
+  module: PayPayment
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payPayment/mergePay
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payPayment/mergePay
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/payPayment/mergePay
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：合并支付至少需要1个应付单
+  _probe:
+    code: 505
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-090
+  title: 资金-PayPayment-条件查询应付记录
+  domain: pay
+  module: PayPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payPayment/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payPayment/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/payPayment/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 84
+    result: ok
+- id: API-PAY-091
+  title: 资金-PayPayment-保存应付
+  domain: pay
+  module: PayPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payPayment/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payPayment/save
+    input: '{"query": {}, "body": {"id": 999999999, "corporationId": 999999999, "categoryId": 999999999, "customerId": 999999999, "p'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/payPayment/save
+    query: {}
+    body:
+      id: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      customerId: 999999999
+      payOrderId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 7
+    result: ok
+- id: API-PAY-092
+  title: 资金-PayPayment-状态统计
+  domain: pay
+  module: PayPayment
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payPayment/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payPayment/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/payPayment/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 22
+    result: ok
+- id: API-PAY-093
+  title: 资金-PayReceivable-根据ID查询应收记录
+  domain: pay
+  module: PayReceivable
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/payReceivable/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/payReceivable/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/payReceivable/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-PAY-094
+  title: 资金-PayReceivable-条件查询应收记录
+  domain: pay
+  module: PayReceivable
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payReceivable/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payReceivable/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/payReceivable/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 27
+    result: ok
+- id: API-PAY-095
+  title: 资金-PayReceivable-状态统计
+  domain: pay
+  module: PayReceivable
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/payReceivable/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/payReceivable/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/payReceivable/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-PAY-096
+  title: 资金-PayReceivable-客户账户退款流水归集动作
+  domain: pay
+  module: PayReceivable
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/payReceivable/accountReceivable
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/payReceivable/accountReceivable
+    input: '{"query": {}, "body": {"receiveId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: PUT
+    path: /huanghe/payReceivable/accountReceivable
+    query: {}
+    body:
+      receiveId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【流水集合】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: API-PAY-097
+  title: 资金-SettlePeriod-获取客户的结期起始时间
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/settlePeriod/getCustomerSettlePeriodStartTime
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/settlePeriod/getCustomerSettlePeriodStartTime
+    input: '{"query": {"customerId": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/settlePeriod/getCustomerSettlePeriodStartTime
+    query:
+      customerId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户信息不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-PAY-098
+  title: 资金-SettlePeriod-导出对账单
+  domain: pay
+  module: SettlePeriod
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/exportStatement
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/exportStatement
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.lang.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.lang.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 27
+    result: biz_reject

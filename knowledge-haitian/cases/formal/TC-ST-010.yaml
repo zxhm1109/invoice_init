@@ -1,0 +1,40 @@
+id: TC-ST-010
+title: "仓库停用拦截与归属"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；09 基础主数据 V1.0 停用强校"
+  confidence: high
+preconditions:
+  - "存在在库>0 的仓库与在库＝0 的仓库"
+data:
+  needs: ["停用仓库"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "停用有在库的仓库"
+  - action: "停用无在库的仓库"
+assertions:
+  - kind: ui
+    expr: "仓库/库位停用强校 Σ existing_num == 0：在库>0 禁止停用并返回拦截提示，在库=0 放行；在途>0 本期不纳入校验"
+    oracle: {kind: rule, ref: "rule:Warehouse.disable.requireZeroStock", note: "09 基础主数据 V1.0"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, ST, defect-regression]

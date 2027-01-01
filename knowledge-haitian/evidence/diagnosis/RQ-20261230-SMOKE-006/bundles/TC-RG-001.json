@@ -1,0 +1,35 @@
+{
+ "caseId": "TC-RG-001",
+ "module": "HT-RG",
+ "title": "\"RG-08 点转反申请单\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "在点转反申请单页按合同点价新增申请单并在生效前改单/撤单｜入口=/contract/purchase/reverse｜按钮=「点价」",
+   "ui": "{route: '/contract/purchase/reverse', buttons: ['点价'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "核对商品明细、成交记录、部分量控制与合同回写",
+   "ui": "{route: '/contract/purchase/reverse', buttons: [], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-RG-001-A1 申请单与合同关联正确、状态流转草稿→提交→生效→改撤；生效前可改单/撤单并释放合同对应量；申请量≤合同可操作量；生效后合同 priced_num/pric",
+   "expected": "申请单与合同关联正确、状态流转草稿→提交→生效→改撤；生效前可改单/撤单并释放合同对应量；申请量≤合同可操作量；生效后合同 priced_num/priced_avg_unit_price 回写一致、作废/撤销同步释放",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，RG 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=1次[合同创建] 真实请求=18条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%,0%；断言原文=\"申请单与合同关联正确、状态流转草稿→提交→生效→改撤；生效前可改单/撤单并释放合同对应量；申请量≤合同可操作量；生效后合同 priced_num/priced_avg_unit_p\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-RG-001-A2 申请单生效后不可改单/撤单，撤销已生效申请被拦；申请量超合同可操作量被拦",
+   "expected": "申请单生效后不可改单/撤单，撤销已生效申请被拦；申请量超合同可操作量被拦",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，RG 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=1次[合同创建] 真实请求=18条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"申请单生效后不可改单/撤单，撤销已生效申请被拦；申请量超合同可操作量被拦\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-RG-001.png"
+}

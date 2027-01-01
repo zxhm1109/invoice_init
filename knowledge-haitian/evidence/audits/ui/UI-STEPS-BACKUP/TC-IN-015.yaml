@@ -1,0 +1,43 @@
+id: TC-IN-015
+title: "开票申请审核通过/驳回重提与作废边界"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 销项开票申请"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待审核开票申请"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对待审核开票申请执行审核通过"
+  - action: "对另一待审核申请执行驳回并编辑重提"
+  - action: "对草稿/驳回态申请执行作废，对开票中申请尝试作废"
+assertions:
+  - kind: ui
+    expr: "审核通过→开票中；驳回→审核驳回可编辑重提；草稿/驳回可作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.2 销项开票申请", note: "正向·审核状态机"}
+  - kind: ui
+    expr: "开票中/已开票申请作废被拦"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.2 销项开票申请", note: "反向·作废边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, 销项申请]

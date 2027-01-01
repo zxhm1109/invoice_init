@@ -1,0 +1,47 @@
+id: TC-SY-019
+title: "业务附件统一落库与文档中心跨单据汇总查询（过程/归档文件、不维护签章与不做契约锁推送）"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-06, REQ-11-07]
+routes: ["/system/menu"]
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.4 业务附件落库"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["各业务模块上传凭证", "过程/归档附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在合同/提货/库存/发票等业务挂接附件核对落系统文件记录并区分过程与归档文件"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "核对是否维护签章状态或推送/回填契约锁"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "在文档中心按 contract_code / root_id 跨单据汇总查询并下载过程/归档文件，人工切换 file_category（1 过程文件 / 2 归档文件）"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "全业务附件统一挂接并落系统文件记录，按过程文件/归档文件区分，附件可追溯"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.4 业务附件落库", note: "正向·统一落库"}
+  - kind: ui
+    expr: "文档中心保留并支持按 contract_code / root_id 跨单据自动汇总查询与下载；sys_file_business 仅维护 file_category（1 过程文件 / 2 归档文件）并支持人工手动切换，不维护签章状态、不做契约锁推送与回填"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.4 业务附件落库", note: "REQ-11-07 保留·不做项"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, SY, 附件落库, 正向反向]
+

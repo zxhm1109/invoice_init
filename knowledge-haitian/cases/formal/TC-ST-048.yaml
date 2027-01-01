@@ -1,0 +1,53 @@
+id: TC-ST-048
+title: "库存·Excel 导入（2026-12-23 第 23 条）（反向）"
+layer: ui
+domain: inventory
+module: ST
+type: 功能
+priority: P2
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["质检单支持 Excel 导入（新增能力）：通用质检单模板导入（质检单号/质检类型/仓库/明细等），校验必填/重复/垛位存在/1 垛 1 COA", "交割注销「垛位号 ↔ 质检单号」清单批导（批量导入）同步支持", "导入失败给行级错误提示、可部分成功"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「Excel 导入（2026-12-23 第 23 条）（反向）」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+  - action: "按场景关注点逐项执行业务操作：质检单支持 Excel 导入（新增能力）：通用质检单模板导入（质检单号/质检类型/仓库/明细等），校验必填/重复/垛位存在/1 垛 1 COA；交割注销「垛位号 ↔ 质检单号」清单批导（批量导入）同步支持；导入失败给行级错误提示、可部分成功；涉及新增/编辑的操作完成保存或提交｜入口=/setting/common/warehouse｜按钮=「新增」/「修改」｜控件=「操作」"
+    ui: {route: '/setting/common/warehouse', buttons: ['新增', '修改'], fields: ['操作'], unresolved: false}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「Excel 导入（2026-12-23 第 23 条）（反向）」场景执行后：质检单支持 Excel 导入（新增能力）：通用质检单模板导入（质检单号/质检类型/仓库/明细等），校验必填/重复/垛位存在/1 垛 1 COA"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "反向·关注点「质检单支持 Excel 导入（新增能力）」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「Excel 导入（2026-12-23 第 23 条）（反向）」场景执行后：交割注销「垛位号 ↔ 质检单号」清单批导（批量导入）同步支持"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "反向·关注点「交割注销「垛位号 ↔ 质检单号」清单批导」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「Excel 导入（2026-12-23 第 23 条）（反向）」场景执行后：导入失败给行级错误提示、可部分成功（反向：拦截/拒绝路径如实验证，拦截原因须指向本场景约束）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "反向·关注点「导入失败给行级错误提示、可部分成功」已退役占位（P0-1）"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：通用质检单（CR-006）按 05 定稿一期暂不做；垛位品类开关与 enable_stack_coa 按 01 定稿彻底取消（P0-1 / P0-3 / P0-4）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [ST, 场景补充草案, 反向]
+

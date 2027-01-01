@@ -1,0 +1,43 @@
+id: TC-MD-010
+title: "仓库停用前在库须为 0 与启用中仓库才可设为交提货地"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-02]
+routes: []
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["在库>0 的仓库", "在库=0 的仓库", "启用/停用仓库"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对在库>0 的仓库执行停用"
+  - action: "对在库=0 的仓库执行停用并再启用"
+  - action: "在合同/提货单交提货地下拉查看仓库候选"
+assertions:
+  - kind: ui
+    expr: "在库>0 仓库停用被拦截并提示须先清空在库（在途>0 校验本期暂缓）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "反向·停用拦截"}
+  - kind: ui
+    expr: "在库=0 仓库可停用与再启用；仅启用中仓库出现在交提货地候选，停用仓库不可选"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "正向+反向·启用约束"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, MD, 仓库, 启停]

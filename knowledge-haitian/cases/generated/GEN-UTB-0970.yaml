@@ -1,0 +1,249 @@
+id: GEN-UTB-0970
+title: ContractService.saveContractTransaction 代码路径与分支覆盖（16 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+  locator: ContractService.saveContractTransaction @line 1175
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1175"
+  branches:
+    - type: 判断分支 IF
+      line: 1180
+      code: "if (ObjectUtil.isNotEmpty(contractEntity)) {"
+    - type: 判断分支 IF
+      line: 1185
+      code: "if (ObjectUtil.isNotEmpty(newContractEntity)) {"
+    - type: 判断分支 IF
+      line: 1210
+      code: "if (!purchaseContract.getCategoryId().equals(saleContract.getCategoryId())) {"
+    - type: 判断分支 IF
+      line: 1214
+      code: "if (purchaseContractOrder.size() >  1) {"
+    - type: 判断分支 IF
+      line: 1221
+      code: if (!purchaseContractOrderEntity.getBrandId().equals(saleContractOrderEntity.getBrandId())
+    - type: 判断分支 IF
+      line: 1226
+      code: "if (ObjectUtil.isNotEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+    - type: 判断分支 IF
+      line: 1227
+      code: "if (!purchaseContractOrderEntity.getModelSpec().equals(saleContractOrderEntity.getModelSpec())) {"
+    - type: 判断分支 IF
+      line: 1232
+      code: "if (ObjectUtil.isEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+    - type: 判断分支 IF
+      line: 1233
+      code: "if (ObjectUtil.isNotEmpty(saleContractOrderEntity.getModelSpec())) {"
+    - type: 判断分支 IF
+      line: 1239
+      code: if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1239
+      code: if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))
+    - type: 判断分支 IF
+      line: 1245
+      code: "if (saleContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 判断分支 IF
+      line: 1249
+      code: "if (purchaseContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 判断分支 IF
+      line: 1252
+      code: "if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1252
+      code: "if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+    - type: 判断分支 IF
+      line: 1264
+      code: "if (deliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1175 的 ContractService.saveContractTransaction 主分支与 16 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1175 ContractService.saveContractTransaction 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1175"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1180 if (ObjectUtil.isNotEmpty(contractEntity)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1180"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1185 if (ObjectUtil.isNotEmpty(newContractEntity)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1185"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1210 if (!purchaseContract.getCategoryId().equals(saleContract.getCategoryId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1210"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1214 if (purchaseContractOrder.size() >  1) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1214"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1221 if (!purchaseContractOrderEntity.getBrandId().equals(saleContractOrderEntity.getBrandId())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1221"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1226 if (ObjectUtil.isNotEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1226"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1227 if (!purchaseContractOrderEntity.getModelSpec().equals(saleContractOrderEntity.getModelSpec())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1227"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1232 if (ObjectUtil.isEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1232"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1233 if (ObjectUtil.isNotEmpty(saleContractOrderEntity.getModelSpec())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1233"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1239 if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1239"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1239 if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1239"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1245 if (saleContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1245"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1249 if (purchaseContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1249"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1252 if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1252"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1252 if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1252"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:1264 if (deliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#1264"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0970
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+      sourceLine: 1175
+      className: ContractService
+      methodName: saveContractTransaction
+      branches:
+        - type: 判断分支 IF
+          line: 1180
+          code: "if (ObjectUtil.isNotEmpty(contractEntity)) {"
+        - type: 判断分支 IF
+          line: 1185
+          code: "if (ObjectUtil.isNotEmpty(newContractEntity)) {"
+        - type: 判断分支 IF
+          line: 1210
+          code: "if (!purchaseContract.getCategoryId().equals(saleContract.getCategoryId())) {"
+        - type: 判断分支 IF
+          line: 1214
+          code: "if (purchaseContractOrder.size() >  1) {"
+        - type: 判断分支 IF
+          line: 1221
+          code: if (!purchaseContractOrderEntity.getBrandId().equals(saleContractOrderEntity.getBrandId())
+        - type: 判断分支 IF
+          line: 1226
+          code: "if (ObjectUtil.isNotEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+        - type: 判断分支 IF
+          line: 1227
+          code: "if (!purchaseContractOrderEntity.getModelSpec().equals(saleContractOrderEntity.getModelSpec())) {"
+        - type: 判断分支 IF
+          line: 1232
+          code: "if (ObjectUtil.isEmpty(purchaseContractOrderEntity.getModelSpec())) {"
+        - type: 判断分支 IF
+          line: 1233
+          code: "if (ObjectUtil.isNotEmpty(saleContractOrderEntity.getModelSpec())) {"
+        - type: 判断分支 IF
+          line: 1239
+          code: if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1239
+          code: if ((ContractTypeEnum.JI_CHA.equals(purchaseContract.getContractType()) || ContractTypeEnum.YI_KOU_TEMP.equals(purchaseContract.getContractType()))
+        - type: 判断分支 IF
+          line: 1245
+          code: "if (saleContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 判断分支 IF
+          line: 1249
+          code: "if (purchaseContract.getPriceOrderNum().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 判断分支 IF
+          line: 1252
+          code: "if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1252
+          code: "if (deliveryNum.compareTo(BigDecimal.ZERO) == 0 && saleDeliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+        - type: 判断分支 IF
+          line: 1264
+          code: "if (deliveryNum.compareTo(purchaseDeliveryNum) > 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,55 @@
+id: TC-BL-010
+title: "付款方式/对象随单与推 OA/付款申请单台账"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-07-02, REQ-09-08]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment/pay
+  - /payment/payment
+  - /payment/payment-detail
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在待付款应付单"
+  - "OA 开关开启"
+data:
+  needs: ["付款方式", "付款对象", "客户银行账户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】发起支付检查付款方式与付款对象带出"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】推 OA 并检查 requestid 与关联应付状态"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】查询付款申请单台账"
+    ui: {route: '/contract/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "【REQ-09 关联】选定公司主体/付款对象后自动带出启用中默认银行账户（含联行号 bank_code，可切换其他启用账户）；停用账户不可新选"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 应付合并付款 / 付款申请单", note: "REQ-09 关联·付款默认账户带出"}
+  - kind: ui
+    expr: "付款方式（电汇/转账、承兑、TT、DP、即/远期 LC）与付款对象（默认交易客商、可改选交易所/LC 受益人）按应付/合同带出、客户银行账户随链路透传至 OA、LC 填期限/浮动比/贸易性质；推 OA 记 requestid、关联应付置付款中；台账展示付款状态与关联明细"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "付款对象改为非应付单付款客商时保存被拦；付款申请单无人工新建入口，直调新建返回 403/404"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "付款对象约束/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL, REQ-09关联]
+

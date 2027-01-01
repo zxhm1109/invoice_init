@@ -1,0 +1,53 @@
+{
+  "id": "RQ-DEMO-002",
+  "title": "创建一口价采购合同（回归复查）",
+  "ref": "需求文档 v1",
+  "createdBy": "AI",
+  "stage": "WAIT_REPORT_REVIEW",
+  "createdAt": "2026-12-22T02:46:08.881Z",
+  "signatures": {
+    "analysis": {
+      "by": "测试负责人",
+      "at": "2026-12-22T02:46:09.212Z",
+      "note": "",
+      "files": {
+        "intake.json": "368af5c5dfc79663e657aa042ad9fef3a8566f743b070674de8a2b6ba559c376",
+        "requirements.json": "b63c44c5669d96e1e8b54747e7faeab900e0e1c23456ae9906bdb1175ea1ff5b",
+        "reuse-decision.json": "2564ef589ffe503bc8a3d416054fc9070f1bce274e1b6bec89fe277538125df2",
+        "需求分析.md": "2ca9e296de1417826dc228e36cf170f7938952e447bd1a09a82716964da742a8"
+      }
+    },
+    "cases": {
+      "by": "测试负责人",
+      "at": "2026-12-22T02:46:09.542Z",
+      "note": "",
+      "files": {
+        "TC-743990-01.case.json": "907044ee0d7ca2a33b183ebd2d37d8d8edc9ed37304beaeafdb0582cfcf9d14c"
+      }
+    }
+  },
+  "transitions": [
+    {
+      "at": "2026-12-22T02:46:09.214Z",
+      "by": "测试负责人",
+      "action": "analysis:approve",
+      "note": "",
+      "drop": [
+        "intake.json",
+        "requirements.json",
+        "reuse-decision.json",
+        "需求分析.md"
+      ]
+    },
+    {
+      "at": "2026-12-22T02:46:09.544Z",
+      "by": "测试负责人",
+      "action": "cases:approve",
+      "note": "",
+      "drop": [
+        "TC-743990-01.case.json"
+      ]
+    }
+  ],
+  "note": "AI 只产出草稿；三道人工评审闸门（需求分析、测试用例、测试报告）未署名不得推进。"
+}

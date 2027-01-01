@@ -1,0 +1,44 @@
+id: TC-ST-021
+title: "盘点生效与并发出入库的账面数基准（盘点期间另有入库单生效，D-39）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-05]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/inventory"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 仓储与库存 / §8 D-39"
+  confidence: high
+preconditions:
+  - "「海天一仓」多晶硅完税现货在库 10 吨；已新建盘点单：账面数 10、实盘数 12（盘盈 2），状态待审核"
+data:
+  needs: ["待审核盘点单（账面 10/实盘 12）", "期间生效的入库单 +3 吨", "并发操作账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在盘点单待审核期间，另一账号对同仓同商品执行提货入库/入库单 +3 吨并生效（在库变 13 吨）"
+  - action: "随后审核通过盘点单，核对差异量计算基准与生成的盘盈/盘亏出入库单数量"
+  - action: "核对审核生效后在库数量与账实一致性"
+assertions:
+  - kind: ui
+    expr: "需求待定（D-39：盘点审核生效时账面数基准未明确——若按录入时快照 10 计算，盘盈 +2 后在库=13+2=15 与实盘 12 不符；若按审核时实时重取 13 计算，差异=12−13=−1 转盘亏出库 1；锁定期间禁止出入库亦是候选口径）"
+    oracle: {kind: exploratory, ref: "—", note: "盘点生效与并发出入库的账面数基准（D-39）"}
+  - kind: ui
+    expr: "待定项 D-39 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-39"}
+exec: []
+exec_note: "需求待定核心用例（D-39）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-39"
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, ST, 需求待定, 并发]

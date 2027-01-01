@@ -1,0 +1,51 @@
+id: TC-CT-031
+title: "定价·点价（不拆合同、回写定价量与加权均价）（待定 D-03）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-031"
+  confidence: high
+preconditions:
+  - "生效中基差合同：数量 42.5 吨、可点价量 42.5 吨、未点价"
+  - "客户保证金比例 5%、点价后保证金比例 8%"
+data:
+  needs: ["生效中基差合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表对该合同行点击「操作」→「点价」，在「采购定价申请」弹窗选择该合同、填写操作量=17.5 吨并点击「下一步」，选择申请类型=点价、期货合约=多晶硅2601、挂单类型=限价、填写申请价格=11785.6 后点击「提交申请」并完成审批，查询合同数量、合同条数、已定价量与加权均价"
+  - action: "再次点击「操作」→「点价」，填写操作量=25 吨、申请价格=12586.64 并点击「提交申请」，完成审批后查询已定价量与加权均价"
+  - action: "再次点击「操作」→「点价」，填写操作量=47.5 吨（超过当前可点价量 42.5 吨）并点击「提交申请」"
+assertions:
+  - kind: ui
+    expr: "首次点价 17.5 吨后合同不拆分（合同仍 1 条、数量 42.5 吨不变），已定价量=17.5 吨、加权均价=11785.60 元/吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "两次点价共 42.5 吨后已定价量=42.5 吨、加权均价=12256.80 元/吨（(17.5×11785.60+25×12586.64)/42.5）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "点价数量超过可点价量 42.5 吨时提交被拦截并提示超量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "需求待定（D-03：点价保证金比例取值时点、合同总金额口径与舍入精度未明确，确认前不判通过或失败）"
+    oracle: {kind: exploratory, ref: "—", note: "D-03 保证金比例取值时点/合同总金额口径/舍入精度；确认后补可判定预期并升级 spec/rule"}
+exec: []
+exec_note: "需求待定核心用例（D-03）：对应断言写「需求待定」，待口径明确后补齐预期并升级 spec/rule；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-03"
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 需求待定]

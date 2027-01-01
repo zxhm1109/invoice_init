@@ -1,0 +1,55 @@
+id: TC-FP-006
+title: "期现成交自动分配与手动分配/超限拦截"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-02"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes: ["/contract/sale/reverse"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-006"
+  confidence: high
+preconditions:
+  - "待成交期现申请：全量成交单（本次成交量 42.5 吨、合同订单可点价量 42.5 吨）"
+  - "部分成交单（本次成交量 27.5 吨、合同订单可点价量 42.5 吨）"
+data:
+  needs: ["全量成交单", "部分成交单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对全量成交单录入成交数量=42.5 吨并提交，进入分配环节将 42.5 吨全部分配至合同订单后提交
+    ui: {route: '/contract/sale/reverse', buttons: ['提交申请'], fields: [], unresolved: false}
+  - action: "对部分成交单录入成交数量=27.5 吨并提交，进入分配环节将 18.75 吨分配至合同订单后提交
+    ui: {route: '/contract/sale/reverse', buttons: ['提交申请'], fields: [], unresolved: false}
+  - action: "查询两单状态、合同订单已定价量、可点价量、点价申请中量与分配记录"
+    ui: {route: '/contract/sale/reverse', buttons: ['提交申请'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "成交一次性完结、无「部分成交」中间态；已关联单条合同订单且全量成交的申请单自动分配直达 30 已完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "第 17 条部分/全部成交都进待分配"}
+  - kind: ui
+    expr: "其余落 20 成交待分配且禁作废，手动分配 18.75 吨后状态=已完成；未分配量 8.75 吨仍占点价申请中量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "申请单、分配记录、合同回写三处成交价格与数量一致：分配 18.75 吨、价格=成交价格"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "分配总量超过本次成交量 27.5 吨时提交被拦截并提示超量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现]
+

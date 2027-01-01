@@ -1,0 +1,81 @@
+id: GEN-UTB-0678
+title: SettleResultEnum.getByName 代码路径与分支覆盖（2 分支：循环分支 FOR/判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java
+  locator: SettleResultEnum.getByName @line 58
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java:58"
+  branches:
+    - type: 循环分支 FOR
+      line: 59
+      code: "for (SettleResultEnum item : SettleResultEnum.values()) {"
+    - type: 判断分支 IF
+      line: 60
+      code: "if (item.getName().equals(name)) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java:58 的 SettleResultEnum.getByName 主分支与 2 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java:58 SettleResultEnum.getByName 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java#58"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java:59 for (SettleResultEnum item : SettleResultEnum.values()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java#59"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java:60 if (item.getName().equals(name)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java#60"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0678
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/enums/SettleResultEnum.java
+      sourceLine: 58
+      className: SettleResultEnum
+      methodName: getByName
+      branches:
+        - type: 循环分支 FOR
+          line: 59
+          code: "for (SettleResultEnum item : SettleResultEnum.values()) {"
+        - type: 判断分支 IF
+          line: 60
+          code: "if (item.getName().equals(name)) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

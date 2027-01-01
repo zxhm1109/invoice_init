@@ -1,0 +1,43 @@
+{
+  "case_id": "CM-F6",
+  "commit": "562418b FIX 功能调整（MCP create_customer 支持内联 customerBusinessList）",
+  "captured_at": "2026-11-26 本轮新提交功能测试会话（ToolSearch 线上 schema + 两次实调）",
+  "schema": {
+    "source": "ToolSearch 返回的线上 create_customer 工具 schema（即 MCP 网关当前对外暴露的定义）",
+    "has_customer_business_list": true,
+    "item_required": ["corporationId", "categoryId", "salesType", "isCredit", "isAdvance"],
+    "top_required": ["customerName", "customerType", "status"],
+    "desc": "创建客户档案。必填: customerName(客户名称)、customerType(客户类型)、status(0禁用/1启用)。可内联 customerBusinessList 一次创建业务线，或后续用 create_customer_business_line 分步添加"
+  },
+  "negative_case": {
+    "purpose": "缺 corporationId 的业务线应被拦截",
+    "params": {
+      "customerName": "QA-MCP-NEG-20261126",
+      "customerType": "2",
+      "status": 1,
+      "customerBusinessList": [{ "categoryId": 2, "salesType": 1, "isCredit": 0, "isAdvance": 1 }]
+    },
+    "result": "Parameter validation failed for tool \"mcp__ctrm-mcp-service-test__create_customer\": /customerBusinessList/0: must have required property 'corporationId'",
+    "verdict": "被 schema required 拦截（未进入业务逻辑，未创建任何数据）"
+  },
+  "positive_case": {
+    "purpose": "内联业务线一次创建客户",
+    "params": {
+      "customerName": "QA-MCP-INLINE-20261126",
+      "customerType": "2",
+      "status": 1,
+      "memo": "QA-CORE-MCP-20261126 内联业务线测试(562418b)",
+      "customerBusinessList": [{
+        "corporationId": 2, "categoryId": 2, "salesType": 1,
+        "isCredit": 0, "creditLimit": 500, "isAdvance": 1, "advanceLimit": 300
+      }]
+    },
+    "attempts": [
+      "Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"route_gone\"}",
+      "Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"route_gone\"}",
+      "Error executing MCP tool \"mcp__ctrm-mcp-service-test__create_customer\": [MCP] Failed to callTool \"create_customer\" from server \"ctrm-mcp-service-test\": Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"route_gone\"}"
+    ],
+    "verdict": "MCP 网关传输层 route_gone，三次均未到达业务逻辑（非业务报错、非参数错误）",
+    "note": "按「禁止循环重试」原则记录为环境阻塞，待网关恢复后补测正例"
+  }
+}

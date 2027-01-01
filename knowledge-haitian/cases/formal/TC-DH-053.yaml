@@ -1,0 +1,34 @@
+id: "TC-DH-053"
+title: "/052 提货确认单选单仅 70 已完成且改「本次确认数量」联动重算「确认总金额」"
+layer: "ui"
+domain: "delivery"
+module: DH
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-03-10", "RG-04"]
+routes: ["/delivery/sale/apply"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["70 已完成提货订单", "50 待结算/40 待提货未结算提货订单"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "新建提货确认单打开选单弹窗，核对可勾选提货订单状态范围"
+  - action: "勾选 2 张 70 已完成提货订单生成确认单，修改「本次确认数量」并观察「确认总金额」"
+assertions:
+  - kind: "ui"
+    expr: "选单弹窗仅展示并允许勾选 70 已完成提货订单，50 待结算（结算量=0）及 40 待提货等未结算订单被过滤不可选"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_提货单数据结构与业务流程说明_20261225.md", note: "BUG-052 回归"}
+  - kind: "ui"
+    expr: "修改「本次确认数量」后「确认总金额」按确认数量×单价即时联动重算，与提交保存后的确认单金额一致"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_提货单数据结构与业务流程说明_20261225.md", note: "BUG-051 回归"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "DH", "BUG-051", "BUG-052", "高危回归"]

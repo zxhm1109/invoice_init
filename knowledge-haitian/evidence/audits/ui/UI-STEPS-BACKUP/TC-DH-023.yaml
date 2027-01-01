@@ -1,0 +1,43 @@
+id: TC-DH-023
+title: "背靠背匹配同规格校验、采购合同未提量追踪与不经仓无出入库"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-04]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 待提货主操作（按提货类型分）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["不经仓销售提货单", "规格一致/不一致的上游采购合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "匹配同规格上游采购合同并核对匹配状态与采购合同未提量"
+  - action: "匹配规格不一致或超未提量合同"
+  - action: "核对不经仓单据是否生成出入库单与在库变化"
+assertions:
+  - kind: ui
+    expr: "匹配同规格采购合同后更新匹配状态并联动追踪采购合同未提量，不经仓不生成出入库单、不产生在库"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "正向·匹配与不经仓"}
+  - kind: ui
+    expr: "规格不一致或超过采购合同未提量的匹配被拦截，匹配状态不脏写"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "反向·同规格与量校验"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 背靠背, 正向反向]

@@ -1,0 +1,41 @@
+id: "TC-FP-027"
+title: "期现含税手数换算 calc_lots 与旧税率公式反例"
+layer: "ui"
+domain: "fp"
+module: FP
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-02-01"]
+routes: ["/contract/sale/reverse"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.2 期现管理（含税手数换算）", confidence: "high"}
+preconditions: ["品类已维护税率与期货合约乘数（必填）", "可点价合同"]
+data: {needs: ["税率系数", "合约乘数", "申请数量"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "在期现申请单输入 apply_num 与品类税率、合约乘数，观察系统换算的参考手数"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "构造恰好 0.5 手进位边界值重新输入并观察手数取整结果"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "手工微调整数手数并提交，查询申请单手数与对应吨数"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "参考手数 = HALF_UP(apply_num / (future_rate * (1 + tax_rate)), 0)，0.5 手按四舍五入进位"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "03 定稿含税手数"}
+  - kind: "ui"
+    expr: "结果不等于旧公式 apply_num/(future_rate*(1-tax_rate))，且未漏除 (1+tax_rate)"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "反例校核"}
+  - kind: "ui"
+    expr: "品类税率系数或合约乘数缺失时提示而非静默按 0/1 算错"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "异常系数"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "FP", "03定稿"]

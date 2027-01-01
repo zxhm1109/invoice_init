@@ -1,0 +1,53 @@
+id: TC-WL-007
+title: "待发货→发运/在途→完结（仅自身状态流转、在途数量断言暂缓）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /logistics
+  - /logistics/waybill
+  - /logistics/waybill-update
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-007"
+  confidence: high
+preconditions:
+  - "待发货运单 1 张（车船号=沪A12345、数量 10 吨、关联提货订单）"
+data:
+  needs: ["待发货运单", "承运商/装运信息", "到达日期与签收量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "清空承运商后点击发运；再补齐承运商=顺达物流、车船号=沪A12345、装运信息后点击发运，查状态"
+  - action: "在途状态填写到达日期=2026-12-27、签收量=10 吨后点击完结，查状态"
+  - action: "另建一张待发货运单，发运后在途状态不填到达日期直接点击完结"
+assertions:
+  - kind: ui
+    expr: "承运商/车船号/装运信息齐全后发运成功，状态转=在途；缺承运商时发运被拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-02 发运校验"}
+  - kind: ui
+    expr: "到达日期 2026-12-27、签收量 10 吨校验通过，状态转=已完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-02 完结校验"}
+  - kind: ui
+    expr: "在途未填到达日期直接完结被拦截并提示必填"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-02 负向"}
+  - kind: ui
+    expr: "运单发运/完结仅自身状态流转与信息校验，不改动关联提货单与合同状态（运单在途库存数量断言按 2026-12-23 需求更新暂缓，本期不断言在途 +Q/−Q）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "边界：仅自身流转；在途暂缓"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。在途库存数量断言暂缓（第 85 条：运单在途暂缓；调拨在途已恢复、仅调拨中计算）。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, WL, 物流]

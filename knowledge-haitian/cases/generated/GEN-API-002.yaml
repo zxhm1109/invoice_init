@@ -1,0 +1,74 @@
+id: GEN-API-002
+title: 企微审批回调校验接口 · GET /huanghe/api/approvalCallback/callbackFromWechat（ApprovalCallbackController.callbackFromWxVerifyURL｜入参 String msg_signature / String timestamp / String nonce / String echostr）
+layer: api
+domain: common
+module: MD
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalCallbackController.java
+  locator: ApprovalCallbackController.callbackFromWxVerifyURL @line 73
+  confidence: high
+  summary: 企微审批回调校验接口
+  params:
+    - String msg_signature
+    - String timestamp
+    - String nonce
+    - String echostr
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 正向场景：按 @ApiOperation「企微审批回调校验接口」构造合法入参调用 GET /huanghe/api/approvalCallback/callbackFromWechat（源码入参 String msg_signature / String timestamp / String nonce / String echostr），核对 HTTP 与业务码
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 企微审批回调校验接口 正向场景 GET /huanghe/api/approvalCallback/callbackFromWechat 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalCallbackController.java#73"
+      note: @ApiOperation=企微审批回调校验接口；入参 String msg_signature / String timestamp / String nonce / String echostr
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalCallbackController.java#73"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-002
+      method: GET
+      path: /huanghe/api/approvalCallback/callbackFromWechat
+      rawPath: /huanghe/api/approvalCallback/callbackFromWechat
+      readLike: false
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalCallbackController.java
+      sourceLine: 73
+      controller: ApprovalCallbackController
+      methodName: callbackFromWxVerifyURL
+      summary: 企微审批回调校验接口
+      tag: 审批管理
+      params:
+        - String msg_signature
+        - String timestamp
+        - String nonce
+        - String echostr
+      permissions:
+        []
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

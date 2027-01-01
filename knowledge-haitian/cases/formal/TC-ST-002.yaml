@@ -1,0 +1,44 @@
+id: TC-ST-002
+title: "在库口径勾稽与库存数 vs 仓库库存对账口径"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-01]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-11"
+  confidence: high
+preconditions:
+  - "存在入库单与出库单"
+data:
+  needs: ["出入库单据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "提货入库/变更/盘点生效后查询在库"
+  - action: "按在库＝Σ入库单−Σ出库单勾稽"
+  - action: "核对库存数与仓库库存展示"
+assertions:
+  - kind: ui
+    expr: "需求待定（库存查询是否含仓库对账数、库存数 vs 仓库库存展示口径待评审，见 D-11；已定：在库＝Σ入库−Σ出库、单据明细实时聚合、禁止手填、不经仓无在库）"
+    oracle: {kind: exploratory, ref: "—", note: "库存数 vs 仓库库存对账展示口径"}
+  - kind: ui
+    expr: "待定项 D-11 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-11"}
+exec: []
+exec_note: "需求待定核心用例（D-11）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-11"
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, ST, 需求待定]

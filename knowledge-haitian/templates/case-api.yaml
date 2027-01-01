@@ -1,0 +1,52 @@
+# 接口用例模板 —— 复制后改名 <id>.yaml（如 API-CT-001.yaml）
+# title/steps/expect 只写业务语言；接口路径只放 routes/exec 技术字段
+id: API-CT-001
+title: 冻结合同后新建提货单被拒绝
+layer: api
+domain: contract
+type: 功能
+priority: P0
+status: draft
+maturity: draft
+basis: 需求
+req: [R-CT-001]
+routes: []
+source:
+  file: evidence/code/EV-CODE-20261211-001.json
+  locator: ContractController#frozen
+  confidence: high
+preconditions:
+  - 存在一条已生效且有可提货余量的采购合同
+  - 该合同当前未被冻结
+data:
+  needs: [可提货的采购合同]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束解冻该合同
+steps:
+  - action: 冻结该采购合同
+  - action: 以该合同新建采购提货单
+expect:
+  - code=40901
+assertions:
+  - kind: http
+    expr: http=200
+    oracle:
+      kind: spec
+      ref: R-CT-001#acceptance[1]
+  - kind: body
+    expr: code=40901
+    oracle:
+      kind: spec
+      ref: R-CT-001#acceptance[1]
+  - kind: db
+    expr: count=0
+    sql: "SELECT COUNT(*) FROM dbt_contract_delivery WHERE contract_id='<动态ID>'"
+    oracle:
+      kind: spec
+      ref: R-CT-001#acceptance[1]
+exec: []
+exec_note: 接口路径与具体请求参数由段2代码分析填入；未填前保持 draft，不可执行
+owner: ""
+updated: 2026-12-11
+tags: [合同冻结]

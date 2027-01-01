@@ -1,0 +1,140 @@
+{
+ "caseId": "TC-DH-004",
+ "module": "DH",
+ "title": "\"审核通过/驳回分流与编辑边界（仅草稿/驳回可编辑）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "选择该合同订单新增提货单 A：申请量=20 吨、模式=经仓，保存提交审核并审核通过，查状态、货款账单与合同订单可提量",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: ['申请量', '提货模式'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "选择该合同订单新增提货单 B：申请量=10 吨、模式=经仓，保存提交审核并审核驳回，查状态与合同订单可提量",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: ['申请量', '提货模式'], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "对驳回的提货单 B 编辑申请量 10→12 吨并重新提交审核，查可提量｜入口=/delivery/sale/apply｜按钮=「驳回」/「确认批量支付」/「确定」/「结算确认」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['驳回'], fields: [], unresolved: true}"
+  },
+  {
+   "index": 4,
+   "action": "对待提货的提货单 A 点击编辑基础信息",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "\"选择该合同订单新增提货单 A：申请量=20 吨、模式=经仓，保存提交审核并审核通过，查状态、货款账单与合同订单可提量",
+   "clicked": [
+    "新增"
+   ],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "\"选择该合同订单新增提货单 B：申请量=10 吨、模式=经仓，保存提交审核并审核驳回，查状态与合同订单可提量",
+   "clicked": [
+    "新增"
+   ],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "index": 3,
+   "action": "对驳回的提货单 B 编辑申请量 10→12 吨并重新提交审核，查可提量｜入口=/delivery/sale/apply｜按钮=「驳回」/「确认批量支付」/「确定」/「结算确认」",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_DETAIL_INSUFFICIENT：前端控件真源目录未匹配到本步骤可执行控件，未发起猜测性点击",
+   "messages": []
+  },
+  {
+   "index": 4,
+   "action": "对待提货的提货单 A 点击编辑基础信息",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 3 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-004-A1 A 审核通过后=待提货，生成货款账单 237331.20 元（11866.56×20）；B 提交后合同订单可提量 42.5→12.5 ",
+   "expected": "A 审核通过后=待提货，生成货款账单 237331.20 元（11866.56×20）；B 提交后合同订单可提量 42.5→12.5 吨（A20+B10 双锁定）",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=2次[新增/新增] 真实请求=15条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"A 审核通过后=待提货，生成货款账单 237331.20 元（11866.56×20）；B 提交后合同订单可提量 42.5→12.5 吨（A20+B10 双锁定）\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-004-A2 B 审核驳回后=审核驳回，合同订单可提量由 12.5 吨释放回 22.5 吨（B 的 10 吨释放），A 的 20 吨保持锁定",
+   "expected": "B 审核驳回后=审核驳回，合同订单可提量由 12.5 吨释放回 22.5 吨（B 的 10 吨释放），A 的 20 吨保持锁定",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=2次[新增/新增] 真实请求=15条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"B 审核驳回后=审核驳回，合同订单可提量由 12.5 吨释放回 22.5 吨（B 的 10 吨释放），A 的 20 吨保持锁定\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-004-A3 B 驳回态可编辑申请量 10→12 吨并重新提交，重新锁定后合同订单可提量 22.5→10.5 吨",
+   "expected": "B 驳回态可编辑申请量 10→12 吨并重新提交，重新锁定后合同订单可提量 22.5→10.5 吨",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=2次[新增/新增] 真实请求=15条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"B 驳回态可编辑申请量 10→12 吨并重新提交，重新锁定后合同订单可提量 22.5→10.5 吨\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "知识库业务断言未取得可确证证据（4 条；真实交互=2步，DB变化=0；NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录）",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"contract_delivery_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"2\",\"futureType\":null,\"warrantType\":null,\"selectValue\":\"\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"salesType\":2,\"deliverySearch\":\"666\"}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:58:40%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"contract_delivery_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"1\",\"futureType\":null,\"warrantType\":null,\"selectValue\":3}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"contract_delivery_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"2\",\"futureType\":null,\"warrantType\":null,\"selectValue\":\"\"}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/category/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/stockHouse/select",
+   "postData": "",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-DH-004.png"
+}

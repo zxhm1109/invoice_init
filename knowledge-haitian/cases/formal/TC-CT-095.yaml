@@ -1,0 +1,41 @@
+id: "TC-CT-095"
+title: "CR-009 合同资金对象必填与条件校验（非仓单锁交易对手方、仓单可选交易所）"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-01-01", "REQ-01-02"]
+routes: ["/contract/purchase/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.1 合同管理（CR-009 资金对象）", confidence: "high"}
+preconditions: ["已建档期货交易所客商（DCE/ZCE/SHFE/GFEX）与内贸完税现货商品", "具备合同创建权限"]
+data: {needs: ["交易对手方客商", "期货交易所类型客商", "ST 与 WT 商品"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "新建非仓单（bu_code=ST）采购 TT，观察「资金对象」字段默认值与可编辑性并保存草稿"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "新建标准仓单（bu_code=WT）采购 TT，将资金对象选为已建档期货交易所客商并提交，经 OA 首次 APPROVAL 回调生效"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "对非仓单 TT 尝试将资金对象改为交易所、对仓单 TT 尝试选择未建档交易所，观察拦截提示"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "非仓单合同 fund_party_type=1 且锁定不可改，fund_customer_id 自动等于交易对手方"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "02 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "仓单 WT 合同可选择 fund_party_type=2 交易所，fund_customer_id 等于该交易所客商且按 exchange_code 过滤"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "02 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "非仓单选交易所、仓单选未建档或非对应交易所客商均被拦截，不生成合同"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "负向边界"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "CR-009"]

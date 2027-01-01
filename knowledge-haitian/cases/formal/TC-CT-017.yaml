@@ -1,0 +1,53 @@
+id: TC-CT-017
+title: "OA 审批通过回调·回写正确 TT 与关联合同"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-017"
+  confidence: high
+preconditions:
+  - "已提交待审批 TT-A 与 TT-B（各带 1 条待生效合同 A、合同 B），OA 审批编号分别为 OA-A-001、OA-B-002"
+data:
+  needs: ["2 条待审批 TT 及关联合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-申请单」列表查询待审批 TT-A 与 TT-B"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "模拟 OA 对 TT-A 回调审批通过，回传审批结果=通过、归档信息=OA-20261223-001"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "进入 TT-A、TT-B 详情及合同 A、合同 B 详情查询审批结果与归档信息"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "同时模拟 TT-A、TT-B 并发回调审批通过，查询两单及两合同结果"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "TT-A 详情记录 OA 审批通过及归档信息 OA-20261223-001，合同 A 仍显示待生效（单路通过未到终态）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "TT-B 及合同 B 保持原样、不得被回写 TT-A 的审批结果与归档信息（不串单）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "TT-A 与 TT-B 并发回调后各自审批结果与归档信息互不覆盖、分别归属对应 TT 及合同"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

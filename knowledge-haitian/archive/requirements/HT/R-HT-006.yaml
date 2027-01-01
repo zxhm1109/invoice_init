@@ -1,0 +1,27 @@
+id: R-HT-006
+statement: 当使用统一库存变更单办理跨库调拨时，系统应在调出仓扣减在库Q并增加调拨侧在途Q，运单完结及目标仓入库后再扣减调拨在途并增加目标仓在库
+domain: stock
+module: 库存管理 / 库存变更单 / 跨库调拨
+priority: P1
+criticality: B
+acceptance:
+  - 跨库调拨调出发运后，调出仓在库-Q、调拨侧在途+Q
+  - 调拨运单完结后，调拨侧在途-Q
+  - 目标仓入库确认后，目标仓在库+Q
+  - 全流程结束后，调出仓在库共-Q、目标仓在库共+Q、调拨在途归零
+rules:
+  - 调拨两段式:调出发运(调出在库-Q/调拨在途+Q) → 完结入库(调拨在途-Q/目标在库+Q)
+state_machine:
+  - 调出仓在库 → 发运(调出-Q/在途+Q) → 运单完结(在途-Q) → 目标仓入库(目标+Q)
+ambiguities: []
+unmeasurable: []
+missing: []
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: inventory_change_actions[5,6]
+    confidence: high
+status: draft
+req_refs: [R-HT-002, R-HT-003]
+owner: ""
+updated: 2026-12-14
+notes: 断言挂spec；在途与在库的联动勾稽改造落地后可补db断言

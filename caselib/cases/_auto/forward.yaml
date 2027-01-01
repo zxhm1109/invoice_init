@@ -1,0 +1,3002 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-FORWARD-001
+  title: 远期-AccountAsset-删除期货账户头寸
+  domain: forward
+  module: AccountAsset
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/accountAsset/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/accountAsset/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/accountAsset/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 10
+    result: ok
+- id: API-FORWARD-002
+  title: 远期-AccountAsset-根据ID查询期货账户头寸
+  domain: forward
+  module: AccountAsset
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/accountAsset/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/accountAsset/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/accountAsset/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：期货账户头寸不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 12
+    result: biz_reject
+- id: API-FORWARD-003
+  title: 远期-AccountAsset-条件查询期货账户头寸
+  domain: forward
+  module: AccountAsset
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountAsset/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountAsset/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/accountAsset/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 19
+    result: ok
+- id: API-FORWARD-004
+  title: 远期-AccountAsset-新增期货账户头寸
+  domain: forward
+  module: AccountAsset
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/accountAsset/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/accountAsset/save
+    input: '{"query": {}, "body": {"investorId": 999999999, "corporationId": 999999999, "categoryId": 999999999}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/accountAsset/save
+    query: {}
+    body:
+      investorId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 53
+    result: ok
+- id: API-FORWARD-005
+  title: 远期-AccountAsset-更新期货账户头寸
+  domain: forward
+  module: AccountAsset
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/accountAsset/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/accountAsset/update
+    input: '{"query": {}, "body": {"id": 999999999, "investorId": 999999999, "corporationId": 999999999, "categoryId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/accountAsset/update
+    query: {}
+    body:
+      id: 999999999
+      investorId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 22
+    result: biz_reject
+- id: API-FORWARD-006
+  title: 远期-CommandTicket-删除期货指令[计划|定价|套保]
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/commandTicket/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/commandTicket/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/commandTicket/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 33
+    result: ok
+- id: API-FORWARD-007
+  title: 远期-CommandTicket-分配
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/commandTicket/allocation
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/commandTicket/allocation
+    input: '{"query": {"id": 999999999, "dealType": 1}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/commandTicket/allocation
+    query:
+      id: 999999999
+      dealType: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：期货指令[计划|定价|套保]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 20
+    result: biz_reject
+- id: API-FORWARD-008
+  title: 远期-CommandTicket-了结指令
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/commandTicket/finish
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/commandTicket/finish
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/commandTicket/finish
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：期货指令[计划|定价|套保]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-FORWARD-009
+  title: 远期-CommandTicket-根据ID查询期货指令[计划|定价|套保]
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/commandTicket/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/commandTicket/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/commandTicket/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：期货指令[计划|定价|套保]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 23
+    result: biz_reject
+- id: API-FORWARD-010
+  title: 远期-CommandTicket-作废指令
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/commandTicket/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/commandTicket/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/commandTicket/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：期货指令[计划|定价|套保]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-FORWARD-011
+  title: 远期-CommandTicket-条件查询期货指令[计划|定价|套保]
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/commandTicket/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/commandTicket/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/commandTicket/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 18
+    result: ok
+- id: API-FORWARD-012
+  title: 远期-CommandTicket-新增期货指令[计划|定价|套保]
+  domain: forward
+  module: CommandTicket
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/commandTicket/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/commandTicket/save
+    input: '{"query": {}, "body": {"refBizId": 999999999, "corporationId": 999999999, "categoryGroupId": 999999999, "planId": 999999'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/commandTicket/save
+    query: {}
+    body:
+      refBizId: 999999999
+      corporationId: 999999999
+      categoryGroupId: 999999999
+      planId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 30
+    result: biz_reject
+- id: API-FORWARD-013
+  title: 远期-CommandTicket-统计状态
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/commandTicket/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/commandTicket/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/commandTicket/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 26
+    result: ok
+- id: API-FORWARD-014
+  title: 远期-CommandTicket-更新期货指令[计划|定价|套保]
+  domain: forward
+  module: CommandTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/commandTicket/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/commandTicket/update
+    input: '{"query": {}, "body": {"id": 999999999, "refBizId": 999999999, "corporationId": 999999999, "categoryGroupId": 999999999}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/commandTicket/update
+    query: {}
+    body:
+      id: 999999999
+      refBizId: 999999999
+      corporationId: 999999999
+      categoryGroupId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-FORWARD-015
+  title: 远期-Deal-删除成交表
+  domain: forward
+  module: Deal
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/deal/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/deal/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/deal/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 9
+    result: ok
+- id: API-FORWARD-016
+  title: 远期-Deal-根据ID查询成交表
+  domain: forward
+  module: Deal
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/deal/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/deal/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/deal/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：成交表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 21
+    result: biz_reject
+- id: API-FORWARD-017
+  title: 远期-Deal-条件查询成交表
+  domain: forward
+  module: Deal
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/deal/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/deal/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/deal/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 36
+    result: ok
+- id: API-FORWARD-018
+  title: 远期-Deal-添加成交
+  domain: forward
+  module: Deal
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/deal/save
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/deal/save
+    input: '{"query": {}, "body": {"commandTicketId": 999999999, "commandExecuteId": 999999999, "investorId": 999999999, "categoryId'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 23
+    result: biz_reject
+- id: API-FORWARD-019
+  title: 远期-FutureTicket-删除指令挂单[单条|复合]
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/futureTicket/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/futureTicket/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/futureTicket/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-FORWARD-020
+  title: 远期-FutureTicket-挂单撤单
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/futureTicket/cancel
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/futureTicket/cancel
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/futureTicket/cancel
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：指令挂单[单条|复合]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-FORWARD-021
+  title: 远期-FutureTicket-根据ID查询指令挂单[单条|复合]
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/futureTicket/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/futureTicket/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/futureTicket/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：指令挂单[单条|复合]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-FORWARD-022
+  title: 远期-FutureTicket-GTS执行回调操作
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/futureTicket/orderCallBack
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/futureTicket/orderCallBack
+    input: '{"query": {}, "body": {"orderSysId": 999999999, "errorId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/futureTicket/orderCallBack
+    query: {}
+    body:
+      orderSysId: 999999999
+      errorId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 73
+    result: ok
+- id: API-FORWARD-023
+  title: 远期-FutureTicket-条件查询指令挂单[单条|复合]
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/futureTicket/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/futureTicket/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/futureTicket/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 42
+    result: ok
+- id: API-FORWARD-024
+  title: 远期-FutureTicket-新增指令挂单[单条|复合]
+  domain: forward
+  module: FutureTicket
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/futureTicket/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/futureTicket/save
+    input: '{"query": {}, "body": {"commandTicketId": 999999999, "commandExecuteId": 999999999, "investorId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/futureTicket/save
+    query: {}
+    body:
+      commandTicketId: 999999999
+      commandExecuteId: 999999999
+      investorId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 24
+    result: biz_reject
+- id: API-FORWARD-025
+  title: 远期-FutureTicket-更新指令挂单[单条|复合]
+  domain: forward
+  module: FutureTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/futureTicket/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/futureTicket/update
+    input: '{"query": {}, "body": {"id": 999999999, "commandTicketId": 999999999, "categoryGroupId": 999999999, "investorId": 999999'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/futureTicket/update
+    query: {}
+    body:
+      id: 999999999
+      commandTicketId: 999999999
+      categoryGroupId: 999999999
+      investorId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 20
+    result: biz_reject
+- id: API-FORWARD-026
+  title: 远期-HedgeApply-删除套保申请表
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/hedgeApply/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/hedgeApply/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/hedgeApply/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 34
+    result: ok
+- id: API-FORWARD-027
+  title: 远期-HedgeApply-了结套保
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/hedgeApply/finish
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/hedgeApply/finish
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/hedgeApply/finish
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：套保申请表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 10
+    result: biz_reject
+- id: API-FORWARD-028
+  title: 远期-HedgeApply-根据ID查询套保申请表
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/hedgeApply/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/hedgeApply/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/hedgeApply/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：套保申请表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 22
+    result: biz_reject
+- id: API-FORWARD-029
+  title: 远期-HedgeApply-作废套保
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/hedgeApply/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/hedgeApply/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/hedgeApply/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：套保申请表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 31
+    result: biz_reject
+- id: API-FORWARD-030
+  title: 远期-HedgeApply-条件查询套保申请表
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/hedgeApply/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/hedgeApply/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/hedgeApply/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 39
+    result: ok
+- id: API-FORWARD-031
+  title: 远期-HedgeApply-新增套保申请表
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/hedgeApply/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/hedgeApply/save
+    input: '{"query": {}, "body": {"commandTicketId": 999999999, "corporationId": 999999999, "categoryId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/hedgeApply/save
+    query: {}
+    body:
+      commandTicketId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：公司主体不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 34
+    result: biz_reject
+- id: API-FORWARD-032
+  title: 远期-HedgeApply-统计状态
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/hedgeApply/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/hedgeApply/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/hedgeApply/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 22
+    result: ok
+- id: API-FORWARD-033
+  title: 远期-HedgeApply-更新套保申请表
+  domain: forward
+  module: HedgeApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/hedgeApply/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/hedgeApply/update
+    input: '{"query": {}, "body": {"id": 999999999, "commandTicketId": 999999999, "corporationId": 999999999, "categoryId": 99999999'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/hedgeApply/update
+    query: {}
+    body:
+      id: 999999999
+      commandTicketId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-FORWARD-034
+  title: 远期-Plan-删除计划
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/plan/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/plan/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/plan/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 10
+    result: ok
+- id: API-FORWARD-035
+  title: 远期-Plan-了结计划
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/plan/finish
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/plan/finish
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/plan/finish
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 11
+    result: biz_reject
+- id: API-FORWARD-036
+  title: 远期-Plan-根据ID查询计划表
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/plan/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/plan/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/plan/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 25
+    result: biz_reject
+- id: API-FORWARD-037
+  title: 远期-Plan-作废计划表
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/plan/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/plan/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/plan/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 31
+    result: biz_reject
+- id: API-FORWARD-038
+  title: 远期-Plan-条件查询计划表
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/plan/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/plan/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/plan/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 33
+    result: ok
+- id: API-FORWARD-039
+  title: 远期-Plan-新增计划表
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/plan/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/plan/save
+    input: '{"query": {}, "body": {"corporationId": 999999999, "categoryGroupId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/plan/save
+    query: {}
+    body:
+      corporationId: 999999999
+      categoryGroupId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：公司主体不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 33
+    result: biz_reject
+- id: API-FORWARD-040
+  title: 远期-Plan-统计状态
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/plan/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/plan/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/plan/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-FORWARD-041
+  title: 远期-Plan-更新计划表
+  domain: forward
+  module: Plan
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/plan/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/plan/update
+    input: '{"query": {}, "body": {"id": 999999999, "corporationId": 999999999, "categoryGroupId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/plan/update
+    query: {}
+    body:
+      id: 999999999
+      corporationId: 999999999
+      categoryGroupId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-FORWARD-042
+  title: 远期-PlanExecute-删除计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/planExecute/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/planExecute/delete
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: DELETE
+    path: /huanghe/planExecute/delete
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划执行【建仓|平仓】不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 33
+    result: biz_reject
+- id: API-FORWARD-043
+  title: 远期-PlanExecute-了结计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/planExecute/finish
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/planExecute/finish
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/planExecute/finish
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划执行【建仓|平仓】不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-FORWARD-044
+  title: 远期-PlanExecute-根据ID查询计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/planExecute/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/planExecute/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/planExecute/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划执行【建仓|平仓】不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-FORWARD-045
+  title: 远期-PlanExecute-条件查询计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/planExecute/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/planExecute/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/planExecute/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: API-FORWARD-046
+  title: 远期-PlanExecute-新增计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/planExecute/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/planExecute/save
+    input: '{"query": {}, "body": {"planId": 999999999, "categoryGroupId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/planExecute/save
+    query: {}
+    body:
+      planId: 999999999
+      categoryGroupId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：计划表不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 11
+    result: biz_reject
+- id: API-FORWARD-047
+  title: 远期-PlanExecute-现货关联成交【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/planExecute/spotRelationSave
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/planExecute/spotRelationSave
+    input: '{"query": {}, "body": {"refBizId": 999999999, "contractId": 999999999, "categoryId": 999999999}}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 17
+    result: biz_reject
+- id: API-FORWARD-048
+  title: 远期-PlanExecute-更新计划执行【建仓|平仓】
+  domain: forward
+  module: PlanExecute
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/planExecute/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/planExecute/update
+    input: '{"query": {}, "body": {"id": 999999999, "planId": 999999999, "categoryGroupId": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/planExecute/update
+    query: {}
+    body:
+      id: 999999999
+      planId: 999999999
+      categoryGroupId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: API-FORWARD-049
+  title: 远期-PriceApply-删除定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/priceApply/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/priceApply/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/priceApply/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 29
+    result: ok
+- id: API-FORWARD-050
+  title: 远期-PriceApply-分配
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/priceApply/allocation
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/priceApply/allocation
+    input: '{"query": {"id": 999999999, "dealType": 1}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/priceApply/allocation
+    query:
+      id: 999999999
+      dealType: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：定价单[点价|转月|反点价]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 21
+    result: biz_reject
+- id: API-FORWARD-051
+  title: 远期-PriceApply-根据ID查询定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/priceApply/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/priceApply/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/priceApply/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：定价单[点价|转月|反点价]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-FORWARD-052
+  title: 远期-PriceApply-成交定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/priceApply/deal
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/priceApply/deal
+    input: '{"query": {}, "body": {"id": 999999999}}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/priceApply/deal
+    query: {}
+    body:
+      id: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：定价单[点价|转月|反点价]不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 36
+    result: biz_reject
+- id: API-FORWARD-053
+  title: 远期-PriceApply-条件查询定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/priceApply/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/priceApply/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/priceApply/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 41
+    result: ok
+- id: API-FORWARD-054
+  title: 远期-PriceApply-新增定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/priceApply/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/priceApply/save
+    input: '{"query": {}, "body": {"sourceId": 999999999, "commandTicketId": 999999999, "corporationId": 999999999, "categoryId": 99'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/priceApply/save
+    query: {}
+    body:
+      sourceId: 999999999
+      commandTicketId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 95
+    result: ok
+- id: API-FORWARD-055
+  title: 远期-PriceApply-统计状态
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/priceApply/total
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/priceApply/total
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/priceApply/total
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 19
+    result: ok
+- id: API-FORWARD-056
+  title: 远期-PriceApply-更新定价单[点价|转月|反点价]
+  domain: forward
+  module: PriceApply
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/priceApply/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/priceApply/update
+    input: '{"query": {}, "body": {"id": 999999999, "sourceId": 999999999, "commandTicketId": 999999999, "corporationId": 999999999,'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: PUT
+    path: /huanghe/priceApply/update
+    query: {}
+    body:
+      id: 999999999
+      sourceId: 999999999
+      commandTicketId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject

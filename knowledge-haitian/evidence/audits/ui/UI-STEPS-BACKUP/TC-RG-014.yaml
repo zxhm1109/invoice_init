@@ -1,0 +1,43 @@
+id: TC-RG-014
+title: "RG-14 提现账单仅认领流水、不支持其他账户核销"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P2
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-14]
+routes: []
+source:
+  file: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md"
+  locator: "§3.3 资金与账户存量（RG-12～RG-16）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["客户账户提现账单", "银行流水"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在客户账户内直接生成提现账单"
+  - action: "尝试用其他账户/非流水方式核销"
+  - action: "用银行流水认领该提现账单"
+assertions:
+  - kind: ui
+    expr: "原采购/销售提现菜单已移除、客户账户直建提现账单，走账单核销流程、仅支持认领流水、收支方向正确"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.3 资金与账户存量（RG-12～RG-16）", note: "正向·菜单移除与认领"}
+  - kind: ui
+    expr: "提现账单不支持其他账户核销，被拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.3 资金与账户存量（RG-12～RG-16）", note: "反向·核销来源限制"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, RG, RG-14, 资金关键点]

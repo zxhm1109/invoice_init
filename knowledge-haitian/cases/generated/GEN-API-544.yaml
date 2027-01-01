@@ -1,0 +1,68 @@
+id: GEN-API-544
+title: "UserController.updateUserStatus · POST /huanghe/user/updateUserStatus（UserController.updateUserStatus｜入参 (\"id\"）"
+layer: api
+domain: common
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/UserController.java
+  locator: UserController.updateUserStatus @line 120
+  confidence: high
+  summary: UserController.updateUserStatus
+  params:
+    - "(\"id\""
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: "正向场景：按 @ApiOperation「UserController.updateUserStatus」构造合法入参调用 POST /huanghe/user/updateUserStatus（源码入参 (\"id\"），核对 HTTP 与业务码"
+  - action: 反向场景：对写接口发送空/哨兵报文，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: UserController.updateUserStatus 正向场景 POST /huanghe/user/updateUserStatus 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/UserController.java#120"
+      note: "@ApiOperation=UserController.updateUserStatus；入参 (\"id\""
+  - kind: api
+    expr: 反向场景：非法/空报文被拒绝（非 2xx 成功或非 0 业务码），且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/UserController.java#120"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-544
+      method: POST
+      path: /huanghe/user/updateUserStatus
+      rawPath: /huanghe/user/updateUserStatus
+      readLike: false
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/UserController.java
+      sourceLine: 120
+      controller: UserController
+      methodName: updateUserStatus
+      summary: UserController.updateUserStatus
+      tag: ""
+      params:
+        - "(\"id\""
+      permissions:
+        - "system:user:update"
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

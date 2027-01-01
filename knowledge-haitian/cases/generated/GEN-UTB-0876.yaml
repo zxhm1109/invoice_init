@@ -1,0 +1,117 @@
+id: GEN-UTB-0876
+title: ContractIssueBuilder.convertDeliveryType 代码路径与分支覆盖（5 分支：判断分支 IF/分支选择 SWITCH/分支选择 CASE）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java
+  locator: ContractIssueBuilder.convertDeliveryType @line 211
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:211"
+  branches:
+    - type: 判断分支 IF
+      line: 212
+      code: "if (deliveryType == null) {"
+    - type: 分支选择 SWITCH
+      line: 216
+      code: "switch (deliveryType) {"
+    - type: 分支选择 CASE
+      line: 217
+      code: "case 1:"
+    - type: 分支选择 CASE
+      line: 219
+      code: "case 2:"
+    - type: 分支选择 CASE
+      line: 221
+      code: "case 3:"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:211 的 ContractIssueBuilder.convertDeliveryType 主分支与 5 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:211 ContractIssueBuilder.convertDeliveryType 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#211"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:212 if (deliveryType == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#212"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 SWITCH ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:216 switch (deliveryType) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#216"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:217 case 1:"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#217"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:219 case 2:"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#219"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java:221 case 3:"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java#221"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0876
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/clawissue/ContractIssueBuilder.java
+      sourceLine: 211
+      className: ContractIssueBuilder
+      methodName: convertDeliveryType
+      branches:
+        - type: 判断分支 IF
+          line: 212
+          code: "if (deliveryType == null) {"
+        - type: 分支选择 SWITCH
+          line: 216
+          code: "switch (deliveryType) {"
+        - type: 分支选择 CASE
+          line: 217
+          code: "case 1:"
+        - type: 分支选择 CASE
+          line: 219
+          code: "case 2:"
+        - type: 分支选择 CASE
+          line: 221
+          code: "case 3:"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

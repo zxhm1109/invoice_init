@@ -1,0 +1,50 @@
+id: TC-IN-013
+title: "蓝字开票申请分批提交与开票量≤可开票量校验"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02, REQ-09-08]
+routes: ["/finance/invoice/invoiceDetailPurchase/invoice"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 销项开票申请"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["可开票量 10 吨的销售提货订单", "分批开票 4 吨+6 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对结算 10 吨提货订单先提交 4 吨蓝字开票申请"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+  - action: "再提交 6 吨蓝字开票申请"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+  - action: "尝试提交超过可开票量的开票申请"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "【REQ-09 关联】销项开票申请自动带出购方开票信息（发票抬头 invoice_name、税号 tax_no、地址电话，来自客商档案发票信息字段）；按需求 §2.4 约定同时带出销方（公司主体）启用中默认开户行与账号（票面销售方收款账户）；个人客户（customer_nature=2）默认开增值税普通发票，且购方税号与购方开户行非必填"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 销项开票申请", note: "REQ-09 关联·开票默认带出与个人普票"}
+  - kind: ui
+    expr: "结多少开多少且支持分批提交（4+6=10 吨），明细挂接销售提货订单、生成草稿/待审核"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.2 销项开票申请", note: "正向·分批开票"}
+  - kind: ui
+    expr: "开票量超过提货订单可开票量时保存被拦截并提示超出可开票量"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.2 销项开票申请", note: "反向·量额上限"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, IN, 销项申请, 正向反向, REQ-09关联, defect-regression]
+

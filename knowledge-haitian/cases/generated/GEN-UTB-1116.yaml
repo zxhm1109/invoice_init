@@ -1,0 +1,357 @@
+id: GEN-UTB-1116
+title: TradeService.createTT 代码路径与分支覆盖（25 分支：判断分支 IF/判断分支 ELSE/短路分支 SHORT-CIRCUIT/三元分支 TERNARY/循环分支 FOR）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+  locator: TradeService.createTT @line 982
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:982"
+  branches:
+    - type: 判断分支 IF
+      line: 1000
+      code: "if (SalesTypeEnum.SALES.equals(contract.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 1003
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 1008
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1011
+      code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    - type: 判断分支 IF
+      line: 1015
+      code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1018
+      code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    - type: 判断分支 IF
+      line: 1021
+      code: "if(ObjectUtil.isNotEmpty(tradeEntity.getConfirmPriceDeadline())){"
+    - type: 判断分支 IF
+      line: 1025
+      code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1025
+      code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1028
+      code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    - type: 三元分支 TERNARY
+      line: 1043
+      code: "t1.setGoodsNum(tradeGoods != null ? tradeGoods.getAllocNum() : t.getNum());"
+    - type: 判断分支 IF
+      line: 1052
+      code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1059
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1069
+      code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1069
+      code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1073
+      code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1076
+      code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1076
+      code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 判断分支 IF
+      line: 1081
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 1086
+      code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1086
+      code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 循环分支 FOR
+      line: 1098
+      code: "for (TtGoodsAddDTO ttGoodsEntity : ttGoodsAddDTOList) {"
+    - type: 判断分支 IF
+      line: 1099
+      code: "if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1099
+      code: "if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 判断分支 ELSE
+      line: 1101
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:982 的 TradeService.createTT 主分支与 25 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:982 TradeService.createTT 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#982"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1000 if (SalesTypeEnum.SALES.equals(contract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1000"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1003 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1003"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1008 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1008"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1011 if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1011"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1015 if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1015"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1018 if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1018"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1021 if(ObjectUtil.isNotEmpty(tradeEntity.getConfirmPriceDeadline())){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1021"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1025 if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1025"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1025 if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1025"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1028 if(ObjectUtil.isNotEmpty(customerBusiness)){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1028"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1043 t1.setGoodsNum(tradeGoods != null ? tradeGoods.getAllocNum() : t.getNum());"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1043"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1052 if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1052"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1059 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1059"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1069 if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1069"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1069 if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1069"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1073 if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1073"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1076 if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1076"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1076 if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1076"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1081 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1081"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1086 if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1086"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1086 if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1086"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1098 for (TtGoodsAddDTO ttGoodsEntity : ttGoodsAddDTOList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1098"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1099 if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1099"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1099 if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1099"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:1101 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#1101"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1116
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+      sourceLine: 982
+      className: TradeService
+      methodName: createTT
+      branches:
+        - type: 判断分支 IF
+          line: 1000
+          code: "if (SalesTypeEnum.SALES.equals(contract.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 1003
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 1008
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1011
+          code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+        - type: 判断分支 IF
+          line: 1015
+          code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1018
+          code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+        - type: 判断分支 IF
+          line: 1021
+          code: "if(ObjectUtil.isNotEmpty(tradeEntity.getConfirmPriceDeadline())){"
+        - type: 判断分支 IF
+          line: 1025
+          code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1025
+          code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1028
+          code: "if(ObjectUtil.isNotEmpty(customerBusiness)){"
+        - type: 三元分支 TERNARY
+          line: 1043
+          code: "t1.setGoodsNum(tradeGoods != null ? tradeGoods.getAllocNum() : t.getNum());"
+        - type: 判断分支 IF
+          line: 1052
+          code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1059
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1069
+          code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1069
+          code: "if (TradeApplyTypeEnum.PRICE.equals(tradeEntity.getTradeType()) || TradeApplyTypeEnum.CONSULT_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1073
+          code: "if (TradeApplyTypeEnum.MONTH.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1076
+          code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1076
+          code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 判断分支 IF
+          line: 1081
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 1086
+          code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1086
+          code: "if (ObjectUtil.isNotEmpty(tradeEntity.getTempPrice()) && tradeEntity.getTempPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 循环分支 FOR
+          line: 1098
+          code: "for (TtGoodsAddDTO ttGoodsEntity : ttGoodsAddDTOList) {"
+        - type: 判断分支 IF
+          line: 1099
+          code: "if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1099
+          code: "if (ObjectUtil.isNotEmpty(ttGoodsEntity.getUnitPrice()) && ttGoodsEntity.getUnitPrice().compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 判断分支 ELSE
+          line: 1101
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

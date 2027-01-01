@@ -1,0 +1,41 @@
+{
+ "sampleId": "S6",
+ "caseTitle": "\"授信账户导入/开立与关联客户主体多选\"",
+ "verdict": "FAIL",
+ "ticket": {
+  "code": "dbb_group#8",
+  "kind": "dbb_group",
+  "label": "TC-CU-006 真实创建/变更 · 系统单号 dbb_group#8"
+ },
+ "evidenceRef": null,
+ "executed": true,
+ "startedAt": "2026-12-29T23:50:00.736Z",
+ "finishedAt": "2026-12-29T23:50:32.095Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-UI-FULL-004\\ui\\TC-CU-006.png",
+ "assertions": [
+  {
+   "name": "TC-CU-006-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "登录后进入主框架",
+   "actual": "已进入：FN CTRM 首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 客户管理 集团 客户 白名单 黑名单 银行账户 基本配置 品类 品牌 型"
+  },
+  {
+   "name": "TC-CU-006-DATA 客户主数据存在有效记录",
+   "pass": true,
+   "expected": ">0",
+   "actual": "110 条"
+  },
+  {
+   "name": "TC-CU-006-A1 需求待定（赊销/赊购/预付账户创建后选关联客户＋主体、支持多选是否符合需求待用户拍板，见 D-22；已定：手工导入/开立与更新额度、不再 OA 同步、集团",
+   "pass": false,
+   "expected": "需求待定（赊销/赊购/预付账户创建后选关联客户＋主体、支持多选是否符合需求待用户拍板，见 D-22；已定：手工导入/开立与更新额度、不再 OA 同步、集团/客户两级开户）",
+   "actual": "PAGE_ERROR：页面报错：JS_ERROR xf；CU 业务单据未完成创建/提交｜真实执行中观测到产品异常：后端5xx=0 JS错误=1；断言原文=\"需求待定（赊销/赊购/预付账户创建后选关联客户＋主体、支持多选是否符合需求待用户拍板，见 D-22；已定：手工导入/开立与更新额度、不再 OA 同步、集团/客户两级开户）\""
+  },
+  {
+   "name": "TC-CU-006-A2 待定项 D-22 澄清后补齐可判定预期与断言",
+   "pass": false,
+   "expected": "待定项 D-22 澄清后补齐可判定预期与断言",
+   "actual": "PAGE_ERROR：页面报错：JS_ERROR xf；CU 业务单据未完成创建/提交｜真实执行中观测到产品异常：后端5xx=0 JS错误=1；断言原文=\"待定项 D-22 澄清后补齐可判定预期与断言\""
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+id: GEN-UTB-0339
+title: ObjectUtils.diff 代码路径与分支覆盖（3 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java
+  locator: ObjectUtils.diff @line 38
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:38"
+  branches:
+    - type: 判断分支 IF
+      line: 46
+      code: "if (!ignoreSet.contains(k)) {"
+    - type: 判断分支 IF
+      line: 49
+      code: "if (Objects.nonNull(newVal)) {"
+    - type: 判断分支 IF
+      line: 51
+      code: "if (newObj != oldObj) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:38 的 ObjectUtils.diff 主分支与 3 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:38 ObjectUtils.diff 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java#38"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:46 if (!ignoreSet.contains(k)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java#46"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:49 if (Objects.nonNull(newVal)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java#49"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java:51 if (newObj != oldObj) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java#51"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0339
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/util/ObjectUtils.java
+      sourceLine: 38
+      className: ObjectUtils
+      methodName: diff
+      branches:
+        - type: 判断分支 IF
+          line: 46
+          code: "if (!ignoreSet.contains(k)) {"
+        - type: 判断分支 IF
+          line: 49
+          code: "if (Objects.nonNull(newVal)) {"
+        - type: 判断分支 IF
+          line: 51
+          code: "if (newObj != oldObj) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,26 @@
+id: E2E-PREPAY-LIST-01
+type: e2e
+title: 列表页操作列下拉添加预付款→接口→DB→UI回显闭环
+precondition: 生效合同 238277 / HT2026112015110401（salesType=1,status=5），可预付50吨，保证金剩余5吨，释放方式0按比例，单价1000。全程测试环境。
+entry_source: 列表页操作列下拉（非详情页）
+  - source: views/contract/purchase/contract/index.vue:206-210(el-dropdown-item addPrepayment)
+  - source: views/contract/purchase/contract/index.vue:915-916(handleCommand case addPrepayment)
+  - source: views/contract/purchase/contract/index.vue:687-708(handlePay → prepaymentDialogRef.showDialog)
+  - source: views/contract/purchase/contract/detail/PrepaymentDialog.vue:246-266(handleSubmit → contract/payPrepayment)
+steps:
+  - 打开测试站首页（登录态注入，免验证码）
+  - 点「合同」tab → 采购合同列表
+  - 合同编号框填 HT2026112015110401 → 查询 → 结果收敛到该行
+  - 该行「操作」→ 下拉「添加预付款账单」→ 弹窗打开
+  - 断言弹窗显示可预付50吨/保证金剩余5吨/释放方式按比例冲抵
+  - 预付数量填 1 → 自动算抵扣0.1吨、预付金额900元
+  - 预埋 MutationObserver 捕获 el-message → 点「确定」提交
+  - 捕获 contract/payPrepayment 接口响应
+  - DB 断言 dbp_pay_order 新增 prepay_quantity=1 记录
+  - UI 回显：重开弹窗可预付数量 50→49
+assert:
+  - UI: 弹窗字段值正确
+  - API: payPrepayment 接口 code=0
+  - DB: dbp_pay_order 新增 prepay_quantity=1；prepaid_num 被覆盖为本次预付量1（ContractService:1281，非累加）
+  - UI: 重开弹窗可预付数量 49
+safety: 测试环境 public.inner.efunong.com + 192.168.1.20/jianong-ctrm；小额1吨；headless 不影响用户电脑；跑完 close 无残留

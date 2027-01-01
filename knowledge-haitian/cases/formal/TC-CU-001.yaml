@@ -1,0 +1,47 @@
+id: TC-CU-001
+title: "客户档案手工导入与客户类型字段"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；09 基础主数据 V1.0 客商企业/个人"
+  confidence: high
+preconditions:
+  - "存在客户档案导入模板"
+data:
+  needs: ["客户档案", "客户类型（个人/企业）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入客户档案（含联系人/银行账号/开票信息）"
+  - action: "维护客户类型字段"
+  - action: "检查缺省兜底"
+assertions:
+  - kind: ui
+    expr: "客户档案手工导入、不再 OA 同步；dbb_customer.customer_nature 仅 1 企业 / 2 个人，个人客户必填 18 位唯一 id_card_no，customer_type 含「期货交易所」类型并配置默认银行账户"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_基础主数据数据结构与业务流程说明_20261230.md", note: "09 定稿 / CR-009"}
+  - kind: ui
+    expr: "客户类型与企业/个人性质字段落库正确，非法枚举与个人证件号缺失/重复被拒，不承载模板匹配用途"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_基础主数据数据结构与业务流程说明_20261230.md", note: "09 定稿 / 客商企业个人"}
+  - kind: ui
+    expr: "缺客户名称或重复客户编码的手工导入被拒并提示重复，不覆盖原客户档案"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～07）", note: "导入校验/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]

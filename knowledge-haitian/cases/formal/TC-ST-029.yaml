@@ -1,0 +1,49 @@
+id: TC-ST-029
+title: "盘点与库存变更不自动迁移质检单关联"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "05_仓储与物流管理 V1.0 定稿：通用质检单（CR-006）一期暂不做，出入库单与库存变更单不做质检单关联/透传及拦截；库存查询、盘点与附件溯源由 TC-ST-003/007/025/027/028 承接"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-30 定稿口径裁决；genmini 评审报告 P0-3 / P1-1 / P0-8"
+maturity: draft
+basis: 需求
+req: [REQ-05-10]
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 盘点单闭环"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["盘点单/库存变更单", "绑定垛位的质检单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "执行盘点生效与跨库库存变更"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "核对质检单关联仓库垛位是否自动迁移或改写"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "在质检单侧手动调整关联仓库垛位后按号查询"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "盘点与库存变更仅影响库存数量，不自动迁移或改写质检单关联关系"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.3 盘点单闭环", note: "正向·不自动迁移"}
+  - kind: ui
+    expr: "换垛/换仓需在质检单侧手动调整关联，调整后按质检单号查询立即指向新位置"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.3 盘点单闭环", note: "正向·手动换绑"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, ST, 质检单解耦]
+

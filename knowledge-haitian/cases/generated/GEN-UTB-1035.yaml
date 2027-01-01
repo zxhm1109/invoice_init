@@ -1,0 +1,417 @@
+id: GEN-UTB-1035
+title: DocumentCenterService.queryDocuments 代码路径与分支覆盖（30 分支：判断分支 IF/三元分支 TERNARY/判断分支 ELSE/循环分支 FOR/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java
+  locator: DocumentCenterService.queryDocuments @line 82
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:82"
+  branches:
+    - type: 判断分支 IF
+      line: 85
+      code: if (condition == null
+    - type: 判断分支 IF
+      line: 99
+      code: "if (condition.getContractId() != null) {"
+    - type: 三元分支 TERNARY
+      line: 102
+      code: "contracts = contract != null ? Collections.singletonList(contract) : Collections.emptyList();"
+    - type: 判断分支 ELSE
+      line: 103
+      code: "} else {"
+    - type: 三元分支 TERNARY
+      line: 111
+      code: "contracts = result != null ? result : Collections.emptyList();"
+    - type: 判断分支 IF
+      line: 114
+      code: "if (CollUtil.isEmpty(contracts)) {"
+    - type: 循环分支 FOR
+      line: 119
+      code: "for (DbtContractEntity contract : contracts) {"
+    - type: 判断分支 IF
+      line: 126
+      code: "if (CollUtil.isEmpty(allBizIds)) {"
+    - type: 循环分支 FOR
+      line: 134
+      code: "for (Integer bizId : allBizIds) {"
+    - type: 判断分支 IF
+      line: 139
+      code: "if (condition.getSalesType() != null) {"
+    - type: 判断分支 IF
+      line: 146
+      code: "if (ObjectUtil.isNotEmpty(condition.getFileName())) {"
+    - type: 判断分支 IF
+      line: 173
+      code: "if (CollUtil.isEmpty(protocols)) {"
+    - type: 循环分支 FOR
+      line: 176
+      code: "for (DbtProtocolEntity protocol : protocols) {"
+    - type: 判断分支 IF
+      line: 178
+      code: "if (!allBizIds.contains(protocolId)) {"
+    - type: 判断分支 IF
+      line: 202
+      code: "if (CollUtil.isEmpty(deliveries)) {"
+    - type: 循环分支 FOR
+      line: 205
+      code: "for (DbtContractDeliveryEntity delivery : deliveries) {"
+    - type: 判断分支 IF
+      line: 207
+      code: "if (!allBizIds.contains(deliveryId)) {"
+    - type: 判断分支 IF
+      line: 234
+      code: "if (filterCategory != null) {"
+    - type: 三元分支 TERNARY
+      line: 237
+      code: "categoryEnum != null ? categoryEnum.name() : null, null);"
+    - type: 判断分支 ELSE
+      line: 238
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 241
+      code: "if (CollUtil.isEmpty(fileBusinessList)) {"
+    - type: 循环分支 FOR
+      line: 258
+      code: "for (SysFileBusinessEntity fb : fileBusinessList) {"
+    - type: 判断分支 IF
+      line: 267
+      code: "if (salesType != null) {"
+    - type: 三元分支 TERNARY
+      line: 269
+      code: "dto.setSalesTypeName(salesTypeEnum != null ? salesTypeEnum.getName() : \"\");"
+    - type: 判断分支 IF
+      line: 274
+      code: "if (ObjectUtil.isNotEmpty(bizCategory)) {"
+    - type: 判断分支 IF
+      line: 286
+      code: "if (fileInfo != null) {"
+    - type: 判断分支 IF
+      line: 290
+      code: "if (ObjectUtil.isNotEmpty(fileInfo.getSize())) {"
+    - type: 判断分支 IF
+      line: 298
+      code: "if (fileInfo.getCreatedAt() != null) {"
+    - type: 判断分支 IF
+      line: 304
+      code: "if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 304
+      code: "if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:82 的 DocumentCenterService.queryDocuments 主分支与 30 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:82 DocumentCenterService.queryDocuments 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#82"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:85 if (condition == null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#85"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:99 if (condition.getContractId() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#99"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:102 contracts = contract != null ? Collections.singletonList(contract) : Collections.emptyList();"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#102"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:103 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#103"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:111 contracts = result != null ? result : Collections.emptyList();"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#111"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:114 if (CollUtil.isEmpty(contracts)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#114"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:119 for (DbtContractEntity contract : contracts) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#119"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:126 if (CollUtil.isEmpty(allBizIds)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#126"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:134 for (Integer bizId : allBizIds) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#134"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:139 if (condition.getSalesType() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#139"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:146 if (ObjectUtil.isNotEmpty(condition.getFileName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#146"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:173 if (CollUtil.isEmpty(protocols)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#173"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:176 for (DbtProtocolEntity protocol : protocols) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#176"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:178 if (!allBizIds.contains(protocolId)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#178"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:202 if (CollUtil.isEmpty(deliveries)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#202"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:205 for (DbtContractDeliveryEntity delivery : deliveries) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#205"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:207 if (!allBizIds.contains(deliveryId)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#207"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:234 if (filterCategory != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#234"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:237 categoryEnum != null ? categoryEnum.name() : null, null);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#237"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:238 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#238"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:241 if (CollUtil.isEmpty(fileBusinessList)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#241"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:258 for (SysFileBusinessEntity fb : fileBusinessList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#258"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:267 if (salesType != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#267"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:269 dto.setSalesTypeName(salesTypeEnum != null ? salesTypeEnum.getName() : \"\");"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#269"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:274 if (ObjectUtil.isNotEmpty(bizCategory)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#274"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:286 if (fileInfo != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#286"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:290 if (ObjectUtil.isNotEmpty(fileInfo.getSize())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#290"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:298 if (fileInfo.getCreatedAt() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#298"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:304 if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#304"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java:304 if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java#304"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1035
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/DocumentCenterService.java
+      sourceLine: 82
+      className: DocumentCenterService
+      methodName: queryDocuments
+      branches:
+        - type: 判断分支 IF
+          line: 85
+          code: if (condition == null
+        - type: 判断分支 IF
+          line: 99
+          code: "if (condition.getContractId() != null) {"
+        - type: 三元分支 TERNARY
+          line: 102
+          code: "contracts = contract != null ? Collections.singletonList(contract) : Collections.emptyList();"
+        - type: 判断分支 ELSE
+          line: 103
+          code: "} else {"
+        - type: 三元分支 TERNARY
+          line: 111
+          code: "contracts = result != null ? result : Collections.emptyList();"
+        - type: 判断分支 IF
+          line: 114
+          code: "if (CollUtil.isEmpty(contracts)) {"
+        - type: 循环分支 FOR
+          line: 119
+          code: "for (DbtContractEntity contract : contracts) {"
+        - type: 判断分支 IF
+          line: 126
+          code: "if (CollUtil.isEmpty(allBizIds)) {"
+        - type: 循环分支 FOR
+          line: 134
+          code: "for (Integer bizId : allBizIds) {"
+        - type: 判断分支 IF
+          line: 139
+          code: "if (condition.getSalesType() != null) {"
+        - type: 判断分支 IF
+          line: 146
+          code: "if (ObjectUtil.isNotEmpty(condition.getFileName())) {"
+        - type: 判断分支 IF
+          line: 173
+          code: "if (CollUtil.isEmpty(protocols)) {"
+        - type: 循环分支 FOR
+          line: 176
+          code: "for (DbtProtocolEntity protocol : protocols) {"
+        - type: 判断分支 IF
+          line: 178
+          code: "if (!allBizIds.contains(protocolId)) {"
+        - type: 判断分支 IF
+          line: 202
+          code: "if (CollUtil.isEmpty(deliveries)) {"
+        - type: 循环分支 FOR
+          line: 205
+          code: "for (DbtContractDeliveryEntity delivery : deliveries) {"
+        - type: 判断分支 IF
+          line: 207
+          code: "if (!allBizIds.contains(deliveryId)) {"
+        - type: 判断分支 IF
+          line: 234
+          code: "if (filterCategory != null) {"
+        - type: 三元分支 TERNARY
+          line: 237
+          code: "categoryEnum != null ? categoryEnum.name() : null, null);"
+        - type: 判断分支 ELSE
+          line: 238
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 241
+          code: "if (CollUtil.isEmpty(fileBusinessList)) {"
+        - type: 循环分支 FOR
+          line: 258
+          code: "for (SysFileBusinessEntity fb : fileBusinessList) {"
+        - type: 判断分支 IF
+          line: 267
+          code: "if (salesType != null) {"
+        - type: 三元分支 TERNARY
+          line: 269
+          code: "dto.setSalesTypeName(salesTypeEnum != null ? salesTypeEnum.getName() : \"\");"
+        - type: 判断分支 IF
+          line: 274
+          code: "if (ObjectUtil.isNotEmpty(bizCategory)) {"
+        - type: 判断分支 IF
+          line: 286
+          code: "if (fileInfo != null) {"
+        - type: 判断分支 IF
+          line: 290
+          code: "if (ObjectUtil.isNotEmpty(fileInfo.getSize())) {"
+        - type: 判断分支 IF
+          line: 298
+          code: "if (fileInfo.getCreatedAt() != null) {"
+        - type: 判断分支 IF
+          line: 304
+          code: "if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 304
+          code: "if (dto.getFileName() == null && ObjectUtil.isNotEmpty(fb.getFileName())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

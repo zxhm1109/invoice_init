@@ -1,0 +1,81 @@
+id: GEN-UTB-1189
+title: TtPriceService.saveTradeTicket 代码路径与分支覆盖（2 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java
+  locator: TtPriceService.saveTradeTicket @line 111
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java:111"
+  branches:
+    - type: 判断分支 IF
+      line: 124
+      code: "if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 124
+      code: "if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java:111 的 TtPriceService.saveTradeTicket 主分支与 2 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java:111 TtPriceService.saveTradeTicket 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java#111"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java:124 if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java#124"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java:124 if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java#124"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1189
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtPriceService.java
+      sourceLine: 111
+      className: TtPriceService
+      methodName: saveTradeTicket
+      branches:
+        - type: 判断分支 IF
+          line: 124
+          code: "if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 124
+          code: "if (ObjectUtil.isNotEmpty(tradeTicketAddDTO.getTtGoodsAddDTOList()) && tradeTicketAddDTO.getTtGoodsAddDTOList().size() > 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

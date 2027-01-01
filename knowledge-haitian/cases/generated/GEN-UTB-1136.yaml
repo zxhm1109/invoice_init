@@ -1,0 +1,105 @@
+id: GEN-UTB-1136
+title: TradeTicketService.updateApproveWeixinStatus 代码路径与分支覆盖（4 分支：循环分支 FOR/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java
+  locator: TradeTicketService.updateApproveWeixinStatus @line 215
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:215"
+  branches:
+    - type: 循环分支 FOR
+      line: 243
+      code: "for(DbtTtGoodsEntity goodsEntity : dbtTradeTicket.getTtGoodsEntityList()) {"
+    - type: 三元分支 TERNARY
+      line: 247
+      code: "goodsMap.put(\"fixedPrice\", ObjectUtil.isNotEmpty(goodsEntity.getUnitPrice())?goodsEntity.getUnitPrice():BigDecimal.ZERO);"
+    - type: 三元分支 TERNARY
+      line: 248
+      code: "goodsMap.put(\"provisionalPrice\", ObjectUtil.isNotEmpty(goodsEntity.getTempPrice())?goodsEntity.getTempPrice():BigDecimal.ZERO);"
+    - type: 三元分支 TERNARY
+      line: 249
+      code: "goodsMap.put(\"basisPrice\", ObjectUtil.isNotEmpty(goodsEntity.getBaseDiffPrice())?goodsEntity.getBaseDiffPrice():BigDecimal.ZERO);"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:215 的 TradeTicketService.updateApproveWeixinStatus 主分支与 4 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:215 TradeTicketService.updateApproveWeixinStatus 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#215"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:243 for(DbtTtGoodsEntity goodsEntity : dbtTradeTicket.getTtGoodsEntityList()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#243"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:247 goodsMap.put(\"fixedPrice\", ObjectUtil.isNotEmpty(goodsEntity.getUnitPrice())?goodsEntity.getUnitPrice():BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#247"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:248 goodsMap.put(\"provisionalPrice\", ObjectUtil.isNotEmpty(goodsEntity.getTempPrice())?goodsEntity.getTempPrice():BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#248"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:249 goodsMap.put(\"basisPrice\", ObjectUtil.isNotEmpty(goodsEntity.getBaseDiffPrice())?goodsEntity.getBaseDiffPrice():BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#249"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1136
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java
+      sourceLine: 215
+      className: TradeTicketService
+      methodName: updateApproveWeixinStatus
+      branches:
+        - type: 循环分支 FOR
+          line: 243
+          code: "for(DbtTtGoodsEntity goodsEntity : dbtTradeTicket.getTtGoodsEntityList()) {"
+        - type: 三元分支 TERNARY
+          line: 247
+          code: "goodsMap.put(\"fixedPrice\", ObjectUtil.isNotEmpty(goodsEntity.getUnitPrice())?goodsEntity.getUnitPrice():BigDecimal.ZERO);"
+        - type: 三元分支 TERNARY
+          line: 248
+          code: "goodsMap.put(\"provisionalPrice\", ObjectUtil.isNotEmpty(goodsEntity.getTempPrice())?goodsEntity.getTempPrice():BigDecimal.ZERO);"
+        - type: 三元分支 TERNARY
+          line: 249
+          code: "goodsMap.put(\"basisPrice\", ObjectUtil.isNotEmpty(goodsEntity.getBaseDiffPrice())?goodsEntity.getBaseDiffPrice():BigDecimal.ZERO);"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

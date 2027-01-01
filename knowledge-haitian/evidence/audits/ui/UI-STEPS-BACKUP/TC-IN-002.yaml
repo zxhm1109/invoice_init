@@ -1,0 +1,47 @@
+id: TC-IN-002
+title: "匹配采购提货订单（两级链）/取消匹配/作废边界"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /finance/output
+  - /finance/income
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在待分配进项发票与采购提货订单"
+data:
+  needs: ["蓝字/红字发票明细"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "经发票明细关联采购提货订单→合同订单"
+  - action: "部分/全额匹配"
+  - action: "取消匹配"
+  - action: "对已匹配与待分配发票分别作废"
+assertions:
+  - kind: ui
+    expr: "两级链为发票→提货订单→合同订单（非发票直接关联合同）；蓝字已收票量额＋、红字负数发票 −、支持匹配数量为负；部分分配/已分配状态正确；取消匹配回退量额；仅待分配可作废、已匹配须先取消匹配"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "跳过提货订单直接匹配合同订单被拒；已分配发票再次匹配被拦"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.7 发票管理（REQ-08-01～06）", note: "两级链约束/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, IN]

@@ -1,0 +1,54 @@
+id: TC-SY-006A
+title: OA 超时熔断：12s 延迟/5xx/断网失败不锁单
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-04
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 可靠性
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 用 OA Mock 桩注入延迟 12s（>10s 上限）触发审核
+- action: 分别注入 HTTP 500/502/503 与连接中断
+- action: 记录发起与返回时间、单据状态与锁字段快照并重试
+assertions:
+- kind: manual
+  expr: 每类注入均在约定超时阈值（8s，落在 5~10s 区间）+1s 内熔断返回，错误提示明确且可重试
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 可靠性
+    note: REQ-11-04
+- kind: db
+  expr: 原单据状态不变、无锁单记录，tt_frozen_num/pricing_applying_num 无异常占用，无半生成应付/流水/发票
+  sql: SELECT COUNT(*) FROM dbt_tt_apply WHERE status IN ('锁定中','处理中') AND is_deleted=0
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 可靠性
+    note: 失败不锁单/负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- SY

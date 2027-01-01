@@ -1,0 +1,91 @@
+{
+ "caseId": "TC-DH-006",
+ "module": "DH",
+ "title": "\"背靠背提货匹配〔不经仓〕与提货模式分流（同规格校验、无出入库）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对销售合同新增提货单：模式=不经仓（背靠背）、申请量=15 吨，选择上游采购合同匹配并保存提交审核，完成审核｜入口=/delivery/purchase/apply｜按钮=「新增」/「添加」/「确认批量支付」/「保存」",
+   "ui": "{route: '/delivery/purchase/apply', buttons: ['新增'], fields: ['申请量', '提货模式'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "查匹配状态与上游采购合同未提量追踪",
+   "ui": "{route: '/delivery/purchase/apply', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "对该不经仓提货单查出入库操作入口与仓库在库量",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "另建背靠背提货单尝试匹配规格不一致的上游合同（豆粕（张家港,喜盈盈,45%,片65kg））并保存",
+   "ui": "{route: '/delivery/purchase/apply', buttons: ['新增'], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/sale/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-006-A 背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨",
+   "expected": "背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231003 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-006-A 不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）",
+   "expected": "不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231003 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-006-A 不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串",
+   "expected": "不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231003 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

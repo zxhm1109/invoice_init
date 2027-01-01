@@ -1,0 +1,59 @@
+id: TC-CT-045
+title: "多商品合同·提货与结算（一张提货单两行商品明细分别计价、按行结算、补退款账单逐行生成）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-01", "REQ-03-06", "REQ-06-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-045"
+  confidence: high
+preconditions:
+  - "生效中多商品基差合同已全部点价：第 1 行多晶硅（致密料）20 吨、加权均价 12100.00 元/吨、金额 242000.00 元；第 2 行多晶硅（颗粒料）17.25 吨、加权均价 12300.00 元/吨、金额 212175.00 元；合计 37.25 吨、总金额 454175.00 元、已定价量 37.25 吨"
+  - "仓库「海天物理仓」已启用且两行商品库存充足"
+data:
+  needs: ["已点价多商品合同", "含两行商品明细的提货单", "提货结算单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「提货-采购提货-提货单」列表点击「新增」，选择主体、品类、货物类型与该多商品合同，点击「添加合同商品」勾选两行商品，填写第 1 行申请提货数量=12.5 吨、第 2 行申请提货数量=8.25 吨，选择提货模式=库存提货（经仓）后点击「提交」
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "对该提货单完成审核通过并进入详情，查询提货单状态、两行提货明细的提货单价与提货金额、货款账单条数与金额"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "在提货单列表对该提货单完成入库与提货出库（两行商品明细均出库），查询提货单状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "对该提货单点击「操作」→「结算」，在「提货结算」弹窗查看两行明细的提货单价与结算单价，填写第 1 行结算数量=12.25 吨、第 2 行结算数量=8.5 吨并点击「确定」提交结算，再点击「操作」→「审核」并点击「结算确认」
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+  - action: "进入提货单详情与合同账单查询提货单状态、两行结算金额、结算补款与结算退款账单条数及金额；再进入「提货-采购提货-提货单」列表点击「新增」选择同一合同，仅勾选第 1 行填写申请提货数量=8 吨（超过剩余可提量 7.5 吨）后点击「提交」，观察页面提示
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "审核通过后 1 张提货单含 2 行提货明细：第 1 行申请 12.5 吨、提货单价 12100.00 元/吨、提货金额 151250.00 元；第 2 行申请 8.25 吨、提货单价 12300.00 元/吨、提货金额 101475.00 元；合计 20.75 吨、252725.00 元，按行生成 2 条货款账单（151250.00 元、101475.00 元）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-03-01 提货量≤合同订单可提量"}
+  - kind: ui
+    expr: "提货结算弹窗按行带出各自结算单价：第 1 行 12100.00 元/吨、第 2 行 12300.00 元/吨；第 1 行结算 12.25 吨得结算金额 148225.00 元，较提货金额 151250.00 元少 3025.00 元；第 2 行结算 8.5 吨得结算金额 104550.00 元，较提货金额 101475.00 元多 3075.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 结算金额=结算数量×结算单价"}
+  - kind: ui
+    expr: "结算审核通过后提货单状态=已完成，生成 1 条结算退款账单 3025.00 元与 1 条结算补款账单 3075.00 元，结算金额合计 252775.00 元较提货金额合计 252725.00 元多 50.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 / REQ-06-01 差额多退少补逐行生成账单"}
+  - kind: ui
+    expr: "结算后合同数量不因短溢改变：第 1 行剩余可提量 7.5 吨、第 2 行剩余可提量 9 吨；再次对第 1 行申请提货 8 吨被拦截并提示超可提量，不生成提货单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 / REQ-03-06 磅差按资金结算不改合同量"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]
+

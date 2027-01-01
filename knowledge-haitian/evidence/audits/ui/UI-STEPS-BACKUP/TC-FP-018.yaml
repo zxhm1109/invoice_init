@@ -1,0 +1,47 @@
+id: TC-FP-018
+title: "期货成交独立台账新增/导入/编辑/逻辑删除与期现申请解耦"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-04]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 期货成交独立台账"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["期货成交独立台账", "标准导入模板含重复/缺字段行"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工新增与 Excel 导入期货成交记录（含重复/缺字段行）"
+  - action: "编辑与逻辑删除成交记录并核对台账可追溯"
+  - action: "在期现申请成交录入/分配时核对不读取台账、不产生拦截"
+assertions:
+  - kind: ui
+    expr: "独立台账不依赖 FTRM 指令、手工新增/导入/编辑/逻辑删除可追溯、按业务范围隔离导出；重复/缺字段行给行级提示"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.4 期货成交独立台账", note: "正向+反向·台账维护"}
+  - kind: ui
+    expr: "独立台账不与期现申请单关联，期现成交录入/分配不读取台账、不产生拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.4 期货成交独立台账", note: "正向·解耦"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, 期货成交台账]

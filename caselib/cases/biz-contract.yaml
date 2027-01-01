@@ -1,0 +1,85 @@
+# 合同（contract）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.5
+- id: BIZ-CT-01
+  title: 合同两个详情接口字段一致
+  domain: contract
+  module: contract
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/contract/getContractById, GET /huanghe/contract/getDetailById]
+  data: {needs: [已生效合同], pool: readonly, refs: ["contract:238152", "contract:237722", "contract:176842"]}
+  steps:
+    - action: 同一 id 调两个详情接口比对
+  assertions:
+    - {kind: field, expr: "关键字段与订单明细数一致"}
+  result: {status: pass, at: "2026-11-18", note: "3 个合同无差异"}
+  tags: [biz, data]
+
+- id: BIZ-CT-02
+  title: 合同详情不存在或负数 id
+  domain: contract
+  module: contract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/contract/getContractById]
+  steps:
+    - action: 请求 id=99999999 与 id=-1
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示明确（非 No message available）"}
+  result: {status: pass, at: "2026-11-18", note: "code=404 No message available，提示不友好"}
+  tags: [biz, negative]
+
+- id: BIZ-CT-03
+  title: 合同 id 非数字
+  domain: contract
+  module: contract
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/contract/getContractById]
+  steps:
+    - action: id 传 abc
+  assertions:
+    - {kind: body, expr: "提示通用参数错误，不含 Java 类型名"}
+  result: {status: fail, at: "2026-11-18", note: "Failed to convert value of type 'java.lang.String' to required type"}
+  defects: [P1-04]
+  tags: [biz, security]
+
+- id: BIZ-CT-04
+  title: 关闭未生效合同
+  domain: contract
+  module: contract
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/contract/closeValidate]
+  data: {needs: [未生效合同], pool: readonly, refs: ["contract:draft"]}
+  steps:
+    - action: 对未生效合同调用关闭校验
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示合同未生效"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 合同未生效"}
+  tags: [biz, state]
+
+- id: BIZ-CT-05
+  title: 同模块参数名一致性
+  domain: contract
+  module: contract
+  type: 契约
+  priority: P2
+  status: active
+  basis: 缺陷回归
+  routes: [GET /huanghe/contract/calcRemainPrepaymentAmount, GET /huanghe/contract/closeValidate]
+  steps:
+    - action: 对比同一模块内 id 参数命名
+  assertions:
+    - {kind: manual, expr: "同类接口参数名统一（contractId / id 二选一）"}
+  result: {status: fail, at: "2026-11-18", note: "calcRemainPrepaymentAmount 用 contractId，closeValidate 用 id"}
+  defects: [B-08]
+  tags: [biz, contract]

@@ -1,0 +1,46 @@
+id: TC-IN-006
+title: "审核通过推 OA 转诺税通与通过/驳回回调/降级态"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-04]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在待审核开票申请"
+  - "OA 开关可切换"
+data:
+  needs: ["Workflow_save", "回调结果", "测试前缀"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "审核通过推 OA 转诺税通并记 requestid"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "触发通过回调与驳回回调"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "OA 关闭下本地审核通过并手工补录发票号"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "推 OA 转单（不审批）置开票中；通过回调一并返回审批＋开票结果（发票号/票面链接）→已开票、自动生成销项发票主子表、回写已开票量额；驳回仅回状态、无发票生成、不扣量额；降级本地通过＋手工补录发票号、OA 恢复后按需补推不重复开票；联调遵循 [CTRM联调测试]＋0.01 元隔离纪律"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, IN]
+

@@ -1,0 +1,54 @@
+id: API-FP-003
+title: "期现申请含税手数/一次性成交/分配接口契约"
+layer: api
+domain: fp
+module: FP
+type: 契约
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-02-02
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "期现申请/成交/分配报文"
+  - "期现换算系数"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "POST 期现申请新增，核对 calc_lots 含税公式与 request_lots 手工微调"
+- action: "POST 一次性成交录入 deal_num 合法与超额报文"
+- action: "POST 手动分配核对 Σalloc_num==deal_num 与加权均价回写"
+assertions:
+- kind: http
+  expr: "calc_lots = HALF_UP(apply_num/(future_rate*(1+tax_rate)),0)，不得使用 (1-tax_rate)；超额成交与超额分配返回 400"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§4 关键规则
+    note: "含税手数纠偏"
+- kind: body
+  expr: "一次性完结无部分成交态，分配后回写目标订单 priced_num 与 4 位加权均价并释放 pricing_applying_num"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§4 状态机
+    note: "回写"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L2接口契约

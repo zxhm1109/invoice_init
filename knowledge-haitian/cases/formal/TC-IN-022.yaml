@@ -1,0 +1,47 @@
+id: TC-IN-022
+title: "进/销项列表查询导出业务范围隔离与财务对账一致性"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-04]
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.5 发票台账"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["进/销项发票台账", "不同业务范围账号", "提货订单与应收应付数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "用不同业务范围账号查询进/销项台账并导出"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "按多维条件筛选核对进/销项分台账"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "核对已收票/已开票量额与提货订单执行状态、资金财务应收应付一致性"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "进/销项分台账、按业务范围隔离展示、多维筛选与导出正确，越权范围不可见"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.5 发票台账", note: "正向+反向·隔离"}
+  - kind: ui
+    expr: "已收票量额/已开票量额与提货订单执行状态、资金财务应收/应付口径数据一致"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.5 发票台账", note: "正向·财务对账"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, IN, 台账]
+

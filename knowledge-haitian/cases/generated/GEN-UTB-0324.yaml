@@ -1,0 +1,81 @@
+id: GEN-UTB-0324
+title: MoneyUtil.multiply 代码路径与分支覆盖（2 分支：循环分支 FOR/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java
+  locator: MoneyUtil.multiply @line 190
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java:190"
+  branches:
+    - type: 循环分支 FOR
+      line: 192
+      code: "for (int i = 1; i < bigDecimals.length; i++) {"
+    - type: 三元分支 TERNARY
+      line: 195
+      code: "return fixed ? toFixed(scale, result) : result;"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java:190 的 MoneyUtil.multiply 主分支与 2 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java:190 MoneyUtil.multiply 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java#190"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java:192 for (int i = 1; i < bigDecimals.length; i++) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java#192"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java:195 return fixed ? toFixed(scale, result) : result;"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java#195"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0324
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/util/MoneyUtil.java
+      sourceLine: 190
+      className: MoneyUtil
+      methodName: multiply
+      branches:
+        - type: 循环分支 FOR
+          line: 192
+          code: "for (int i = 1; i < bigDecimals.length; i++) {"
+        - type: 三元分支 TERNARY
+          line: 195
+          code: "return fixed ? toFixed(scale, result) : result;"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

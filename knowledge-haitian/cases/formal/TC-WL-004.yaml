@@ -1,0 +1,55 @@
+id: TC-WL-004
+title: "取消/改关联与跨库运单列表区分（提交后只读）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-01", "REQ-04-04"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-004"
+  confidence: high
+preconditions:
+  - "草稿运单 A（已关联提货订单 1）与审核驳回运单 B 各 1 张"
+  - "已提交（待发货）运单 C（已关联提货订单 2）1 张"
+  - "运单台账含普通运单与跨库运单各若干张"
+data:
+  needs: ["草稿/驳回/已提交三态运单", "另一提货订单供改关联"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对草稿运单 A 取消关联提货订单 1，改为关联提货订单 3 并保存
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "对审核驳回运单 B 改关联并保存，查关联显示"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "对已提交（待发货）运单 C 尝试修改关联"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "在运单台账按业务类型筛选：分别筛「提货订单运单」与「跨库运单」"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "草稿运单 A 取消关联并改关联提货订单 3 保存生效，显示新关联；驳回态运单 B 同样可改关联"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01"}
+  - kind: ui
+    expr: "已提交运单 C 的关联关系只读，修改关联被拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 负向"}
+  - kind: ui
+    expr: "台账按业务类型筛选可区分普通运单与跨库运单，两类单据分别列出、无混排"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-04 台账筛选"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, WL, 物流]
+

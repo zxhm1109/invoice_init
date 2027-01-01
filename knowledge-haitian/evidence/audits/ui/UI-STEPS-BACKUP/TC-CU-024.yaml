@@ -1,0 +1,47 @@
+id: TC-CU-024
+title: "独立银行账户设为默认/取消默认事务互斥与唯一默认约束"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.3 独立银行账户状态与默认操作矩阵 / §1.3 唯一默认业务约束"
+  confidence: high
+preconditions:
+  - "同一客户（owner_type=2）下存在 2 条启用中银行账户，第 1 条 is_default=1、第 2 条 is_default=0"
+  - "两个测试会话（浏览器 A/B）均已登录且具备银行账户维护权限"
+data:
+  needs: ["同客户 2 条启用中银行账户（含 1 条默认）", "两个并发会话"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对第 2 条启用中银行账户点击「设为默认」，查询两条账户 status/is_default"
+  - action: "会话 A 对第 1 条、会话 B 对第 2 条同时点击「设为默认」，再次查询两条账户 status/is_default 与其余字段"
+  - action: "对当前默认账户点击「取消默认」，新建付款申请单/合同查看银行账户是否自动带出"
+assertions:
+  - kind: ui
+    expr: "设为默认后第 2 条 is_default=1，同一事务自动取消第 1 条默认标记，同归属下仅 1 条 status=1 且 is_default=1"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·设为默认事务互斥"}
+  - kind: ui
+    expr: "并发设为默认后同归属下仍仅有 1 条 status=1 且 is_default=1（不出现两条默认并存），两条账户除 is_default 外其余字段与状态均不变、无数据污染"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.3 独立银行账户表（CR-008/GAP-43）", note: "并发·唯一默认不变式"}
+  - kind: ui
+    expr: "取消默认后该账户 status=1、is_default=0，允许该客户暂时无默认账户，新建单据不自动带出、由用户手工下拉选择"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·取消默认"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-29"
+tags: [核心用例, CU, 独立银行账户, 唯一默认, 并发, 资金关键点]

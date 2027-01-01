@@ -1,0 +1,76 @@
+{
+ "caseId": "TC-DH-001",
+ "module": "DH",
+ "title": "\"提货单新增（选择合同订单）·提交审核锁量、提货方式可改选与预付比例货款账单\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "进入「提货-采购提货-提货单」点击新增提货单，选择该合同订单：申请量=20 吨、提货模式=经仓，查看提货方式与可提量显示后点击保存并提交审核，完成审核",
+   "ui": "(无)"
+  },
+  {
+   "index": 2,
+   "action": "进入提货单详情查询提货单状态与货款账单",
+   "ui": "(无)"
+  },
+  {
+   "index": 3,
+   "action": "再次对该合同新增提货单：申请量=43 吨，点击保存",
+   "ui": "(无)"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/purchase/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-001-A 审核通过后提货单=待提货，按 payment_rate 自动生成货款账单 1 条：delivery_amount = HALF_UP(apply_num ×",
+   "expected": "审核通过后提货单=待提货，按 payment_rate 自动生成货款账单 1 条：delivery_amount = HALF_UP(apply_num × delivery_price × payment_rate, 2)；payment_rate=100% 时为 237331.20 元（11866.56×20）",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231028 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

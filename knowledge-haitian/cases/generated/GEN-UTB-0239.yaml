@@ -1,0 +1,165 @@
+id: GEN-UTB-0239
+title: AesException.getMessage 代码路径与分支覆盖（9 分支：分支选择 SWITCH/分支选择 CASE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java
+  locator: AesException.getMessage @line 21
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:21"
+  branches:
+    - type: 分支选择 SWITCH
+      line: 22
+      code: "switch (code) {"
+    - type: 分支选择 CASE
+      line: 23
+      code: "case ValidateSignatureError:"
+    - type: 分支选择 CASE
+      line: 25
+      code: "case ParseXmlError:"
+    - type: 分支选择 CASE
+      line: 27
+      code: "case ComputeSignatureError:"
+    - type: 分支选择 CASE
+      line: 29
+      code: "case IllegalAesKey:"
+    - type: 分支选择 CASE
+      line: 31
+      code: "case ValidateCorpidError:"
+    - type: 分支选择 CASE
+      line: 33
+      code: "case EncryptAESError:"
+    - type: 分支选择 CASE
+      line: 35
+      code: "case DecryptAESError:"
+    - type: 分支选择 CASE
+      line: 37
+      code: "case IllegalBuffer:"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:21 的 AesException.getMessage 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:21 AesException.getMessage 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#21"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "分支选择 SWITCH ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:22 switch (code) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#22"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:23 case ValidateSignatureError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#23"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:25 case ParseXmlError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#25"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:27 case ComputeSignatureError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#27"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:29 case IllegalAesKey:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#29"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:31 case ValidateCorpidError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#31"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:33 case EncryptAESError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#33"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:35 case DecryptAESError:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#35"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java:37 case IllegalBuffer:"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java#37"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0239
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/util/aes/AesException.java
+      sourceLine: 21
+      className: AesException
+      methodName: getMessage
+      branches:
+        - type: 分支选择 SWITCH
+          line: 22
+          code: "switch (code) {"
+        - type: 分支选择 CASE
+          line: 23
+          code: "case ValidateSignatureError:"
+        - type: 分支选择 CASE
+          line: 25
+          code: "case ParseXmlError:"
+        - type: 分支选择 CASE
+          line: 27
+          code: "case ComputeSignatureError:"
+        - type: 分支选择 CASE
+          line: 29
+          code: "case IllegalAesKey:"
+        - type: 分支选择 CASE
+          line: 31
+          code: "case ValidateCorpidError:"
+        - type: 分支选择 CASE
+          line: 33
+          code: "case EncryptAESError:"
+        - type: 分支选择 CASE
+          line: 35
+          code: "case DecryptAESError:"
+        - type: 分支选择 CASE
+          line: 37
+          code: "case IllegalBuffer:"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

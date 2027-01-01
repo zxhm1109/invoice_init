@@ -1,0 +1,59 @@
+id: UT-BL-003
+title: "银行流水 flow_biz_type 方向约束与 40 无需认领状态机"
+layer: unit
+domain: finance
+module: BL
+type: 状态机
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-06-04
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "普通/交易所出入金银行流水"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "以 flow_biz_type=2 交易所入金（付款方向）与 =3 交易所出金（收款方向）分别录入，核对 customer_id 关联期货交易所客商"
+- action: "对纯交易所调拨流水标记 40 无需认领再撤销"
+- action: "核对 claimed_amount 与 verify_amount 扣减"
+assertions:
+- kind: field
+  expr: "flow_biz_type 1普通/2交易所入金(须付款方向)/3交易所出金(须收款方向)；交易所身份由 customer_id 关联期货交易所类型客商承载，无 exchange_code 冗余"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§2.6 银行流水
+    note: "CR-009"
+- kind: field
+  expr: "0 <= claimed_amount <= trade_amount；status 10待认领/20部分/30已认领/40无需认领/90已作废，40 可人工撤销回退 10/20"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§2.6 银行流水
+    note: "无需认领"
+- kind: field
+  expr: "逆流程直接扣减 dbp_bank_order_verify.verify_amount 至 0 并同步重算 claimed_amount，不新增红冲记录"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§3.5 逆流程按账单状态裁决
+    note: "逆流程"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

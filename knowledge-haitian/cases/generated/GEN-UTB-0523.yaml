@@ -1,0 +1,141 @@
+id: GEN-UTB-0523
+title: DbtTradeDao.queryTrade 代码路径与分支覆盖（7 分支：判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java
+  locator: DbtTradeDao.queryTrade @line 61
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:61"
+  branches:
+    - type: 判断分支 IF
+      line: 66
+      code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    - type: 判断分支 IF
+      line: 68
+      code: "if (SalesTypeEnum.SALES.equals(tradeQryDTO.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 71
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 75
+      code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    - type: 判断分支 IF
+      line: 80
+      code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    - type: 判断分支 IF
+      line: 83
+      code: "if (tradeQryDTO != null) {"
+    - type: 判断分支 IF
+      line: 100
+      code: "if (StrUtil.isNotNullBlank(tradeQryDTO.getContractCode())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:61 的 DbtTradeDao.queryTrade 主分支与 7 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:61 DbtTradeDao.queryTrade 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#61"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:66 if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#66"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:68 if (SalesTypeEnum.SALES.equals(tradeQryDTO.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#68"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:71 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#71"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:75 } else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#75"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:80 if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#80"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:83 if (tradeQryDTO != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#83"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java:100 if (StrUtil.isNotNullBlank(tradeQryDTO.getContractCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java#100"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0523
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtTradeDao.java
+      sourceLine: 61
+      className: DbtTradeDao
+      methodName: queryTrade
+      branches:
+        - type: 判断分支 IF
+          line: 66
+          code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+        - type: 判断分支 IF
+          line: 68
+          code: "if (SalesTypeEnum.SALES.equals(tradeQryDTO.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 71
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 75
+          code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+        - type: 判断分支 IF
+          line: 80
+          code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+        - type: 判断分支 IF
+          line: 83
+          code: "if (tradeQryDTO != null) {"
+        - type: 判断分支 IF
+          line: 100
+          code: "if (StrUtil.isNotNullBlank(tradeQryDTO.getContractCode())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

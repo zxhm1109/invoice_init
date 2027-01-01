@@ -1,0 +1,56 @@
+id: API-SEC-002
+title: 水平/垂直越权直调与 335 权限码矩阵
+layer: api
+domain: system
+module: SY
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-02
+routes:
+- GET /huanghe/user/list
+- GET /huanghe/role/list
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试环境已部署被测版本；接口鉴权与 Swagger 规格已确认
+data:
+  needs:
+  - 契约测试数据与鉴权凭据（环境变量注入）
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 按 335 权限码 × 7 角色码矩阵以低权限角色直调高权限接口
+- action: 跨公司/品类/采销业务范围直调他人合同详情与列表
+assertions:
+- kind: http
+  expr: 未授权接口直调 100% 返回 403 或空集（预期唯一，不得二选一）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 安全
+    note: 权限矩阵
+- kind: db
+  expr: 越权探测前后目标合同/账户数据零变更
+  sql: SELECT COUNT(*) FROM dbt_contract_order WHERE is_deleted=0
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 安全
+    note: 数据零污染/负向
+exec: []
+exec_note: 需求口径已定、接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- L2接口契约
+- 契约

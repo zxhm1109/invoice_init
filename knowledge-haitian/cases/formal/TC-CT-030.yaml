@@ -1,0 +1,54 @@
+id: TC-CT-030
+title: "合同关闭·子合同数量不变、定金退客户账户"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-09"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/sale/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-030"
+  confidence: high
+preconditions:
+  - "生效中父合同（数量 42.5 吨）与生效中子合同（数量 18.75 吨）"
+  - "合同账户保证金合计 25216.44 元"
+data:
+  needs: ["父合同与子合同", "合同保证金账户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入父合同详情点击「尾量关闭」，在「合同关闭申请」弹窗点击「提交」，经 OA 首次 APPROVAL 回调生效后查询父合同、子合同状态与数量｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「数量」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['数量'], unresolved: false}
+  - action: "进入合同账单与客户账户查询保证金退还"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "[核对] 对照断言 1..4 逐项取证：1) 合同关闭审批通过后父合同状态=已关闭；2) 子合同数量保持 18.75 吨不变（不退回原合同）；3) 合同定金 25216.44 元退回客户账户，合同账户保证金余额为 0 元；4) 已关闭父合同不得再发起提货、定价或变更"
+assertions:
+  - kind: ui
+    expr: "合同关闭审批通过后父合同状态=已关闭"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 33 条 Q3"}
+  - kind: ui
+    expr: "子合同数量保持 18.75 吨不变（不退回原合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 33 条 Q3 / REQ-01-09"}
+  - kind: ui
+    expr: "合同定金 25216.44 元退回客户账户，合同账户保证金余额为 0 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 33 条 Q3"}
+  - kind: ui
+    expr: "已关闭父合同不得再发起提货、定价或变更"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

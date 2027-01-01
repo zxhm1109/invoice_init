@@ -1,0 +1,25 @@
+id: R-HT-007
+statement: 当仓库盘点确认盘盈或盘亏时，系统应通过入库单或出库单相应增加或减少在库库存ΔQ，且盘点不影响在途库存
+domain: stock
+module: 库存管理 / 仓库盘点
+priority: P1
+criticality: B
+acceptance:
+  - 盘点确认盘盈后，该仓库对应商品的在库库存增加盘盈数量ΔQ并生成入库单
+  - 盘点确认盘亏后，该仓库对应商品的在库库存减少盘亏数量ΔQ并生成出库单
+  - 盘点操作不改变在途库存
+rules:
+  - 盘盈→入库单→在库+ΔQ;盘亏→出库单→在库-ΔQ;在途不变
+state_machine: []
+ambiguities: []
+unmeasurable: []
+missing: []
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: inventory_change_actions[7]
+    confidence: high
+status: draft
+req_refs: [R-HT-003]
+owner: ""
+updated: 2026-12-14
+notes: 断言挂spec

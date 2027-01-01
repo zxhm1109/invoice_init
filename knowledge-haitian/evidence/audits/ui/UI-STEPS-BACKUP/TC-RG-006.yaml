@@ -1,0 +1,47 @@
+id: TC-RG-006
+title: "RG-16 银行流水导入/作废"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-16]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.11 存量功能回归 RG-16"
+  confidence: high
+preconditions:
+  - "存在流水模板与手录水单入口"
+data:
+  needs: ["付款/收款流水模板", "手录水单记录"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "模板导入付款/收款流水并检查重复流水号"
+  - action: "作废未认领手录水单并核对回调日志"
+
+assertions:
+  - kind: ui
+    expr: "流水模板导入校验与手录水单作废保护正确、回调日志与流水一致、重复流水号不重复入库"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-16"}
+  - kind: ui
+    expr: "非法/重复输入被拦截且账户余额与流水笔数不变（RG-16 负向）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-16 负向"}
+exec: []
+exec_note: "存量回归场景；参数与入口待提测按当前版本填入 exec。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: ["核心用例", "RG", "存量回归"]

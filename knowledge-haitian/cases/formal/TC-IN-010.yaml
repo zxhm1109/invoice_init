@@ -1,0 +1,47 @@
+id: TC-IN-010
+title: "进项发票匹配采购提货订单两级链与红字负数匹配"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-01]
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 进项发票导入与匹配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待分配蓝字进项票", "待分配红字进项票", "采购提货订单（关联合同订单）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "将蓝字进项发票明细匹配到采购提货订单并检查两级链"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "部分匹配后核对状态与已收票量额，再全额匹配"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "以红字负数发票匹配同一提货订单"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "发票→提货订单→合同订单两级链成立（非发票直接关联合同）；蓝字已收票量额+、部分匹配置部分分配、全额置已分配"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.1 进项发票导入与匹配", note: "正向·两级链与状态"}
+  - kind: ui
+    expr: "红字为负数发票、扣减已收票量额，支持匹配数量为负"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.1 进项发票导入与匹配", note: "正向·红字负数匹配"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, IN, 进项匹配]
+

@@ -1,0 +1,35 @@
+{
+ "caseId": "TC-MD-001",
+ "module": "HT-MD",
+ "title": "\"主数据手动维护（总口径）与公司主体/仓库启停\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "手工新增/编辑主体与仓库｜入口=/setting/common/warehouse｜按钮=「新增」/「修改」",
+   "ui": "{route: '/setting/common/warehouse', buttons: ['新增', '修改'], fields: ['仓库名称'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "停用主体后尝试新签合同与开票",
+   "ui": "{route: '/setting/common/warehouse', buttons: ['修改'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "停用有在库/无在库仓库",
+   "ui": "{route: '/setting/common/warehouse', buttons: ['修改'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-001-A1 主数据均为手动维护、Excel 导入仅便利非数据来源、导入失败不影响手工维护；主体停用不可新签合同与开票、历史可查；仓库 5 类、停用前在库须＝0、启用中",
+   "expected": "主数据均为手动维护、Excel 导入仅便利非数据来源、导入失败不影响手工维护；主体停用不可新签合同与开票、历史可查；仓库 5 类、停用前在库须＝0、启用中才可选为交提货地",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 3 步均未在页面定位到对应控件/保存动作，MD 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=2次[新增/修改] 真实请求=1条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%；断言原文=\"主数据均为手动维护、Excel 导入仅便利非数据来源、导入失败不影响手工维护；主体停用不可新签合同与开票、历史可查；仓库 5 类、停用前在库须＝0、启用中才可选为交提货地\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-MD-001.png"
+}

@@ -1,0 +1,69 @@
+# 字典（dict）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.6
+# 基线：字典 670 条，yes_no 父节点 id=1000
+- id: BIZ-DT-01
+  title: 按父编码取子项
+  domain: base
+  module: dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/dict/getByParentCode]
+  data: {needs: [字典 yes_no], pool: readonly, refs: ["dict:1000"]}
+  steps:
+    - action: parentCode 传 yes_no
+  assertions:
+    - {kind: field, expr: "返回 2 条且 parentId 均为 1000"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [biz, dict]
+
+- id: BIZ-DT-02
+  title: 字典按条件过滤
+  domain: base
+  module: dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/dict/query]
+  data: {needs: [全量字典], pool: readonly}
+  steps:
+    - action: 分别按 condition.parentId / dictCode / dictName 过滤
+  assertions:
+    - {kind: field, expr: "parentId=0→138 条；parentId=1000→2 条；dictCode=yes_no→1 条；dictName=否→2 条"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [biz, dict, filter]
+
+- id: BIZ-DT-03
+  title: 字典按 id 过滤
+  domain: base
+  module: dict
+  type: 功能
+  priority: P3
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/dict/query]
+  steps:
+    - action: condition.id 传 1000
+  assertions:
+    - {kind: field, expr: "返回 1 条"}
+  result: {status: fail, at: "2026-11-18", note: "仍返回全量 670 条，过滤被忽略"}
+  defects: [B-11]
+  tags: [biz, dict, filter]
+
+- id: BIZ-DT-04
+  title: 字典生成器缺参
+  domain: base
+  module: dict
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/dict/generator]
+  steps:
+    - action: 不传 id 调用 generator
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示缺少参数 id"}
+  result: {status: pass, at: "2026-11-18", note: "code=403 Required Integer parameter 'id' is not present"}
+  tags: [biz, dict, negative]

@@ -1,0 +1,55 @@
+id: TC-CT-014
+title: "草稿 TT·附件上传与文件类型（过程/归档）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-04"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-014"
+  confidence: high
+preconditions:
+  - "已有内贸现货草稿 TT 1 条"
+  - "准备文件「成交确认单.pdf」「补充说明.pdf」"
+data:
+  needs: ["草稿 TT", "过程文件与归档文件各 1 份"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "打开草稿 TT 详情进入「附件」页签点击「上传附件」"
+  - action: "选择文件「成交确认单.pdf」并设置文件类型=过程文件后确认上传"
+  - action: "再次点击「上传附件」选择文件「补充说明.pdf」并设置文件类型=归档文件后确认上传"
+  - action: "将「补充说明.pdf」的文件类型由归档文件改为过程文件后点击「保存」"
+assertions:
+  - kind: ui
+    expr: "两份附件上传成功并挂在该草稿 TT 下：成交确认单.pdf 文件类型=过程文件、补充说明.pdf 文件类型=归档文件"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-04"}
+  - kind: ui
+    expr: "修改文件类型后补充说明.pdf 显示文件类型=过程文件，保存生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-04"}
+  - kind: ui
+    expr: "该附件仅挂当前草稿 TT，其他 TT 详情附件列表不可见该文件"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-04"}
+  - kind: ui
+    expr: "未选择文件直接点击「上传」被拦截并提示请选择文件"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-04"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

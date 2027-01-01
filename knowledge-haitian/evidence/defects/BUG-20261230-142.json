@@ -1,0 +1,21 @@
+{
+  "id": "BUG-20261230-142",
+  "type": "测试台账结论修正",
+  "severity": "中",
+  "title": "ST-012/019「库存变更单未实现」结论错误：运行构建已实现，repo 源码缺失",
+  "caseIds": [
+    "TC-ST-012",
+    "TC-ST-019"
+  ],
+  "discoveredIn": "盲测实验1（2026-12-31，盲测诊断员 D2 依截图纠正）",
+  "actual": "运行环境截图（SMOKE-006/ui/TC-ST-019.png）显示「库存变更单新增/编辑」完整存在：公司主体/变更日期/品类/变更明细（调出仓/调出库位/调入仓/调入库位/调出数量/目标货物属性）/附件/保存草稿/提交审核；此前因 repo grep 无 change_scene 而误判 FEATURE_MISSING。",
+  "expected": "以运行环境实测为准；真根因为执行器未填变更表单（FORM_GAP），需按截图字段写专用库存变更执行器。",
+  "evidence": [
+    "caselib/reports/ui/aitf-haitian-RQ-20261230-SMOKE-006/ui/TC-ST-019.png"
+  ],
+  "repro": "查看该截图与 warrant 页面。",
+  "retestCriteria": "库存变更专用执行器填单保存后 TC-ST-019 步骤1 落库。",
+  "owner": "测试平台",
+  "nextAction": "修正台账口径；库存变更表单字段录入执行器。",
+  "status": "OPEN"
+}

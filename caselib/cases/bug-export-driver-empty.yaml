@@ -1,0 +1,127 @@
+# 线上缺陷回归：提货订单导出（/huanghe/contractDelivery/detail/export）新增的车辆司机列为空
+# 漏测根因（用户确认）：取样只覆盖 1 条历史数据（4533/is_deleted=0），没覆盖新数据（is_deleted=NULL），
+#   历史数据覆盖也不够——只碰到旧口径一代，漏掉新写入一代 → 单样本假通过。
+# 机制：司机记录写入不置 is_deleted（新=NULL/旧=0），明细导出 SQL 子查询 dr.is_deleted=0 过滤掉 NULL
+#   → 新司机全空（258 行空 244）；UI 查询与列表导出不过滤 is_deleted → 308/309 有值，口径分裂。
+# 数据规则（testdata.md 原则4）：本组用例必须同批覆盖 新数据 + 按实际分布挑选的历史数据（is_deleted NULL/0 两种口径），禁单样本。
+- id: BIZ-DEXP-05
+  title: 提货订单导出司机列全量非空率（有司机记录的提货单导出后司机列不得为空）
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P0
+  status: active
+  basis: 线上缺陷
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  - 库中存在带当前司机记录的提货单（含 is_deleted 为 NULL 的新写入记录）
+  data:
+    needs: [提货明细导出数据, 新数据-当前写入路径司机记录(is_deleted=NULL,如5020), 历史数据-按实际分布取不同口径样本(is_deleted=0,如4579；另从NULL/0分布中再取1条不同形态)]
+    pool: readonly
+    refs: [contractDelivery:5020, contractDelivery:4579]
+    cleanup: 无（只读导出）
+  steps:
+  - action: 全量导出提货明细xlsx，统计司机姓名列非空率
+    input: '{"body":{"pageNo":1,"pageSize":500,"condition":{}}}'
+    expect: 司机列非空行数 ≥ 库内有当前司机(status=1)提货单数的50%，不允许出现绝大多数为空
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: field
+    expr: xlsx司机姓名非空行数 >= 0.5 * DB(status=1 司机记录覆盖的提货单数)
+    note: 基线(2026-11-24)：258 行空 244 → FAIL；修复后应接近 263/263
+  - kind: db
+    sql: "SELECT COUNT(DISTINCT delivery_id) FROM dbt_contract_deriver WHERE status=1 AND (is_deleted=0 OR is_deleted IS NULL)"
+    expect: count>=1
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body: {pageNo: 1, pageSize: 500, condition: {}}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [bug, export-driver, detail-export, readonly, ai-executable]
+
+- id: BIZ-DEXP-06
+  title: 新写入司机记录（is_deleted=NULL）提货单导出司机/车牌非空且与DB一致
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P0
+  status: active
+  basis: 线上缺陷
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  - 样本提货单 LDS34DP2261123004（delivery_id=5020，司机梅乔乔/沪A11111，dbt_contract_deriver.is_deleted IS NULL）
+  data:
+    needs: [is_deleted=NULL 的司机记录提货单5020]
+    pool: readonly
+    refs: [contractDelivery:5020]
+    cleanup: 无（只读导出）
+  steps:
+  - action: 按 deliveryNo=LDS34DP2261123004 导出，核验司机姓名/车牌号列
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"deliveryNo":"LDS34DP2261123004"}}}'
+    expect: 司机姓名=梅乔乔、车牌号=沪A11111（与 DB status=1 记录一致，尽管 is_deleted 为 NULL）
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: field
+    expr: xlsx司机姓名=梅乔乔 且 车牌号=沪A11111
+    note: 2026-11-24 实测导出为空(FAIL)，根因 is_deleted=0 过滤掉 NULL 记录
+  - kind: db
+    sql: "SELECT driver_name,license_plate FROM dbt_contract_deriver WHERE delivery_id=5020 AND status=1"
+    expect: not_empty
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body: {pageNo: 1, pageSize: 10, condition: {deliveryNo: 'LDS34DP2261123004'}}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [bug, export-driver, detail-export, readonly, ai-executable]
+
+- id: BIZ-DEXP-07
+  title: 明细导出与提货单列表导出司机列口径一致（差异≤20%）
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 线上缺陷
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  - POST /huanghe/contractDelivery/export
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: [提货明细导出数据]
+    pool: readonly
+    refs: []
+    cleanup: 无（只读导出）
+  steps:
+  - action: 分别调明细导出与列表导出，比对司机姓名非空行数
+    input: '{"body":{"pageNo":1,"pageSize":500,"condition":{}}}'
+    expect: 两者司机列非空率差异≤20%（同一 dbt_contract_deriver 数据源不应两种口径）
+  assertions:
+  - kind: field
+    expr: abs(明细导出司机非空数 - 列表导出司机非空数) <= 0.2 * max(两导出行数)
+    note: 基线(2026-11-24)：14/258 vs 308/309 → FAIL；根因列表导出 JOIN 不过滤 is_deleted、明细导出子查询过滤
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body: {pageNo: 1, pageSize: 500, condition: {}}
+    auth: true
+  - method: POST
+    path: /huanghe/contractDelivery/export
+    body: {pageNo: 1, pageSize: 500, condition: {}}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [bug, export-driver, consistency, readonly, ai-executable]

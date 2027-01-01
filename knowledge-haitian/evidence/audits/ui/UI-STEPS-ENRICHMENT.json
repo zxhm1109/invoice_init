@@ -1,0 +1,3432 @@
+{
+  "at": "2026-12-29T17:12:32.913Z",
+  "real": {
+    "goods": "张家港,喜盈盈,45%,片65kg",
+    "goodsCode": "G002021",
+    "category": "豆粕",
+    "house": "一号仓",
+    "houseCode": "W017",
+    "corp": "上海甜头菜供应链有限公司",
+    "cust": "益海（泰州）粮油工业有限公司1",
+    "user": "CTRM",
+    "contract": "CDS34DP2261229051",
+    "modelSpec": "",
+    "orderCode": "O20261229067"
+  },
+  "totalCases": 426,
+  "enrichedCases": 373,
+  "totalSteps": 1157,
+  "resolvedSteps": 363,
+  "unresolvedSteps": 794,
+  "renamedButtons": 27,
+  "cases": [
+    {
+      "id": "TC-A11Y-01",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-A11Y-02",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-A11Y-03",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-A11Y-04",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-A11Y-05",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-A11Y-06",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-BL-002",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-003",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-BL-004",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-005",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-006",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-007",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-BL-008",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-BL-010",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-011",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-012",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-BL-013",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-BL-015",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-BL-016",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-017",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-BL-018",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-019",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-020",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-021",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-022",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-BL-023",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-BL-024",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-BL-025",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-BL-026",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-BL-027",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CP-01",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-02",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-03",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-04",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-05",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-06",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-07",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-08",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-09",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-10",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-11",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CP-12",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-001",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-002",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 5,
+      "resolved": 4,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-003",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-005",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 6,
+      "resolved": 6,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-006",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 6,
+      "resolved": 6,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-007",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-008",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-009",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-010",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-013",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-014",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-016",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-017",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-CT-018",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 1,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CT-019",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CT-020",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-021",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CT-022",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-023",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-024",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-025",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-026",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 7,
+      "resolved": 5,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-027",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-028",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-029",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-030",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-032",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 2,
+      "resolved": 2,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-033",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-034",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-036",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-037",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-038",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-039",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-040",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-042",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-043",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-044",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CT-045",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 5,
+      "resolved": 3,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-046",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 5,
+      "resolved": 4,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-047",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 5,
+      "resolved": 3,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-048",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 5,
+      "resolved": 0,
+      "unresolved": 5
+    },
+    {
+      "id": "TC-CT-049",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CT-050",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CT-052",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-053",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-054",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-055",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-056",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-057",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-058",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-059",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-060",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-061",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-062",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-063",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-064",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-065",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-066",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-067",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-068",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-069",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-070",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-071",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-072",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-073",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-074",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-075",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-076",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-077",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-078",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-079",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-080",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-081",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-082",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-083",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-084",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-085",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-086",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-087",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-088",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-089",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-090",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-091",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-092",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CT-093",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-CT-094",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CU-003",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-004",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-005",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CU-009",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-010",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-011",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-012",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-013",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-014",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-015",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-016",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CU-017",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-018",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-019",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-022",
+      "module": "CU",
+      "route": "",
+      "steps": 5,
+      "resolved": 0,
+      "unresolved": 5
+    },
+    {
+      "id": "TC-CU-023",
+      "module": "CU",
+      "route": "",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-CU-024",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CU-025",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-026",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-027",
+      "module": "CU",
+      "route": "",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-CU-032",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-033",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-034",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-035",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-036",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-037",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-038",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-039",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-CU-040",
+      "module": "CU",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-002",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-003",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 4,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-004",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 3,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-005",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 1,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-006",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-007",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-009",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 2,
+      "resolved": 2,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-010",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-011",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 4,
+      "resolved": 1,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-014",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-015",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-016",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 2,
+      "resolved": 2,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-017",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-018",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-019",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-020",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 2,
+      "resolved": 2,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-021",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-022",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-023",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-024",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-025",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-026",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-DH-027",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-028",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-029",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-030",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-031",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-032",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-033",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-034",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-DH-035",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-036",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-037",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-038",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-039",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-040",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-041",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-042",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-043",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-044",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-045",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-DH-046",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-047",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-048",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-049",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-050",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-DH-051",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-E2E-01",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-02",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-03",
+      "module": "DH",
+      "route": "/delivery/sale/apply",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-04",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-05",
+      "module": "CT",
+      "route": "/contract/sale/list",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-06",
+      "module": "BL",
+      "route": "/payment/payOrder/sales",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-07",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-E2E-08",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-001",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-002",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-003",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-004",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-005",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-FP-006",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-FP-007",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 2,
+      "resolved": 2,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-008",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-009",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-FP-011",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-012",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-013",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-014",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-FP-015",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-016",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-017",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-FP-018",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-019",
+      "module": "FP",
+      "route": "/contract/sale/reverse",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-020",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-021",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-022",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-023",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-FP-024",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-FP-025",
+      "module": "FP",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-002",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-IN-005",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-006",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-007",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-008",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-009",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-010",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-011",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-013",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-014",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-015",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-016",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-IN-017",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-018",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-019",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-020",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-021",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-022",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-023",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-024",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-025",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-026",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-027",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-IN-028",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-IN-029",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-IN-030",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-IN-031",
+      "module": "IN",
+      "route": "/finance/account/customer",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-MD-001",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-MD-002",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-003",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-004",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-005",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-MD-006",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-007",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 3,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-MD-008",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-009",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-010",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-011",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-012",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-013",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-014",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-MD-015",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-016",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-017",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-018",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-019",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-020",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-MD-021",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-MD-022",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-023",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-MD-024",
+      "module": "MD",
+      "route": "/setting/common/goods",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-PERF-01",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-PERF-02",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-PERF-03",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-PERF-04",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-PERF-05",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-PERF-06",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-01",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-02",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-03",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-04",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-05",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-REL-06",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-RG-001",
+      "module": "RG",
+      "route": "",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-RG-002",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-003",
+      "module": "RG",
+      "route": "",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-RG-004",
+      "module": "RG",
+      "route": "",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-RG-005",
+      "module": "RG",
+      "route": "",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-RG-006",
+      "module": "RG",
+      "route": "",
+      "steps": 2,
+      "resolved": 1,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-RG-007",
+      "module": "CU",
+      "route": "",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-RG-009",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-RG-010",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-RG-011",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-012",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-013",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-014",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-015",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-RG-016",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-017",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-RG-018",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-019",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-RG-020",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-021",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-022",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-RG-023",
+      "module": "RG",
+      "route": "",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-003",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-004",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-005",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-007",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-008",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-009",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-012",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-ST-013",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-014",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-015",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-ST-017",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-018",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-019",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 6,
+      "resolved": 1,
+      "unresolved": 5
+    },
+    {
+      "id": "TC-ST-020",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-ST-023",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-024",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-ST-025",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-026",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-027",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-028",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-029",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-030",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-031",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-032",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-033",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-034",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-035",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-036",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-037",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-038",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-039",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-040",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-041",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-042",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-043",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-044",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-045",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-046",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-047",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-048",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-049",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-050",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-051",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-052",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-053",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-054",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-055",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-056",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-057",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-058",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-ST-059",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-ST-060",
+      "module": "ST",
+      "route": "/warehouse/query",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-SY-001",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-002",
+      "module": "SY",
+      "route": "/customer/user",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-SY-006A",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-SY-006B",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-SY-006C",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-SY-007",
+      "module": "SY",
+      "route": "/system/role",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-SY-008",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "TC-SY-009",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-SY-010",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-011",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-012",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-013",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-SY-014",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-015",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-016",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-017",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-018",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-019",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-020",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-021",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-022",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-023",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-024",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-SY-025",
+      "module": "SY",
+      "route": "/ftrm/pricingManger/pricingList",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-001",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 4,
+      "resolved": 2,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-002",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-003",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-004",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 4,
+      "resolved": 1,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-005",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 2,
+      "unresolved": 1
+    },
+    {
+      "id": "TC-WL-006",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-WL-007",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-008",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 4,
+      "resolved": 0,
+      "unresolved": 4
+    },
+    {
+      "id": "TC-WL-009",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-010",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-011",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-012",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-013",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-014",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 2,
+      "resolved": 0,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-015",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-016",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-017",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 0,
+      "unresolved": 3
+    },
+    {
+      "id": "TC-WL-018",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-019",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-020",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-021",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-022",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-023",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "TC-WL-024",
+      "module": "WL",
+      "route": "/logistics/waybill",
+      "steps": 3,
+      "resolved": 1,
+      "unresolved": 2
+    },
+    {
+      "id": "GEN-UI-001",
+      "module": "GEN",
+      "route": "",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "GEN-UI-002",
+      "module": "GEN",
+      "route": "/new/message",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "GEN-UI-003",
+      "module": "GEN",
+      "route": "/new/tag",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "GEN-UI-004",
+      "module": "GEN",
+      "route": "",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    },
+    {
+      "id": "GEN-UI-005",
+      "module": "GEN",
+      "route": "",
+      "steps": 0,
+      "resolved": 0,
+      "unresolved": 0
+    }
+  ]
+}

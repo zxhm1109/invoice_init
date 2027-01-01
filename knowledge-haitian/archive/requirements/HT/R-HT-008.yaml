@@ -1,0 +1,36 @@
+id: R-HT-008
+statement: 当系统提供多贸易形式相关字典项时，bu_code 应含 ST/WT/BD/BL 四值、trade_mode 应含五值，仓库类型与交货方式按需求扩展，出入库类型按开发设计确定且原则是能支持新的贸易方式
+domain: trade
+module: 多贸易形式 / 字典与枚举扩展
+priority: P2
+criticality: A
+acceptance:
+  - bu_code 字典含完税现货/标准仓单/保税货/海运提单四项
+  - trade_mode 字典含内贸/外贸一般进口/外贸保税进口/外贸出口/转口贸易五项
+  - 仓库类型字典在内部仓/外部仓基础上含保税仓/交易所交割库/海运提单虚拟仓
+  - 交货方式字典在自提/配送/货转基础上含仓单过户
+  - 新增字典值可被合同与出入库界面选择并正确记录
+rules:
+  - bu_code 与 trade_mode 的值为业务真源，须与合同记录一致
+  - 出入库类型的具体枚举编码由开发设计确定，测试只验「能支持新贸易方式」的原则，不写死编码
+state_machine:
+  []
+ambiguities:
+  - question: stock_in_type/stock_out_type 的枚举编码值未给出，如何断言？
+    status: resolved
+    resolution: 负责人裁决 2026-12-15：出入库类型等开发设计再说，原则都是为了支持新的贸易方式；故测试不写死编码值，仅保留原则性验收
+unmeasurable: []
+missing:
+  - 出入库类型具体枚举待开发设计确定后补具体值级断言
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: dict_extensions
+    confidence: high
+  - file: 负责人裁决记录 2026-12-15
+    locator: 第3条：出入库类型等开发设计再说，原则支持新贸易方式
+    confidence: high
+status: draft
+req_refs: [R-HT-001]
+owner: ""
+updated: 2026-12-15
+notes: 枚举断言挂 rule(业务含义)；编码值待开发设计确定的不写死。负责人裁决保持为一条需求（核心枚举必测 + 其余原则性），未按粒度建议拆分。

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "project": "haitian",
+  "note": "海天恒创 CTRM 受控只读采集动作登记。必须 readonly:true 才会被 AITF 加载（fail-closed）；调用方式统一为 node bin/aitf.mjs probe --root=<知识库根> --id=<轮次> --action=<动作> --arg k=v。禁止再写临时探测脚本。",
+  "probes": {
+    "ui-routes": {
+      "id": "ui-routes",
+      "action": "ui-routes",
+      "impl": "probes/haitian.mjs",
+      "layer": "ui",
+      "readonly": true,
+      "note": "被测前端真实菜单与路由树（源码解析，零副作用）。UI 用例「点哪个菜单、路由是什么」的事实真源。"
+    },
+    "ui-view-fields": {
+      "id": "ui-view-fields",
+      "action": "ui-view-fields",
+      "impl": "probes/haitian.mjs",
+      "layer": "ui",
+      "readonly": true,
+      "note": "指定 .vue 页面的表单 label / 表格 prop / 按钮文案 / 接口路径。用法 --arg view=views/contract/purchase/contract/index.vue"
+    },
+    "api-get": {
+      "id": "api-get",
+      "action": "api-get",
+      "impl": "probes/haitian.mjs",
+      "layer": "api",
+      "readonly": true,
+      "note": "带海天登录态的只读接口探测（仅 GET/HEAD/OPTIONS，拒绝 ERP/YCT 目标）。用法 --arg path=/huanghe/xxx"
+    },
+    "db-select": {
+      "id": "db-select",
+      "action": "db-select",
+      "impl": "probes/haitian.mjs",
+      "layer": "db",
+      "readonly": true,
+      "note": "库内真源只读查询（仅 SELECT/SHOW/DESC/EXPLAIN/WITH，库名指纹必须 haitian-ctrm）。用法 --arg \"sql=SELECT ...\""
+    },
+    "schema": {
+      "id": "schema",
+      "action": "schema",
+      "impl": "probes/haitian.mjs",
+      "layer": "db",
+      "readonly": true,
+      "note": "表结构与行数。写 DB 断言前先看清列名，不猜。用法 --arg table=dbt_contract"
+    },
+    "kb-stats": {
+      "id": "kb-stats",
+      "action": "kb-stats",
+      "impl": "probes/haitian.mjs",
+      "layer": "local",
+      "readonly": true,
+      "note": "知识库用例盘点：层级/模块/优先级分布、冒烟名单原文与逐条核验、需求待定清单。"
+    }
+  }
+}

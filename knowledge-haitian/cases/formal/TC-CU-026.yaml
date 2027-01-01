@@ -1,0 +1,48 @@
+id: TC-CU-026
+title: "银行账户下拉接口仅返回启用账户并按默认排序、不再依赖业务线参数"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.4 启停、个人/企业与默认账户对下游单据的影响汇总"
+  confidence: high
+preconditions:
+  - "同一公司主体下有 4 条银行账户：默认启用（CNY）、非默认启用（CNY）、非默认启用（USD）、停用（CNY）各 1 条"
+  - "同一客户下有 1 条启用中银行账户"
+data:
+  needs: ["同主体默认启用/非默认启用 CNY/非默认启用 USD/停用银行账户各 1 条", "客户启用银行账户 1 条"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按 corporationId 调用 /select/corporation（不带 currency），再分别带 currency=CNY 与 currency=USD 各查一次"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "按 customerId 调用 /select/customer，并额外携带旧业务线参数（ref_biz_type/ref_biz_id）对比返回结果"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "在不含业务线参数的条件下对比不同业务线单据选择同一主体账户时的可选项与排序"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "/select/corporation 与 /select/customer 仅返回 status=1 的启用记录，停用账户不出现在下拉；带 currency 时仅返回该币种启用账户，不传则返回全部启用账户"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "正向·仅启用与币种过滤"}
+  - kind: ui
+    expr: "返回列表按 is_default DESC, id ASC 排序（默认账户置顶）；携带旧业务线参数与不携带的结果一致，不再依赖业务线参数，跨业务线共享同一主体银行账户"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "正向·默认排序与脱离业务线"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-29"
+tags: [核心用例, CU, 独立银行账户, 下拉查询, 台账查询]
+

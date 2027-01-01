@@ -1,0 +1,1008 @@
+{
+  "at": "2026-12-30T03:12:32.696Z",
+  "db": "haitian-ctrm",
+  "codeColumns": [
+    [
+      "dbt_contract",
+      "customer_contract_code"
+    ],
+    [
+      "dbt_contract",
+      "contract_code"
+    ],
+    [
+      "dbt_contract_delivery",
+      "delivery_no"
+    ],
+    [
+      "dbt_delivery_bill",
+      "code"
+    ],
+    [
+      "dbt_trade_ticket",
+      "apply_no"
+    ],
+    [
+      "dbt_trade_ticket",
+      "contract_code"
+    ],
+    [
+      "dbt_trade",
+      "apply_no"
+    ],
+    [
+      "dbp_pay_order",
+      "code"
+    ],
+    [
+      "dbp_pay_payment",
+      "code"
+    ],
+    [
+      "dbp_invoice",
+      "invoice_number"
+    ],
+    [
+      "dbb_customer",
+      "customer_code"
+    ],
+    [
+      "dbb_stock_house",
+      "code"
+    ],
+    [
+      "sys_user",
+      "username"
+    ]
+  ],
+  "realCodeCount": 3296,
+  "aiMarkCount": 122,
+  "nullContaminatedDeliveryNo": 135,
+  "rounds": [
+    {
+      "round": "RQ-20261229-704",
+      "ui": 24,
+      "uiPass": 7,
+      "realTicket": 0,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 20,
+      "emptyTicket": 0,
+      "notInSystem": 4,
+      "passWithBadTicket": 7
+    },
+    {
+      "round": "RQ-20261229-805",
+      "ui": 24,
+      "uiPass": 7,
+      "realTicket": 0,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 20,
+      "emptyTicket": 0,
+      "notInSystem": 4,
+      "passWithBadTicket": 7
+    },
+    {
+      "round": "RQ-20261229-501",
+      "ui": 54,
+      "uiPass": 30,
+      "realTicket": 30,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 0,
+      "emptyTicket": 0,
+      "notInSystem": 24,
+      "passWithBadTicket": 24
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "ui": 19,
+      "uiPass": 3,
+      "realTicket": 0,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 19,
+      "emptyTicket": 0,
+      "notInSystem": 0,
+      "passWithBadTicket": 3
+    },
+    {
+      "round": "RQ-20261229-9205-DH",
+      "ui": 29,
+      "uiPass": 1,
+      "realTicket": 0,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 28,
+      "emptyTicket": 0,
+      "notInSystem": 1,
+      "passWithBadTicket": 1
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "ui": 54,
+      "uiPass": 53,
+      "realTicket": 7,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 0,
+      "emptyTicket": 0,
+      "notInSystem": 47,
+      "passWithBadTicket": 47
+    },
+    {
+      "round": "RQ-20261230-003",
+      "ui": 2,
+      "uiPass": 0,
+      "realTicket": 0,
+      "aiMarkOnly": 0,
+      "pseudoTicket": 0,
+      "emptyTicket": 2,
+      "notInSystem": 0,
+      "passWithBadTicket": 0
+    }
+  ],
+  "pseudoExamples": [
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-001",
+      "verdict": "FAIL",
+      "ticket": "REQ:d87d45df72ed:TC-FP-001"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-005",
+      "verdict": "FAIL",
+      "ticket": "REQ:16409bdee50f:TC-FP-005"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-006",
+      "verdict": "FAIL",
+      "ticket": "REQ:f2b641a35601:TC-FP-006"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-RG-001",
+      "verdict": "BLOCKED",
+      "ticket": "REQ:aaecb0fe30e8:TC-RG-001"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-002",
+      "verdict": "FAIL",
+      "ticket": "REQ:8329fa12f5d0:TC-FP-002"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-003",
+      "verdict": "FAIL",
+      "ticket": "REQ:17fa167408df:TC-FP-003"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-004",
+      "verdict": "FAIL",
+      "ticket": "REQ:575ec54a22c4:TC-FP-004"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-007",
+      "verdict": "PASS",
+      "ticket": "REQ:98c780ac6509:TC-FP-007"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-008",
+      "verdict": "FAIL",
+      "ticket": "REQ:63656d7b15f2:TC-FP-008"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-009",
+      "verdict": "FAIL",
+      "ticket": "REQ:337682b13dc1:TC-FP-009"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-010",
+      "verdict": "BLOCKED",
+      "ticket": "REQ:fd683925d43c:TC-FP-010"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-011",
+      "verdict": "PASS",
+      "ticket": "REQ:ae554d4bc45e:TC-FP-011"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-012",
+      "verdict": "FAIL",
+      "ticket": "REQ:99986b1d4746:TC-FP-012"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-013",
+      "verdict": "FAIL",
+      "ticket": "REQ:90a457b125b8:TC-FP-013"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-014",
+      "verdict": "FAIL",
+      "ticket": "REQ:869dcc79cb81:TC-FP-014"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-015",
+      "verdict": "FAIL",
+      "ticket": "REQ:add69a8371c2:TC-FP-015"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-016",
+      "verdict": "FAIL",
+      "ticket": "REQ:596588c37a25:TC-FP-016"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-017",
+      "verdict": "FAIL",
+      "ticket": "REQ:655bc2b13d9d:TC-FP-017"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-018",
+      "verdict": "PASS",
+      "ticket": "REQ:cb0fefa61904:TC-FP-018"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-FP-019",
+      "verdict": "FAIL",
+      "ticket": "REQ:b6db88704a50:TC-FP-019"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-001",
+      "verdict": "FAIL",
+      "ticket": "REQ:3a1717b31525:TC-FP-001"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-005",
+      "verdict": "FAIL",
+      "ticket": "REQ:16409bdee50f:TC-FP-005"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-006",
+      "verdict": "FAIL",
+      "ticket": "REQ:f2b641a35601:TC-FP-006"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-RG-001",
+      "verdict": "BLOCKED",
+      "ticket": "REQ:aaecb0fe30e8:TC-RG-001"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-002",
+      "verdict": "FAIL",
+      "ticket": "REQ:8329fa12f5d0:TC-FP-002"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-003",
+      "verdict": "FAIL",
+      "ticket": "REQ:17fa167408df:TC-FP-003"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-004",
+      "verdict": "FAIL",
+      "ticket": "REQ:575ec54a22c4:TC-FP-004"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-007",
+      "verdict": "PASS",
+      "ticket": "REQ:98c780ac6509:TC-FP-007"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-008",
+      "verdict": "FAIL",
+      "ticket": "REQ:63656d7b15f2:TC-FP-008"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-009",
+      "verdict": "FAIL",
+      "ticket": "REQ:337682b13dc1:TC-FP-009"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-010",
+      "verdict": "BLOCKED",
+      "ticket": "REQ:fd683925d43c:TC-FP-010"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-011",
+      "verdict": "PASS",
+      "ticket": "REQ:ae554d4bc45e:TC-FP-011"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-012",
+      "verdict": "FAIL",
+      "ticket": "REQ:99986b1d4746:TC-FP-012"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-013",
+      "verdict": "FAIL",
+      "ticket": "REQ:90a457b125b8:TC-FP-013"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-014",
+      "verdict": "FAIL",
+      "ticket": "REQ:869dcc79cb81:TC-FP-014"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-015",
+      "verdict": "FAIL",
+      "ticket": "REQ:add69a8371c2:TC-FP-015"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-016",
+      "verdict": "FAIL",
+      "ticket": "REQ:596588c37a25:TC-FP-016"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-017",
+      "verdict": "FAIL",
+      "ticket": "REQ:655bc2b13d9d:TC-FP-017"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-018",
+      "verdict": "PASS",
+      "ticket": "REQ:cb0fefa61904:TC-FP-018"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-FP-019",
+      "verdict": "FAIL",
+      "ticket": "REQ:b6db88704a50:TC-FP-019"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-001",
+      "verdict": "FAIL",
+      "ticket": "REQ:3a1717b31525:TC-FP-001"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-005",
+      "verdict": "FAIL",
+      "ticket": "REQ:16409bdee50f:TC-FP-005"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-006",
+      "verdict": "FAIL",
+      "ticket": "REQ:f2b641a35601:TC-FP-006"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-002",
+      "verdict": "FAIL",
+      "ticket": "REQ:8329fa12f5d0:TC-FP-002"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-003",
+      "verdict": "FAIL",
+      "ticket": "REQ:17fa167408df:TC-FP-003"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-004",
+      "verdict": "FAIL",
+      "ticket": "REQ:575ec54a22c4:TC-FP-004"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-007",
+      "verdict": "PASS",
+      "ticket": "REQ:98c780ac6509:TC-FP-007"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-008",
+      "verdict": "FAIL",
+      "ticket": "REQ:63656d7b15f2:TC-FP-008"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-009",
+      "verdict": "FAIL",
+      "ticket": "REQ:337682b13dc1:TC-FP-009"
+    },
+    {
+      "round": "RQ-20261229-9201-FP",
+      "caseId": "TC-FP-010",
+      "verdict": "BLOCKED",
+      "ticket": "REQ:fd683925d43c:TC-FP-010"
+    }
+  ],
+  "pseudoTotal": 87,
+  "markOnlyExamples": [],
+  "markOnlyTotal": 0,
+  "unresolvedExamples": [
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-CT-031",
+      "verdict": "PASS",
+      "ticket": "TC-CT-031:采购:HTAI-RQ20261229704-PUR-TC-CT-031-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-CT-032",
+      "verdict": "PASS",
+      "ticket": "TC-CT-032:采购:HTAI-RQ20261229704-PUR-TC-CT-032-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-CT-033",
+      "verdict": "PASS",
+      "ticket": "TC-CT-033:采购:HTAI-RQ20261229704-PUR-TC-CT-033-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-704",
+      "caseId": "TC-CT-034",
+      "verdict": "PASS",
+      "ticket": "TC-CT-034:销售:HTAI-RQ20261229704-SAL-TC-CT-034-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-CT-031",
+      "verdict": "PASS",
+      "ticket": "TC-CT-031:采购:HTAI-RQ20261229704-PUR-TC-CT-031-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-CT-032",
+      "verdict": "PASS",
+      "ticket": "TC-CT-032:采购:HTAI-RQ20261229704-PUR-TC-CT-032-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-CT-033",
+      "verdict": "PASS",
+      "ticket": "TC-CT-033:采购:HTAI-RQ20261229704-PUR-TC-CT-033-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-805",
+      "caseId": "TC-CT-034",
+      "verdict": "PASS",
+      "ticket": "TC-CT-034:销售:HTAI-RQ20261229704-SAL-TC-CT-034-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-007",
+      "verdict": "PASS",
+      "ticket": "TC-CT-007:采购:HTAI-RQ20261229501-PUR-TC-CT-007-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-020",
+      "verdict": "PASS",
+      "ticket": "TC-CT-020:销售:HTAI-RQ20261229501-SAL-TC-CT-020-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-024",
+      "verdict": "PASS",
+      "ticket": "TC-CT-024:采购:HTAI-RQ20261229501-PUR-TC-CT-024-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-001",
+      "verdict": "PASS",
+      "ticket": "TC-CT-001:采购:HTAI-RQ20261229501-PUR-TC-CT-001-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-002",
+      "verdict": "PASS",
+      "ticket": "TC-CT-002:基差合同:HTAI-RQ20261229501-PUR-TC-CT-002-S2",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-003",
+      "verdict": "PASS",
+      "ticket": "TC-CT-003:采购:HTAI-RQ20261229501-PUR-TC-CT-003-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-004",
+      "verdict": "PASS",
+      "ticket": "TC-CT-004:采购:HTAI-RQ20261229501-PUR-TC-CT-004-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-005",
+      "verdict": "PASS",
+      "ticket": "TC-CT-005:采购:HTAI-RQ20261229501-PUR-TC-CT-005-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-006",
+      "verdict": "PASS",
+      "ticket": "TC-CT-006:采购:HTAI-RQ20261229501-PUR-TC-CT-006-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-008",
+      "verdict": "PASS",
+      "ticket": "TC-CT-008:暂定价合同:HTAI-RQ20261229501-PUR-TC-CT-008-S3",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-009",
+      "verdict": "PASS",
+      "ticket": "TC-CT-009:采购:HTAI-RQ20261229501-PUR-TC-CT-009-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-010",
+      "verdict": "PASS",
+      "ticket": "TC-CT-010:采购:HTAI-RQ20261229501-PUR-TC-CT-010-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-011",
+      "verdict": "PASS",
+      "ticket": "TC-CT-011:采购:HTAI-RQ20261229501-PUR-TC-CT-011-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-012",
+      "verdict": "PASS",
+      "ticket": "TC-CT-012:采购:HTAI-RQ20261229501-PUR-TC-CT-012-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-013",
+      "verdict": "PASS",
+      "ticket": "TC-CT-013:采购:HTAI-RQ20261229501-PUR-TC-CT-013-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-014",
+      "verdict": "PASS",
+      "ticket": "TC-CT-014:销售:HTAI-RQ20261229501-SAL-TC-CT-014-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-015",
+      "verdict": "PASS",
+      "ticket": "TC-CT-015:采购:HTAI-RQ20261229501-PUR-TC-CT-015-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-016",
+      "verdict": "PASS",
+      "ticket": "TC-CT-016:销售:HTAI-RQ20261229501-SAL-TC-CT-016-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-023",
+      "verdict": "PASS",
+      "ticket": "TC-CT-023:采购:HTAI-RQ20261229501-PUR-TC-CT-023-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-025",
+      "verdict": "PASS",
+      "ticket": "TC-CT-025:采购:HTAI-RQ20261229501-PUR-TC-CT-025-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-026",
+      "verdict": "PASS",
+      "ticket": "TC-CT-026:采购:HTAI-RQ20261229501-PUR-TC-CT-026-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-027",
+      "verdict": "PASS",
+      "ticket": "TC-CT-027:采购:HTAI-RQ20261229501-PUR-TC-CT-027-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-028",
+      "verdict": "PASS",
+      "ticket": "TC-CT-028:采购:HTAI-RQ20261229501-PUR-TC-CT-028-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-501",
+      "caseId": "TC-CT-029",
+      "verdict": "PASS",
+      "ticket": "TC-CT-029:采购:HTAI-RQ20261229501-PUR-TC-CT-029-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9205-DH",
+      "caseId": "TC-E2E-03",
+      "verdict": "PASS",
+      "ticket": "TC-E2E-03:采购:HTAI-RQ202612299205DH-PUR-TC-E2E-03-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-007",
+      "verdict": "PASS",
+      "ticket": "TC-CT-007:采购:HTAI-RQ202612299301CT-PUR-TC-CT-007-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-020",
+      "verdict": "PASS",
+      "ticket": "TC-CT-020:销售:HTAI-RQ202612299301CT-SAL-TC-CT-020-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-024",
+      "verdict": "PASS",
+      "ticket": "TC-CT-024:采购:HTAI-RQ202612299301CT-PUR-TC-CT-024-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-001",
+      "verdict": "PASS",
+      "ticket": "TC-CT-001:采购:HTAI-RQ202612299301CT-PUR-TC-CT-001-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-002",
+      "verdict": "PASS",
+      "ticket": "TC-CT-002:基差合同:HTAI-RQ202612299301CT-PUR-TC-CT-002-S2",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-003",
+      "verdict": "PASS",
+      "ticket": "TC-CT-003:采购:HTAI-RQ202612299301CT-PUR-TC-CT-003-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-004",
+      "verdict": "PASS",
+      "ticket": "TC-CT-004:采购:HTAI-RQ202612299301CT-PUR-TC-CT-004-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-005",
+      "verdict": "PASS",
+      "ticket": "TC-CT-005:采购:HTAI-RQ202612299301CT-PUR-TC-CT-005-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-006",
+      "verdict": "PASS",
+      "ticket": "TC-CT-006:采购:HTAI-RQ202612299301CT-PUR-TC-CT-006-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-008",
+      "verdict": "PASS",
+      "ticket": "TC-CT-008:暂定价合同:HTAI-RQ202612299301CT-PUR-TC-CT-008-S3",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-009",
+      "verdict": "PASS",
+      "ticket": "TC-CT-009:采购:HTAI-RQ202612299301CT-PUR-TC-CT-009-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-010",
+      "verdict": "PASS",
+      "ticket": "TC-CT-010:采购:HTAI-RQ202612299301CT-PUR-TC-CT-010-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-011",
+      "verdict": "PASS",
+      "ticket": "TC-CT-011:采购:HTAI-RQ202612299301CT-PUR-TC-CT-011-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-012",
+      "verdict": "PASS",
+      "ticket": "TC-CT-012:采购:HTAI-RQ202612299301CT-PUR-TC-CT-012-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-013",
+      "verdict": "PASS",
+      "ticket": "TC-CT-013:采购:HTAI-RQ202612299301CT-PUR-TC-CT-013-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-014",
+      "verdict": "PASS",
+      "ticket": "TC-CT-014:销售:HTAI-RQ202612299301CT-SAL-TC-CT-014-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-015",
+      "verdict": "PASS",
+      "ticket": "TC-CT-015:采购:HTAI-RQ202612299301CT-PUR-TC-CT-015-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-016",
+      "verdict": "PASS",
+      "ticket": "TC-CT-016:销售:HTAI-RQ202612299301CT-SAL-TC-CT-016-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-023",
+      "verdict": "PASS",
+      "ticket": "TC-CT-023:采购:HTAI-RQ202612299301CT-PUR-TC-CT-023-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-025",
+      "verdict": "PASS",
+      "ticket": "TC-CT-025:采购:HTAI-RQ202612299301CT-PUR-TC-CT-025-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-026",
+      "verdict": "PASS",
+      "ticket": "TC-CT-026:采购:HTAI-RQ202612299301CT-PUR-TC-CT-026-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-027",
+      "verdict": "PASS",
+      "ticket": "TC-CT-027:采购:HTAI-RQ202612299301CT-PUR-TC-CT-027-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-028",
+      "verdict": "PASS",
+      "ticket": "TC-CT-028:采购:HTAI-RQ202612299301CT-PUR-TC-CT-028-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-029",
+      "verdict": "PASS",
+      "ticket": "TC-CT-029:采购:HTAI-RQ202612299301CT-PUR-TC-CT-029-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-030",
+      "verdict": "PASS",
+      "ticket": "TC-CT-030:销售:HTAI-RQ202612299301CT-SAL-TC-CT-030-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-031",
+      "verdict": "PASS",
+      "ticket": "TC-CT-031:采购:HTAI-RQ202612299301CT-PUR-TC-CT-031-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-032",
+      "verdict": "PASS",
+      "ticket": "TC-CT-032:采购:HTAI-RQ202612299301CT-PUR-TC-CT-032-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-033",
+      "verdict": "PASS",
+      "ticket": "TC-CT-033:采购:HTAI-RQ202612299301CT-PUR-TC-CT-033-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-034",
+      "verdict": "PASS",
+      "ticket": "TC-CT-034:销售:HTAI-RQ202612299301CT-SAL-TC-CT-034-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-035",
+      "verdict": "PASS",
+      "ticket": "TC-CT-035:采购:HTAI-RQ202612299301CT-PUR-TC-CT-035-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-036",
+      "verdict": "PASS",
+      "ticket": "TC-CT-036:销售:HTAI-RQ202612299301CT-SAL-TC-CT-036-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-037",
+      "verdict": "PASS",
+      "ticket": "TC-CT-037:采购:HTAI-RQ202612299301CT-PUR-TC-CT-037-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-038",
+      "verdict": "PASS",
+      "ticket": "TC-CT-038:销售:HTAI-RQ202612299301CT-SAL-TC-CT-038-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-039",
+      "verdict": "PASS",
+      "ticket": "TC-CT-039:采购:HTAI-RQ202612299301CT-PUR-TC-CT-039-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-040",
+      "verdict": "PASS",
+      "ticket": "TC-CT-040:基差合同:HTAI-RQ202612299301CT-PUR-TC-CT-040-S2",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-041",
+      "verdict": "PASS",
+      "ticket": "TC-CT-041:基差合同:HTAI-RQ202612299301CT-PUR-TC-CT-041-S5",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-042",
+      "verdict": "PASS",
+      "ticket": "TC-CT-042:暂定价合同:HTAI-RQ202612299301CT-PUR-TC-CT-042-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-043",
+      "verdict": "PASS",
+      "ticket": "TC-CT-043:采购:HTAI-RQ202612299301CT-PUR-TC-CT-043-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-044",
+      "verdict": "PASS",
+      "ticket": "TC-CT-044:采购:HTAI-RQ202612299301CT-PUR-TC-CT-044-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-045",
+      "verdict": "PASS",
+      "ticket": "TC-CT-045:采购:HTAI-RQ202612299301CT-PUR-TC-CT-045-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-046",
+      "verdict": "PASS",
+      "ticket": "TC-CT-046:采购:HTAI-RQ202612299301CT-PUR-TC-CT-046-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-047",
+      "verdict": "PASS",
+      "ticket": "TC-CT-047:采购:HTAI-RQ202612299301CT-PUR-TC-CT-047-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-050",
+      "verdict": "PASS",
+      "ticket": "TC-CT-050:销售:HTAI-RQ202612299301CT-SAL-TC-CT-050-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-CT-051",
+      "verdict": "PASS",
+      "ticket": "TC-CT-051:采购:HTAI-RQ202612299301CT-PUR-TC-CT-051-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-E2E-01",
+      "verdict": "PASS",
+      "ticket": "TC-E2E-01:基差合同:HTAI-RQ202612299301CT-PUR-TC-E2E-01-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-E2E-02",
+      "verdict": "PASS",
+      "ticket": "TC-E2E-02:销售:HTAI-RQ202612299301CT-SAL-TC-E2E-02-S1",
+      "layer": "ui"
+    },
+    {
+      "round": "RQ-20261229-9301-CT",
+      "caseId": "TC-E2E-05",
+      "verdict": "PASS",
+      "ticket": "TC-E2E-05:采购:HTAI-RQ202612299301CT-PUR-TC-E2E-05-S1",
+      "layer": "ui"
+    }
+  ],
+  "unresolvedTotal": 80
+}

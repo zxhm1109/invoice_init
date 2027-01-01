@@ -1,0 +1,63 @@
+id: TC-CT-043
+title: "多商品合同·变更拆分（按商品行拆出子合同、原合同逐行扣减、保证金按比例划转）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-043"
+  confidence: high
+preconditions:
+  - "生效中多商品基差合同：第 1 行多晶硅（致密料）20 吨、暂定价 11866.56 元/吨；第 2 行多晶硅（颗粒料）17.25 吨、暂定价 12000.00 元/吨；合计 37.25 吨、总金额 444331.20 元、保证金 22216.56 元，未提货、未点价"
+  - "客户保证金比例=5%"
+data:
+  needs: ["生效中多商品基差合同", "变更拆分 TT", "原子合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表，对该合同行点击「操作」→「修改」进入变更申请页，在商品明细第 1 行填写拆出数量=20 吨、第 2 行填写拆出数量=17.25 吨（全量拆出）后点击「提交」，观察页面提示
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "将第 1 行拆出数量改为 21 吨（超过该行商品数量 20 吨）后点击「提交」，观察页面提示"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "将第 1 行拆出数量改为 5 吨、第 2 行改为 2.25 吨后点击「提交」，经 OA 首次 APPROVAL 回调生效后｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「数量」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['数量'], unresolved: false}
+  - action: "进入原合同与变更子合同详情，查询合同状态、父子溯源、两行商品明细、合同数量、合同金额与保证金
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "全量拆分（第 1 行 20 吨、第 2 行 17.25 吨）提交被拦截并提示不能全量拆分，不生成变更 TT 与子合同"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "第 1 行拆出 21 吨超过该行商品数量 20 吨时提交被拦截并提示不能超出拆分数量，不生成变更 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "OA 首次 APPROVAL 回调生效后生成 1 条变更子合同：数量 7.25 吨、总金额 86332.80 元，含 2 条商品明细——多晶硅（致密料）5 吨、金额 59332.80 元；多晶硅（颗粒料）2.25 吨、金额 27000.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "原合同保持生效中：数量 30 吨、总金额 357998.40 元；两行商品明细逐行扣减为多晶硅（致密料）15 吨、金额 177998.40 元，多晶硅（颗粒料）15 吨、金额 180000.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "按 5% 比例划转保证金 4316.64 元至变更子合同，划转后原合同保证金 17899.92 元、子合同保证金 4316.64 元，合计 22216.56 元与原合同原保证金一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 / 保证金按比例划转"}
+  - kind: ui
+    expr: "子合同记录父合同编号与溯源关系，可在原合同变更记录中查询"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]
+

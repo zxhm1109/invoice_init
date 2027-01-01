@@ -1,0 +1,49 @@
+id: UI-HT-006
+title: 外贸出口现货转海运提单仓与出口出库界面操作
+layer: ui
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-002, R-HT-003, R-HT-005]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "matrix_6_scenarios[4]"
+  confidence: high
+preconditions:
+  - 测试账号已登录且有库存变更与出库权限
+  - 物理仓存在完税现货库存
+data:
+  needs: [出口合同, 完税现货, 海运提单仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销单据
+steps:
+  - action: 在合同录入页选择「外贸出口+海运提单」保存
+  - action: 通过库存变更单办理现货转海运提单
+  - action: 在库存查询页查看完税现货与海运提单在库数量
+  - action: 新建销售运单并发运，查在途库存页
+  - action: 办理出口出库，刷新海运提单在库数量
+expect:
+  - 现货转海运提单后完税现货在库减少、海运提单在库增加
+  - 销售运单发运后在途库存不变
+  - 出口出库后海运提单在库减少
+assertions:
+  - kind: ui
+    expr: 现货转海运提单后完税现货在库数量减少、海运提单在库数量增加
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[3]"}
+  - kind: ui
+    expr: 销售侧运单发运后在途库存数量不变
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[3]"}
+  - kind: ui
+    expr: 出口出库后海运提单在库数量=出库前-出库量
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [外贸出口, 海运提单, pair_with:API-HT-006]

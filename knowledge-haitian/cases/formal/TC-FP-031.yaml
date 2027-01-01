@@ -1,0 +1,35 @@
+id: "TC-FP-031"
+title: "07 发票管理 V1.0 销项 Excel 导入按开票申请单号初次匹配、按发票号覆盖更新"
+layer: "ui"
+domain: "invoice"
+module: FP
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-02", "REQ-07-09"]
+routes: ["/invoice/sale/apply"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["销项开票申请单", "含同发票号重复行的 Excel 模板"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "按标准模板导入尚未存在发票号的销项发票 Excel，核对按开票申请单号初次匹配结果"
+  - action: "再次导入包含相同发票号但金额不同的 Excel，观察覆盖更新行为"
+  - action: "导入同批次内发票号重复、必填缺失的非法行，观察行级错误与部分成功"
+assertions:
+  - kind: "ui"
+    expr: "初次导入按开票申请单号匹配并生成发票；重复导入已有发票号的记录按发票号覆盖更新，不重复生成新发票"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228.md", note: "07 定稿 V1.0"}
+  - kind: "ui"
+    expr: "同批次发票号重复或必填缺失给行级错误提示，合法行可部分成功，非法行不覆盖已有发票"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228.md", note: "07 定稿 V1.0"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "FP", "07定稿", "覆盖补齐"]

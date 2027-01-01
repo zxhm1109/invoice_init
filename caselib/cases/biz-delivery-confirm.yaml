@@ -1,0 +1,129 @@
+# 提货确认单（deliveryConfirm）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.2
+# 基线：138 条（2026-11-18 清理后）
+- id: BIZ-DC-01
+  title: 空对象新增
+  domain: delivery
+  module: deliveryConfirm
+  type: 功能
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/deliveryConfirm/add]
+  data: {needs: [空 body], pool: writable, cleanup: "测试产生的 id=269/270 已删除"}
+  steps:
+    - action: 提交空对象
+      input: '{}'
+  assertions:
+    - {kind: body, expr: "code != 0"}
+    - {kind: db, expr: "未新增记录"}
+    - {kind: field, expr: "若新增，业务字段不得为 null 且明细数 > 0"}
+  result: {status: fail, at: "2026-11-18", note: "code=0，生成 id=269/270，业务字段全 null，0 明细"}
+  defects: [B-05]
+  tags: [biz, negative, p0]
+
+- id: BIZ-DC-02
+  title: 总量为负数
+  domain: delivery
+  module: deliveryConfirm
+  type: 功能
+  priority: P1
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/deliveryConfirm/add]
+  data: {needs: [空 body + totalNum=-5], pool: writable, cleanup: "id=272 已删除"}
+  steps:
+    - action: totalNum 传 -5
+  assertions:
+    - {kind: body, expr: "code != 0"}
+  result: {status: fail, at: "2026-11-18", note: "创建成功 id=272，totalNum=-5.0"}
+  defects: [B-05]
+  tags: [biz, negative]
+
+- id: BIZ-DC-03
+  title: 总量与明细不勾稽
+  domain: delivery
+  module: deliveryConfirm
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/deliveryConfirm/add, GET /huanghe/deliveryConfirm/detail]
+  data: {needs: [totalNum=100, 单条明细合计 1], pool: writable, cleanup: 已清理}
+  steps:
+    - action: 提交总量 100、明细 1 条（合计 1）
+  assertions:
+    - {kind: field, expr: "totalNum 按明细重算为 1，或请求被拒绝"}
+  result: {status: fail, at: "2026-11-18", note: "totalNum=100 原样落库，未重算"}
+  defects: [B-06]
+  tags: [biz, data]
+
+- id: BIZ-DC-04
+  title: 明细字段名探测与落库
+  domain: delivery
+  module: deliveryConfirm
+  type: 契约
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/deliveryConfirm/add, GET /huanghe/deliveryConfirm/detail]
+  data: {needs: [总单 + 明细], pool: writable, cleanup: 已清理}
+  steps:
+    - action: 依次用 6 种明细字段名提交
+      input: deliveryDetailList / detailList / deliveryConfirmDetailList / details / confirmDetailList / deliveryDetails
+  assertions:
+    - {kind: db, expr: "至少一种能落库，明细数 > 0"}
+    - {kind: body, expr: "字段名错误时必须报错，不得返回成功"}
+  result: {status: fail, at: "2026-11-18", note: "6 种全部 0 条明细，且每次返回处理成功"}
+  defects: [B-07]
+  tags: [biz, contract, p0]
+
+- id: BIZ-DC-05
+  title: 修改不存在的单据
+  domain: delivery
+  module: deliveryConfirm
+  type: 功能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/deliveryConfirm/update]
+  steps:
+    - action: id 传 99999999
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示记录不存在"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 提货确认记录不存在"}
+  tags: [biz, negative]
+
+- id: BIZ-DC-06
+  title: 存量单据主子一致性（批量）
+  domain: delivery
+  module: deliveryConfirm
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/deliveryConfirm/page, GET /huanghe/deliveryConfirm/detail]
+  data: {needs: [全部 138 条 + 各自明细], pool: readonly}
+  steps:
+    - action: 分页拉全量，逐单比对 totalNum 与明细 settleNum 合计
+  assertions:
+    - {kind: db, expr: "totalNum == sum(detail.settleNum)，或差异可被 settleMethod 解释"}
+  result: {status: fail, at: "2026-11-18", note: "132 条相等；6 条不一致：218（35 vs 33.4678）、5（11 vs 10.88）可按申请量解释；id=3（9 vs 2）、id=1/2/4（明细 0 条）无法解释"}
+  defects: [B-06, B-07]
+  tags: [biz, data, batch]
+
+- id: BIZ-DC-07
+  title: 前端是否真实使用新增接口
+  domain: delivery
+  module: deliveryConfirm
+  type: 契约
+  priority: P3
+  status: active
+  basis: 源码
+  routes: []
+  steps:
+    - action: 在前端 206 个分包中检索 addDeliveryConfirm 调用点
+  assertions:
+    - {kind: manual, expr: "API 定义必须有页面调用，否则为死代码"}
+  result: {status: pass, at: "2026-11-18", note: "仅有 API 层定义，无页面调用；存量单据 memo 为「系统自动生成」，风险下调"}
+  tags: [biz, frontend]

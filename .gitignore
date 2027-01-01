@@ -1,0 +1,15 @@
+node_modules/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+
+# 运行期凭据与登录态（勿入库）
+caselib/raw/
+caselib/raw/uistate/
+
+# 大体积执行产物（按需重新生成）
+knowledge-haitian/campaigns/
+caselib/reports/

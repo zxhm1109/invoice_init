@@ -1,0 +1,44 @@
+id: TC-CU-011
+title: "交易所客商手工导入与本地业务线保证金参数维护"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-01]
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.1 集团与客户档案"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["期货交易所客商", "本地业务线保证金参数"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入期货交易所为客商并核对与普通客商字段差异"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "在本地维护业务线保证金参数"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "核对本地不维护客商主表"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "交易所客商可手工导入、字段差异符合约定；本地仅维护业务线保证金参数、不维护客商主表"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.1 集团与客户档案", note: "正向·导入与参数边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, CU, 客商]
+

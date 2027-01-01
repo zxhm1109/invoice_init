@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-133",
+  "type": "产品缺陷",
+  "severity": "中",
+  "title": "客户账户/提现页面控制台 JS 异常（JS_ERROR xf），提现流程未完成创建",
+  "caseIds": ["TC-RG-004"],
+  "discoveredIn": "RQ-20261230-ZJ-001",
+  "actual": "真实浏览器访问客户账户/提现相关页面（/finance/account/customer 链路）触发控制台 JS_ERROR xf；TC-RG-004 两条断言（提现生成付款/提现账单并走核销、非法输入拦截且余额与流水不变）均因页面报错未能确证，FAIL，无业务单号。",
+  "expected": "客户账户页面无未捕获 JS 异常；提现按 RG-14 口径：客户账户内发起提现直接生成付款/提现账单、走核销仅认领流水、收支方向正确；非法/重复输入被拦截且余额与流水笔数不变。",
+  "evidence": ["caselib/reports/ui/aitf-haitian-RQ-20261230-ZJ-001/evidence/TC-RG-004.json", "campaigns/RQ-20261230-ZJ-001/2-execute/result.json"],
+  "repro": "登录 trial-ctrm → 财务-客户账户 → 打开提现入口；观察控制台 xf 报错与网络请求；按 RG-14 场景执行提现与非法输入。",
+  "retestCriteria": "1) 页面控制台无 JS_ERROR；2) 提现真实生成付款/提现账单且 DB 可查单号；3) 非法/重复输入被拦截且账户余额与流水笔数不变；4) TC-RG-004 复测按真实观测判定 PASS/FAIL。",
+  "owner": "开发/前端客户账户页面",
+  "nextAction": "前端定位 xf 报错（疑似未定义变量/脚本加载失败）；修复后新轮次复测。",
+  "status": "OPEN"
+}

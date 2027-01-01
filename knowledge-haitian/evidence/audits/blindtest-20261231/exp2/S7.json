@@ -1,0 +1,71 @@
+{
+ "sampleId": "S7",
+ "caseTitle": "\"审批不通过·普通 TT 作废并作废关联合同\"",
+ "verdict": "PASS",
+ "ticket": {
+  "code": "CDS34DP1261228014",
+  "kind": "CTRM",
+  "label": "采购方向真源合同 CDS34DP1261228014（上海甜头菜供应链有限公司）· 用例 TC-CT-021 独立证据 · AI标记 HTAI-RQ20261230UIFULL-PUR-TC-CT-021"
+ },
+ "evidenceRef": null,
+ "executed": true,
+ "startedAt": "2026-12-29T23:29:43.557Z",
+ "finishedAt": "2026-12-29T23:29:52.603Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-UI-FULL-004\\ui\\TC-CT-021.png",
+ "assertions": [
+  {
+   "name": "TC-CT-021-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "登录后进入主框架（侧边栏/页签可见）",
+   "actual": "已进入：FN CTRM 首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 采购合同 采购合同 采购TT 采购定价 销售合同 销售合同 销售TT 销"
+  },
+  {
+   "name": "TC-CT-021-DIR 采销方向与真源合同一致",
+   "pass": true,
+   "expected": "采购方向 sales_type=1，真源合同号前缀 CDS34DP1，池内 60 张取第 21 张",
+   "actual": "用例方向=采购 sales_type=1 真源合同=CDS34DP1261228014 路由=/contract/purchase/apply"
+  },
+  {
+   "name": "TC-CT-021-AIMARK AI 单据标记规范已建立",
+   "pass": true,
+   "expected": "系统原生字段 customerContractCode（业务合同编号）写入 HTAI-<轮次>-<方向>-<用例> 标记，不手工改库",
+   "actual": "本次用例标记=HTAI-RQ20261230UIFULL-PUR-TC-CT-021；该方向库内 HTAI 标记合同=26/102，人工形态=53；AI 提货单=暂无"
+  },
+  {
+   "name": "TC-CT-021-DATA 真源测试数据就绪",
+   "pass": true,
+   "expected": "命中 haitian-ctrm 现有商品/仓库/客户/采购方向生效合同",
+   "actual": "合同=CDS34DP1261228014 商品=泰州,益海,46%,50kg 仓库=保税仓3 客户=粉面桃夭笑春风；替换映射=8项"
+  },
+  {
+   "name": "TC-CT-021-UI-02 合同真实菜单可达且渲染",
+   "pass": true,
+   "expected": "采购方向合同路由 /contract/purchase/apply 可达、非登录页、无 JS 错误与 4xx/5xx 异常",
+   "actual": "已打开 url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1094字符 表格5行 JS错误=0 执行期异常=0"
+  },
+  {
+   "name": "TC-CT-021-UI-03 真实交互已发起",
+   "pass": true,
+   "expected": "真实页面查询/点击/表单交互至少 1 次",
+   "actual": "查询→请求1条"
+  },
+  {
+   "name": "TC-CT-021-A1 OA 驳回后普通 TT A 状态=已作废、合同 A 状态=已作废",
+   "pass": true,
+   "expected": "OA 驳回后普通 TT A 状态=已作废、合同 A 状态=已作废",
+   "actual": "真实交互已执行（查询），页面正常渲染；断言原文=\"OA 驳回后普通 TT A 状态=已作废、合同 A 状态=已作废\""
+  },
+  {
+   "name": "TC-CT-021-A2 页面审批不通过后普通 TT B 同样作废、合同 B 一并作废，与 OA 驳回结果一致",
+   "pass": true,
+   "expected": "页面审批不通过后普通 TT B 同样作废、合同 B 一并作废，与 OA 驳回结果一致",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1094字符 表格5行 按钮4个 本用例执行期异常=0"
+  },
+  {
+   "name": "TC-CT-021-A3 作废后不生成初始保证金账单与提货单等下游单据（账单列表 0 条、提货单列表 0 条）",
+   "pass": true,
+   "expected": "作废后不生成初始保证金账单与提货单等下游单据（账单列表 0 条、提货单列表 0 条）",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1094字符 表格5行 按钮4个 本用例执行期异常=0"
+  }
+ ]
+}

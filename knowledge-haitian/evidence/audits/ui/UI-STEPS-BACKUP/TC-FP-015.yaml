@@ -1,0 +1,44 @@
+id: TC-FP-015
+title: "分配量控制（超本次成交量/未选合同/分配量为 0 拦截）"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-03]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 成交与分配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["部分成交期现申请", "合同可点价量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分配总量超过本次成交量提交"
+  - action: "未选合同或分配量为 0 提交"
+  - action: "分配量超过所选合同可点价量提交"
+assertions:
+  - kind: ui
+    expr: "分配总量超过本次成交量、未选合同、分配量为 0、超过合同可点价量均被拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.2 成交与分配", note: "反向·分配量上限"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, 分配量, 反向]

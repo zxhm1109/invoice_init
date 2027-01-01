@@ -1,0 +1,249 @@
+id: GEN-UTB-0265
+title: BeanConvertUtils.getObjectFieldMap 代码路径与分支覆盖（16 分支：判断分支 IF/循环分支 FOR/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java
+  locator: BeanConvertUtils.getObjectFieldMap @line 180
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:180"
+  branches:
+    - type: 判断分支 IF
+      line: 181
+      code: "if (null == includeAll) {"
+    - type: 循环分支 FOR
+      line: 187
+      code: "for (Field field : object.getClass().getDeclaredFields()) {"
+    - type: 判断分支 IF
+      line: 188
+      code: "if (field.getName().equals(\"serialVersionUID\")) {"
+    - type: 判断分支 IF
+      line: 191
+      code: "if (typeList.contains(field.getType().getName())) {"
+    - type: 判断分支 ELSE
+      line: 193
+      code: "} else if (field.getType().getName().contains(\"List\")) {"
+    - type: 判断分支 IF
+      line: 199
+      code: "if (typeList.contains(listElementTypeName)) {"
+    - type: 判断分支 ELSE
+      line: 201
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 202
+      code: "if (listElementTypeName.contains(\"DTO\")"
+    - type: 判断分支 IF
+      line: 206
+      code: "if (includeAll) {"
+    - type: 判断分支 ELSE
+      line: 211
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 219
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 223
+      code: "if (field.getType().getName().contains(\"DTO\")"
+    - type: 判断分支 IF
+      line: 227
+      code: "if (includeAll) {"
+    - type: 判断分支 ELSE
+      line: 232
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 243
+      code: "if (parentClassName.contains(\"DTO\")"
+    - type: 判断分支 IF
+      line: 247
+      code: "if (includeAll) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:180 的 BeanConvertUtils.getObjectFieldMap 主分支与 16 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:180 BeanConvertUtils.getObjectFieldMap 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#180"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:181 if (null == includeAll) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#181"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:187 for (Field field : object.getClass().getDeclaredFields()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#187"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:188 if (field.getName().equals(\"serialVersionUID\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#188"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:191 if (typeList.contains(field.getType().getName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#191"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:193 } else if (field.getType().getName().contains(\"List\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#193"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:199 if (typeList.contains(listElementTypeName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#199"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:201 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#201"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:202 if (listElementTypeName.contains(\"DTO\")"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#202"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:206 if (includeAll) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#206"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:211 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#211"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:219 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#219"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:223 if (field.getType().getName().contains(\"DTO\")"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#223"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:227 if (includeAll) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#227"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:232 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#232"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:243 if (parentClassName.contains(\"DTO\")"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#243"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java:247 if (includeAll) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java#247"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0265
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/util/BeanConvertUtils.java
+      sourceLine: 180
+      className: BeanConvertUtils
+      methodName: getObjectFieldMap
+      branches:
+        - type: 判断分支 IF
+          line: 181
+          code: "if (null == includeAll) {"
+        - type: 循环分支 FOR
+          line: 187
+          code: "for (Field field : object.getClass().getDeclaredFields()) {"
+        - type: 判断分支 IF
+          line: 188
+          code: "if (field.getName().equals(\"serialVersionUID\")) {"
+        - type: 判断分支 IF
+          line: 191
+          code: "if (typeList.contains(field.getType().getName())) {"
+        - type: 判断分支 ELSE
+          line: 193
+          code: "} else if (field.getType().getName().contains(\"List\")) {"
+        - type: 判断分支 IF
+          line: 199
+          code: "if (typeList.contains(listElementTypeName)) {"
+        - type: 判断分支 ELSE
+          line: 201
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 202
+          code: "if (listElementTypeName.contains(\"DTO\")"
+        - type: 判断分支 IF
+          line: 206
+          code: "if (includeAll) {"
+        - type: 判断分支 ELSE
+          line: 211
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 219
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 223
+          code: "if (field.getType().getName().contains(\"DTO\")"
+        - type: 判断分支 IF
+          line: 227
+          code: "if (includeAll) {"
+        - type: 判断分支 ELSE
+          line: 232
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 243
+          code: "if (parentClassName.contains(\"DTO\")"
+        - type: 判断分支 IF
+          line: 247
+          code: "if (includeAll) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

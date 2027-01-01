@@ -1,0 +1,45 @@
+id: TC-IN-007
+title: "销项发票落库与销项红冲（≠作废）/作废保护"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-05]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/invoice/invoiceDetailPurchase/invoice"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在销项发票与开票申请"
+data:
+  needs: ["OA 回调自动建", "Excel 导入补录", "红字开票申请"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别通过 OA 回调落库与标准 Excel 导入按发票号码覆盖/补全已有销项发票"
+    ui: {route: '/finance/invoice/output', buttons: [], fields: [], unresolved: true}
+  - action: "基于蓝字发起红字开票至完结
+    ui: {route: '/finance/invoice/output', buttons: [], fields: [], unresolved: false}
+  - action: "对已关联开票申请与未关联手工导入发票分别作废"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "OA 回调自动建或标准 Excel 导入按发票号码覆盖/补全已有销项发票（并按开票申请单号初次关联匹配）；红字开票完结原蓝字置「已红冲」、扣减对应销售提货订单已开票量额（红冲≠作废）；已关联开票申请禁直接作废（界面与直调两层）、仅未关联手工导入发票可作废并释放量额"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, IN]
+

@@ -1,0 +1,72 @@
+{
+  "id": "RQ-DEMO-001",
+  "title": "创建一口价采购合同",
+  "ref": "需求文档 v1",
+  "createdBy": "AI",
+  "stage": "ARCHIVED",
+  "createdAt": "2026-12-22T02:46:06.689Z",
+  "signatures": {
+    "analysis": {
+      "by": "测试负责人",
+      "at": "2026-12-22T02:46:07.108Z",
+      "note": "",
+      "files": {
+        "intake.json": "e22c6f61426fe98bf5c325ebe94dff6d6b86e7e1f4aed05e912a414c45da0f97",
+        "requirements.json": "9b984b6195cf04133655ca32f779cc52d91ea9536725de3c69b7a489ae73bc5e",
+        "reuse-decision.json": "29162378c68854c36f6d622a562d41ff3cd558a4f28171fc8448e696f3b49488",
+        "需求分析.md": "230a46580d77376e822c43006837b4ebd03c4c0a7941c34c81e55720fe3f7a31"
+      }
+    },
+    "cases": {
+      "by": "测试负责人",
+      "at": "2026-12-22T02:46:07.797Z",
+      "note": "",
+      "files": {
+        "TC-743990-01.case.json": "32ec17e666472a29ab246a822622ed6dde15cffcde16481b62cac2d7bef76a74"
+      }
+    },
+    "report": {
+      "by": "质量负责人",
+      "at": "2026-12-22T02:46:08.520Z",
+      "note": "",
+      "files": {
+        "result.json": "c7665167f58696823723772f1e72df566ab02fd5d71cd0f6b7549af89ac520e4",
+        "测试报告.md": "b45b43fab13beebd0e1d307d5173551abf47c03e844aed3770faaf8b2baa4cf1"
+      }
+    }
+  },
+  "transitions": [
+    {
+      "at": "2026-12-22T02:46:07.110Z",
+      "by": "测试负责人",
+      "action": "analysis:approve",
+      "note": "",
+      "drop": [
+        "intake.json",
+        "requirements.json",
+        "reuse-decision.json",
+        "需求分析.md"
+      ]
+    },
+    {
+      "at": "2026-12-22T02:46:07.799Z",
+      "by": "测试负责人",
+      "action": "cases:approve",
+      "note": "",
+      "drop": [
+        "TC-743990-01.case.json"
+      ]
+    },
+    {
+      "at": "2026-12-22T02:46:08.523Z",
+      "by": "质量负责人",
+      "action": "report:approve",
+      "note": "",
+      "drop": [
+        "result.json",
+        "测试报告.md"
+      ]
+    }
+  ],
+  "note": "AI 只产出草稿；三道人工评审闸门（需求分析、测试用例、测试报告）未署名不得推进。"
+}

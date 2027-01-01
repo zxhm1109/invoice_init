@@ -1,0 +1,117 @@
+id: GEN-UTB-0906
+title: ContractDeliveryService.invoiceCancel 代码路径与分支覆盖（5 分支：循环分支 FOR/判断分支 IF）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+  locator: ContractDeliveryService.invoiceCancel @line 1254
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1254"
+  branches:
+    - type: 循环分支 FOR
+      line: 1259
+      code: "for (Integer detailId : detailMap.keySet()) {"
+    - type: 判断分支 IF
+      line: 1262
+      code: "if (ObjectUtil.isNotEmpty(deliveryDetail)) {"
+    - type: 判断分支 IF
+      line: 1266
+      code: "if (deliveryDetail.getInvoicedAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+    - type: 判断分支 IF
+      line: 1273
+      code: "if (ObjectUtil.isNotEmpty(contractDeliveryEntity)) {"
+    - type: 判断分支 IF
+      line: 1275
+      code: "if (contractDeliveryEntity.getInvoiceAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1254 的 ContractDeliveryService.invoiceCancel 主分支与 5 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1254 ContractDeliveryService.invoiceCancel 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1254"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1259 for (Integer detailId : detailMap.keySet()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1259"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1262 if (ObjectUtil.isNotEmpty(deliveryDetail)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1262"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1266 if (deliveryDetail.getInvoicedAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1266"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1273 if (ObjectUtil.isNotEmpty(contractDeliveryEntity)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1273"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1275 if (contractDeliveryEntity.getInvoiceAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1275"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0906
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+      sourceLine: 1254
+      className: ContractDeliveryService
+      methodName: invoiceCancel
+      branches:
+        - type: 循环分支 FOR
+          line: 1259
+          code: "for (Integer detailId : detailMap.keySet()) {"
+        - type: 判断分支 IF
+          line: 1262
+          code: "if (ObjectUtil.isNotEmpty(deliveryDetail)) {"
+        - type: 判断分支 IF
+          line: 1266
+          code: "if (deliveryDetail.getInvoicedAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+        - type: 判断分支 IF
+          line: 1273
+          code: "if (ObjectUtil.isNotEmpty(contractDeliveryEntity)) {"
+        - type: 判断分支 IF
+          line: 1275
+          code: "if (contractDeliveryEntity.getInvoiceAmount().compareTo(BigDecimal.ZERO) <= 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

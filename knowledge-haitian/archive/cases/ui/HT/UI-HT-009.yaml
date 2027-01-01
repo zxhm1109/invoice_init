@@ -1,0 +1,45 @@
+id: UI-HT-009
+title: 背靠背提货与转口业务无在库库存界面
+layer: ui
+domain: trade
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-004]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: inventory_definition.no_warehouse
+  confidence: high
+preconditions:
+  - 测试账号已登录且有业务查询权限
+  - 存在背靠背提货与外贸转口业务样本
+data:
+  needs: [背靠背提货业务, 转口业务]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束清理业务数据
+steps:
+  - action: 完成一笔背靠背提货业务并确认
+  - action: 进入库存查询页查看该业务商品的在库数量
+  - action: 进入结算页查看该笔业务结算数据
+  - action: 完成一笔外贸转口业务
+  - action: 查看在途与在库库存
+expect:
+  - 背靠背提货在库存查询页在库数量为0，且结算页有该笔结算数据
+  - 转口业务在库存查询页在库数量为0，在途亦无记录
+assertions:
+  - kind: ui
+    expr: 背靠背提货在库存查询页无在库数量且结算页显示该笔结算数据
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[0]"}
+  - kind: ui
+    expr: 外贸转口业务在库存查询页无在库数量
+    oracle: {kind: spec, ref: "R-HT-004#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [背靠背, 转口, pair_with:API-HT-009]

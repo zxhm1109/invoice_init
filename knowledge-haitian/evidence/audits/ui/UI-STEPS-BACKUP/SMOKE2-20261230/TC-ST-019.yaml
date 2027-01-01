@@ -1,0 +1,64 @@
+id: TC-ST-019
+title: "库存变更新增建单校验（跨库场景/货物属性/实时库存/库位）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 仓储与库存（REQ-05-01～10） / TC-ST-019"
+  confidence: high
+preconditions:
+  - "已维护两个启用中的物理仓「海天一仓」「海天二仓」（同公司主体、同品类 豆粕）；「海天一仓」维护启用库位「A-01」且豆粕完税现货在库 8 吨；商品「玉米」不属于品类「豆粕」"
+  - "测试账号有库存变更操作权限"
+data:
+  needs: ["两个启用中物理仓", "有库存库位", "非本品类商品", "实时库存 8 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「库存-库存变更」列表点击「新增」，选 change_scene=1 调拨改仓，调出仓与调入仓都选「海天一仓」、明细填商品=豆粕、货物属性=完税现货、数量=5 后点击「保存草稿」
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: false}
+  - action: "另建一张，调出仓=海天一仓、调入仓=海天二仓，明细货物属性改选「标准仓单」后保存"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "再建一张，跨仓与货物属性合规，明细数量填 9（大于实时库存 8 吨）保存"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "再建一张，跨仓与货物属性合规，明细商品改选「玉米」保存"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "再建一张，跨仓与货物属性合规，明细数量填 7.5 但不选调出库位保存"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "最终按合规数据保存：调出仓=海天一仓、调入仓=海天二仓、商品=豆粕、货物属性=完税现货、数量=7.5、调出库位=A-01，保存草稿并提交审核"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "场景 1 调拨改仓下调出仓与调入仓为同一仓库时保存被拦截并提示须跨库"
+    oracle: {kind: rule, ref: "rule:StockAllocate.crossStock.required", note: "用户 2026-12-25 裁决，12-15 §11"}
+  - kind: ui
+    expr: "跨库明细货物属性仅「完税现货」「保税货」可选，尝试选标准仓单被拦截或无法保存"
+    oracle: {kind: rule, ref: "rule:StockAllocate.buCode.limited", note: "跨库建单校验口径保留"}
+  - kind: ui
+    expr: "明细数量 9 吨大于实时库存 8 吨时保存被拦截并提示库存不足；改为 7.5 吨（≤8）后保存成功生成草稿"
+    oracle: {kind: rule, ref: "rule:StockAllocate.outNum.stockCap", note: "建单实时库存校验"}
+  - kind: ui
+    expr: "明细商品不属于主表品类时保存被拦截并提示商品与品类不符"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "建单校验"}
+  - kind: ui
+    expr: "调出仓有启用库位而未选库位时保存被拦截；库位下拉仅出现有库存库位（A-01）；合规单据提交审核后状态变为待审核"
+    oracle: {kind: rule, ref: "rule:StockAllocate.location.requiredWhenEnabled", note: "库位规则"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, ST, 库存变更, 建单校验]
+

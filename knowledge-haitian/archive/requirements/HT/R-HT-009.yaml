@@ -1,0 +1,36 @@
+id: R-HT-009
+statement: 当同一客户存在多张提货单时，系统应支持合并生成提货委托单与提货确认单用于记录，且提货委托单、提货确认单、运单三者相互独立、互不影响，也不影响提货单本身
+domain: delivery
+module: 提货管理 / 提货委托与确认单
+priority: P2
+criticality: A
+acceptance:
+  - 同一客户的多张提货单可合并生成一张提货委托单，并记录关联的提货单明细
+  - 提货委托单可出具 PDF
+  - 提货委托单可作废；作废不影响提货单及其他单据
+  - 同一客户的多张提货单可合并生成一张提货确认单，记录每笔提货的数量与金额
+  - 委托单、确认单、运单任一单据的操作均不改变另外两类单据的数据
+rules:
+  - 提货委托、提货确认、运单三者独立，互不影响，也不影响提货单
+  - 合并按同一客户校验；委托/确认与提货单为多对多关联，仅为记录关系
+state_machine:
+  []
+ambiguities:
+  - question: 委托单作废后其关联提货单是否恢复可再次合并？
+    status: resolved
+    resolution: 负责人裁决 2026-12-15：三者独立、不影响提货单，故无需恢复逻辑；作废只改变委托单自身状态
+unmeasurable: []
+missing:
+  - 3 张新表字段来自需求库表参考尚未落地，不作断言依据
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: new_tables_reference_only
+    confidence: high
+  - file: 负责人裁决记录 2026-12-15
+    locator: 第4条：提货委托和确认单、运单都是独立的，不会相互影响，也不影响提货单
+    confidence: high
+status: draft
+req_refs: []
+owner: ""
+updated: 2026-12-15
+notes: 负责人裁决 2026-12-15：三类单据独立互不影响；故删除原「合并前后提货单数量不变」类联动断言，改为「操作不改变其他单据数据」。定级 A 档（只验记录与独立）。

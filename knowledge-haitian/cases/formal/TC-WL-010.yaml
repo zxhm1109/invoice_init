@@ -1,0 +1,44 @@
+id: TC-WL-010
+title: "运单手动关联提货订单与不反向改动状态"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-01]
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 运单新增与手动关联"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["草稿运单", "销售提货订单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手动将运单关联到提货订单"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "核对关联关系可查与提货单状态不变"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "尝试自动生成运单"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "手动关联指向提货订单、关联关系可查，不自动生成、不反向改动提货单状态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.1 运单新增与手动关联", note: "正向·手动关联"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, WL, 运单关联]
+

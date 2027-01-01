@@ -1,0 +1,43 @@
+id: TC-CU-006
+title: "授信账户导入/开立与关联客户主体多选"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；06 资金管理 V1.1 授信账户模型"
+  confidence: high
+preconditions:
+  - "存在集团与客户"
+data:
+  needs: ["授信账户", "关联客户＋主体多选"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入或开立授信账户并更新额度"
+  - action: "创建账户后选择关联客户＋主体并多选"
+assertions:
+  - kind: ui
+    expr: "公司主体落主表单选，关联表支持多选客户共用同一额度池（个人客户禁关联集团）；手工导入/开立与更新额度、不再 OA 同步、集团/客户两级开户"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#L240", note: "06 V1.1 授信账户模型"}
+  - kind: ui
+    expr: "个人客户关联集团并提交时被拦截；同一额度池下多选关联客户的占用与释放汇总一致"
+    oracle: {kind: rule, ref: "rule:CreditAccount.multiCustomerPool", note: "06 V1.1"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]

@@ -1,0 +1,46 @@
+id: TC-RG-005
+title: "RG-15 还款账单伴生生成（手动上/下家还款菜单已移除）"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-15]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.11 存量功能回归 RG-15"
+  confidence: high
+preconditions:
+  - "存在关联业务/账单（如授信核销货款），系统按业务伴生生成还款账单；上家/下家还款菜单已移除（菜单裁剪见 TC-SY-007）"
+data:
+  needs: ["关联业务/账单", "伴生还款账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "完成关联业务（如授信核销货款），核对系统伴生生成的还款账单，不存在手动新增上/下家还款单入口"
+  - action: "核销伴生还款账单，核对账户复用与余额归还"
+assertions:
+  - kind: ui
+    expr: "还款账单由系统伴生生成、账户直接复用关联的业务或账单，核销与余额归还一致；手动新增上/下家还款单入口不再提供"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-15；口径按用户 2026-12-25 伴生还款、菜单移除"}
+  - kind: ui
+    expr: "非法/重复输入被拦截且账户余额与流水笔数不变（RG-15 负向）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "RG-15 负向"}
+exec: []
+exec_note: "存量回归场景；参数与入口待提测按当前版本填入 exec。原「手动新增上/下家还款单」步骤作废，改验系统伴生还款账单与手动入口移除。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, RG]

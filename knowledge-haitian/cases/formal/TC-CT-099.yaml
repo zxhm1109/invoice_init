@@ -1,0 +1,35 @@
+id: "TC-CT-099"
+title: "CR-003 合同主子表 +24/+4 字段补齐与 TT→合同 1:1 镜像（含 contractTemplateOwner）"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-01-01", "RG-06"]
+routes: ["/contract/sale/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["含买卖方送达地址/仓单交易编码/签约代理人的 TT", "合同主子表 DTO 字段清单"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "在草稿 TT 中填写 CR-003 主表 +24 字段与子表 +4 字段（含买卖方送达地址、仓单交易编码、签约代理人、contractTemplateOwner）"
+  - action: "经 OA 首次 APPROVAL 回调生效后逐字段比对 dbt_trade_ticket 与 dbt_contract 主子表及合同详情 DTO 返回"
+  - action: "对合同发起修改/补充协议 TT 并生效，复查全字段镜像与旧版历史快照"
+assertions:
+  - kind: "ui"
+    expr: "CR-003 主表 +24 与子表 +4 字段一次性补齐，TT 生效为正式合同后主子表 1:1 镜像、无字段丢失或错位；contractTemplateOwner 不丢失"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "CR-003 / BUG-020"}
+  - kind: "ui"
+    expr: "合同详情接口 DTO 完整返回全部新增字段且类型与库表一致，null/空串口径与真源一致，无 DTO 缺字段"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-010/020 契约校验"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "CR-003", "BUG-010", "BUG-020"]

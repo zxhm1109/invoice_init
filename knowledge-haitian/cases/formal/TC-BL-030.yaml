@@ -1,0 +1,38 @@
+id: "TC-BL-030"
+title: "CR-009 银行流水 40 无需认领与人工撤销回退"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P2"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.6 账单与资金财务（CR-009 40 无需认领）", confidence: "high"}
+preconditions: ["交易所纯出入金调拨流水 1 条（claimed_amount=0）", "部分认领交易所流水 1 条（claimed_amount>0）"]
+data: {needs: ["10 待认领流水", "20 部分认领流水"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "对 10 待认领纯调拨流水点击「标记无需认领」，查询状态"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "对 20 部分认领流水点击「标记无需认领」并查询状态与已认领金额"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "分别对两条 40 无需认领流水点击「撤销无需认领」，查询回退状态与可认领余额"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "10/20 状态交易所出入金流水可标记 40 无需认领结清纯调拨或认领余量"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "06 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "撤销无需认领时 claimed_amount=0 回退 10 待认领、claimed_amount>0 回退 20 部分认领，已认领金额与核销关联量不变"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§6 单据状态机与级联拦截", note: "06 V1.1 状态机"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "BL", "CR-009"]

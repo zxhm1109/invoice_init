@@ -1,0 +1,44 @@
+id: TC-CU-016
+title: "授信账户手工开立/关联客户+主体多选与额度两级控制"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.3 客户授信账户与额度管控"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["集团/客户两级授信账户", "关联客户与主体多选"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入或开立授信账户并选择关联客户+主体（多选）
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+  - action: "设置控到集团/控到客户两级额度"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+  - action: "验证按金额单维、先到为准的控制点"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "授信账户创建后可选关联客户+主体并支持多选（第 28 条是否符合需求待用户确认）；集团/客户两级额度按金额单维控制、先到为准生效"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.3 客户授信账户与额度管控", note: "正向·两级额度"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, CU, 授信]
+

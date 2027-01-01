@@ -1,0 +1,21 @@
+{
+  "id": "BUG-20261231-049",
+  "type": "功能缺陷",
+  "severity": "中",
+  "title": "【系统管理】SSO 免登跳转与验签字段——执行未通过",
+  "caseIds": [
+    "TC-SY-004"
+  ],
+  "discoveredIn": "full-par-20261231",
+  "actual": "【SSO 反转由 CTRM 出验签规范、按工号 sys_user.work_no 匹配本地启用用户并支持 redirect，始终保留本地账号作为 OA 故障兜底入口】实际：PAGE_ERROR：页面报错：JS_ERROR Cannot set properties of undefined (setting 'suffix')；SY 业务单据未完成创建/提交｜｜url=http://public.inner.ai-xinke.com/trial-ctrm/system/user 正文1152字符 表格10行 按钮10个 后端5xx=0 JS错误=1\n【非本地启用工号或工号缺失时免登被拒并返回 401/403】实际：PAGE_ERROR：页面报错：JS_ERROR Cannot set properties of undefined (setting 'suffix')；SY 业务单据未完成创建/提交｜｜真实执行中观测到产品异常：后端5xx=0 JS错误=1；断言原文=\"非本地启用工号或工号缺失时免登被拒并返回 401/403\"\n【伪造签名、过期 OA Token 或非指定域名的免登请求被拒并返回 401/403，不得免登进入】实际：PAGE_ERROR：页面报错：JS_ERROR Cannot set properties of undefined (setting 'suffix')；SY 业务单据未完成创建/提交｜｜真实执行中观测到产品异常：后端5xx=0 JS错误=1；断言原文=\"伪造签名、过期 OA Token 或非指定域名的免登请求被拒并返回 401/403，不得免登进入\"",
+  "expected": "SSO 反转由 CTRM 出验签规范、按工号 sys_user.work_no 匹配本地启用用户并支持 redirect，始终保留本地账号作为 OA 故障兜底入口\n非本地启用工号或工号缺失时免登被拒并返回 401/403\n伪造签名、过期 OA Token 或非指定域名的免登请求被拒并返回 401/403，不得免登进入",
+  "evidence": [
+    "caselib/reports/ui/full-par-20261231/ui/TC-SY-004.png",
+    "caselib/reports/ui/full-par-20261231/evidence/TC-SY-004.json"
+  ],
+  "repro": "1. 前置：\"存在 OA 门户与本地账号\"\n2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作",
+  "retestCriteria": "重新执行 TC-SY-004：上述失败断言全部 PASS 且业务单号落库",
+  "owner": "开发/产品",
+  "nextAction": "按复现步骤人工复核，确认为产品缺陷则修复后回归；若为执行器覆盖缺口请反馈测试组",
+  "status": "OPEN"
+}

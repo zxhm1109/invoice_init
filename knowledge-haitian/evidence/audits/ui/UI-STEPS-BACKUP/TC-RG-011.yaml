@@ -1,0 +1,43 @@
+id: TC-RG-011
+title: "RG-08 点转反申请单改单/撤单与部分量超量拦截"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-08]
+routes: []
+source:
+  file: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md"
+  locator: "§3.2 点转反申请单（RG-08）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["生效前点价申请单", "合同可操作量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "生效前改单（改价量/成交记录）并核对留痕"
+  - action: "生效前撤单并核对释放合同对应量"
+  - action: "申请量超过合同可操作量提交"
+assertions:
+  - kind: ui
+    expr: "生效前可改单留痕、可撤单释放合同对应量，状态与合同回写同步"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.2 点转反申请单（RG-08）", note: "正向·改撤"}
+  - kind: ui
+    expr: "申请量超过合同可操作量被拦截、不脏写"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.2 点转反申请单（RG-08）", note: "反向·超量拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, RG, RG-08, 正向反向]

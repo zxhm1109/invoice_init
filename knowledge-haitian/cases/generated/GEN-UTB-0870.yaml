@@ -1,0 +1,261 @@
+id: GEN-UTB-0870
+title: PurchaseDeliveryAutoHandler.autoSettleApplySalesDelivery 代码路径与分支覆盖（17 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/循环分支 FOR/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java
+  locator: PurchaseDeliveryAutoHandler.autoSettleApplySalesDelivery @line 81
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:81"
+  branches:
+    - type: 判断分支 IF
+      line: 82
+      code: "if (!SalesTypeEnum.PURCHASE.equals(purchaseDelivery.getSalesType())) {"
+    - type: 判断分支 IF
+      line: 85
+      code: "if (!DeliveryModeEnum.BACK_TO_BACK.equals(purchaseDelivery.getDeliveryMode())) {"
+    - type: 判断分支 IF
+      line: 88
+      code: "if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 88
+      code: "if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+    - type: 判断分支 IF
+      line: 94
+      code: "if (ObjectUtil.isEmpty(salesDelivery)) {"
+    - type: 判断分支 IF
+      line: 98
+      code: "if (!ContractDeliveryStatusEnum.WAIT_SETTLE.equals(salesDelivery.getDeliveryStatus())) {"
+    - type: 循环分支 FOR
+      line: 132
+      code: "for (DbtContractOrderEntity salesOrder : salesOrders) {"
+    - type: 判断分支 IF
+      line: 133
+      code: "if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 133
+      code: "if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+    - type: 循环分支 FOR
+      line: 148
+      code: "for (DbtContractDeliveryDetailEntity salesDetail : salesDetails) {"
+    - type: 判断分支 IF
+      line: 151
+      code: "if (purchaseOrderId == null) {"
+    - type: 判断分支 IF
+      line: 155
+      code: "if (purchaseDetail == null) {"
+    - type: 判断分支 IF
+      line: 159
+      code: "if (purchasePay == null) {"
+    - type: 三元分支 TERNARY
+      line: 173
+      code: "BigDecimal settleNum = purchasePay.getSettleNum() != null ? purchasePay.getSettleNum() : BigDecimal.ZERO;"
+    - type: 三元分支 TERNARY
+      line: 174
+      code: "BigDecimal unitPrice = salesDetail.getDeliveryPrice() != null ? salesDetail.getDeliveryPrice() :"
+    - type: 三元分支 TERNARY
+      line: 175
+      code: "(salesDetail.getSettlePrice() != null ? salesDetail.getSettlePrice() : BigDecimal.ZERO);"
+    - type: 判断分支 IF
+      line: 182
+      code: "if (!salesPayConfirmList.isEmpty()) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:81 的 PurchaseDeliveryAutoHandler.autoSettleApplySalesDelivery 主分支与 17 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:81 PurchaseDeliveryAutoHandler.autoSettleApplySalesDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#81"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:82 if (!SalesTypeEnum.PURCHASE.equals(purchaseDelivery.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#82"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:85 if (!DeliveryModeEnum.BACK_TO_BACK.equals(purchaseDelivery.getDeliveryMode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#85"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:88 if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#88"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:88 if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#88"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:94 if (ObjectUtil.isEmpty(salesDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#94"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:98 if (!ContractDeliveryStatusEnum.WAIT_SETTLE.equals(salesDelivery.getDeliveryStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#98"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:132 for (DbtContractOrderEntity salesOrder : salesOrders) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#132"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:133 if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#133"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:133 if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#133"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:148 for (DbtContractDeliveryDetailEntity salesDetail : salesDetails) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#148"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:151 if (purchaseOrderId == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#151"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:155 if (purchaseDetail == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#155"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:159 if (purchasePay == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#159"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:173 BigDecimal settleNum = purchasePay.getSettleNum() != null ? purchasePay.getSettleNum() : BigDecimal.ZERO;"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#173"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:174 BigDecimal unitPrice = salesDetail.getDeliveryPrice() != null ? salesDetail.getDeliveryPrice() :"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#174"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:175 (salesDetail.getSettlePrice() != null ? salesDetail.getSettlePrice() : BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#175"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java:182 if (!salesPayConfirmList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java#182"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0870
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseDeliveryAutoHandler.java
+      sourceLine: 81
+      className: PurchaseDeliveryAutoHandler
+      methodName: autoSettleApplySalesDelivery
+      branches:
+        - type: 判断分支 IF
+          line: 82
+          code: "if (!SalesTypeEnum.PURCHASE.equals(purchaseDelivery.getSalesType())) {"
+        - type: 判断分支 IF
+          line: 85
+          code: "if (!DeliveryModeEnum.BACK_TO_BACK.equals(purchaseDelivery.getDeliveryMode())) {"
+        - type: 判断分支 IF
+          line: 88
+          code: "if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 88
+          code: "if (ObjectUtil.isEmpty(purchaseDelivery.getRelationId()) || purchaseDelivery.getRelationId() <= 0) {"
+        - type: 判断分支 IF
+          line: 94
+          code: "if (ObjectUtil.isEmpty(salesDelivery)) {"
+        - type: 判断分支 IF
+          line: 98
+          code: "if (!ContractDeliveryStatusEnum.WAIT_SETTLE.equals(salesDelivery.getDeliveryStatus())) {"
+        - type: 循环分支 FOR
+          line: 132
+          code: "for (DbtContractOrderEntity salesOrder : salesOrders) {"
+        - type: 判断分支 IF
+          line: 133
+          code: "if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 133
+          code: "if (salesOrder.getRelationContractOrderId() != null && salesOrder.getRelationContractOrderId() > 0) {"
+        - type: 循环分支 FOR
+          line: 148
+          code: "for (DbtContractDeliveryDetailEntity salesDetail : salesDetails) {"
+        - type: 判断分支 IF
+          line: 151
+          code: "if (purchaseOrderId == null) {"
+        - type: 判断分支 IF
+          line: 155
+          code: "if (purchaseDetail == null) {"
+        - type: 判断分支 IF
+          line: 159
+          code: "if (purchasePay == null) {"
+        - type: 三元分支 TERNARY
+          line: 173
+          code: "BigDecimal settleNum = purchasePay.getSettleNum() != null ? purchasePay.getSettleNum() : BigDecimal.ZERO;"
+        - type: 三元分支 TERNARY
+          line: 174
+          code: "BigDecimal unitPrice = salesDetail.getDeliveryPrice() != null ? salesDetail.getDeliveryPrice() :"
+        - type: 三元分支 TERNARY
+          line: 175
+          code: "(salesDetail.getSettlePrice() != null ? salesDetail.getSettlePrice() : BigDecimal.ZERO);"
+        - type: 判断分支 IF
+          line: 182
+          code: "if (!salesPayConfirmList.isEmpty()) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "project": "haitian",
+  "byCase": {
+    "GEN-API-102": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "8671c4c7d4b6d992",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-102.json",
+        "assertions": 3,
+        "ticket": "GEN-API-102:POST:/huanghe/goodsPrice/query",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-103": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "11b2298e0ae96534",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-103.json",
+        "assertions": 3,
+        "ticket": "GEN-API-103:GET:/huanghe/goodsPrice/getById",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-104": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "9be058b6c67afa45",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-104.json",
+        "assertions": 3,
+        "ticket": "GEN-API-104:POST:/huanghe/goodsPrice/save",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-105": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "1105744f2e23cc13",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-105.json",
+        "assertions": 3,
+        "ticket": "GEN-API-105:PUT:/huanghe/goodsPrice/update",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-106": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "cabe5d291a99f127",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-106.json",
+        "assertions": 3,
+        "ticket": "GEN-API-106:DELETE:/huanghe/goodsPrice/delete",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-107": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "d20e4eafdec1f417",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-107.json",
+        "assertions": 3,
+        "ticket": "GEN-API-107:PUT:/huanghe/goodsPrice/status",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-234": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "04b729a5adca01aa",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-234.json",
+        "assertions": 3,
+        "ticket": "GEN-API-234:POST:/huanghe/trade/query",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-235": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "8ddd15553b63f2ff",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-235.json",
+        "assertions": 3,
+        "ticket": "GEN-API-235:POST:/huanghe/trade/total",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-236": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "1f12fb639e1aabb9",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-236.json",
+        "assertions": 3,
+        "ticket": "GEN-API-236:GET:/huanghe/trade/getById",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-237": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "2e9ed082a2c22a78",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-237.json",
+        "assertions": 3,
+        "ticket": "GEN-API-237:GET:/huanghe/trade/distribute",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-238": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "188b5b6d98c1226d",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-238.json",
+        "assertions": 3,
+        "ticket": "GEN-API-238:POST:/huanghe/trade/commitDistribute",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-239": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "64a05b95ec5c459f",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-239.json",
+        "assertions": 3,
+        "ticket": "GEN-API-239:POST:/huanghe/trade/commitDistributeNew",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-241": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "6fd6d153661773ba",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-241.json",
+        "assertions": 3,
+        "ticket": "GEN-API-241:PUT:/huanghe/trade/update",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-242": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "014dd937daccea54",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-242.json",
+        "assertions": 3,
+        "ticket": "GEN-API-242:PUT:/huanghe/trade/change",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-243": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "1c86c61bfda780e9",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-243.json",
+        "assertions": 3,
+        "ticket": "GEN-API-243:GET:/huanghe/trade/change",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-244": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "8a33105d8efb29af",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-244.json",
+        "assertions": 3,
+        "ticket": "GEN-API-244:POST:/huanghe/trade/check",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-245": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "445f16b0eae02f07",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-245.json",
+        "assertions": 3,
+        "ticket": "GEN-API-245:POST:/huanghe/trade/deal",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-246": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "594818a5c69b4282",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-246.json",
+        "assertions": 3,
+        "ticket": "GEN-API-246:POST:/huanghe/trade/batchDeal",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-247": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "e05f6d581d8aeada",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-247.json",
+        "assertions": 3,
+        "ticket": "GEN-API-247:POST:/huanghe/trade/commandDealPrice",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-248": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "2162fac4c8496c53",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-248.json",
+        "assertions": 3,
+        "ticket": "GEN-API-248:DELETE:/huanghe/trade/delete",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-249": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "8146082750b96d21",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-249.json",
+        "assertions": 3,
+        "ticket": "GEN-API-249:POST:/huanghe/trade/assign",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-276": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "734101bddd02e286",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-276.json",
+        "assertions": 3,
+        "ticket": "GEN-API-276:POST:/huanghe/deal/query",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-277": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "b18ccafd945c879b",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-277.json",
+        "assertions": 3,
+        "ticket": "GEN-API-277:GET:/huanghe/deal/getById",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-278": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "831d1d09311c1fd5",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-278.json",
+        "assertions": 3,
+        "ticket": "GEN-API-278:POST:/huanghe/deal/save",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "GEN-API-279": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "cbe9176a3d40d286",
+        "verdict": "PASS",
+        "evidenceFile": "GEN-API-279.json",
+        "assertions": 3,
+        "ticket": "GEN-API-279:DELETE:/huanghe/deal/delete",
+        "screenshot": "",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-CT-031": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "f2c41ec3a92a47b2",
+        "verdict": "PASS",
+        "evidenceFile": "TC-CT-031.json",
+        "assertions": 11,
+        "ticket": "TC-CT-031:采购:HTAI-RQ20261229704-PUR-TC-CT-031-S1",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-CT-031.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-CT-032": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "2f1047f75cc7bb3f",
+        "verdict": "PASS",
+        "evidenceFile": "TC-CT-032.json",
+        "assertions": 11,
+        "ticket": "TC-CT-032:采购:HTAI-RQ20261229704-PUR-TC-CT-032-S1",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-CT-032.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-CT-033": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "8ccf096d5acde29b",
+        "verdict": "PASS",
+        "evidenceFile": "TC-CT-033.json",
+        "assertions": 10,
+        "ticket": "TC-CT-033:采购:HTAI-RQ20261229704-PUR-TC-CT-033-S1",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-CT-033.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-CT-034": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "d695ad31ed439246",
+        "verdict": "PASS",
+        "evidenceFile": "TC-CT-034.json",
+        "assertions": 10,
+        "ticket": "TC-CT-034:销售:HTAI-RQ20261229704-SAL-TC-CT-034-S1",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-CT-034.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-FP-007": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "d137d4f9c86c8fa8",
+        "verdict": "PASS",
+        "evidenceFile": "TC-FP-007.json",
+        "assertions": 6,
+        "ticket": "REQ:98c780ac6509:TC-FP-007",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-FP-007.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-FP-011": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "a758ecd4a834622f",
+        "verdict": "PASS",
+        "evidenceFile": "TC-FP-011.json",
+        "assertions": 4,
+        "ticket": "REQ:ae554d4bc45e:TC-FP-011",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-FP-011.png",
+        "execution_source": "fresh"
+      }
+    ],
+    "TC-FP-018": [
+      {
+        "round": "RQ-20261229-704",
+        "at": "2026-12-29T11:47:37.420Z",
+        "fingerprint": "1c9632fe405c9e1d",
+        "verdict": "PASS",
+        "evidenceFile": "TC-FP-018.json",
+        "assertions": 4,
+        "ticket": "REQ:cb0fefa61904:TC-FP-018",
+        "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261229-704\\ui\\TC-FP-018.png",
+        "execution_source": "fresh"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-29T12:04:37.843Z",
+  "adoptions": [
+    {
+      "round": "RQ-20261229-704",
+      "envDigest": "b806e97014c27285",
+      "recorded": 32,
+      "at": "2026-12-29T11:56:50.600Z",
+      "reason": "人工确认该轮次执行期 DB schema 与当前快照一致，登记为可复用真证据"
+    }
+  ]
+}

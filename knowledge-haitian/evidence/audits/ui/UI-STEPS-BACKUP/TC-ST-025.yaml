@@ -1,0 +1,43 @@
+id: TC-ST-025
+title: "双视图切换与按质检单号/类型查库存含已归零历史"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-09, REQ-05-10]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["四维汇总与五维垛位视图数据", "质检单编号与PDF、已归零垛位"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在四维汇总视图与五维垛位视图间切换核对在库总吨数一致"
+  - action: "输入质检单号与质检单类型定位仓库/垛位/现存量/PDF"
+  - action: "切换查看已归零历史记录"
+assertions:
+  - kind: ui
+    expr: "四维汇总与五维垛位视图并列且切换正确，垛位视图展示仓库/垛位号/商品/在库吨数及关联质检单类型/编号/PDF/状态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）", note: "正向·双视图"}
+  - kind: ui
+    expr: "按质检单号及类型可定位所在仓库垛位与现存量，已归零历史记录可切换查看"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）", note: "正向·质检单查库存"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 查询视图]

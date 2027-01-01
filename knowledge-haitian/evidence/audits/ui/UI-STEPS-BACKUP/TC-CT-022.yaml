@@ -1,0 +1,51 @@
+id: TC-CT-022
+title: "审批不通过·拆分 TT 作废子合同并恢复原合同量"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-03", "REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-022"
+  confidence: high
+preconditions:
+  - "原合同生效中：数量 42.5 吨、保证金 25216.44 元"
+  - "拆分变更 TT 已拆出子合同 18.75 吨（划转保证金 11124.90 元），原合同剩余 23.75 吨，双审批进行中"
+data:
+  needs: ["拆分 TT", "原合同与子合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对拆分 TT 模拟 OA 审批驳回（或页面审批不通过），进入原合同与子合同详情查询状态与数量"
+  - action: "进入合同账单查询原合同与子合同保证金"
+  - action: "对已作废子合同尝试发起提货"
+assertions:
+  - kind: ui
+    expr: "拆分 TT 作废后子合同状态=已作废、原合同保持生效中"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "审批不通过→拆分 TT 作废子合同"}
+  - kind: ui
+    expr: "原合同数量恢复为 42.5 吨、划转的 11124.90 元保证金退回原合同，原合同保证金恢复 25216.44 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "已作废子合同不得发起提货或定价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

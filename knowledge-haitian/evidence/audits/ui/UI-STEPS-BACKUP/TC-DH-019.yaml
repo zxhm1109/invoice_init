@@ -1,0 +1,43 @@
+id: TC-DH-019
+title: "审核驳回分流与可提量、账单按核销状态联动"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-02, REQ-03-03]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 审核与驳回"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待审核提货单", "结算中提货单", "未核销/已核销含已认领流水账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "创建审批驳回核对提货单作废与可提量释放"
+  - action: "结算审批驳回核对退回待结算且量继续占用"
+  - action: "按未核销与已核销（含已认领流水）分别核对账单作废/红冲"
+assertions:
+  - kind: ui
+    expr: "创建审批驳回导致提货单作废、合同可提量释放；结算审批驳回退回待结算、量继续占用"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "正向·驳回分流"}
+  - kind: ui
+    expr: "驳回关联账单按核销状态处理：未核销作废、已核销红冲并同步处理已认领流水"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "正向·账单联动"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 驳回, 正向]

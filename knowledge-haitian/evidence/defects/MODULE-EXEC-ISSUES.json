@@ -1,0 +1,798 @@
+{
+  "at": "2026-12-29T13:34:18.653Z",
+  "rounds": 9,
+  "totals": {
+    "cases": 547,
+    "PASS": 272,
+    "FAIL": 52,
+    "BLOCKED": 223,
+    "reused": 0
+  },
+  "groups": [
+    {
+      "module": "BL",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 27,
+      "cases": [
+        "TC-BL-004",
+        "TC-BL-008",
+        "TC-BL-012",
+        "TC-BL-001",
+        "TC-BL-002",
+        "TC-BL-003",
+        "TC-BL-005",
+        "TC-BL-006",
+        "TC-BL-007",
+        "TC-BL-009",
+        "TC-BL-010",
+        "TC-BL-011",
+        "TC-BL-013",
+        "TC-BL-014",
+        "TC-BL-015",
+        "TC-BL-016",
+        "TC-BL-017",
+        "TC-BL-018",
+        "TC-BL-019",
+        "TC-BL-020",
+        "TC-BL-021",
+        "TC-BL-022",
+        "TC-BL-023",
+        "TC-BL-024",
+        "TC-BL-025",
+        "TC-BL-026",
+        "TC-BL-027"
+      ],
+      "examples": [
+        {
+          "id": "TC-BL-004",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"部分核销→核销中、付满→已核销、余额/额度实时扣减归还、保证金与授信并用分别记录金额；定金＝保证金，货款账单不自动抵扣、核销时自动算好抵扣额带入且支持人工修改（可抵可不抵）、抵扣额\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-BL-008",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"前端独立露出应付单菜单；应付与账单 1:1、非每账单都有应付；单笔应付发起支付自动生成 1:1 付款申请单、进入付款中、无人工新建入口；核心字段＝关联应付单/账单 ID/reque\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-BL-012",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "BL",
+      "signature": "其他执行偏离",
+      "count": 6,
+      "cases": [
+        "API-R1-007",
+        "API-SEC-003",
+        "GEN-API-400",
+        "GEN-API-403",
+        "TC-E2E-04",
+        "TC-E2E-06"
+      ],
+      "examples": [
+        {
+          "id": "API-R1-007",
+          "verdict": "FAIL",
+          "evidence": "http=200 code=0 msg=处理成功"
+        },
+        {
+          "id": "API-SEC-003",
+          "verdict": "BLOCKED",
+          "evidence": "回调幂等需以同一 requestID 连续 3 次触发真实 OA 通过回调并核对付款流水/核销记录；海天 OA 对接路径按正式测试方案 §2.2 第 4 条为「后置待联调」，本轮无回调桩"
+        },
+        {
+          "id": "GEN-API-400",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/payPayment/save?id=-999999999&__aitf_probe=__AITF_PROBE_NOT_EXIST__ body={} -> HTTP=200 code=0 rejected=false probeArtifact=false 无脏写=true 响应片段={\"success\":true,\"message\":\"处理成功\",\"code\":0,\"data\":null,\"pageNum\":0,\"pageSize\":0,"
+        }
+      ]
+    },
+    {
+      "module": "BL",
+      "signature": "UI 路由/菜单权限不可达",
+      "count": 1,
+      "cases": [
+        "API-BL-001"
+      ],
+      "examples": [
+        {
+          "id": "API-BL-001",
+          "verdict": "BLOCKED",
+          "evidence": "http=401 code=404 msg=No message available"
+        }
+      ]
+    },
+    {
+      "module": "CU",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 19,
+      "cases": [
+        "TC-CU-003",
+        "TC-CU-001",
+        "TC-CU-002",
+        "TC-CU-004",
+        "TC-CU-005",
+        "TC-CU-006",
+        "TC-CU-007",
+        "TC-CU-008",
+        "TC-CU-009",
+        "TC-CU-010",
+        "TC-CU-011",
+        "TC-CU-013",
+        "TC-CU-014",
+        "TC-CU-015",
+        "TC-CU-016",
+        "TC-CU-017",
+        "TC-CU-018",
+        "TC-CU-019",
+        "TC-RG-007"
+      ],
+      "examples": [
+        {
+          "id": "TC-CU-003",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"客户可归属集团支撑集团级授信；本地仅维护业务线保证金参数；停用后不可用于新合同/提货/资金/发票、存量不受影响；黑白名单生效、下游单据客商选择器范围受控\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-CU-001",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"需求待定（客户类型字段枚举与落点待开发给，见 D-25；已定：客户档案手工导入、不再 OA 同步、客户类型供电子合同模板匹配使用、不匹配/缺省按默认规则兜底）\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-CU-002",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"需求待定（交易所客商所需字段集待评审，见 D-24）\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "CU",
+      "signature": "UI 路由/菜单权限不可达",
+      "count": 2,
+      "cases": [
+        "API-CU-001",
+        "API-R1-003"
+      ],
+      "examples": [
+        {
+          "id": "API-CU-001",
+          "verdict": "FAIL",
+          "evidence": "http=401 code=404 msg=No message available"
+        },
+        {
+          "id": "API-R1-003",
+          "verdict": "FAIL",
+          "evidence": "http=401 code=404 落库=undefined"
+        }
+      ]
+    },
+    {
+      "module": "CU",
+      "signature": "其他执行偏离",
+      "count": 2,
+      "cases": [
+        "GEN-API-067",
+        "GEN-API-072"
+      ],
+      "examples": [
+        {
+          "id": "GEN-API-067",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/customerBusiness/update?id=-999999999&__aitf_probe=__AITF_PROBE_NOT_EXIST__ body={} -> HTTP=200 code=0 rejected=false probeArtifact=false 无脏写=true 响应片段={\"success\":true,\"message\":\"处理成功\",\"code\":0,\"data\":{\"id\":null,\"rentId\":nu"
+        },
+        {
+          "id": "GEN-API-072",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/customerChange/save?id=-999999999&__aitf_probe=__AITF_PROBE_NOT_EXIST__ body={} -> HTTP=200 code=0 rejected=false probeArtifact=false 无脏写=true 响应片段={\"success\":true,\"message\":\"处理成功\",\"code\":0,\"data\":{\"id\":17,\"rentId\":11,\"rent"
+        }
+      ]
+    },
+    {
+      "module": "DH",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 28,
+      "cases": [
+        "TC-DH-004",
+        "TC-DH-005",
+        "TC-DH-006",
+        "TC-DH-001",
+        "TC-DH-002",
+        "TC-DH-003",
+        "TC-DH-007",
+        "TC-DH-008",
+        "TC-DH-009",
+        "TC-DH-010",
+        "TC-DH-011",
+        "TC-DH-012",
+        "TC-DH-013",
+        "TC-DH-014",
+        "TC-DH-015",
+        "TC-DH-016",
+        "TC-DH-017",
+        "TC-DH-018",
+        "TC-DH-019",
+        "TC-DH-020",
+        "TC-DH-021",
+        "TC-DH-022",
+        "TC-DH-023",
+        "TC-DH-024",
+        "TC-DH-025",
+        "TC-DH-026",
+        "TC-DH-027",
+        "TC-DH-028"
+      ],
+      "examples": [
+        {
+          "id": "TC-DH-004",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"A 审核通过后=待提货，生成货款账单 237331.20 元（11866.56×20）；B 提交后合同订单可提量 42.5→12.5 吨（A20+B10 双锁定）\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-DH-005",
+          "verdict": "BLOCKED",
+          "evidence": "dbs_stock_item 在库明细 0 行"
+        },
+        {
+          "id": "TC-DH-006",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=1次，真实响应=5条，断言原文=\"背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "DH",
+      "signature": "其他执行偏离",
+      "count": 11,
+      "cases": [
+        "API-DH-001",
+        "UT-DH-001",
+        "UT-DH-002",
+        "UT-DH-003",
+        "UT-DH-004",
+        "UT-DH-005",
+        "UT-DH-006",
+        "UT-DH-007",
+        "UT-DH-008",
+        "UT-DH-009",
+        "UT-DH-010"
+      ],
+      "examples": [
+        {
+          "id": "API-DH-001",
+          "verdict": "BLOCKED",
+          "evidence": "http=200 code=0 msg=处理成功"
+        },
+        {
+          "id": "UT-DH-001",
+          "verdict": "FAIL",
+          "evidence": ""
+        },
+        {
+          "id": "UT-DH-002",
+          "verdict": "FAIL",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "module": "DH",
+      "signature": "环境/DB schema 与部署版本错位",
+      "count": 1,
+      "cases": [
+        "GEN-API-084"
+      ],
+      "examples": [
+        {
+          "id": "GEN-API-084",
+          "verdict": "FAIL",
+          "evidence": "请求=GET /huanghe/deliveryAddress/select body=null 入参=无显式入参 -> HTTP=200 code=505 msg=\n### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'haitian-ctrm.dbb_delivery_address' doesn' 响应片段={\"success\":false,\"message\":\"\\n#"
+        }
+      ]
+    },
+    {
+      "module": "FP",
+      "signature": "执行器/接口规格未覆盖",
+      "count": 15,
+      "cases": [
+        "TC-FP-001",
+        "TC-FP-005",
+        "TC-FP-006",
+        "API-FP-001",
+        "TC-FP-002",
+        "TC-FP-003",
+        "TC-FP-004",
+        "TC-FP-008",
+        "TC-FP-009",
+        "TC-FP-012",
+        "TC-FP-013",
+        "TC-FP-014",
+        "TC-FP-015",
+        "TC-FP-016",
+        "TC-FP-017"
+      ],
+      "examples": [
+        {
+          "id": "TC-FP-001",
+          "verdict": "FAIL",
+          "evidence": "页面可达=true；业务查询200=false；提示=[无]"
+        },
+        {
+          "id": "TC-FP-005",
+          "verdict": "FAIL",
+          "evidence": "页面可达=true；业务查询200=true；提示=[无]"
+        },
+        {
+          "id": "TC-FP-006",
+          "verdict": "FAIL",
+          "evidence": "页面可达=true；业务查询200=false；提示=[无]"
+        }
+      ]
+    },
+    {
+      "module": "FP",
+      "signature": "其他执行偏离",
+      "count": 2,
+      "cases": [
+        "GEN-API-240",
+        "TC-FP-019"
+      ],
+      "examples": [
+        {
+          "id": "GEN-API-240",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/trade/save?id=-999999999&__aitf_probe=__AITF_PROBE_NOT_EXIST__ body={} -> HTTP=200 code=0 rejected=false probeArtifact=false 无脏写=true 响应片段={\"success\":true,\"message\":\"处理成功\",\"code\":0,\"data\":{\"id\":226,\"rentId\":11,\"rentName\":\"甜"
+        },
+        {
+          "id": "TC-FP-019",
+          "verdict": "FAIL",
+          "evidence": "页面可达=true；业务查询200=true；提示=[无]"
+        }
+      ]
+    },
+    {
+      "module": "FP",
+      "signature": "环境/DB schema 与部署版本错位",
+      "count": 1,
+      "cases": [
+        "GEN-API-443"
+      ],
+      "examples": [
+        {
+          "id": "GEN-API-443",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/report/queryTrade body={} 入参=ReportQryDTO queryDTO -> HTTP=200 code=505 msg=\n### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'haitian-ctrm.dbf_asset_change' doesn't ex 响应片段={\"success\":false,\"mes"
+        }
+      ]
+    },
+    {
+      "module": "FP",
+      "signature": "产品需求待裁决",
+      "count": 1,
+      "cases": [
+        "TC-FP-010"
+      ],
+      "examples": [
+        {
+          "id": "TC-FP-010",
+          "verdict": "BLOCKED",
+          "evidence": "断言为需求待定（D-04），产品未裁决前不判通过或失败"
+        }
+      ]
+    },
+    {
+      "module": "IN",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 22,
+      "cases": [
+        "TC-IN-002",
+        "TC-IN-007",
+        "TC-IN-001",
+        "TC-IN-003",
+        "TC-IN-004",
+        "TC-IN-005",
+        "TC-IN-006",
+        "TC-IN-008",
+        "TC-IN-009",
+        "TC-IN-010",
+        "TC-IN-011",
+        "TC-IN-012",
+        "TC-IN-013",
+        "TC-IN-014",
+        "TC-IN-015",
+        "TC-IN-016",
+        "TC-IN-017",
+        "TC-IN-018",
+        "TC-IN-019",
+        "TC-IN-020",
+        "TC-IN-021",
+        "TC-IN-022"
+      ],
+      "examples": [
+        {
+          "id": "TC-IN-002",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"两级链为发票→提货订单→合同订单（非发票直接关联合同）；蓝字已收票量额＋、红字负数发票 −、支持匹配数量为负；部分分配/已分配状态正确；取消匹配回退量额；仅待分配可作废、已匹配须先\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-IN-007",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"OA 回调自动建或导入补录（按发票号码匹配、仅补录无覆盖）；红字开票完结原蓝字置「已红冲」、扣减对应销售提货订单已开票量额（红冲≠作废）；已关联开票申请禁直接作废（界面与直调两层）\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-IN-001",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"需求待定（进项模板字段随海天导入信息而定、暂时定不了，见 D-18；已定：蓝/红字均导入生成待分配主子表、红字标识与冲销原票号正确落入）\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "IN",
+      "signature": "其他执行偏离",
+      "count": 2,
+      "cases": [
+        "API-IN-001",
+        "TC-E2E-07"
+      ],
+      "examples": [
+        {
+          "id": "API-IN-001",
+          "verdict": "BLOCKED",
+          "evidence": "进项模板导入与两级匹配的业务报文口径未在知识库 exec 登记"
+        },
+        {
+          "id": "TC-E2E-07",
+          "verdict": "FAIL",
+          "evidence": "已打开 url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/list 正文2269字符 表格10行 JS错误=0 执行期异常=0 | POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contract/query -> 0"
+        }
+      ]
+    },
+    {
+      "module": "IN",
+      "signature": "环境/DB schema 与部署版本错位",
+      "count": 1,
+      "cases": [
+        "GEN-API-444"
+      ],
+      "examples": [
+        {
+          "id": "GEN-API-444",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/report/queryFinance body={} 入参=ReportQryDTO queryDTO -> HTTP=200 code=505 msg=\n### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'haitian-ctrm.dbp_bank_payment' doesn't ex 响应片段={\"success\":false,\"m"
+        }
+      ]
+    },
+    {
+      "module": "RG",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 12,
+      "cases": [
+        "TC-RG-001",
+        "TC-RG-002",
+        "TC-RG-003",
+        "TC-RG-004",
+        "TC-RG-005",
+        "TC-RG-006",
+        "TC-RG-011",
+        "TC-RG-012",
+        "TC-RG-013",
+        "TC-RG-014",
+        "TC-RG-015",
+        "TC-RG-016"
+      ],
+      "examples": [
+        {
+          "id": "TC-RG-001",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"申请单与合同关联正确、状态流转草稿→提交→生效→改撤；生效前可改单/撤单并释放合同对应量；申请量≤合同可操作量；生效后合同 priced_num/priced_avg_unit_p\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-RG-002",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=1次，真实响应=1条，断言原文=\"按日生成快照、按日期查历史余额、快照金额与当日账户余额一致\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-RG-003",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"一个流水支持认领多个账单（按金额认领、非物理拆分流水）、撤销归集/认领均正确落账\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 34,
+      "cases": [
+        "TC-ST-005",
+        "TC-ST-012",
+        "TC-ST-019",
+        "TC-ST-001",
+        "TC-ST-002",
+        "TC-ST-004",
+        "TC-ST-006",
+        "TC-ST-007",
+        "TC-ST-008",
+        "TC-ST-009",
+        "TC-ST-010",
+        "TC-ST-011",
+        "TC-ST-013",
+        "TC-ST-014",
+        "TC-ST-015",
+        "TC-ST-016",
+        "TC-ST-017",
+        "TC-ST-018",
+        "TC-ST-020",
+        "TC-ST-021",
+        "TC-ST-022",
+        "TC-ST-023",
+        "TC-ST-024",
+        "TC-ST-025",
+        "TC-ST-026",
+        "TC-ST-027",
+        "TC-ST-028",
+        "TC-ST-029",
+        "TC-ST-030",
+        "TC-ST-031",
+        "TC-ST-032",
+        "TC-ST-033",
+        "TC-ST-034",
+        "TC-ST-035"
+      ],
+      "examples": [
+        {
+          "id": "TC-ST-005",
+          "verdict": "BLOCKED",
+          "evidence": "dbs_stock_item 在库明细 0 行"
+        },
+        {
+          "id": "TC-ST-012",
+          "verdict": "BLOCKED",
+          "evidence": "dbs_stock_item 在库明细 0 行"
+        },
+        {
+          "id": "TC-ST-019",
+          "verdict": "BLOCKED",
+          "evidence": "dbs_stock_item 在库明细 0 行"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "signature": "其他执行偏离",
+      "count": 2,
+      "cases": [
+        "API-R1-004",
+        "TC-ST-003"
+      ],
+      "examples": [
+        {
+          "id": "API-R1-004",
+          "verdict": "FAIL",
+          "evidence": "stockType1→200/50001 stockType2→200/50001 stockType3→200/50001 stockType4→200/50001 stockType5→200/50001"
+        },
+        {
+          "id": "TC-ST-003",
+          "verdict": "BLOCKED",
+          "evidence": "0 条"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "signature": "环境/DB schema 与部署版本错位",
+      "count": 2,
+      "cases": [
+        "API-ST-001",
+        "GEN-API-473"
+      ],
+      "examples": [
+        {
+          "id": "API-ST-001",
+          "verdict": "BLOCKED",
+          "evidence": "http=401 code=404"
+        },
+        {
+          "id": "GEN-API-473",
+          "verdict": "FAIL",
+          "evidence": "请求=POST /huanghe/stockhouse/list body={} 入参=StockhouseQryDTO queryDTO -> HTTP=200 code=505 msg=\n### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Unknown column 'stock_unit' in 'field list'\n###  响应片段={\"success\":false,\"m"
+        }
+      ]
+    },
+    {
+      "module": "SY",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 50,
+      "cases": [
+        "TC-A11Y-01",
+        "TC-A11Y-02",
+        "TC-A11Y-03",
+        "TC-A11Y-04",
+        "TC-A11Y-05",
+        "TC-A11Y-06",
+        "TC-CP-01",
+        "TC-CP-02",
+        "TC-CP-03",
+        "TC-CP-04",
+        "TC-CP-05",
+        "TC-CP-06",
+        "TC-CP-07",
+        "TC-CP-08",
+        "TC-CP-09",
+        "TC-CP-10",
+        "TC-CP-11",
+        "TC-CP-12",
+        "TC-PERF-01",
+        "TC-PERF-02",
+        "TC-PERF-03",
+        "TC-PERF-04",
+        "TC-PERF-05",
+        "TC-PERF-06",
+        "TC-REL-01",
+        "TC-REL-02",
+        "TC-REL-03",
+        "TC-REL-04",
+        "TC-REL-05",
+        "TC-REL-06",
+        "TC-RG-008",
+        "TC-RG-009",
+        "TC-RG-010",
+        "TC-SY-003",
+        "TC-SY-004",
+        "TC-SY-005",
+        "TC-SY-006",
+        "TC-SY-006A",
+        "TC-SY-006B",
+        "TC-SY-006C",
+        "TC-SY-007",
+        "TC-SY-008",
+        "TC-SY-010",
+        "TC-SY-012",
+        "TC-SY-015",
+        "TC-SY-016",
+        "TC-SY-017",
+        "TC-SY-018",
+        "TC-SY-019",
+        "TC-SY-020"
+      ],
+      "examples": [
+        {
+          "id": "TC-A11Y-01",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"Tab/Shift+Tab/Enter/Esc 完成内贸现货 TT 创建，焦点可见且顺序与视觉一致：满足 WCAG 2.1 AA 判据\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-A11Y-02",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"Tab/Enter 完成审批与提货单提交，弹窗打开聚焦标题/首字段、关闭归还触发元素：满足 WCAG 2.1 AA 判据\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-A11Y-03",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"键盘切换 6 页签，表格有表头语义、图标按钮有替代文本：满足 WCAG 2.1 AA 判据\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "SY",
+      "signature": "其他执行偏离",
+      "count": 14,
+      "cases": [
+        "API-R1-005",
+        "API-SEC-002",
+        "API-SEC-006",
+        "API-SY-102",
+        "GEN-API-410",
+        "GEN-API-415",
+        "GEN-API-424",
+        "GEN-API-426",
+        "GEN-API-491",
+        "GEN-API-519",
+        "GEN-API-520",
+        "GEN-API-526",
+        "TC-SY-013",
+        "TC-SY-014"
+      ],
+      "examples": [
+        {
+          "id": "API-R1-005",
+          "verdict": "BLOCKED",
+          "evidence": "http=200 code=undefined msg="
+        },
+        {
+          "id": "API-SEC-002",
+          "verdict": "BLOCKED",
+          "evidence": "本轮仅持有 1 个测试账号令牌，无法构造 7 角色码矩阵；证据不可得"
+        },
+        {
+          "id": "API-SEC-006",
+          "verdict": "FAIL",
+          "evidence": "http=200 code=0 msg=处理成功"
+        }
+      ]
+    },
+    {
+      "module": "SY",
+      "signature": "UI 路由/菜单权限不可达",
+      "count": 2,
+      "cases": [
+        "API-SEC-005",
+        "API-SY-001"
+      ],
+      "examples": [
+        {
+          "id": "API-SEC-005",
+          "verdict": "FAIL",
+          "evidence": "http=401 code=404 total=-"
+        },
+        {
+          "id": "API-SY-001",
+          "verdict": "FAIL",
+          "evidence": "http=401 code=404 hasData=false"
+        }
+      ]
+    },
+    {
+      "module": "WL",
+      "signature": "规则出处仅文档/裁决，待业务确证",
+      "count": 16,
+      "cases": [
+        "TC-WL-002",
+        "TC-WL-006",
+        "TC-WL-001",
+        "TC-WL-003",
+        "TC-WL-004",
+        "TC-WL-005",
+        "TC-WL-007",
+        "TC-WL-008",
+        "TC-WL-009",
+        "TC-WL-010",
+        "TC-WL-011",
+        "TC-WL-012",
+        "TC-WL-013",
+        "TC-WL-015",
+        "TC-WL-016",
+        "TC-WL-017"
+      ],
+      "examples": [
+        {
+          "id": "TC-WL-002",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=1次，真实响应=4条，断言原文=\"关联保存成功，运单关联业务类型=提货订单且指向正确提货订单，运单显示该提货订单号\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-WL-006",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=0次，真实响应=0条，断言原文=\"运单 A 状态流转 草稿→待审核→待发货\"）；按不伪造 PASS 原则判未确证"
+        },
+        {
+          "id": "TC-WL-001",
+          "verdict": "BLOCKED",
+          "evidence": "未在真实执行中取得可确证该字段/数值断言的证据（页面交互=3次，真实响应=5条，断言原文=\"草稿运单生成，运输方式=公路、车船号=沪A12345、起点=上海港、终点=无锡仓、数量=10 吨记录完整\"）；按不伪造 PASS 原则判未确证"
+        }
+      ]
+    },
+    {
+      "module": "WL",
+      "signature": "其他执行偏离",
+      "count": 2,
+      "cases": [
+        "API-WL-001",
+        "TC-WL-014"
+      ],
+      "examples": [
+        {
+          "id": "API-WL-001",
+          "verdict": "BLOCKED",
+          "evidence": "缺少「已提交运单」前置单据"
+        },
+        {
+          "id": "TC-WL-014",
+          "verdict": "BLOCKED",
+          "evidence": "知识库步骤中的交互控件在当前页面未出现，未能发起真实业务操作（已保存页面事实与截图）"
+        }
+      ]
+    }
+  ]
+}

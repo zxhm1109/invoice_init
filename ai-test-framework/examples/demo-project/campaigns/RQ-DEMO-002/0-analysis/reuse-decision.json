@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-22T02:46:08.889Z",
+  "featureId": "FEAT-F307743990",
+  "featureName": "创建一口价采购合同",
+  "fingerprint": "fe5bd3db4432c7dedd6ea646f6d8114254c5c290c36e19cfe6decf9acbb6b0ba",
+  "sources": [
+    "examples/demo-project/backend/FixedPriceController.java",
+    "examples/demo-project/db/schema.sql",
+    "examples/demo-project/frontend/routes.js"
+  ],
+  "decision": "REUSE",
+  "reused": {
+    "cases": [
+      {
+        "id": "TC-743990-01",
+        "file": "campaigns/RQ-DEMO-001/1-plan/cases/TC-743990-01.case.json",
+        "verdict": "PASS"
+      }
+    ],
+    "ui": [],
+    "api": [],
+    "steps": []
+  },
+  "changedSources": [],
+  "reason": "功能指纹一致（fe5bd3db4432），复用已有用例/脚本/片段，不生成新轮子"
+}

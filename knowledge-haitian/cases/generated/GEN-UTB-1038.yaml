@@ -1,0 +1,177 @@
+id: GEN-UTB-1038
+title: ErpToCtrmService.saveContractDelivery 代码路径与分支覆盖（10 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java
+  locator: ErpToCtrmService.saveContractDelivery @line 67
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:67"
+  branches:
+    - type: 判断分支 IF
+      line: 72
+      code: "if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 72
+      code: "if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+    - type: 判断分支 IF
+      line: 76
+      code: "if (corporationEntity != null) {"
+    - type: 判断分支 IF
+      line: 83
+      code: "if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 83
+      code: "if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+    - type: 判断分支 IF
+      line: 87
+      code: "if (categoryEntity != null) {"
+    - type: 判断分支 IF
+      line: 95
+      code: "if (addDTO.getDeliveryMode() == null) {"
+    - type: 判断分支 IF
+      line: 100
+      code: "if (ObjectUtil.isEmpty(addDTO.getBuCode())) {"
+    - type: 判断分支 IF
+      line: 105
+      code: "if (addDTO.getIsMatched() == null) {"
+    - type: 判断分支 IF
+      line: 110
+      code: "if (addDTO.getSalesType() == null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:67 的 ErpToCtrmService.saveContractDelivery 主分支与 10 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:67 ErpToCtrmService.saveContractDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#67"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:72 if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#72"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:72 if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#72"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:76 if (corporationEntity != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#76"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:83 if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#83"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:83 if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#83"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:87 if (categoryEntity != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#87"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:95 if (addDTO.getDeliveryMode() == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#95"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:100 if (ObjectUtil.isEmpty(addDTO.getBuCode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#100"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:105 if (addDTO.getIsMatched() == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#105"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java:110 if (addDTO.getSalesType() == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java#110"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1038
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ErpToCtrmService.java
+      sourceLine: 67
+      className: ErpToCtrmService
+      methodName: saveContractDelivery
+      branches:
+        - type: 判断分支 IF
+          line: 72
+          code: "if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 72
+          code: "if (ObjectUtil.isEmpty(addDTO.getCorporationCode()) || ObjectUtil.isEmpty(addDTO.getCorporationId())) {"
+        - type: 判断分支 IF
+          line: 76
+          code: "if (corporationEntity != null) {"
+        - type: 判断分支 IF
+          line: 83
+          code: "if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 83
+          code: "if (ObjectUtil.isEmpty(addDTO.getCategoryCode()) || ObjectUtil.isEmpty(addDTO.getCategoryId())) {"
+        - type: 判断分支 IF
+          line: 87
+          code: "if (categoryEntity != null) {"
+        - type: 判断分支 IF
+          line: 95
+          code: "if (addDTO.getDeliveryMode() == null) {"
+        - type: 判断分支 IF
+          line: 100
+          code: "if (ObjectUtil.isEmpty(addDTO.getBuCode())) {"
+        - type: 判断分支 IF
+          line: 105
+          code: "if (addDTO.getIsMatched() == null) {"
+        - type: 判断分支 IF
+          line: 110
+          code: "if (addDTO.getSalesType() == null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,48 @@
+id: "API-BL-004"
+title: "CR-010 银行流水过滤与状态切换接口契约（page 排除 50/三切换接口/覆盖保护）"
+layer: "api"
+domain: "finance"
+module: "BL"
+type: "功能"
+priority: "P1"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: []
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§6.1 后端服务改造点", confidence: "high"}
+preconditions: ["测试环境已部署被测版本；接口鉴权与 Swagger 规格已确认", "status=50/10 流水样例、有/无 bank_flow:other:view 权限账号各一"]
+data: {needs: ["过滤规则配置数据", "鉴权凭据（环境变量注入）"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序"}
+steps:
+  - action: "调 GET /bankFlow/page 默认查询与显式 status=50 查询（分别以有/无权限账号）"
+  - action: "调 POST /bankFlow/transferToWaitClaim（原状态 50、含批量与未匹配客商行）"
+  - action: "调 POST /bankFlow/rematchOtherFlows 与 POST /bankFlow/moveToOther（含 claimed_amount>0 反例）"
+  - action: "构造当日→历史明细覆盖报文验证状态保护与 Excel 导入黑名单行拦截"
+assertions:
+  - kind: "http"
+    expr: "GET /bankFlow/page 默认 statusList 不含 50；显式 status=50 仅 bank_flow:other:view 权限账号返回，无权限返回 403"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#6.1 后端服务改造点
+      note: CR-010 查询契约
+  - kind: "body"
+    expr: "transferToWaitClaim 校验原状态必须为 50、写入 customer_id/flow_biz_type/manual_transfer_by/time 置 10；rematchOtherFlows 返回成功转入条数；moveToOther 校验原状态 10 且 claimed_amount=0，违反返回 409"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.2 其他流水状态栏隔离与核心操作
+      note: CR-010 状态切换契约
+  - kind: "http"
+    expr: "同步服务返回分类计数 totalCount/autoClaimedCount/waitClaimCount/otherFlowCount/skippedCount；历史明细覆盖人工转态流水仅更新银行字段置 detail_type=2 不回退 50；Excel 导入黑名单/未建档行返回标红拦截不写 10"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.5 Excel 模板导入复用校验规则
+      note: CR-010 计数/覆盖/导入契约
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [契约用例, BL, CR-010]

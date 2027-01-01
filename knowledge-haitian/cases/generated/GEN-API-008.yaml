@@ -1,0 +1,68 @@
+id: GEN-API-008
+title: "审批管理 · GET /huanghe/api/approval/detail/{approvalId}（ApprovalController.getApprovalDetail｜入参 (\"审批ID\"）"
+layer: api
+domain: common
+module: MD
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalController.java
+  locator: ApprovalController.getApprovalDetail @line 82
+  confidence: high
+  summary: 审批管理
+  params:
+    - "(\"审批ID\""
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: "正向场景：按 @ApiOperation「审批管理」构造合法入参调用 GET /huanghe/api/approval/detail/-999999999（源码入参 (\"审批ID\"），核对 HTTP 与业务码"
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 审批管理 正向场景 GET /huanghe/api/approval/detail/-999999999 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalController.java#82"
+      note: "@ApiOperation=审批管理；入参 (\"审批ID\""
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalController.java#82"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-008
+      method: GET
+      path: /huanghe/api/approval/detail/-999999999
+      rawPath: "/huanghe/api/approval/detail/{approvalId}"
+      readLike: true
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/approve/ApprovalController.java
+      sourceLine: 82
+      controller: ApprovalController
+      methodName: getApprovalDetail
+      summary: 审批管理
+      tag: 审批管理
+      params:
+        - "(\"审批ID\""
+      permissions:
+        []
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

@@ -1,0 +1,47 @@
+id: TC-ST-032
+title: "库存变更审核加锁复核与库存不足拒绝、仅生成调出仓出库单"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-07]
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待审核库存变更单", "审核期间并发出入库使库存不足的场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在审核前制造并发出库使源仓库存不足并提交审核"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "库存充足时审核通过并核对单据与出入库生成"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "核对审核是否走OA"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "审核在事务内加锁复核库存充足，库存不足时审核被拒且不生成出库单；充足时仅生成1张调出仓出库单(-Q)并进入调拨中，不生成调入仓入库单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向+反向·加锁复核"}
+  - kind: ui
+    expr: "库存变更审核为系统内审核、不走OA"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向·系统内审核"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, ST, 审核加锁, 正向反向, defect-regression]
+

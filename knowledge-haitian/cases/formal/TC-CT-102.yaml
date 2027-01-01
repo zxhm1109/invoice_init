@@ -1,0 +1,34 @@
+id: "TC-CT-102"
+title: "基差合同部分点价后对剩余未点价量发起转月"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-01-03", "REQ-01-06"]
+routes: ["/contract/purchase/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["部分点价基差合同（已点价量>0 且剩余未点价量>0）"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "对部分点价后的基差合同按剩余未点价量发起转月 TT"
+  - action: "核对已点价部分与未点价余量的点价记录、合同量与保证金"
+assertions:
+  - kind: "ui"
+    expr: "允许仅对剩余未点价量发起转月，不因已存在部分点价记录而整单拦截；已点价部分保持原合约与点价结果不变"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-019 回归"}
+  - kind: "ui"
+    expr: "转月子合同承接未点价余量并可继续点价/提货，原合同已点价量与加权均价不被改写"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-019 回归"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "BUG-019", "高危回归"]

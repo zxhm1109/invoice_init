@@ -1,0 +1,57 @@
+id: TC-DH-003
+title: "提货单新增·货物类型分流与提货方式约定（ST/WT/BD/BL）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-01", "REQ-03-05"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-003"
+  confidence: high
+preconditions:
+  - "4 条生效中合同各自生成的合同订单：完税现货（提货方式=自提）、标准仓单（提货方式=仓单过户、交易所编码已维护）、保税货（提货方式=配送）、海运提单（不经仓背靠背）各 1 个"
+  - "各合同剩余可提量充足"
+data:
+  needs: ["四类货物类型的生效中合同各 1 条"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对完税现货合同订单新增提货单（模式=经仓，查提货方式与创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}
+  - action: "对标准仓单合同订单新增提货单（模式=经仓、提货方式=仓单过户），查交易所编码显示与创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}
+  - action: "对保税货合同订单新增提货单（模式=经仓、提货方式=配送），查创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}
+  - action: "对海运提单合同订单新增提货单（模式=不经仓背靠背），查出入库入口；再回到完税现货提货单查出入库入口
+    ui: {route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "四类货物类型（完税现货/标准仓单/保税货/海运提单）提货单均可创建并按类型分流：完税现货与保税货走库存出入库、标准仓单走仓单过户、海运提单走背靠背"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05 分流"}
+  - kind: ui
+    expr: "提货方式（自提/配送/货转/仓单过户）由合同订单对应合同只读带出，各提货单显示值与合同约定一致且不可改"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01"}
+  - kind: ui
+    expr: "标准仓单提货单带出交易所编码，缺失时被拦截提示必填"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 WT 编码"}
+  - kind: ui
+    expr: "海运提单不经仓提货单无出入库操作入口；完税现货经仓提货单有出入库入口，两类入口互斥不串"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05 边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]
+

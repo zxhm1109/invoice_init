@@ -1,0 +1,47 @@
+id: TC-ST-023
+title: "五维垛位唯一键与无品类开关（未用垛位空串聚合不裂行）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-09]
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["同仓同商品两条垛位/未用垛位行", "不同主体/仓库/商品/货物属性数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按主体+仓库+商品+货物属性+垛位号组合查询垛位台账"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "对不维护垛位的两条记录核对是否聚合为一行且垛位号为空"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "核对是否存在空主体行与负库存行"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "主体+仓库+商品+货物属性+垛位号五维唯一确定垛位台账，垛位为通用能力不设品类开关"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）", note: "正向·五维唯一键"}
+  - kind: ui
+    expr: "未维护垛位的行垛位号落空值并按四维聚合不裂行，无空主体行、无负库存"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.1 实时库存查询（在库口径 + 垛位视图；在途口径暂缓）", note: "正向+反向·空垛位聚合"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, ST, 五维垛位, 正向反向]
+

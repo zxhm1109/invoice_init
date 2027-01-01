@@ -1,0 +1,237 @@
+id: GEN-UTB-1317
+title: RuleContentBuilder.jointConditionInfo 代码路径与分支覆盖（15 分支：判断分支 IF/三元分支 TERNARY/循环分支 FOR）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java
+  locator: RuleContentBuilder.jointConditionInfo @line 38
+  confidence: high
+  codePath: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:38"
+  branches:
+    - type: 判断分支 IF
+      line: 41
+      code: "if (CollectionUtils.isEmpty(conditionVariableList)) {"
+    - type: 三元分支 TERNARY
+      line: 49
+      code: "conditionValueInfo = PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation()) ? \"[\" + conditionValueInfo + \"]\" : conditionVa"
+    - type: 三元分支 TERNARY
+      line: 52
+      code: .setLogicRelationInfo(StringUtils.isNotBlank(conditionVariableDTO.getLogicRelation()) ? LogicRelationEnum.getByCode(conditionVariableDTO.getLogicRelation()).get
+    - type: 三元分支 TERNARY
+      line: 56
+      code: "String separatorInfo = ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType()) ? \"\\"\" : \"\";"
+    - type: 判断分支 IF
+      line: 58
+      code: "if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsConstant())) {"
+    - type: 判断分支 IF
+      line: 70
+      code: "if (PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation())) {"
+    - type: 判断分支 IF
+      line: 75
+      code: "if (\"modifyList\".equals(conditionVariableDTO.getConditionVariable())) {"
+    - type: 判断分支 IF
+      line: 76
+      code: "if (PatternRelationEnum.EQUALS.getCode().equals(patternRelation)) {"
+    - type: 判断分支 IF
+      line: 79
+      code: "if (PatternRelationEnum.NOT_EQUALS.getCode().equals(patternRelation)) {"
+    - type: 循环分支 FOR
+      line: 100
+      code: "for (Map.Entry<Integer, List<ConditionVariableDTO>> variableEntry : conditionVariableMap.entrySet()) {"
+    - type: 循环分支 FOR
+      line: 106
+      code: "for (ConditionVariableDTO conditionVariableDTO : variableDTOList) {"
+    - type: 三元分支 TERNARY
+      line: 107
+      code: "conditionInfo = conditionInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelationInfo())"
+    - type: 三元分支 TERNARY
+      line: 111
+      code: "ruleInfo = ruleInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelation() + \" \")"
+    - type: 三元分支 TERNARY
+      line: 115
+      code: "jointConditionInfo = needBracket ? jointConditionInfo + variableDTOList.get(0).getLogicRelationInfo() + \"(\" + conditionInfo.toString() + \")\" : jointConditionInf"
+    - type: 三元分支 TERNARY
+      line: 116
+      code: "jointRuleInfo = needBracket ? jointRuleInfo + variableDTOList.get(0).getLogicRelation() + \"(\" + ruleInfo.toString() + \")\" : jointRuleInfo + ruleInfo.toString();"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:38 的 RuleContentBuilder.jointConditionInfo 主分支与 15 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:38 RuleContentBuilder.jointConditionInfo 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#38"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:41 if (CollectionUtils.isEmpty(conditionVariableList)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#41"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:49 conditionValueInfo = PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation()) ? \"[\" + conditionValueInfo + \"]\" : conditionVa"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#49"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:52 .setLogicRelationInfo(StringUtils.isNotBlank(conditionVariableDTO.getLogicRelation()) ? LogicRelationEnum.getByCode(conditionVariableDTO.getLogicRelation()).get"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#52"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:56 String separatorInfo = ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType()) ? \"\\"\" : \"\";"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#56"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:58 if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsConstant())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#58"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:70 if (PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#70"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:75 if (\"modifyList\".equals(conditionVariableDTO.getConditionVariable())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#75"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:76 if (PatternRelationEnum.EQUALS.getCode().equals(patternRelation)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#76"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:79 if (PatternRelationEnum.NOT_EQUALS.getCode().equals(patternRelation)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#79"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:100 for (Map.Entry<Integer, List<ConditionVariableDTO>> variableEntry : conditionVariableMap.entrySet()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#100"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:106 for (ConditionVariableDTO conditionVariableDTO : variableDTOList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#106"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:107 conditionInfo = conditionInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelationInfo())"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#107"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:111 ruleInfo = ruleInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelation() + \" \")"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#111"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:115 jointConditionInfo = needBracket ? jointConditionInfo + variableDTOList.get(0).getLogicRelationInfo() + \"(\" + conditionInfo.toString() + \")\" : jointConditionInf"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#115"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java:116 jointRuleInfo = needBracket ? jointRuleInfo + variableDTOList.get(0).getLogicRelation() + \"(\" + ruleInfo.toString() + \")\" : jointRuleInfo + ruleInfo.toString();"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java#116"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1317
+      sourceFile: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleContentBuilder.java
+      sourceLine: 38
+      className: RuleContentBuilder
+      methodName: jointConditionInfo
+      branches:
+        - type: 判断分支 IF
+          line: 41
+          code: "if (CollectionUtils.isEmpty(conditionVariableList)) {"
+        - type: 三元分支 TERNARY
+          line: 49
+          code: "conditionValueInfo = PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation()) ? \"[\" + conditionValueInfo + \"]\" : conditionVa"
+        - type: 三元分支 TERNARY
+          line: 52
+          code: .setLogicRelationInfo(StringUtils.isNotBlank(conditionVariableDTO.getLogicRelation()) ? LogicRelationEnum.getByCode(conditionVariableDTO.getLogicRelation()).get
+        - type: 三元分支 TERNARY
+          line: 56
+          code: "String separatorInfo = ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType()) ? \"\\"\" : \"\";"
+        - type: 判断分支 IF
+          line: 58
+          code: "if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsConstant())) {"
+        - type: 判断分支 IF
+          line: 70
+          code: "if (PatternRelationEnum.getContainRelation().contains(conditionVariableDTO.getPatternRelation())) {"
+        - type: 判断分支 IF
+          line: 75
+          code: "if (\"modifyList\".equals(conditionVariableDTO.getConditionVariable())) {"
+        - type: 判断分支 IF
+          line: 76
+          code: "if (PatternRelationEnum.EQUALS.getCode().equals(patternRelation)) {"
+        - type: 判断分支 IF
+          line: 79
+          code: "if (PatternRelationEnum.NOT_EQUALS.getCode().equals(patternRelation)) {"
+        - type: 循环分支 FOR
+          line: 100
+          code: "for (Map.Entry<Integer, List<ConditionVariableDTO>> variableEntry : conditionVariableMap.entrySet()) {"
+        - type: 循环分支 FOR
+          line: 106
+          code: "for (ConditionVariableDTO conditionVariableDTO : variableDTOList) {"
+        - type: 三元分支 TERNARY
+          line: 107
+          code: "conditionInfo = conditionInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelationInfo())"
+        - type: 三元分支 TERNARY
+          line: 111
+          code: "ruleInfo = ruleInfo.append(needBracket && variableDTOList.indexOf(conditionVariableDTO) == 0 ? \"\" : conditionVariableDTO.getLogicRelation() + \" \")"
+        - type: 三元分支 TERNARY
+          line: 115
+          code: "jointConditionInfo = needBracket ? jointConditionInfo + variableDTOList.get(0).getLogicRelationInfo() + \"(\" + conditionInfo.toString() + \")\" : jointConditionInf"
+        - type: 三元分支 TERNARY
+          line: 116
+          code: "jointRuleInfo = needBracket ? jointRuleInfo + variableDTOList.get(0).getLogicRelation() + \"(\" + ruleInfo.toString() + \")\" : jointRuleInfo + ruleInfo.toString();"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

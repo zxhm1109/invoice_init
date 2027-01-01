@@ -1,0 +1,91 @@
+{
+ "caseId": "TC-DH-002",
+ "module": "DH",
+ "title": "\"提货单新增（选择合同订单）·按合同业务类型分流（一口价/已定价基差/移库子合同/未定价拦截）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对一口价合同订单新增提货单：申请量=10 吨、模式=经仓，保存提交审核并完成审核，查货款账单",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "对已定价基差合同订单新增提货单：申请量=10 吨、模式=经仓，保存提交审核并完成审核，查货款账单",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "对移库子合同订单新增提货单：申请量=5 吨、模式=经仓，保存提交审核并完成审核，查货款账单单价",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "对未定价普通基差合同订单新增提货单：申请量=5 吨、模式=经仓，点击保存",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/purchase/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-002-A 一口价合同提货单创建成功，货款账单=12000.00×10=120000.00 元",
+   "expected": "一口价合同提货单创建成功，货款账单=12000.00×10=120000.00 元",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231029 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-002-A 已定价基差合同提货单创建成功，货款账单=11866.56×10=118665.60 元（按合同单价计）",
+   "expected": "已定价基差合同提货单创建成功，货款账单=11866.56×10=118665.60 元（按合同单价计）",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231029 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-002-A 移库子合同未定价允许提货，货款账单按约定价 11866.56×5=59332.80 元生成",
+   "expected": "移库子合同未定价允许提货，货款账单按约定价 11866.56×5=59332.80 元生成",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231029 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

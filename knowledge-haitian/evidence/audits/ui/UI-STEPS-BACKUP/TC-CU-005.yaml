@@ -1,0 +1,44 @@
+id: TC-CU-005
+title: "销售提现生成付款账单与合同间转款"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-05]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /setting
+  - /setting/common
+  - /setting/goods
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在可用余额>0 的客户现金账户"
+data:
+  needs: ["提现额", "多合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "销售提现额≤可用余额提交"
+  - action: "提现额>可用余额提交"
+  - action: "执行同一客户多合同转款"
+assertions:
+  - kind: ui
+    expr: "提现不作为独立单据、校验≤可用余额、直接生成待核销付款账单（进入标准账单→应付单→付款核销链路）、冻结/扣减现金余额；超额被拦；合同间转款流水可追溯"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, CU]

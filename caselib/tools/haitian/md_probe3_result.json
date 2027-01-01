@@ -1,0 +1,218 @@
+{
+  "at": "2026-12-31T07:28:25.628Z",
+  "results": {
+    "group": {
+      "url": "/trial-ctrm/setting/client_manage/group",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/client_manage/group/group-update",
+      "text": "首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 客户管理 集团 客户 白名单 黑名单 银行账户 基本配置 品类 品牌 型号规格 单位 币别 汇率 合约月 物流公司 OA配置 通用设置 商品 报价 市场价格 公司主体 仓库 库位 首页 / 基础设置 / 集团新增/编辑 欢迎，ttc 退出 首页采购合同提货单采购账单应付集团 集团新增/编辑 基础信息 集团名称: 集团编号: 地址: 联系人: 联系电话: 取消 提交",
+      "form": null
+    },
+    "customer": {
+      "url": "/trial-ctrm/setting/client_manage/customer",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/customer-form?type=add",
+      "text": "首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 客户管理 集团 客户 白名单 黑名单 银行账户 基本配置 品类 品牌 型号规格 单位 币别 汇率 合约月 物流公司 OA配置 通用设置 商品 报价 市场价格 公司主体 仓库 库位 首页 / 基础设置 / 客户新增/编辑 欢迎，ttc 退出 首页采购合同提货单采购账单应付客户 客户新增/编辑 基本信息 客户名称: 0 / 20 客户编号: 客户类型: 客户性质: 企业 个人 集团: 地址: 0 / 50 联系人: 0 / 20 联系电话: 邮箱: 0 / 128 状态: 启用 禁用 发票信息 纳税人识别号: 发票抬头: 发票类型: 发票地址: 0 / 128 发票电话: 0 / 32 信用代码: 0 / 32 业务范围 序号 公司主体 采销类型 品类 操作 1 上海甜头菜供应链有限公司 采购 豆粕 编辑业务信息 删除 添加业务范围 附件 选择文件 支持格式：.rar .zip .doc .docx .pdf ，单个文件不能超过20MB 返回 提交"
+    },
+    "quote": {
+      "title": "添加报价",
+      "text": "添加报价\n编号或名称\n品类\n品牌\n查询\n重置\n\t\n商品编号\n\t\n商品名称\n\t\n品类\n\t\n品牌\n\t\n型号规格\n\t\n计量单位\n暂无数据\n下一步\n取消",
+      "buttons": [
+        "查询",
+        "重置",
+        "下一步",
+        "取消"
+      ],
+      "inputs": [
+        {
+          "placeholder": "请输入商品名称或商品编号",
+          "type": "text",
+          "cls": "input"
+        },
+        {
+          "placeholder": "请选择",
+          "type": "text",
+          "cls": "select"
+        },
+        {
+          "placeholder": "请选择",
+          "type": "text",
+          "cls": "select"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        }
+      ],
+      "selects": [
+        "",
+        ""
+      ],
+      "tables": 1,
+      "radios": []
+    },
+    "whitelist": {
+      "title": "添加白名单客户",
+      "text": "添加白名单客户\n客户名称\n查询\n重置\n\t\n客户名称\n\t\n客户编号\n\t\n创建时间\n\t\n客户类型\n\t\n集团\n\t\n联系人\n\t\n联系电话\n\t\nE2E05-个人客户\n\t\nE2E05PER01\n\t\n2026-12-31 10:39:56\n\t\n终端客户\n\t\n-\n\t\n张三个人\n\t\n13800138099\n\n\n\t\n三河汇福粮油集团饲料蛋白有限公司\n\t\nK2714\n\t\n2026-12-03 17:20:27\n\t\n贸易商\n\t\n-\n\t\n三河\n\t\n13120806666\n\n\n\t\n江苏汇福蛋白科技有限公司\n\t\nK2713\n\t\n2026-12-03 17:19:59\n\t\n贸易商\n\t\n-\n\t\n江苏汇福\n\t\n13120808080\n\n\n\t\n辽宁汇福荣兴蛋白科技有限公司\n\t\nK2712\n\t\n2026-12-03 17:11:37\n\t\n贸易商\n\t\n-\n\t\n汇福\n\t\n13120202020\n\n\n\t\nBANKCODE验证三临时客户请勿使用\n\t\nK2711\n\t\n2026-12-03 15:47:37\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\nBANKCODE验证二临时客户请勿使用\n\t\nK2710\n\t\n2026-12-03 15:41:37\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\nBANKCODE验证临时客户请勿使用\n\t\nK2709\n\t\n2026-12-03 15:33:24\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\n山东融汇世纪米业有限公司\n\t\nK2707\n\t\n2026-12-03 15:24:30\n\t\n贸易商\n\t\n-\n\t\n张书豪\n\t\n18253796877\n\n\n\t\n北京林源铭盛商贸有限公司\n\t\nK2706\n\t\n2026-12-03 15:18:02\n\t\n贸易商\n\t\n-\n\t\n毛振涛\n\t\n17601016999\n\n\n\t\n1233\n\t\n1233\n\t\n2026-12-01 17:31:20\n\t\n贸易商\n\t\n-\n\t\n",
+      "buttons": [
+        "查询",
+        "重置",
+        "确定",
+        "取消"
+      ],
+      "inputs": [
+        {
+          "placeholder": "请输入",
+          "type": "text",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "请选择",
+          "type": "text",
+          "cls": "select"
+        }
+      ],
+      "selects": [
+        ""
+      ],
+      "tables": 1,
+      "radios": []
+    },
+    "blacklist": {
+      "title": "添加黑名单客户",
+      "text": "添加黑名单客户\n客户名称\n查询\n重置\n\t\n客户名称\n\t\n客户编号\n\t\n创建时间\n\t\n客户类型\n\t\n集团\n\t\n联系人\n\t\n联系电话\n\t\nE2E05-个人客户\n\t\nE2E05PER01\n\t\n2026-12-31 10:39:56\n\t\n终端客户\n\t\n-\n\t\n张三个人\n\t\n13800138099\n\n\n\t\n三河汇福粮油集团饲料蛋白有限公司\n\t\nK2714\n\t\n2026-12-03 17:20:27\n\t\n贸易商\n\t\n-\n\t\n三河\n\t\n13120806666\n\n\n\t\n江苏汇福蛋白科技有限公司\n\t\nK2713\n\t\n2026-12-03 17:19:59\n\t\n贸易商\n\t\n-\n\t\n江苏汇福\n\t\n13120808080\n\n\n\t\n辽宁汇福荣兴蛋白科技有限公司\n\t\nK2712\n\t\n2026-12-03 17:11:37\n\t\n贸易商\n\t\n-\n\t\n汇福\n\t\n13120202020\n\n\n\t\nBANKCODE验证三临时客户请勿使用\n\t\nK2711\n\t\n2026-12-03 15:47:37\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\nBANKCODE验证二临时客户请勿使用\n\t\nK2710\n\t\n2026-12-03 15:41:37\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\nBANKCODE验证临时客户请勿使用\n\t\nK2709\n\t\n2026-12-03 15:33:24\n\t\n贸易商\n\t\n-\n\t\n-\n\t\n-\n\n\n\t\n山东融汇世纪米业有限公司\n\t\nK2707\n\t\n2026-12-03 15:24:30\n\t\n贸易商\n\t\n-\n\t\n张书豪\n\t\n18253796877\n\n\n\t\n北京林源铭盛商贸有限公司\n\t\nK2706\n\t\n2026-12-03 15:18:02\n\t\n贸易商\n\t\n-\n\t\n毛振涛\n\t\n17601016999\n\n\n\t\n1233\n\t\n1233\n\t\n2026-12-01 17:31:20\n\t\n贸易商\n\t\n-\n\t\n",
+      "buttons": [
+        "查询",
+        "重置",
+        "确定",
+        "取消"
+      ],
+      "inputs": [
+        {
+          "placeholder": "请输入",
+          "type": "text",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "",
+          "type": "checkbox",
+          "cls": "input"
+        },
+        {
+          "placeholder": "请选择",
+          "type": "text",
+          "cls": "select"
+        }
+      ],
+      "selects": [
+        ""
+      ],
+      "tables": 1,
+      "radios": []
+    }
+  }
+}

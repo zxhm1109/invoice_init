@@ -1,0 +1,66 @@
+id: TC-CT-001
+title: "合同创建·全字段录入与生命周期落库验证（草稿→提交→审核→生效中）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# 2026-12-31 全量人工评审重写（R-001~R-006/R-044/R-045/R-062 口径）；主数据前置见 TC-MD 系列（R-065）
+routes: ["/contract/purchase/list", "/contract/purchase/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-001；§9.1 执行方式与证据分层"
+  confidence: high
+preconditions:
+  - "HTAI-TEST-* 主数据集已就绪（由 TC-MD 数据准备用例创建/恢复）：主体 HTAI-TEST-主体、客户 HTAI-TEST-客户A、商品 HTAI-TEST-商品1/商品2、启用中仓库 HTAI-TEST-仓库1/仓库2、业务员、币别、税率字典、客户业务线配置（含定金释放方式与保证金比例）"
+  - "测试账号有合同录入权限"
+data:
+  needs: ["HTAI-TEST-主体", "HTAI-TEST-客户A", "HTAI-TEST-商品1", "HTAI-TEST-商品2", "HTAI-TEST-仓库1", "HTAI-TEST-仓库2", "客户业务线配置（定金释放方式/保证金比例）"]
+  pool: synthetic
+  refs: ["TC-MD 数据准备用例（R-065 主数据前置）"]
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向·创建] 合同→采购→合同列表→点「合同创建」，在「采购合同创建」弹窗录入主表全字段：贸易方式=内贸、货物类型=完税现货、采销=采购、主体=HTAI-TEST-主体、客户=HTAI-TEST-客户A、业务员=HTAI-TEST-业务员、币别=人民币、税率=13%、付款方式=银行转账、合同模板归属=我方、交提货周期起止；核对自动带入字段：定金释放方式与点价后保证金比例由客户业务线配置自动带出且不可编辑；客户合同编号留空（默认=系统编号）"
+    ui: {route: '/contract/purchase/list', buttons: ['合同创建'], fields: ['贸易方式', '货物类型', '采销', '主体', '客户', '业务员', '币别', '税率', '付款方式', '合同模板归属', '交提货周期', '客户合同编号', '定金释放方式', '保证金比例'], unresolved: false}
+  - action: "[正向·创建] 切换到「商品明细」页签新增两行明细（多商品）：行1 商品=HTAI-TEST-商品1、数量=23.75、单价=11866.56、税率=13%；行2 商品=HTAI-TEST-商品2、数量=13.5、单价=12015.8；核对主表申请数量=两行合计 37.25"
+    ui: {route: '/contract/purchase/list', buttons: ['新增明细'], fields: ['商品', '数量', '单价', '税率'], unresolved: false}
+  - action: "[正向·创建] 填写提货信息：交提货仓库多选 HTAI-TEST-仓库1+仓库2（经仓必选启用中仓库，多选逗号分隔），仓库地址自动带出"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: ['交提货仓库', '仓库地址'], unresolved: false}
+  - action: "[正向·保存] 点击「保存草稿」→ 页面自动跳转合同列表页 → 打开「合同-采购-提货申请单（TT）」菜单 → 列表查到刚创建的 TT → 点击 TT 编号进入详情，逐字段核对主表与明细显示值"
+    ui: {route: '/contract/purchase/apply', buttons: ['保存草稿'], fields: [], unresolved: false}
+  - action: "[正向·提交] 在 TT 详情点击「提交」，核对 TT 状态流转与合同信息（生效前置态）"
+    ui: {route: '/contract/purchase/apply', buttons: ['提交'], fields: [], unresolved: false}
+  - action: "[正向·审核] 操作「审核通过」，核对 TT 状态、contract_code 回填与合同信息（生效中）"
+    ui: {route: '/contract/purchase/apply', buttons: ['审核通过'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向·建单确证] 全字段保存成功：草稿 TT 详情逐字段显示值与填写一致；dbt_trade_ticket 落库行与填写一致（数量 23.75/13.5 两行明细、主表申请数量=37.25 合计）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·全字段落库"}
+  - kind: ui
+    expr: "[正向·自动带入] 定金释放方式、点价后保证金比例由客户业务线配置自动带出、不可编辑，值与配置一致（R-001②）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·客户业务线配置"}
+  - kind: ui
+    expr: "[正向·多仓库] 交提货仓库支持多选（2 个启用中仓库，stock_ids 多选逗号分隔），仓库地址自动带出（R-001③；需求真源：合同说明 20261230 第 69 行）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "第 69 行·stock_ids 多选"}
+  - kind: ui
+    expr: "[正向·编号] 客户合同编号留空保存后，默认与系统合同编号一致（R-045③）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·编号规则"}
+  - kind: ui
+    expr: "[正向·生命周期] TT 提交后状态=待审核（合同未生成）；审核通过后 TT status=5、contract_code 回填、合同状态=生效中、保证金账户×1 自动创建、初始保证金账单=合同总金额×客户业务线配置保证金比例（R-005；E2E-01 六轮实证）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·TT→合同生效"}
+  - kind: ui
+    expr: "[正向] 保存草稿后「合同-采购-合同」列表无该 TT 对应合同记录（草稿 TT 不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 15 条"}
+exec: []
+exec_note: "弹窗字段全集以环境恢复后前端实测为准（R-001① 全字段清单基准=前端实际字段∪需求字段表）；OA 轨与本地审核轨双轨执行口径见方案 §9.1。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同, 全字段, 生命周期, 评审重写-20261231]

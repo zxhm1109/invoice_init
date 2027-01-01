@@ -1,0 +1,49 @@
+id: TC-BL-022
+title: "应付单1:1派生边界与单笔应付自动生成付款申请单（无人工新建）"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-04]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.4 应付单与付款申请单"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["仅需实付账单缺口", "无需实收付/挂账类账单", "待付款应付单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】对仅需实付账单核销缺口核对派生1:1待付款应付单"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对无需实收付/业务费用/期货入金账单核对是否生成应付"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "对单张应付发起支付核对自动生成1:1付款申请单与字段｜入口=/payment/pay/payment｜按钮=「新增」"
+    ui: {route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "尝试人工新建付款申请单｜入口=/contract/sale/apply｜按钮=「合同创建」"
+    ui: {route: '/contract/sale/apply', buttons: ['合同创建'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "仅需要实付的账单核销出现缺口或发起支付时派生1:1应付单，无需实收付/挂账类及业务费用/期货入金不生成应付"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "正向+反向·应付派生边界"}
+  - kind: ui
+    expr: "单张待付款应付发起支付自动生成1:1付款申请单，字段含关联应付单/关联账单ID/requestid/OA审批ID/OA回调流水号；不提供人工新建入口、直调被拒"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "正向+反向·申请单生成"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 应付与申请单, 正向反向]
+

@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-132",
+  "type": "产品缺陷",
+  "severity": "高",
+  "title": "合同导出接口 POST /huanghe/contract/export 返回 401 且页面控制台报 JS_ERROR xf",
+  "caseIds": ["TC-E2E-06"],
+  "discoveredIn": "RQ-20261230-ZJ-001",
+  "actual": "真实浏览器登录态内（同会话其他业务请求均 200）触发 POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contract/export，body={\"condition\":{\"salesType\":2}}，响应 401；同时该页面控制台出现 JS_ERROR xf。导致 TC-E2E-06（复杂资金核销+伴生还款+提现）的 3 条业务断言全部未能确证，FAIL。",
+  "expected": "已登录用户在合同销售列表导出应返回 200 并下载文件（或明确权限提示），不应 401；页面不应出现未捕获 JS 异常。",
+  "evidence": ["caselib/reports/ui/aitf-haitian-RQ-20261230-ZJ-001/evidence/TC-E2E-06.json", "campaigns/RQ-20261230-ZJ-001/3-report/测试报告.md"],
+  "repro": "登录 trial-ctrm → 合同-销售列表 → 触发导出；抓 POST /huanghe/contract/export 观察状态码与响应体；查看浏览器控制台。",
+  "retestCriteria": "1) 同登录态下 contract/export 返回 200 或明确业务提示（非 401）；2) 页面无 JS_ERROR；3) TC-E2E-06 复测 A1~A3 断言按真实观测判定。",
+  "owner": "开发/后端合同导出接口",
+  "nextAction": "请开发核实导出接口鉴权（是否独立下载令牌/权限码）与前端 xf 报错来源；修复后新轮次复测。",
+  "status": "OPEN"
+}

@@ -1,0 +1,46 @@
+id: TC-RG-003
+title: "RG-13 收款归集（流水认领多账单）"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-13]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在银行收款流水与多张账单"
+data:
+  needs: ["银行流水", "多张账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "归集流水到客户账户后一个流水按金额认领多个账单"
+  - action: "撤销归集/认领"
+assertions:
+  - kind: ui
+    expr: "一个流水支持认领多个账单（按金额认领、非物理拆分流水）、撤销归集/认领均正确落账"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "Σ认领额超过流水金额时被拦；已归集流水不可重复归集"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "认领上限/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, RG]

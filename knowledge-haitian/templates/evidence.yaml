@@ -1,0 +1,20 @@
+# 原始物料登记模板 —— 复制后改名 EV-<来源类型>-YYYYMMDD-NNN.yaml
+# 原始文件放 evidence/images|sheets|legacy|code|db/，本文件只做登记与提取结果索引
+id: EV-IMG-20261211-001
+kind: image
+file: images/EV-IMG-20261211-001.png
+original_name: ""
+source:
+  provider: 产品提供
+  received_at: 2026-12-11
+  locator: 第1页 合同列表
+confidence: medium
+extracted_items:
+  - statement: 合同列表操作列含「冻结」「解冻」入口
+    maps_to: R-CT-001
+    confidence: medium
+  - statement: 合同状态包含 执行中 / 已冻结
+    maps_to: R-CT-001
+    confidence: medium
+unparsed: []
+notes: 图片解析存在误读风险，confirmed 前必须人工核对

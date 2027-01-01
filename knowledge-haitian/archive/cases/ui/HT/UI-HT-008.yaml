@@ -1,0 +1,44 @@
+id: UI-HT-008
+title: 仓库盘点盘盈与盘亏界面操作
+layer: ui
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-007]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[7]"
+  confidence: high
+preconditions:
+  - 测试账号已登录且有盘点权限
+  - 存在某仓库某商品在库记录
+data:
+  needs: [在库商品, 盘点单]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销盘点单
+steps:
+  - action: 进入盘点单新增页，选择仓库与商品，录入实盘数量大于账面数量并确认盘盈
+  - action: 在库存查询页查看该商品在库数量
+  - action: 新建盘点单录入实盘数量小于账面数量，确认盘亏
+  - action: 刷新库存查询页查看在库数量
+expect:
+  - 盘盈后在库数量=盘盈前+盘盈量
+  - 盘亏后在库数量=盘亏前-盘亏量
+assertions:
+  - kind: ui
+    expr: 盘点单查询页盘盈后在库数量=盘盈前+盘盈量
+    oracle: {kind: spec, ref: "R-HT-007#acceptance[0]"}
+  - kind: ui
+    expr: 盘点单查询页盘亏后在库数量=盘亏前-盘亏量
+    oracle: {kind: spec, ref: "R-HT-007#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [盘点, pair_with:API-HT-008]

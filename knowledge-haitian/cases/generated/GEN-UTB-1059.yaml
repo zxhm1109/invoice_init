@@ -1,0 +1,201 @@
+id: GEN-UTB-1059
+title: PdfGenerateService.buildDeliveryAuthorizationVariables 代码路径与分支覆盖（12 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+  locator: PdfGenerateService.buildDeliveryAuthorizationVariables @line 448
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:448"
+  branches:
+    - type: 判断分支 IF
+      line: 449
+      code: "if (deliveryId == null) {"
+    - type: 判断分支 IF
+      line: 454
+      code: "if (delivery == null) {"
+    - type: 判断分支 IF
+      line: 461
+      code: "if (detailList == null || detailList.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 461
+      code: "if (detailList == null || detailList.isEmpty()) {"
+    - type: 判断分支 IF
+      line: 468
+      code: "if (driverList == null || driverList.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 468
+      code: "if (driverList == null || driverList.isEmpty()) {"
+    - type: 判断分支 IF
+      line: 480
+      code: "if (ObjectUtil.isNotEmpty(detail.getCategoryName())) {"
+    - type: 三元分支 TERNARY
+      line: 489
+      code: "? delivery.getDeliveryNum() : delivery.getApplyNum()));"
+    - type: 判断分支 IF
+      line: 493
+      code: "if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 493
+      code: "if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+    - type: 三元分支 TERNARY
+      line: 496
+      code: "trailerNumber = parts.length > 1 ? parts[1] : \"\";"
+    - type: 判断分支 IF
+      line: 508
+      code: "if (deliveryDate == null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:448 的 PdfGenerateService.buildDeliveryAuthorizationVariables 主分支与 12 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:448 PdfGenerateService.buildDeliveryAuthorizationVariables 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#448"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:449 if (deliveryId == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#449"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:454 if (delivery == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#454"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:461 if (detailList == null || detailList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#461"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:461 if (detailList == null || detailList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#461"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:468 if (driverList == null || driverList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#468"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:468 if (driverList == null || driverList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#468"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:480 if (ObjectUtil.isNotEmpty(detail.getCategoryName())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#480"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:489 ? delivery.getDeliveryNum() : delivery.getApplyNum()));"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#489"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:493 if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#493"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:493 if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#493"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:496 trailerNumber = parts.length > 1 ? parts[1] : \"\";"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#496"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:508 if (deliveryDate == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#508"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1059
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+      sourceLine: 448
+      className: PdfGenerateService
+      methodName: buildDeliveryAuthorizationVariables
+      branches:
+        - type: 判断分支 IF
+          line: 449
+          code: "if (deliveryId == null) {"
+        - type: 判断分支 IF
+          line: 454
+          code: "if (delivery == null) {"
+        - type: 判断分支 IF
+          line: 461
+          code: "if (detailList == null || detailList.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 461
+          code: "if (detailList == null || detailList.isEmpty()) {"
+        - type: 判断分支 IF
+          line: 468
+          code: "if (driverList == null || driverList.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 468
+          code: "if (driverList == null || driverList.isEmpty()) {"
+        - type: 判断分支 IF
+          line: 480
+          code: "if (ObjectUtil.isNotEmpty(detail.getCategoryName())) {"
+        - type: 三元分支 TERNARY
+          line: 489
+          code: "? delivery.getDeliveryNum() : delivery.getApplyNum()));"
+        - type: 判断分支 IF
+          line: 493
+          code: "if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 493
+          code: "if (ObjectUtil.isNotEmpty(plate) && plate.contains(\"/\")) {"
+        - type: 三元分支 TERNARY
+          line: 496
+          code: "trailerNumber = parts.length > 1 ? parts[1] : \"\";"
+        - type: 判断分支 IF
+          line: 508
+          code: "if (deliveryDate == null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

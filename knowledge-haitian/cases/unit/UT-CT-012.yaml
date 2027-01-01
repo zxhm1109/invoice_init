@@ -1,0 +1,55 @@
+id: UT-CT-012
+title: delivered_num 已提货量磅差不改合同量
+layer: unit
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-03-06
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+- '规则键待在 rules/RULES.yaml 登记 kind: formula 并确认非 draft 后升级 oracle 为 rule'
+data:
+  needs:
+  - 合同订单基准数据集（42.5/3.0/7.5/1.0/2.5/4.0/25.0/3.0/20.0）
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 已完成提货单 apply_num=20.0 吨，结算量=19.8 吨
+- action: 读取 delivered_num
+- action: 结算量改为 20.2 吨后读取 delivered_num
+assertions:
+- kind: field
+  expr: delivered_num=20.0（按 apply_num 实占）
+  oracle:
+    kind: spec
+    ref: requirements/source/CTRM需求与GAP改造说明书_20261215.md#第三章 3.1 合同订单关键变量清单
+    note: 已提货量
+- kind: field
+  expr: 磅差不改合同量，delivered_num 仍=20.0
+  oracle:
+    kind: spec
+    ref: requirements/source/CTRM需求与GAP改造说明书_20261215.md#第三章 3.1 合同订单关键变量清单
+    note: 磅差走资金不改合同量/负向
+exec: []
+exec_note: '纯计算规则，以 12-15 说明书第三章公式为 Oracle；待 RULES.yaml 登记对应 kind: formula 规则并确认后升级 rule。'
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- L1规则单元
+- 28公式

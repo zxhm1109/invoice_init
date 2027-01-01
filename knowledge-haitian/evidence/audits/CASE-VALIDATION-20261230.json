@@ -1,0 +1,156 @@
+{
+  "at": "2026-12-31T10:58:41.140Z",
+  "dirs": {
+    "cases/formal": {
+      "total": 509,
+      "parseFail": 0,
+      "schemaFail": 0,
+      "retired": 153,
+      "status": {
+        "draft": 355,
+        "retired": 153,
+        "executable": 1
+      },
+      "layers": {
+        "ui": 496,
+        "api": 13
+      },
+      "modules": {
+        "SY": 64,
+        "BL": 40,
+        "CT": 105,
+        "CU": 44,
+        "DH": 54,
+        "IN": 37,
+        "ST": 64,
+        "FP": 31,
+        "MD": 27,
+        "RG": 19,
+        "WL": 24
+      }
+    },
+    "cases/unit": {
+      "total": 47,
+      "parseFail": 0,
+      "schemaFail": 0,
+      "retired": 0,
+      "status": {
+        "draft": 47
+      },
+      "layers": {
+        "unit": 47
+      },
+      "modules": {
+        "BL": 4,
+        "CT": 23,
+        "CU": 2,
+        "DH": 10,
+        "FP": 2,
+        "IN": 2,
+        "MD": 2,
+        "ST": 2
+      }
+    },
+    "cases/contract": {
+      "total": 38,
+      "parseFail": 0,
+      "schemaFail": 0,
+      "retired": 0,
+      "status": {
+        "draft": 38
+      },
+      "layers": {
+        "api": 38
+      },
+      "modules": {
+        "BL": 6,
+        "CT": 4,
+        "CU": 4,
+        "DH": 2,
+        "FP": 3,
+        "IN": 2,
+        "MD": 2,
+        "ST": 4,
+        "SY": 9,
+        "WL": 2
+      }
+    },
+    "cases/generated": {
+      "total": 2522,
+      "parseFail": 0,
+      "schemaFail": 0,
+      "retired": 1,
+      "status": {
+        "executable": 2516,
+        "draft": 5,
+        "retired": 1
+      },
+      "layers": {
+        "api": 549,
+        "ui": 5,
+        "unit": 1968
+      },
+      "modules": {
+        "MD": 1587,
+        "BL": 52,
+        "CU": 54,
+        "ST": 35,
+        "DH": 19,
+        "FP": 27,
+        "WL": 6,
+        "SY": 61,
+        "CT": 607,
+        "IN": 20,
+        "GEN": 54
+      }
+    }
+  },
+  "errors": [],
+  "oldResidual": [
+    {
+      "file": "cases/formal/TC-FP-004.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/formal/TC-FP-027.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/unit/UT-FP-001.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/contract/API-FP-001.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/contract/API-FP-002.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/contract/API-FP-003.yaml",
+      "pattern": "旧含税手数"
+    },
+    {
+      "file": "cases/contract/API-ST-001.yaml",
+      "pattern": "垛位/垛位开关"
+    },
+    {
+      "file": "cases/contract/API-ST-002.yaml",
+      "pattern": "调拨单独立"
+    },
+    {
+      "file": "cases/contract/API-WL-001.yaml",
+      "pattern": "调拨单独立"
+    }
+  ],
+  "retired": 154,
+  "activeOrDraft": 2962,
+  "semantic": {
+    "deferredResidue": [],
+    "settledDxx": [],
+    "stalePendingRef": [],
+    "reqPatternFail": [],
+    "retiredRefMissing": []
+  }
+}

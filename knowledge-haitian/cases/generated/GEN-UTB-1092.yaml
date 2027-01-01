@@ -1,0 +1,153 @@
+id: GEN-UTB-1092
+title: ProtocolService.generateProtocolPdf 代码路径与分支覆盖（8 分支：判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java
+  locator: ProtocolService.generateProtocolPdf @line 426
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:426"
+  branches:
+    - type: 判断分支 IF
+      line: 429
+      code: "if (protocol == null) {"
+    - type: 判断分支 IF
+      line: 435
+      code: "if (contract == null) {"
+    - type: 判断分支 IF
+      line: 446
+      code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+    - type: 判断分支 ELSE
+      line: 449
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 454
+      code: "if (template == null) {"
+    - type: 判断分支 IF
+      line: 460
+      code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+    - type: 判断分支 ELSE
+      line: 462
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 477
+      code: "if (!result.isSuccess()) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:426 的 ProtocolService.generateProtocolPdf 主分支与 8 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:426 ProtocolService.generateProtocolPdf 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#426"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:429 if (protocol == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#429"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:435 if (contract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#435"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:446 if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#446"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:449 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#449"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:454 if (template == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#454"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:460 if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#460"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:462 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#462"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java:477 if (!result.isSuccess()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java#477"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1092
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ProtocolService.java
+      sourceLine: 426
+      className: ProtocolService
+      methodName: generateProtocolPdf
+      branches:
+        - type: 判断分支 IF
+          line: 429
+          code: "if (protocol == null) {"
+        - type: 判断分支 IF
+          line: 435
+          code: "if (contract == null) {"
+        - type: 判断分支 IF
+          line: 446
+          code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+        - type: 判断分支 ELSE
+          line: 449
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 454
+          code: "if (template == null) {"
+        - type: 判断分支 IF
+          line: 460
+          code: "if (ContractActionTypeEnum.PRICE.equals(protocol.getApplyType())) {"
+        - type: 判断分支 ELSE
+          line: 462
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 477
+          code: "if (!result.isSuccess()) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

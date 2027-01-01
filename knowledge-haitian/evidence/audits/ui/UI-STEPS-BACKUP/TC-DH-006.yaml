@@ -1,0 +1,55 @@
+id: TC-DH-006
+title: "背靠背提货匹配〔不经仓〕与提货模式分流（同规格校验、无出入库）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-04", "REQ-03-05"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /delivery
+  - /delivery/sale
+  - /delivery/apply
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-006"
+  confidence: high
+preconditions:
+  - "上游采购合同：商品=多晶硅（致密料）、数量 15 吨、单价 12000.00 元/吨，未提量 15 吨"
+  - "销售合同（不经仓）：商品=多晶硅（致密料）、数量 15 吨，剩余可提量 15 吨"
+data:
+  needs: ["上游采购合同与同规格销售合同", "规格不一致的另一上游合同（多晶硅（颗粒料））"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对销售合同新增提货单：模式=不经仓（背靠背）、申请量=15 吨，选择上游采购合同匹配并保存提交审核，完成审核"
+  - action: "查匹配状态与上游采购合同未提量追踪"
+  - action: "对该不经仓提货单查出入库操作入口与仓库在库量"
+  - action: "另建背靠背提货单尝试匹配规格不一致的上游合同（多晶硅（颗粒料））并保存"
+assertions:
+  - kind: ui
+    expr: "背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-04"}
+  - kind: ui
+    expr: "不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-04/05"}
+  - kind: ui
+    expr: "不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05"}
+  - kind: ui
+    expr: "规格不一致（致密料 vs 颗粒料）的背靠背匹配被拦截并提示规格不符，不生成提货单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-04 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]

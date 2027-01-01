@@ -1,0 +1,55 @@
+id: "API-ST-002"
+title: "库存变更单（含调拨）同仓/跨仓 1:N 与三轴防空转接口契约"
+layer: "api"
+domain: "inventory"
+module: "ST"
+type: "契约"
+priority: "P0"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-05-01"
+- "REQ-05-03"
+routes: []
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 仓储与库存（库存变更单含调拨）"
+  confidence: "high"
+preconditions:
+- "仓库/库位/货物属性主数据已备"
+- "独立调拨单与库存变更单旧入口已下线"
+data:
+  needs:
+  - "同仓变更单"
+  - "跨仓变更单 ×2"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "直调旧调拨单/库存变更单拆分入口与通用质检单关联入口"
+- action: "以三轴全同坐标提交库存变更单"
+- action: "同仓变更单审核通过，查询源出库单与目标入库单"
+- action: "跨仓变更单审核通过并调用 3 次调拨入库接口（40+35+25），查询状态与在途；第 4 次超额入库直调"
+assertions:
+- kind: "http"
+  expr: "旧调拨单独立入口、通用质检单关联/透传/拦截入口返回 404/410；BG+YYYYMMDD+4位 单号与唯一库存变更单入口生效"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§3 合二为一", note: "05 定稿 / CR-006 暂缓"}
+- kind: "body"
+  expr: "三轴全同返回 400/409 且不落库；同仓审核通过事务内生成 1 出 1 入并直达 40 已完成、无 35 调拨中与在途"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "2026-12-30 定稿对齐"}
+- kind: "body"
+  expr: "跨仓审核通过仅生成调出仓出库单进入 35 调拨中；1:N 分批入库在途按 60/25/0 递减、末批归 0 自动流转 40 已完成；累计达量后超额入库返回 400/409"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 库存变更状态机", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "接口路径与入参待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L2接口契约"
+- "05定稿"

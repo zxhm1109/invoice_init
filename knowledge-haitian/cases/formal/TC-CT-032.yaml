@@ -1,0 +1,53 @@
+id: TC-CT-032
+title: "定价·换月（拆子合同/原合同量变更/保证金划转）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-032"
+  confidence: high
+preconditions:
+  - "生效中合同：数量 42.5 吨、合约月 2601、单价 11866.56 元/吨、可点价量 42.5 吨、保证金 25216.44 元"
+data:
+  needs: ["生效中合同", "新合约月 2603"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表对该合同行点击「操作」→「转月」，在「采购定价申请」弹窗选择该合同、填写操作量=18.75 吨并选择转入合约=2603，点击「提交申请」并经 OA 首次 APPROVAL 回调生效后，查询原合同与换月子合同的状态、数量、保证金
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "再次点击「操作」→「转月」，填写操作量=52.5 吨（超过可点价量 42.5 吨）并点击「提交申请」｜入口=/contract/sale/list｜按钮=「保存草稿」/「提交」｜控件=「操作」/「操作量」"
+    ui: {route: '/contract/sale/list', buttons: ['保存草稿', '提交'], fields: ['操作', '操作量'], unresolved: false}
+  - action: "[核对] 对照断言 1..4 逐项取证：1) 审批通过后生成 1 条换月子合同（数量 18.75 吨、合约月 2603），原合；2) 按比例划转保证金 11124.90 元至换月子合同（原合同 14091.54 元；3) 换月子合同记录父合同编号与溯源关系，合约月显示 2603；4) 换月数量 52.5 吨超过可点价量 42.5 吨时提交被拦截并提示超量"
+assertions:
+  - kind: ui
+    expr: "审批通过后生成 1 条换月子合同（数量 18.75 吨、合约月 2603），原合同保持生效中、数量变更为 23.75 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "按比例划转保证金 11124.90 元至换月子合同（原合同 14091.54 元、子合同 11124.90 元）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "换月子合同记录父合同编号与溯源关系，合约月显示 2603"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "换月数量 52.5 吨超过可点价量 42.5 吨时提交被拦截并提示超量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

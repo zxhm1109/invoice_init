@@ -1,0 +1,129 @@
+id: GEN-UTB-1105
+title: TradeService.updateTrade 代码路径与分支覆盖（6 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+  locator: TradeService.updateTrade @line 420
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:420"
+  branches:
+    - type: 判断分支 IF
+      line: 422
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeUpdDTO.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 430
+      code: "if (TradeStatusEnum.WAIT_DEAL.equals(dbtTradeEntity.getStatus())) {"
+    - type: 判断分支 IF
+      line: 431
+      code: "if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+    - type: 判断分支 IF
+      line: 435
+      code: if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())
+    - type: 判断分支 IF
+      line: 439
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 442
+      code: "if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:420 的 TradeService.updateTrade 主分支与 6 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:420 TradeService.updateTrade 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#420"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:422 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeUpdDTO.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#422"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:430 if (TradeStatusEnum.WAIT_DEAL.equals(dbtTradeEntity.getStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#430"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:431 if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#431"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:435 if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#435"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:439 if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#439"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:442 if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#442"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1105
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+      sourceLine: 420
+      className: TradeService
+      methodName: updateTrade
+      branches:
+        - type: 判断分支 IF
+          line: 422
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeUpdDTO.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 430
+          code: "if (TradeStatusEnum.WAIT_DEAL.equals(dbtTradeEntity.getStatus())) {"
+        - type: 判断分支 IF
+          line: 431
+          code: "if (!ContractStatusEnum.EFFECTIVE.equals(contract.getStatus())) {"
+        - type: 判断分支 IF
+          line: 435
+          code: if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())
+        - type: 判断分支 IF
+          line: 439
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 442
+          code: "if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,55 @@
+id: TC-CT-005
+title: "TT 新增·贸易形式 6 个合法组合（场景法·基本流）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-005"
+  confidence: high
+preconditions:
+  - "贸易方式字典含 内贸、外贸一般进口、外贸保税进口、外贸出口、转口贸易"
+  - "货物类型字典含 完税现货、标准仓单、保税货、海运提单"
+  - "各组合对应商品与仓库齐全"
+data:
+  needs: ["6 个合法组合", "商品与仓库"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "场景 1：在「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，选择贸易方式=内贸、货物类型=完税现货，填写申请数量=42.5、单价=11866.56，点击「保存草稿」"
+  - action: "场景 2：再次点击「合同创建」，选择贸易方式=内贸、货物类型=标准仓单，填写交易所编码=上海期货交易所、申请数量=42.5、单价=11866.56，点击「保存草稿」"
+  - action: "场景 3：再次点击「合同创建」，选择贸易方式=外贸一般进口、货物类型=完税现货，填写申请数量=42.5、单价=11866.56，点击「保存草稿」"
+  - action: "场景 4：再次点击「合同创建」，选择贸易方式=外贸保税进口、货物类型=保税货，填写申请数量=42.5、单价=11866.56，点击「保存草稿」"
+  - action: "场景 5：再次点击「合同创建」，选择贸易方式=外贸出口、货物类型=海运提单，填写申请数量=42.5、单价=11866.56，点击「保存草稿」"
+  - action: "场景 6：再次点击「合同创建」，选择贸易方式=转口贸易、货物类型=海运提单，填写申请数量=42.5、单价=11866.56，点击「保存草稿」"
+assertions:
+  - kind: ui
+    expr: "6 个合法组合场景均保存成功，草稿 TT 详情贸易方式与货物类型与所选一致：内贸+完税现货、内贸+标准仓单、外贸一般进口+完税现货、外贸保税进口+保税货、外贸出口+海运提单、转口贸易+海运提单"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock", note: "6 个合法组合"}
+  - kind: ui
+    expr: "6 个场景保存后「合同-采购-合同」列表均无对应合同记录（草稿 TT 不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 15 条"}
+  - kind: ui
+    expr: "任一场景未选货物类型直接保存时被拦截并提示必填，不生成 TT"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.required", note: "REQ-01-01"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

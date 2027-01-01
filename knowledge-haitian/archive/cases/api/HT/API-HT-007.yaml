@@ -1,0 +1,52 @@
+id: API-HT-007
+title: 跨库调拨的调出在库与调拨在途记录
+layer: api
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-006]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[5,6]"
+  confidence: high
+preconditions:
+  - 源仓存在该商品在库数量 Q，目标仓可用
+data:
+  needs: [源仓在库商品, 目标仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销调拨
+steps:
+  - action: 查询源仓在库、目标仓在库、调拨在途初值
+  - action: 提交跨库调拨并发运数量 Q
+  - action: 查询源仓在库与调拨在途
+  - action: 调拨运单完结
+  - action: 目标仓入库确认
+  - action: 查询目标仓在库与调拨在途
+expect:
+  - 发运后源仓在库-Q、调拨在途+Q
+  - 完结后调拨在途回落
+  - 目标仓入库后目标仓在库+Q
+assertions:
+  - kind: state
+    expr: 调拨发运后源仓在库数量减少Q
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[0]"}
+  - kind: state
+    expr: 调拨发运后调拨侧在途数量增加Q
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[0]"}
+  - kind: state
+    expr: 调拨运单完结后调拨在途数量回落
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[1]"}
+  - kind: state
+    expr: 目标仓入库后目标仓在库数量增加Q
+    oracle: {kind: spec, ref: "R-HT-006#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [跨库调拨, 在途联动, pair_with:UI-HT-007]

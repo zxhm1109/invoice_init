@@ -1,0 +1,44 @@
+id: TC-WL-017
+title: "运单列表查询导出业务范围隔离与关联业务类型筛选"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-05]
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.5 台账查询"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["不同业务范围账号", "普通运单与调拨运单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "用不同业务范围账号查询并导出运单台账"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "按关联业务类型/多维条件筛选核对"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "核对在途跟踪展示暂缓边界"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按业务范围隔离展示、多维筛选与导出正确，关联业务类型可筛普通/调拨运单，越权范围不可见；在途跟踪按第 85 条暂缓"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.5 台账查询", note: "正向+反向·隔离与筛选"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, WL, 台账]
+

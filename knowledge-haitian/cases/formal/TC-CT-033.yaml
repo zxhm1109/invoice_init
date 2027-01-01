@@ -1,0 +1,52 @@
+id: TC-CT-033
+title: "定价·反点价（只能全量/已提货禁/拆合同）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/reverse"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-033"
+  confidence: high
+preconditions:
+  - "生效中基差合同 A：数量 42.5 吨、可点价量 42.5 吨、未提货、保证金 25216.44 元"
+  - "生效中基差合同 B：已提货 8.75 吨（含提货中）、可点价量 33.75 吨"
+data:
+  needs: ["合同 A（未提货）", "合同 B（已提货）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在「合同-采购-合同」列表对合同 A 行点击「操作」→「反点价」，选择合同 A 后填写反点价数量=17.5 吨并点击「提交」
+    ui: {route: '/contract/purchase/reverse', buttons: [], fields: [], unresolved: false}
+  - action: "将反点价数量改为全量 42.5 吨并点击「提交」，经 OA 首次 APPROVAL 回调生效后查询合同条数、子合同数量与保证金
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: false}
+  - action: "对已发生提货的合同 B 点击「操作」→「反点价」，填写反点价数量=33.75 吨并点击「提交」
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "合同 A 反点价 17.5 吨（部分）提交被拦截并提示只能全量反点价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 7 条反点价全量约束"}
+  - kind: ui
+    expr: "全量反点价 42.5 吨审批通过后拆出子合同 1 条并记录父子溯源，按 5% 比例划转保证金至子合同"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "已发生提货的合同 B 反点价提交被拦截并提示已提货禁止反点价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

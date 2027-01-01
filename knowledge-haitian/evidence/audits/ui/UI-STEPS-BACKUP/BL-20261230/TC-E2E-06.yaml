@@ -1,0 +1,65 @@
+id: TC-E2E-06
+title: E2E-06 复杂资金核销+伴生还款+提现
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-06-02
+- REQ-07-07
+- REQ-09-04
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment
+  - /payment/payOrder
+  - /payment/sales
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 以保证金与授信并用核销货款账单
+- action: 核销授信部分触发 1:1 伴生还款账单并归还两级额度
+- action: 现金提现直接生成付款账单；1 笔 CBS 收款拆分认领 3 张账单
+assertions:
+- kind: ui
+  expr: 保证金/授信并用不互斥，纯授信核销→两级额度扣减＋1:1 伴生还款账单
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-06
+    note: E2E-06
+- kind: ui
+  expr: 现金提现直接生成付款账单；1 笔收款拆分认领 3 张账单且 Σ认领额≤流水金额
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-06
+    note: 拆分认领
+- kind: manual
+  expr: 授信还款账单使用保证金余额核销被拦
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务
+    note: 负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

@@ -1,0 +1,33 @@
+id: R-HT-003
+statement: 当采购入库或销售出库发生时，系统应按入库单增加、出库单扣减在库库存，并按主体+仓库+规格+bu_code四维聚合，数量由单据实时聚合不得手填；出库只能扣减与单据相同 bu_code 的库存，不得跨 bu_code 扣减或串账
+domain: stock
+module: 库存管理 / 在库库存 / 出入库
+priority: P0
+criticality: B
+acceptance:
+  - 采购入库(自提/配送/货转/仓单过户/进口清关进区)确认后，对应仓库与 bu_code 的在库库存增加入库数量 Q
+  - 销售出库(自提/配送/货转/仓单/外贸出口)确认后，对应仓库与 bu_code 的在库库存扣减出库数量 Q
+  - 在库库存按主体+仓库(物理仓/保税仓/交割库/出口海运提单仓)+规格+bu_code四维聚合，不同维度分别记账
+  - 同一主体、同一仓库、同一商品下，bu_code 不同的库存为各自独立的多条记录，彼此不混算
+  - 出库（销售出库与提货出库）只能扣减与出库单 bu_code 相同的库存，其他 bu_code 的库存数量保持不变；当同 bu_code 库存不足时必须拒绝并提示，不得以其他 bu_code 的库存抵补
+  - 在库数量不允许手工录入修改，仅随出入库单据变动
+rules:
+  - 在库库存=关联入库单汇总-出库单汇总
+  - 四维唯一确定一条在库台账
+  - 出库扣减的库存必须与出库单 bu_code 相同，不得跨 bu_code 扣减（负责人 2026-12-15 裁决）
+state_machine:
+  - 无库存 → 入库(+Q) → 出库(-Q)
+ambiguities: []
+unmeasurable: []
+missing:
+  - 分账聚合键的精确维度（是否含 supplierId 供应商）待开发改造时确认；db 断言按需求明确的「主体+仓库+规格+bu_code」编写，落地后按真实表结构核对
+  - 库存表按 bu_code 分账所需的字段结构由本次改造实现；db 断言按目标结构预先设计，落地后核对
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: inventory_definition.in_stock / inventory_change_actions[2,3] / required_fields.stockhouse
+    confidence: high
+status: draft
+req_refs: []
+owner: ""
+updated: 2026-12-15
+notes: 断言挂 spec 与 rule:StockOut.buCode.sameTypeOnly；四维聚合的唯一键与数量聚合口径为跨单据一致性，改造落地且库结构核实后可补 db 断言。出库同类型是**数据正确性**要求（做错=缺陷）；与「组合合法性本期不拦截」（业务规则，本期不做=不是缺陷）性质不同，不得混谈。

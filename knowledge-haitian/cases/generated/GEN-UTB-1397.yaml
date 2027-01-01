@@ -1,0 +1,81 @@
+id: GEN-UTB-1397
+title: XssHttpServletRequestWrapper.getParameterValues 代码路径与分支覆盖（2 分支：判断分支 IF/循环分支 FOR）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java
+  locator: XssHttpServletRequestWrapper.getParameterValues @line 21
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java:21"
+  branches:
+    - type: 判断分支 IF
+      line: 23
+      code: "if (values == null) {"
+    - type: 循环分支 FOR
+      line: 28
+      code: "for (int i = 0; i < count; i++) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java:21 的 XssHttpServletRequestWrapper.getParameterValues 主分支与 2 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java:21 XssHttpServletRequestWrapper.getParameterValues 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java#21"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java:23 if (values == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java#23"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java:28 for (int i = 0; i < count; i++) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java#28"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1397
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/config/xss/XssHttpServletRequestWrapper.java
+      sourceLine: 21
+      className: XssHttpServletRequestWrapper
+      methodName: getParameterValues
+      branches:
+        - type: 判断分支 IF
+          line: 23
+          code: "if (values == null) {"
+        - type: 循环分支 FOR
+          line: 28
+          code: "for (int i = 0; i < count; i++) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,161 @@
+# 域码表 · 优先级与重要度定级（CONVENTIONS.md v1.1 的机器可读副本）
+# 注意：前端模块→域码映射、以及每域 grade 均为 AI 建议；verify: pending 表示尚未经负责人点名确认，不得当定论或门禁依据
+version: 3
+updated: 2026-12-14
+conventions: "CONVENTIONS.md v1.2 §4 + §6.1"
+
+# 断言 Oracle 分工（CONVENTIONS.md §6.1，人已采纳默认口径）
+oracle_policy:
+  enum_or_rule: rule        # 枚举/单字段含义 → rule
+  acceptance_clause: spec   # 需求写死的验收条款 → spec
+  cross_table_consistency: db  # 跨表一致性/金额勾稽/关联关系 → db SQL 直挂
+  no_external_basis: exploratory  # AI 推断 → 不计通过率
+
+# 定级口径（详见 CONVENTIONS.md §4）
+grading:
+  priority:                       # 排期与门禁维度：先测谁 / 谁卡发版
+    P0: 主链（签约/提货/结算/收付款中断、资金错账、全站不可用）→ 每次回归必跑、失败阻塞发版
+    P1: 常用高频、有替代路径 → 每迭代跑、失败需评估
+    P2: 配置/报表/查询/消息 → 迭代末或抽跑、不阻塞
+    P3: 边缘/历史遗留 → 抽样，记录不追
+  criticality:                    # 判定维度：测到什么程度算过（与 priority 正交）
+    A: 能用——主路径通、返回成功、数据落库
+    B: 正确——边界/异常/状态迁移/数据一致性都对
+    C: 健壮——越权/超量/破坏性输入/并发都正确拒绝
+  default_baseline:               # 起点基线，人可覆盖；改 priority 不得自动改 criticality
+    P0: B
+    P1: B
+    P2: A
+    P3: A
+  force_C_when: [资金, 金额, 权限, 审批]   # 命中即至少 C 档
+
+# 域码：与 qa/caselib/schema.json 的 domain 枚举保持一致，不自造新码
+# grade = AI 建议定级（priority 排期 / criticality 判定），verify: pending 待负责人确认
+domains:
+  - code: CT
+    schema_domain: contract
+    name: 合同管理
+    frontend_module: contract.js
+    critical: true
+    verify: confirmed
+    grade: {priority: P0, criticality: B, source: AI建议, verify: pending}
+  - code: DL
+    schema_domain: delivery
+    name: 提货管理
+    frontend_module: delivery.js
+    critical: true
+    verify: confirmed
+    grade: {priority: P0, criticality: B, source: AI建议, verify: pending}
+  - code: FN
+    schema_domain: settle
+    name: 资金与结算
+    frontend_module: finance.js
+    critical: true
+    verify: pending
+    grade: {priority: P0, criticality: C, source: AI建议, verify: pending}
+  - code: PY
+    schema_domain: pay
+    name: 付款管理
+    frontend_module: payment.js
+    critical: true
+    verify: pending
+    grade: {priority: P0, criticality: C, source: AI建议, verify: pending}
+  - code: WH
+    schema_domain: stock
+    name: 仓储管理
+    frontend_module: warehouse.js
+    critical: false
+    verify: pending
+    grade: {priority: P1, criticality: B, source: AI建议, verify: pending}
+    # 强约束（负责人 2026-12-14 裁决，见 GLOSSARY.md）：库存分仓单库存/现货库存两套，互不混算
+    # 源码：库存各实体 buCode 字段 ST=现货 / WT=仓单；仓单独立实体 dbs_warrant
+    stock_dual_track: {field: bu_code, spot: ST, warrant: WT, separate_ledgers: true, ref: "GLOSSARY.md §1-2"}
+  - code: LG
+    schema_domain: stock
+    name: 物流管理
+    frontend_module: logistics.js
+    critical: false
+    verify: pending
+    grade: {priority: P2, criticality: A, source: AI建议, verify: pending}
+  - code: FT
+    schema_domain: forward
+    name: FTRM 期货风控
+    frontend_module: ftrm.js
+    critical: false
+    verify: pending
+    grade: {priority: P1, criticality: B, source: AI建议, verify: pending}
+  - code: QT
+    schema_domain: trade
+    name: 报价与点价
+    frontend_module: quotation.js
+    critical: false
+    verify: pending
+    grade: {priority: P1, criticality: B, source: AI建议, verify: pending}
+  - code: MS
+    schema_domain: msg
+    name: 消息中心
+    frontend_module: message.js
+    critical: false
+    verify: confirmed
+    grade: {priority: P2, criticality: A, source: AI建议, verify: pending}
+  - code: ST
+    schema_domain: base
+    name: 基础设置
+    frontend_module: setting.js
+    critical: false
+    verify: pending
+    grade: {priority: P2, criticality: A, source: AI建议, verify: pending}
+  - code: MD
+    schema_domain: base          # schema 枚举无 masterdata，复用 base；业务域=主数据
+    name: 主数据
+    frontend_module: setting.js  # 全量菜单真源：通用设置(商品/报价)+基本配置(品类/品牌/型号规格/单位/币别/汇率/合约月/片区/物流公司)+客户管理(客户/集团/白名单)+公司主体/仓库
+    critical: true
+    verify: partial              # 2026-12-14 按 setting.js 全量重建；合约月/白名单已核实补建，片区废弃
+    grade: {priority: P1, criticality: C, source: AI建议, verify: pending}
+    note: >-
+      边界以 setting.js 为唯一真源（负责人 2026-12-14 确认全量铺开）。
+      「报价」=dbb_goods_price 现有主数据(R-MD-008,金额→C)；「市场价格」=海天拟建独立功能仅记录(R-MD-001 record_only)，两者不同。
+      仓单/现货不属于MD，是合同属性（GLOSSARY.md §1）；客户OA歧义已裁决（GLOSSARY.md §3）。
+      关联测试按三层法（必填/正向落库/删除约束），见 API-MD-007/008/009。
+      合约月=dbb_domain(R-MD-009/API-MD-016，2026-12-14 补建)；白名单=dbb_customer.is_black(R-MD-007/API-MD-003，无独立表)。
+      片区(dbb_area)已废弃不建库(负责人裁决)；硬删除无引用保护=已知缺陷，优先级 P3(API-MD-009)，不纳入必跑门禁。
+  - code: SY
+    schema_domain: system
+    name: 系统管理
+    frontend_module: system.js
+    critical: false
+    verify: confirmed
+    grade: {priority: P2, criticality: A, source: AI建议, verify: pending}
+  - code: UM
+    schema_domain: user
+    name: 用户与权限
+    frontend_module: userManage.js
+    critical: false
+    verify: confirmed
+    grade: {priority: P1, criticality: C, source: AI建议, verify: pending}
+
+# 横切域：不对应前端菜单，按架构分层使用（grade 同为建议）
+cross_cutting:
+  - {code: AU, schema_domain: auth, name: 认证, grade: {priority: P1, criticality: C, source: AI建议, verify: pending}}
+  - {code: AZ, schema_domain: authz, name: 鉴权, grade: {priority: P1, criticality: C, source: AI建议, verify: pending}}
+  - {code: PF, schema_domain: perf, name: 性能, grade: {priority: P2, criticality: A, source: AI建议, verify: pending}}
+  - {code: SC, schema_domain: security, name: 安全, grade: {priority: P1, criticality: C, source: AI建议, verify: pending}}
+  - {code: PL, schema_domain: platform, name: 平台与文件, grade: {priority: P2, criticality: A, source: AI建议, verify: pending}}
+
+# P0 主链：需测试负责人确认后才能作为门禁依据（当前草案，未经确认不得据此判定“不可发版”）
+critical_paths:
+  status: draft_pending_owner_confirmation
+  chains:
+    - 采购合同创建 → 生效 → 修改/变更 → 保证金 → 预付款 → 提货 → 结算
+    - 销售合同创建 → 生效 → 点价 → 提货 → 结算
+    - 收款流水登记 → 核销 → 发票分配
+
+# 覆盖率达标线（二维口径，CONVENTIONS.md §4.5；建议值，最终由人确认，门禁阈值不得由 AI 修改）
+coverage_targets:
+  link_p0: 100                    # P0 端到端链路跑通比例
+  requirement_p0: 100             # P0 需求有非 draft 用例的比例
+  requirement_p1: 90
+  criticality_pass: 90            # P0/P1 用例达到各自 criticality 档位的比例
+  high_risk_C: 100                # 资金/权限关键点达 C 档
+  assertion_credible: 90          # 非 exploratory 断言占比
+  execution: 95                   # executable 用例实跑比例（BLOCKED 单列）

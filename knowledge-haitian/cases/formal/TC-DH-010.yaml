@@ -1,0 +1,52 @@
+id: TC-DH-010
+title: "待结算态重新结算与已完成终态不可再结算"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-010"
+  confidence: high
+preconditions:
+  - "提货单（经仓）：申请量 20 吨、合同单价 11866.56 元/吨，结算已完成，结算单价 12485.68 元/吨，结算金额 249713.60 元、结算补款账单 12382.40 元待核销"
+  - "货款账单 237331.20 元待核销"
+data:
+  needs: ["已完成结算的提货单", "结算补款账单 12382.40 元"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在 50 待结算态发起重新结算前核对原结算补款账单状态（70 已完成为终态不可回退）｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」/「取消」/「结算确认」"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增', '添加', '取消', '结算确认'], fields: [], unresolved: false}
+  - action: "重新提交结算确认：结算单价手调为 12500.00 元/吨、结算量 20 吨，结算审核通过｜入口=/delivery/sale/apply｜按钮=「确认批量支付」/「确定」/「结算确认」｜控件=「结算单价」"
+    ui: {route: '/delivery/sale/apply', buttons: ['确认批量支付', '确定', '结算确认'], fields: ['结算单价'], unresolved: false}
+  - action: "查新结算账单与提货单状态；再对该已完成提货单查结算入口｜入口=/delivery/sale/apply｜按钮=「结算确认」"
+    ui: {route: '/delivery/sale/apply', buttons: ['结算确认'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "仅允许 50 待结算 → 40 待提货单段回退（无有效出入库单或开票记录时）；70 已完成为终态不可回退；原结算补款账单严格按账单状态裁决（10 待核销直接作废、20 核销中强拦、30 已核销执行 4 步）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "回退口径"}
+  - kind: ui
+    expr: "重新结算单价 12500.00 手调生效，结算金额=12500×20=250000.00 元，生成新结算补款账单 12668.80 元（250000.00−237331.20）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 重新结算"}
+  - kind: ui
+    expr: "重新完成后提货单=已完成，不可直接再次结算（无入口/被拦），不存在改磅单数量后再次结算路径"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]
+

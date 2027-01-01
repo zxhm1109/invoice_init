@@ -1,0 +1,41 @@
+id: "TC-FP-026"
+title: "期现申请单挂单方式与申请价/价差必填校验"
+layer: "ui"
+domain: "fp"
+module: FP
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-02-01"]
+routes: ["/contract/sale/reverse"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.2 期现管理（REQ-02-01～06）", confidence: "high"}
+preconditions: ["已生效可点价合同", "具备期现申请权限"]
+data: {needs: ["可点价合同", "期货合约"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "新建期现申请单，选择挂单方式=2 指定价且不填申请价格，观察校验并保存"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "补填申请价格与申请价差后提交，查询申请单状态与字段落库值"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "另建申请单选择挂单方式=1 随盘，不填申请价格直接提交"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "confirm_price_type 必填且仅允许 1 随盘 / 2 指定价，其他枚举界面与接口均被拦"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "03 定稿"}
+  - kind: "ui"
+    expr: "挂单方式=2 指定价时 apply_price 必填且 >0，缺失或 <=0 被拦；申请价差可填"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "03 定稿条件必填"}
+  - kind: "ui"
+    expr: "挂单方式=1 随盘时不要求 apply_price，提交后生成待成交申请单"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "正向"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "FP", "03定稿"]

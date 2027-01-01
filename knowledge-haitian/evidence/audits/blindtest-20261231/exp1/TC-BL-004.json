@@ -1,0 +1,103 @@
+{
+ "caseId": "TC-BL-004",
+ "module": "BL",
+ "title": "\"部分核销与付满/货款核销自动抵扣（人工控制）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "部分核销后付满，核对部分核销与付满记录",
+   "ui": "{route: '/payment/payOrder/purchase', buttons: ['核销', '确认支付'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "核销货款账单并检查合同保证金栏带入的抵扣额，人工修改抵扣额",
+   "ui": "{route: '/payment/payOrder/purchase', buttons: ['核销', '确认支付'], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "部分核销后付满，核对部分核销与付满记录",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "EXECUTOR_STEP_SKIP：结构化步骤中的按钮在当前真实页面不可见或已禁用，未执行",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "核销货款账单并检查合同保证金栏带入的抵扣额，人工修改抵扣额",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 1 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-BL-004-A1 部分核销→核销中、付满→已核销、余额/额度实时扣减归还、保证金与授信并用分别记录金额；定金＝保证金，货款账单不自动抵扣、核销时自动算好",
+   "expected": "部分核销→核销中、付满→已核销、余额/额度实时扣减归还、保证金与授信并用分别记录金额；定金＝保证金，货款账单不自动抵扣、核销时自动算好抵扣额带入且支持人工修改（可抵可不抵）、抵扣额＋其他实付＝核销额、定金占用扣减",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"部分核销→核销中、付满→已核销、余额/额度实时扣减归还、保证金与授信并用分别记录金额；定金＝保证金，货款账单不自动抵扣、核销时自动算好抵扣额带入且支持人工修改（可抵可不抵）、抵扣额\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-BL-004-A2 核销金额超过账单未核销余额 0.01 元时被拦并提示可选抵扣上限，账单状态与账户余额不变",
+   "expected": "核销金额超过账单未核销余额 0.01 元时被拦并提示可选抵扣上限，账单状态与账户余额不变",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"核销金额超过账单未核销余额 0.01 元时被拦并提示可选抵扣上限，账单状态与账户余额不变\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "步骤未执行：知识库 2 步均未在页面定位到可操作控件（详细步骤=0，步骤过粗=2，DB变化=0），未发起真实业务操作",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payOrder/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"pay_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"1\",\"futureType\":null,\"warrantType\":null,\"selectValue\":1}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/customer/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/category/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/account/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"memo\":\"\",\"name\":\"\",\"categoryId\":2}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=sales_type&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=currency&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/account/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"memo\":\"\",\"name\":\"\",\"categoryId\":2}}",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-BL-004.png"
+}

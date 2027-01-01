@@ -1,0 +1,56 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-OTHER-001
+  title: 其他-McpHttp-postMcp
+  domain: other
+  module: McpHttp
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /mcp
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /mcp
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: DELETE
+    path: /mcp
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 93
+    result: biz_reject

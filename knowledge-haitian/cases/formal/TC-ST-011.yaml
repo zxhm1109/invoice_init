@@ -1,0 +1,47 @@
+id: TC-ST-011
+title: "通用质检单（REQ-05-10）与批导模板"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: retired
+retired_reason: "05_仓储与物流管理 V1.0 定稿：通用质检单（CR-006）一期暂不做，出入库单与库存变更单不做质检单关联/透传及拦截；库存查询、盘点与附件溯源由 TC-ST-003/007/025/027/028 承接"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-30 定稿口径裁决；genmini 评审报告 P0-3 / P1-1 / P0-8"
+maturity: draft
+basis: 需求
+req: [REQ-05-10]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-12"
+  confidence: high
+preconditions:
+  - "存在垛位库存与质检单"
+data:
+  needs: ["COA 质检单", "交割注销清单", "PDF 附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增/编辑质检单（必选 qc_type、必填 qc_no、关联 stockhouse_id）"
+  - action: "晚到补录与 Excel 导入、交割注销清单批导"
+  - action: "上传 PDF、手动换绑关联"
+  - action: "归零后按绑定垛位号与时间段反查下游"
+assertions:
+  - kind: ui
+    expr: "需求待定（质检单批导模板与交割注销清单表样待业务确认，见 D-12；已定：必选 qc_type 当前仅 COA、必填 qc_no 建索引、明细备忘不参与自动扣减、7 项指标不建结构化列、不做批量打包 PDF、实时读 existing_num 归零自动归档、严禁物理删除、调拨/盘点不自动迁移）"
+    oracle: {kind: exploratory, ref: "—", note: "质检单批导模板与交割注销清单表样"}
+  - kind: ui
+    expr: "待定项 D-12 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-12"}
+exec: []
+exec_note: "需求待定核心用例（D-12）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, ST, 需求待定]

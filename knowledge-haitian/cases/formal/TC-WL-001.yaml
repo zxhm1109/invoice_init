@@ -1,0 +1,53 @@
+id: TC-WL-001
+title: "按物流服务商建单〔草稿〕（修复历史建单 Bug）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-001"
+  confidence: high
+preconditions:
+  - "物流服务商「顺达物流」已维护（运输方式=公路）"
+data:
+  needs: ["物流服务商 1 家", "车船号/起止地/数量信息"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「物流-运单」按服务商「顺达物流」新建运单：运输方式=公路、车船号=沪A12345、起点=上海港、终点=无锡仓、数量=10 吨，点击保存草稿｜入口=/logistics/waybill｜按钮=「新增」"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "在运单列表查该草稿运单的状态与各字段"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "再次按同一服务商新建第 2 张草稿运单（车船号=苏B67890）并保存，查列表草稿条数｜入口=/logistics/waybill｜按钮=「新增」"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "清空车船号后点击保存草稿"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "草稿运单生成，运输方式=公路、车船号=沪A12345、起点=上海港、终点=无锡仓、数量=10 吨记录完整"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01"}
+  - kind: ui
+    expr: "同一服务商再次建单生成独立草稿，列表草稿共 2 条、两张运单互不影响（修复历史建单 Bug）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 Bug 修复"}
+  - kind: ui
+    expr: "车船号为空保存草稿被拦截并提示必填，不生成运单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, WL, 物流]
+

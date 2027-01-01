@@ -1,0 +1,47 @@
+id: TC-CU-004
+title: "业务线开户与收支明细两类"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-04]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /setting
+  - /setting/common
+  - /setting/goods
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在品类/主体/采销/币种"
+data:
+  needs: ["业务线账户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按业务线（品类＋主体＋采销＋币种）开立账户"
+  - action: "记录业务与划转两类收支"
+  - action: "查询可用余额"
+assertions:
+  - kind: ui
+    expr: "账户维度与海天业务线对齐；区分业务/划转两类收支明细、实时展示可用余额、支持账单核销与退款入账"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "跨业务线（不同主体/品类/采销/币种）账户不可混用，跨线核销被拦且余额不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.8 客商与账户体系（REQ-09-01～07）", note: "账户维度约束/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, CU]

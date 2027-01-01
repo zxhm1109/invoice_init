@@ -1,0 +1,53 @@
+id: TC-BL-006
+title: "账单红冲与逆流程 4 步铁律（按账单状态裁决）"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-04]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/account/bank-satement"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.6 / §8；06 资金管理 V1.1 银行流水认领"
+  confidence: high
+preconditions:
+  - "存在已核销且已认领银行流水的账单"
+data:
+  needs: ["已核销账单", "已认领银行流水", "支付方式分类"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对已核销（流水已认领）账单执行红冲，核对原账单状态与红冲退款账单"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "核对银行流水认领记录直接扣减 verify_amount、不加红冲记录"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "对 20 核销中账单尝试作废/回退核对强拦截"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "仅 10 待核销 与 30 已核销 账单允许逆流程；存在 20 核销中 账单时一律禁止相关业务作废/回退（强拦截提示「存在核销中账单」）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "已核销账单逆流程严格执行 4 步：账单置 90 已作废 + dbp_pay_order_detail 追加红冲记录 + 对应账户追加退回/冲回收支流水并恢复余额/额度 + 银行流水认领记录直接更新关联量（不加红冲记录，扣减 verify_amount 重算 claimed_amount 并回退流水状态）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "90 已作废为终态，幂等拦截重复作废/二次逆流程"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "06 V1.1 §3.5 逆流程统一按账单状态裁决，不产生独立「反向认领」记录；接口路径与参数待开发提测后补齐，未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, BL]
+
+
+

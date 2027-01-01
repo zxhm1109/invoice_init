@@ -1,0 +1,56 @@
+id: TC-IN-027
+title: "发票·进项模板字段清单"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["REQ-08-01 预置标准模板（发票记录表+明细表），未给字段明细", "发票联次（蓝/红）/原发票号 已确认落 开票申请（说明书「四、实库数据库与外部接口改造总览 / 4.1 实库核心表变更」）", "字段随海天导入的信息而定、暂时定不了（用户 2026-12-22）"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「进项模板字段清单」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/finance/account/customer', buttons: [], fields: ['操作'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】按场景关注点逐项执行业务操作：REQ-08-01 预置标准模板（发票记录表+明细表），未给字段明细；发票联次（蓝/红）/原发票号 已确认落 开票申请（说明书「四、实库数据库与外部接口改造总览 / 4.1 实库核心表变更」）；字段随海天导入的信息而定、暂时定不了（用户 2026-12-22）；登记待定，不列为待拍板项，待海天提供导等；涉及新增/编辑的操作完成保存或提交"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: ['操作'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「进项模板字段清单」场景执行后：REQ-08-01 预置标准模板（发票记录表+明细表），未给字段明细"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「REQ-08-01 预置标准模板（发票记」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「进项模板字段清单」场景执行后：发票联次（蓝/红）/原发票号 已确认落 开票申请（说明书「四、实库数据库与外部接口改造总览 / 4.1 实库核心表变更」）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「发票联次（蓝/红）/原发票号 已确认落 」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「进项模板字段清单」场景执行后：字段随海天导入的信息而定、暂时定不了（用户 2026-12-22）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「字段随海天导入的信息而定、暂时定不了（用」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「进项模板字段清单」场景执行后：登记待定，不列为待拍板项，待海天提供导入信息后定"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「登记待定，不列为待拍板项，待海天提供导入」已退役占位（P0-1）"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：断言/步骤为修订日志或已关闭说明，不可判定，场景已由 V2.1 正式用例与 2026-12-30 新增定稿用例覆盖（P0-1）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [IN, 场景补充草案, 正向]
+

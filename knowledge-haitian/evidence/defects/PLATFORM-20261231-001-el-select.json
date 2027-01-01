@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T02:50:59.225Z",
+  "id": "PLATFORM-20261231-001",
+  "title": "el-select 自动化操作方式修正记录（原误判为环境限制，已撤销）",
+  "severity": "高",
+  "impact": "9 条表单级建单用例被阻塞：TC-MD-005/019/020/026/027（市场价格·品类/取价口径）、TC-MD-017（汇率·原币种）、TC-ST-012/019（库存变更·公司主体/品类）、TC-WL-001/002（运单·收货公司/承运商）",
+  "evidence": "人工在内置浏览器点击同样无法展开（截图留档）；DOM 中 .el-popper.el-select__popper 全部 display:none、rect=[0,0,0,0]；Playwright :visible 永远匹配不到选项",
+  "attempts": "① Playwright 真实点击+选项过滤 ② 逐 popper 重试 ③ 键盘 ArrowDown+Enter ④ DOM 事件派发（MouseEvent click bubbles）——均未使 Vue model 提交",
+  "suggestion": "排查 Element UI popper 在该构建（codebuddy 内核 Chrome142/Electron39）下的定位与展示；或提供表单直填 API 造数通道",
+  "retest": "el-select 可正常展开选择后，9 条用例按 FORMCREATE 规格自动复测",
+  "correctedAt": "2026-12-31T03:26:02.317Z",
+  "correctedConclusion": "用户实测可正常添加——问题为自动化点击方式错误。正确方式：① click select 聚焦 ② 按 ArrowDown 展开下拉 ③ 在展开 popper 中按选项文本取真实坐标 page.mouse.click 点击。已在 Playwright 诊断验证（popper d:block w=519 选项可读），ST 公司主体/品类、WL 收货公司均成功提交。",
+  "retiredOriginalClaim": "原登记「el-select 下拉在无头执行环境无法展开选择」结论错误，予以撤销；市场价格弹窗「选中后联动清空」与运单承运商主数据为空两问题保留另查"
+}

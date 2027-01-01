@@ -1,0 +1,53 @@
+id: TC-CU-025
+title: "独立银行账户停用自动清默认、停用态禁设默认与启用不自动恢复默认"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.3 独立银行账户状态与默认操作矩阵"
+  confidence: high
+preconditions:
+  - "同一客户下存在 2 条启用中银行账户：第 1 条为默认（is_default=1）且已被历史单据引用；第 2 条 is_default=0 且未被任何单据引用"
+data:
+  needs: ["启用中默认银行账户（已被历史单据引用）", "启用中非默认银行账户（未被引用）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "停用当前默认银行账户（status=0），再尝试对该停用账户点击「设为默认」"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "启用该停用账户（status=1），查询 is_default 并尝试删除该已被历史单据引用的账户"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+  - action: "删除未被引用的第 2 条账户，再用相同 account_no 重新新增"
+    ui: {route: '/setting/client_manage/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "停用前为默认的账户停用后 status=0 且自动清除默认标记 is_default=0、提示指定新默认，下拉接口立即过滤该账户、历史单据不受影响"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·停用清默认"}
+  - kind: ui
+    expr: "停用态点击「设为默认」被禁止并提示「已停用的银行账户不可设为默认，请先启用」"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "反向·停用禁设默认"}
+  - kind: ui
+    expr: "启用后 status=1、is_default=0（不自动恢复默认，需人工点「设为默认」）；已被合同/付款单/开票引用的账户删除被拦截并提示改用停用"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵", note: "正向·启用不恢复默认 / 反向·引用禁删"}
+  - kind: ui
+    expr: "未被引用的账户可删除（逻辑删 is_deleted=1），删除后不再出现在下拉；相同 account_no 可在同一客户下重新新增成功"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.3 独立银行账户表（CR-008/GAP-43）", note: "正向·未引用允许逻辑删与账号复用"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-29"
+tags: [核心用例, CU, 独立银行账户, 启停, 默认联动, 资金关键点]
+

@@ -1,0 +1,40 @@
+id: TC-RG-016
+title: "RG-18 黑白名单互斥与优先级、RG-21 租户停用数据隔离"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-18, RG-21]
+routes: []
+source:
+  file: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md"
+  locator: "§3.4 基础与系统存量（RG-18、RG-20～RG-22）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["同客户同时命中黑白名单", "租户与租户下数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "将同一客户同时加入白名单与黑名单并核对优先级/互斥"
+  - action: "停用租户并核对数据隔离"
+  - action: "核对新建合同/提货黑白名单校验生效"
+assertions:
+  - kind: ui
+    expr: "黑白名单互斥/优先级按规则生效，对新建合同/提货校验生效；租户停用后数据隔离正确"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.4 基础与系统存量（RG-18、RG-20～RG-22）", note: "正向+反向·名单与隔离"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, RG, RG-18, RG-21]

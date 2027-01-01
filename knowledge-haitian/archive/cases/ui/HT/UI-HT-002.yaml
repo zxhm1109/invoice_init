@@ -1,0 +1,50 @@
+id: UI-HT-002
+title: 采购运单发运完结与在途库存查看
+layer: ui
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-002]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: inventory_definition.in_transit
+  confidence: high
+preconditions:
+  - 测试账号已登录且有运单操作权限
+  - 存在经仓采购合同
+data:
+  needs: [经仓采购合同, 完税现货商品]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束完结或冲销运单
+steps:
+  - action: 在采购运单页新建运单并选择采购合同与商品，录入数量发运
+  - action: 进入在途库存查询页查看该商品在途数量记为T0+发运量
+  - action: 新建一条销售侧运单并发运
+  - action: 刷新在途库存查询页查看数量
+  - action: 回到采购运单页将原运单完结
+  - action: 刷新在途库存查询页查看数量
+expect:
+  - 发运后在途=发运前+发运量
+  - 销售侧运单发运后在途不变
+  - 采购运单完结后在途回落至发运前值
+assertions:
+  - kind: ui
+    expr: 发运后在途数量=原在途数量+发运量
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[0]"}
+  - kind: ui
+    expr: 销售侧运单发运后在途数量不变
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[3]"}
+  - kind: ui
+    expr: 采购运单完结后在途数量回落至发运前值
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [在途库存, 采购运单, pair_with:API-HT-002]

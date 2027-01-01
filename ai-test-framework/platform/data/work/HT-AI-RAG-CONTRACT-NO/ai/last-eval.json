@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "overall_score": 1.0,
+  "context_precision": 1.0,
+  "faithfulness": 1.0,
+  "fact_recall": 1.0,
+  "instruction_following": 1.0,
+  "issues": [],
+  "metrics": {
+    "contexts_count": 3,
+    "answer_chars": 107,
+    "ttft_ms": 210.0,
+    "tpot_ms": 24.0,
+    "tokens": 145
+  }
+}

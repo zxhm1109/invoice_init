@@ -1,0 +1,43 @@
+id: TC-DH-021
+title: "库存提货（经仓）分批出入库方向与库存实时增减及超额拦截"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-05]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 待提货主操作（按提货类型分）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["经仓销售/采购提货单", "仓库在库库存"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "销售提货单分批出库并核对在库递减与出库记录"
+  - action: "采购提货单入库并核对在库递增与入库记录"
+  - action: "尝试超过剩余可提量或可用库存出库"
+assertions:
+  - kind: ui
+    expr: "销售出库与采购入库方向正确，分批操作实时增减在库并逐笔生成出入库记录"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "正向·出入库方向"}
+  - kind: ui
+    expr: "超出剩余可提量或可用库存的出库被拦截，库存与出入库记录不脏写"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "反向·超额拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 经仓出入库, 正向反向]

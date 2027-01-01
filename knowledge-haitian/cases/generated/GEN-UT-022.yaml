@@ -1,0 +1,45 @@
+id: GEN-UT-022
+title: 规则 Contract.contractNo.seqPerDayCompanyDirection（meaning）口径核查
+layer: unit
+domain: rule
+module: GEN
+type: 规则
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 规则库
+req:
+  []
+routes:
+  []
+source:
+  file: rules/RULES.yaml
+  locator: definitions.Contract.contractNo.seqPerDayCompanyDirection
+  confidence: medium
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 规则注册表当前状态为 draft，实测结果仅作口径核对证据，不冒充已确认 rule
+steps:
+  - action: 按 Contract.contractNo.seqPerDayCompanyDirection 的定义（当日内置编号=该品种+该公司抬头+购销业务的当日次数：当天第 1 次采购=001B、第 2 次=002B；采购与销售分开计数（销售第 1 笔=001S）；跨品种/跨抬头/跨日期互不累计）在 haitian-ctrm 真实库行/字典接口中核对落值
+  - action: 记录真实观测值，未确证项如实记 FAIL 并写明原因
+assertions:
+  - kind: field
+    expr: 当日内置编号=该品种+该公司抬头+购销业务的当日次数：当天第 1 次采购=001B、第 2 次=002B；采购与销售分开计数（销售第 1 笔=001S）；跨品种/跨抬头/跨日期互不累计
+    oracle:
+      kind: spec
+      ref: "rules/RULES.yaml#Contract.contractNo.seqPerDayCompanyDirection"
+      note: 规则注册表定义（status=draft）
+exec:
+  - use: HT-UT/generated
+    args:
+      ruleKey: Contract.contractNo.seqPerDayCompanyDirection
+exec_note: 规则注册表定义真源自动绑定；按真实库行/字典接口逐断言核对，未确证不判 PASS
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 规则真源
+  - 全量规则覆盖

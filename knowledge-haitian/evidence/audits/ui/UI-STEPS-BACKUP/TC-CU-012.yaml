@@ -1,0 +1,43 @@
+id: TC-CU-012
+title: "客户停用与黑白名单对下游单据客商选择器的范围控制"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-03]
+routes: []
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.1 集团与客户档案"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["停用客户", "黑名单客户", "白名单客户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "停用客户后发起新合同/提货/资金/发票"
+  - action: "将客户置黑名单并核对拦截"
+  - action: "查询存量业务与下游客商选择器候选"
+assertions:
+  - kind: ui
+    expr: "停用客户不可用于新合同/提货/资金/发票，黑名单客户按名单规则生效，下游客商选择器范围受控"
+    oracle: {kind: rule, ref: "rule:IsBlackEnum.1", note: "反向·停用与名单拦截"}
+  - kind: ui
+    expr: "存量业务不受停用影响、历史可查"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.1 集团与客户档案", note: "正向·存量不受影响"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, CU, 启停, 正向反向]

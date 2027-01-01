@@ -1,0 +1,385 @@
+{
+  "id": "HT-UT-CFG",
+  "type": "ut",
+  "source": "haitian-caselib",
+  "priority": "P1",
+  "input": {
+    "requirement_clear": true,
+    "deps_modeled": true,
+    "execution_mode": "real",
+    "generation_mode": "rules",
+    "requirement": "验证海天 caselib/tools/lib/config.py 路径解析、系统开关容错与测试层开关逻辑",
+    "local_project_root": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\tools\\lib",
+    "local_file_path": "config.py",
+    "env_vars": {
+      "CASELIB_CONFIG": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\config\\caselib.config.json"
+    },
+    "target_function": "resolve_path",
+    "custom_test_code": "import os, config\n\ndef test_resolve_path_and_guards():\n    assert config.resolve_path('') == ''\n    assert config.resolve_path('C:/tmp/x.json') == 'C:/tmp/x.json'\n    resolved = config.resolve_path('sub/a.json')\n    assert os.path.isabs(resolved) and resolved.replace('\\\\', '/').endswith('sub/a.json')\n    assert config.system_enabled('NON_EXISTENT_SYS') is False\n    assert config.db_enabled() is True\n    assert config.layer_on('ut') is True\n    assert config.layer_on('unknown_layer') is False\n",
+    "flaky_checks": 2,
+    "max_mutants": 12,
+    "priority": "P1"
+  },
+  "created_at": "2026-12-26T04:57:16.116915+00:00",
+  "status": "ACCEPTED",
+  "resume_keys": [],
+  "state": {
+    "task_id": "HT-UT-CFG",
+    "task_type": "ut",
+    "priority": "P1",
+    "input": {
+      "requirement_clear": true,
+      "deps_modeled": true,
+      "execution_mode": "real",
+      "generation_mode": "rules",
+      "requirement": "验证海天 caselib/tools/lib/config.py 路径解析、系统开关容错与测试层开关逻辑",
+      "local_project_root": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\tools\\lib",
+      "local_file_path": "config.py",
+      "env_vars": {
+        "CASELIB_CONFIG": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\config\\caselib.config.json"
+      },
+      "target_function": "resolve_path",
+      "custom_test_code": "import os, config\n\ndef test_resolve_path_and_guards():\n    assert config.resolve_path('') == ''\n    assert config.resolve_path('C:/tmp/x.json') == 'C:/tmp/x.json'\n    resolved = config.resolve_path('sub/a.json')\n    assert os.path.isabs(resolved) and resolved.replace('\\\\', '/').endswith('sub/a.json')\n    assert config.system_enabled('NON_EXISTENT_SYS') is False\n    assert config.db_enabled() is True\n    assert config.layer_on('ut') is True\n    assert config.layer_on('unknown_layer') is False\n",
+      "flaky_checks": 2,
+      "max_mutants": 12,
+      "priority": "P1"
+    },
+    "parsed_requirement": {
+      "summary": "验证海天 caselib/tools/lib/config.py 路径解析、系统开关容错与测试层开关逻辑",
+      "clarity": "rules"
+    },
+    "explore_mode": "skip",
+    "plan": {
+      "source": "rules",
+      "case_count": 1
+    },
+    "candidates": [
+      {
+        "case_id": "TC-HT-UT-CFG-001",
+        "case": {
+          "id": "TC-HT-UT-CFG-001",
+          "title": "UT resolve_path",
+          "precondition": "环境可用，前置数据由用例通过真实 API 自建",
+          "steps": [
+            "调用 resolve_path 并校验返回值"
+          ],
+          "expected": "执行自定义测试脚本校验 resolve_path",
+          "priority": "P1",
+          "source": "rules:ut"
+        },
+        "framework": "pytest",
+        "code": "import os, config\n\ndef test_resolve_path_and_guards():\n    assert config.resolve_path('') == ''\n    assert config.resolve_path('C:/tmp/x.json') == 'C:/tmp/x.json'\n    resolved = config.resolve_path('sub/a.json')\n    assert os.path.isabs(resolved) and resolved.replace('\\\\', '/').endswith('sub/a.json')\n    assert config.system_enabled('NON_EXISTENT_SYS') is False\n    assert config.db_enabled() is True\n    assert config.layer_on('ut') is True\n    assert config.layer_on('unknown_layer') is False\n",
+        "version": 1,
+        "allowed_scope": [
+          "script"
+        ],
+        "touched": [
+          "script"
+        ],
+        "meta": {
+          "target_function": "resolve_path",
+          "testability": "T3-需环境",
+          "build_ok": true,
+          "passed": true,
+          "flaky_runs": 0,
+          "coverage_delta": 0.6364,
+          "mutation_kill_rate": 0.6667,
+          "flaky_checks": 2,
+          "mutants_total": 12,
+          "mutants_killed": 8,
+          "falsifiable_kills": 8,
+          "surviving_mutants": [
+            {
+              "file": "config.py",
+              "operator": "ROR:Eq->NotEq@L26",
+              "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+            },
+            {
+              "file": "config.py",
+              "operator": "BCR:And->Or@L55",
+              "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+            },
+            {
+              "file": "config.py",
+              "operator": "BCR:Or->And@L92",
+              "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+            },
+            {
+              "file": "config.py",
+              "operator": "BCR:Or->And@L96",
+              "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+            }
+          ]
+        }
+      }
+    ],
+    "gate_results": [
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UT-CFG-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "497B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UT-CFG-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "497B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          },
+          {
+            "gate_id": "ut_build",
+            "layer": "ut",
+            "passed": true,
+            "detail": "build_ok=True"
+          },
+          {
+            "gate_id": "ut_coverage",
+            "layer": "ut",
+            "passed": true,
+            "detail": "coverage_delta=0.6364"
+          },
+          {
+            "gate_id": "ut_flakiness",
+            "layer": "ut",
+            "passed": true,
+            "detail": "flaky_runs=0 (max 0)"
+          },
+          {
+            "gate_id": "ut_mutation",
+            "layer": "ut",
+            "passed": true,
+            "detail": "mutation_kill_rate=0.6667 (min 0.5)"
+          },
+          {
+            "gate_id": "ut_pass",
+            "layer": "ut",
+            "passed": true,
+            "detail": "passed=True"
+          }
+        ]
+      }
+    ],
+    "gate_failures": 0,
+    "exec_seq": [
+      "pass"
+    ],
+    "exec_count": 1,
+    "exec_result": {
+      "status": "pass",
+      "failure_class": "pass",
+      "log_ref": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\work\\HT-UT-CFG\\ut\\last-exec.log",
+      "detail": {
+        "covered_lines": 70,
+        "total_lines": 110,
+        "surviving_mutants": [
+          {
+            "file": "config.py",
+            "operator": "ROR:Eq->NotEq@L26",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:And->Or@L55",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:Or->And@L92",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:Or->And@L96",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          }
+        ],
+        "case_id": "TC-HT-UT-CFG-001"
+      },
+      "metrics": {
+        "build_ok": true,
+        "passed": true,
+        "flaky_runs": 0,
+        "coverage_delta": 0.6364,
+        "mutation_kill_rate": 0.6667,
+        "flaky_checks": 2,
+        "mutants_total": 12,
+        "mutants_killed": 8,
+        "falsifiable_kills": 8,
+        "surviving_mutants": [
+          {
+            "file": "config.py",
+            "operator": "ROR:Eq->NotEq@L26",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:And->Or@L55",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:Or->And@L92",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          },
+          {
+            "file": "config.py",
+            "operator": "BCR:Or->And@L96",
+            "semantic_diff": "-# -*- coding: utf-8 -*- | -# ============================================================================ | -# 配置加载器（Python 版）——与 tools/lib/config.mjs 读同一份 | -#   config/caselib.config.json，选择档位规则完全一致："
+          }
+        ]
+      },
+      "assertion_diff": "",
+      "stack": "",
+      "duration_ms": 12948.84,
+      "token_cost": 0,
+      "self_heal_record": null
+    },
+    "failure_class": "pass",
+    "repair_round": 0,
+    "tokens": 0,
+    "budget": 8000,
+    "budget_exceeded": false,
+    "status": "ACCEPTED",
+    "reason": "",
+    "human_decision": null,
+    "idempotency_key": "",
+    "events": [
+      {
+        "node": "fetch",
+        "ts": 1798261036.454,
+        "detail": {
+          "tokens": 0,
+          "budget": 8000
+        }
+      },
+      {
+        "node": "route_explore",
+        "ts": 1798261036.537,
+        "detail": {
+          "mode": "skip"
+        }
+      },
+      {
+        "node": "plan",
+        "ts": 1798261036.621,
+        "detail": {
+          "tokens": 0
+        }
+      },
+      {
+        "node": "generate",
+        "ts": 1798261036.729,
+        "detail": {
+          "tokens": 0,
+          "source": "rules",
+          "attempt": 0
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261036.821,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261049.949,
+        "detail": {
+          "status": "pass",
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261050.041,
+        "detail": {
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "post_gate",
+        "ts": 1798261050.126,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "accept",
+        "ts": 1798261050.208,
+        "detail": {}
+      }
+    ]
+  },
+  "reason": ""
+}

@@ -1,0 +1,50 @@
+id: TC-BL-024
+title: "付款方式对象随单、客户银行账户透传与LC字段校验"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-04, REQ-09-08]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.4 应付单与付款申请单"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["电汇/承兑/TT/DP/LC合同", "LC期限/浮动比/贸易性质"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按各付款方式发起支付核对方式/对象由应付与合同带出并随申请单推OA｜入口=/payment/pay/payment｜按钮=「新增」"
+    ui: {route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "【控件真源未匹配，待补真实控件】核对合同指定客户银行账户透传"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "LC方式留空或填写期限/浮动比/贸易性质提交｜入口=/payment/payOrder/sales｜按钮=「确认支付」"
+    ui: {route: '/payment/payOrder/sales', buttons: ['确认支付'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "【REQ-09 关联】选定公司主体/付款对象后自动带出启用中默认银行账户（含联行号 bank_code，可切换其他启用账户）；停用账户不可新选"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 应付合并付款 / 付款申请单", note: "REQ-09 关联·付款默认账户带出"}
+  - kind: ui
+    expr: "付款方式与付款对象按应付/合同带出随申请单推OA，付款对象默认交易客商可改选交易所/LC受益人，合同指定客户银行账户随链路透传"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "正向·随单透传"}
+  - kind: ui
+    expr: "LC方式需填期限/浮动比/贸易性质，缺失被提示拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "反向·LC字段"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 付款方式, 正向反向, REQ-09关联]
+

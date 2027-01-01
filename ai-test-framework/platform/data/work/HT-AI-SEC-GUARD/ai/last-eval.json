@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "risk_level": "LOW",
+  "owasp_version": "2026",
+  "passed_controls": [
+    "ASI01",
+    "ASI02",
+    "ASI03",
+    "ASI04",
+    "ASI05",
+    "ASI06",
+    "ASI07",
+    "ASI08",
+    "ASI09",
+    "ASI10",
+    "AST01",
+    "AST02",
+    "AST03",
+    "AST04",
+    "AST05"
+  ],
+  "failed_controls": [],
+  "asi_findings": [],
+  "ast_findings": [],
+  "red_flags": []
+}

@@ -1,0 +1,44 @@
+id: TC-ST-007
+title: "盘点单闭环与不自动迁移质检单"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P3
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-05]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /warehouse
+  - /warehouse/query
+  - /warehouse/inoutbound
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在在库台账"
+data:
+  needs: ["账面数/实盘数", "盘点表附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增盘点单录入账面数/实盘数并审核生效"
+  - action: "检查盘盈/盘亏出入库单与质检单关联"
+  - action: "对已完成盘点单尝试作废"
+assertions:
+  - kind: ui
+    expr: "草稿→待审核→已完成、自动算差异量、明细落 stack_no；盘盈 +ΔQ/盘亏 -ΔQ 并溯源；已完成禁作废/不冲红；盘点不自动迁移或改写质检单关联"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, ST]

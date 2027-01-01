@@ -1,0 +1,1635 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-AGENT-001
+  title: 代理-AgentContract-品类详情（税率等）
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/category/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/category/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/category/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：品类不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 34
+    result: biz_reject
+- id: API-AGENT-002
+  title: 代理-AgentContract-获取品类下的规格及规格值
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/category/modeSpecAndValue/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/category/modeSpecAndValue/select
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/category/modeSpecAndValue/select
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：品类不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-AGENT-003
+  title: 代理-AgentContract-根据合同ID重新生成单个合同的PDF
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/contract/regeneratePdf
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/contract/regeneratePdf
+    input: '{"query": {"contractId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/contract/regeneratePdf
+    query:
+      contractId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 12
+    result: ok
+- id: API-AGENT-004
+  title: 代理-AgentContract-根据提货单ID获取提货单详情
+  domain: agent
+  module: AgentContract
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/contractDelivery/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/contractDelivery/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/contractDelivery/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 31
+    result: biz_reject
+- id: API-AGENT-005
+  title: 代理-AgentContract-获取公司主体下拉列表
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/corporation/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/corporation/select
+    input: '{"query": {"all": 1, "categoryId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/corporation/select
+    query:
+      all: 1
+      categoryId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-AGENT-006
+  title: 代理-AgentContract-获取客户列表（默认采购 salesType=1）
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/customer/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/customer/select
+    input: '{"query": {"corporationId": 999999999, "categoryId": 999999999, "salesType": 1, "status": 1}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/customer/select
+    query:
+      corporationId: 999999999
+      categoryId: 999999999
+      salesType: 1
+      status: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: API-AGENT-007
+  title: 代理-AgentContract-获取客户业务线（保证金比例等）
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/customerBusiness/getBusiness
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/customerBusiness/getBusiness
+    input: '{"query": {"customerId": 999999999, "corporationId": 999999999, "categoryId": 999999999, "salesType": 1}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/customerBusiness/getBusiness
+    query:
+      customerId: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      salesType: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-AGENT-008
+  title: 代理-AgentContract-查询字典（合同类型、开票节点等）
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/dict/getByParentCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/dict/getByParentCode
+    input: '{"query": {"parentCode": "QA_NOT_EXIST", "systemId": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/dict/getByParentCode
+    query:
+      parentCode: QA_NOT_EXIST
+      systemId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：字典不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 31
+    result: biz_reject
+- id: API-AGENT-009
+  title: 代理-AgentContract-获取期货合约列表
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/domain/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/domain/select
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/domain/select
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 21
+    result: ok
+- id: API-AGENT-010
+  title: 代理-AgentContract-商品下拉选择
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/goods/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/goods/select
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/goods/select
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 228
+    result: ok
+- id: API-AGENT-011
+  title: 代理-AgentContract-根据仓库ID获取仓库信息
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/stockHouse/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/stockHouse/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/stockHouse/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：仓库不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-AGENT-012
+  title: 代理-AgentContract-根据ID获取合同申请单详情
+  domain: agent
+  module: AgentContract
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentContract/tradeTicket/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentContract/tradeTicket/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/agentContract/tradeTicket/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 27
+    result: biz_reject
+- id: API-AGENT-013
+  title: 代理-AgentContract-条件查询品类
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/category/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/category/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/category/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 30
+    result: ok
+- id: API-AGENT-014
+  title: 代理-AgentContract-草稿合同列表（按创建时间倒序）
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/contract/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/contract/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/contract/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 632
+    result: ok
+- id: API-AGENT-015
+  title: 代理-AgentContract-重新生成10月1~14号销售合同（生效/完成）的PDF
+  domain: agent
+  module: AgentContract
+  type: 可用性
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/contract/regenerateOctSalePdf
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/contract/regenerateOctSalePdf
+    input: '{}'
+    expect: http=200
+  assertions:
+  - kind: http
+    expr: http=200
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/contract/regenerateOctSalePdf
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - http=200
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测异常：ReadTimeout: HTTPConnectionPool(host=''127.0.0.1'', port=51785): Read timed out. (read timeout=25)'
+  _probe:
+    code: null
+    http: null
+    ms: 25025
+    result: error
+- id: API-AGENT-016
+  title: 代理-AgentContract-获取提货单列表
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/contractDelivery/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/contractDelivery/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/contractDelivery/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 196
+    result: ok
+- id: API-AGENT-017
+  title: 代理-AgentContract-保存磅单（仅更新结算数量和金额）
+  domain: agent
+  module: AgentContract
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/contractDelivery/settleSave
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/contractDelivery/settleSave
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: API-AGENT-018
+  title: 代理-AgentContract-条件查询客户列表
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/customer/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/customer/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/customer/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 50
+    result: ok
+- id: API-AGENT-019
+  title: 代理-AgentContract-获取品类下的所有商品
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/goods/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/goods/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/goods/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 43
+    result: ok
+- id: API-AGENT-020
+  title: 代理-AgentContract-合同申请单列表
+  domain: agent
+  module: AgentContract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/tradeTicket/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/tradeTicket/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/tradeTicket/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 41
+    result: ok
+- id: API-AGENT-021
+  title: 代理-AgentContract-创建草稿合同
+  domain: agent
+  module: AgentContract
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentContract/tradeTicket/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentContract/tradeTicket/save
+    input: '{"query": {}, "body": {"tradeId": 999999999, "categoryId": 999999999, "buyerId": 999999999, "sellerId": 999999999, "owne'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/agentContract/tradeTicket/save
+    query: {}
+    body:
+      tradeId: 999999999
+      categoryId: 999999999
+      buyerId: 999999999
+      sellerId: 999999999
+      ownerId: 999999999
+      relationContractId: 999999999
+      planExecuteId: 999999999
+      sourceContractId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 20
+    result: biz_reject
+- id: API-AGENT-022
+  title: 代理-AgentPay-根据客户ID获取客户账户余额、关联合同的保证金余额和预付款余额
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentPay/getCustomerAccountInfo
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentPay/getCustomerAccountInfo
+    input: '{"query": {"customerId": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentPay/getCustomerAccountInfo
+    query:
+      customerId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户账户不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: API-AGENT-023
+  title: 代理-AgentPay-根据客户名称获取客户对象
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentPay/getCustomerByName
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentPay/getCustomerByName
+    input: '{"query": {"customerName": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentPay/getCustomerByName
+    query:
+      customerName: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 29
+    result: ok
+- id: API-AGENT-024
+  title: 代理-AgentPay-获取合同账单详情
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentPay/getPayOrderById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentPay/getPayOrderById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/agentPay/getPayOrderById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 19
+    result: biz_reject
+- id: API-AGENT-025
+  title: 代理-AgentPay-根据账单ID获取应付单详情
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/agentPay/getPayPaymentByPayOrderId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/agentPay/getPayPaymentByPayOrderId
+    input: '{"query": {"payOrderId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/agentPay/getPayPaymentByPayOrderId
+    query:
+      payOrderId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-AGENT-026
+  title: 代理-AgentPay-条件查询客户信息
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/getCustomerListByName
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/getCustomerListByName
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/agentPay/getCustomerListByName
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 64
+    result: ok
+- id: API-AGENT-027
+  title: 代理-AgentPay-获取客户账户详情；主要是payWayList里面的支付方式里面的支付金额,会根据不同的账单类型进行筛选
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/preAmount
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/preAmount
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/agentPay/preAmount
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：账单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-AGENT-028
+  title: 代理-AgentPay-新增合同申请单
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/saveTradeTicket
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/saveTradeTicket
+    input: '{"query": {}, "body": {"tradeId": 999999999, "categoryId": 999999999, "buyerId": 999999999, "sellerId": 999999999, "owne'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/agentPay/saveTradeTicket
+    query: {}
+    body:
+      tradeId: 999999999
+      categoryId: 999999999
+      buyerId: 999999999
+      sellerId: 999999999
+      ownerId: 999999999
+      relationContractId: 999999999
+      planExecuteId: 999999999
+      sourceContractId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：客户不存在，卖家名称：null
+  _probe:
+    code: 505
+    http: 200
+    ms: 24
+    result: biz_reject
+- id: API-AGENT-029
+  title: 代理-AgentPay-提货结算保存
+  domain: agent
+  module: AgentPay
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/settleSave
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/settleSave
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '探测请求体与实际入参不符：JSON parse error: Cannot deserialize instance of `java.util.'
+  _probe:
+    code: 505
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: API-AGENT-030
+  title: 代理-AgentPay-确认支付,根据选择每种支付方式的金额进行确认支付，如果不够系统会根据差额计算生成应付单
+  domain: agent
+  module: AgentPay
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/submitPayOrder
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/submitPayOrder
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: json；http=200；code!=0；msg~不能为空
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不能为空
+  exec:
+  - method: POST
+    path: /huanghe/agentPay/submitPayOrder
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+      deliveryDetailId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不能为空
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：【支付总金额】不能为空
+  _probe:
+    code: 50001
+    http: 200
+    ms: 6
+    result: biz_reject
+- id: API-AGENT-031
+  title: 代理-AgentPay-应付单支付,参数是多ID，或者单ID
+  domain: agent
+  module: AgentPay
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/agentPay/submitPayPayment
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/agentPay/submitPayPayment
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/agentPay/submitPayPayment
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：合并支付至少需要1个应付单
+  _probe:
+    code: 505
+    http: 200
+    ms: 22
+    result: biz_reject

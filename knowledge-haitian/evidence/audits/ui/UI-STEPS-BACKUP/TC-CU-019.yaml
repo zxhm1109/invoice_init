@@ -1,0 +1,43 @@
+id: TC-CU-019
+title: "采购预付额度手工维护与提货结算自动释放"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-07]
+routes: []
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.4 预付额度（功能已加回）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["采购侧预付额度", "采购提货结算单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工导入/维护采购预付额度并核对占用控制采购付款"
+  - action: "执行提货结算并核对已占用额度自动释放"
+  - action: "尝试超额度付款"
+assertions:
+  - kind: ui
+    expr: "采购侧付款额度手工导入/维护、额度占用控制采购付款，超额度付款被拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.4 预付额度（功能已加回）", note: "正向+反向·占用上限"}
+  - kind: ui
+    expr: "提货结算时自动释放已占用额度（释放口径结算完成 vs 完结、部分结算拆分释放待评审）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.4 预付额度（功能已加回）", note: "正向·结算释放"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, CU, 预付额度, 正向反向]

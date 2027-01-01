@@ -1,0 +1,62 @@
+id: TC-E2E-03
+title: E2E-03 不经仓背靠背 & 外贸转口闭环
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-03-04
+- REQ-04-01
+- REQ-05-01
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/purchase/apply"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 创建不经仓销售提货单并匹配上游采购合同
+- action: 核对出入库入口与库存台账
+- action: 手动创建背靠背采购提货单收货运单并核对在途
+assertions:
+- kind: ui
+  expr: 不经仓匹配量与上游采购合同未提量一致，无出入库操作入口（后端同步拦截）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-03
+    note: E2E-03
+- kind: ui
+  expr: 库存台账零在库；不经仓不自动产生在途
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-03
+    note: 在途口径
+- kind: manual
+  expr: 手动关联运单仅记运单自身在途状态，不联动在途库存数量
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§1.4 范围边界
+    note: 第85条暂缓/负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

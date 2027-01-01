@@ -1,0 +1,47 @@
+id: TC-FP-016
+title: "成交价量三处一致与已完成态不可补成交/改价量/调整关联"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-02, REQ-02-03]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 成交与分配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["成交待分配期现申请", "关联合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "完成分配并核对申请单/分配记录/合同回写三处价量一致"
+  - action: "对已完成态尝试补成交与改价量"
+  - action: "尝试调整已完成单合同关联关系"
+assertions:
+  - kind: ui
+    expr: "价格与数量在申请单、分配记录、合同回写三处一致（成交价录入与合同分配 Bug 回归）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.2 成交与分配", note: "正向·三处一致"}
+  - kind: ui
+    expr: "已完成态不可再补成交、改价量、不支持调整关联关系，仅可追溯查看"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.2 成交与分配", note: "反向·终态不可逆"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, Bug回归, 正向反向]

@@ -1,0 +1,36 @@
+id: "TC-FP-029"
+title: "独立期货成交列表 dbt_future_deal 不与期现申请单关联及状态拦截"
+layer: "ui"
+domain: "fp"
+module: FP
+type: "功能"
+priority: "P2"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-02-05"]
+routes: ["/ftrm/pricingManger/pricingList"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.2 期现管理（独立期货成交台账）", confidence: "high"}
+preconditions: ["存在待成交、成交待分配、已完成三种状态期现申请单"]
+data: {needs: ["期货成交记录"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "在期货成交记录页手工新增 1 条成交记录并 Excel 导入 1 批记录"
+    ui: {route: '/ftrm/pricingManger/pricingList', buttons: [], fields: [], unresolved: true}
+  - action: "对上述成交记录执行编辑与逻辑作废，并在各状态期现申请单下查询关联与拦截情况"
+    ui: {route: '/ftrm/pricingManger/pricingList', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "期货成交记录可独立新增/导入/编辑/逻辑作废/查询导出，无需先解除与期现申请单的关联"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "03 定稿独立台账"}
+  - kind: "ui"
+    expr: "对期现申请单待成交/成交待分配/已完成任一状态，期货成交台账均不产生关联校验或状态拦截"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "不联动"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "FP", "03定稿"]

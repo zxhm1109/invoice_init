@@ -1,0 +1,350 @@
+{
+  "at": "2026-12-31T07:19:31.099Z",
+  "results": [
+    {
+      "key": "warehouse",
+      "name": "仓库",
+      "ok": true,
+      "url": "/trial-ctrm/setting/common/warehouse",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "新增",
+        "商品信息",
+        "修改",
+        "停用",
+        "删除"
+      ],
+      "addButton": "新增",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/common/warehouse",
+      "navigated": false,
+      "form": {
+        "host": "dialog",
+        "title": "新增仓库",
+        "buttons": [
+          "确定",
+          "取消"
+        ],
+        "fields": [
+          {
+            "label": "仓库名称:",
+            "required": true,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "仓库类型:",
+            "required": true,
+            "type": "select",
+            "placeholder": "请选择",
+            "radioOpts": []
+          },
+          {
+            "label": "支持货转业务:",
+            "required": false,
+            "type": "switch",
+            "placeholder": "",
+            "radioOpts": []
+          },
+          {
+            "label": "联系人:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "联系电话:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "固话:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "邮编:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "地址:",
+            "required": true,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "收款银行:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "收款账号:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "备注:",
+            "required": false,
+            "type": "textarea",
+            "placeholder": "请输入",
+            "radioOpts": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "location",
+      "name": "库位",
+      "ok": true,
+      "url": "/trial-ctrm/setting/common/location",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "新增",
+        "修改",
+        "停用",
+        "删除"
+      ],
+      "addButton": "新增",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/common/location",
+      "navigated": false,
+      "form": {
+        "host": "dialog",
+        "title": "新增库位",
+        "buttons": [
+          "确定",
+          "取消"
+        ],
+        "fields": [
+          {
+            "label": "所属仓库:",
+            "required": true,
+            "type": "select",
+            "placeholder": "请选择",
+            "radioOpts": []
+          },
+          {
+            "label": "库位名称:",
+            "required": true,
+            "type": "text",
+            "placeholder": "请输入库位名称",
+            "radioOpts": []
+          },
+          {
+            "label": "状态:",
+            "required": true,
+            "type": "radio",
+            "placeholder": "",
+            "radioOpts": [
+              "启用",
+              "停用"
+            ]
+          },
+          {
+            "label": "备注:",
+            "required": false,
+            "type": "textarea",
+            "placeholder": "请输入备注",
+            "radioOpts": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "corporation",
+      "name": "公司主体",
+      "ok": true,
+      "url": "/trial-ctrm/setting/common/corporation",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "新增主体",
+        "修改",
+        "禁用"
+      ],
+      "addButton": "新增主体",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/corporation-form?type=add",
+      "navigated": true,
+      "form": {
+        "host": "page",
+        "title": "海天恒创 CTRM",
+        "buttons": [
+          "退出",
+          "添加一行数据",
+          "返回",
+          "提交"
+        ],
+        "fields": [
+          {
+            "label": "主体名称:",
+            "required": true,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "主体编号:",
+            "required": false,
+            "type": "text",
+            "placeholder": "未填写时由系统生成",
+            "radioOpts": []
+          },
+          {
+            "label": "地址:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "联系人:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "联系电话:",
+            "required": false,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "信用代码:",
+            "required": true,
+            "type": "text",
+            "placeholder": "请输入",
+            "radioOpts": []
+          },
+          {
+            "label": "状态:",
+            "required": true,
+            "type": "radio",
+            "placeholder": "",
+            "radioOpts": [
+              "启用",
+              "禁用"
+            ]
+          },
+          {
+            "label": "品类:",
+            "required": true,
+            "type": "select",
+            "placeholder": "",
+            "radioOpts": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "group",
+      "name": "集团",
+      "ok": false,
+      "error": "顶部菜单不存在: 基础设置 | body=首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 客户管理 集团 客户 白名单 黑名单 银行账户 基本配置 品类 品牌 型号规格 单位 币别 汇率 合约月 物流公司 OA配置 通用设置 商品 报价 市场价格 公司主体 仓库 库位 首页 / 基础设置 / 通用设置"
+    },
+    {
+      "key": "customer",
+      "name": "客户",
+      "ok": false,
+      "error": "顶部菜单不存在: 基础设置 | body=首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 客户管理 集团 客户 白名单 黑名单 银行账户 基本配置 品类 品牌 型号规格 单位 币别 汇率 合约月 物流公司 OA配置 通用设置 商品 报价 市场价格 公司主体 仓库 库位 首页 / 基础设置 / 通用设置"
+    },
+    {
+      "key": "quote",
+      "name": "报价",
+      "ok": true,
+      "url": "/trial-ctrm/setting/common/quote",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "添加报价"
+      ],
+      "addButton": "添加报价",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/common/quote",
+      "navigated": false,
+      "form": {
+        "host": "dialog",
+        "title": "添加报价",
+        "buttons": [
+          "查询",
+          "重置",
+          "下一步",
+          "取消"
+        ],
+        "fields": []
+      }
+    },
+    {
+      "key": "whitelist",
+      "name": "白名单",
+      "ok": true,
+      "url": "/trial-ctrm/setting/client_manage/whitelist",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "添加",
+        "移出"
+      ],
+      "addButton": "添加",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/client_manage/whitelist",
+      "navigated": false,
+      "form": {
+        "host": "dialog",
+        "title": "添加白名单客户",
+        "buttons": [
+          "查询",
+          "重置",
+          "确定",
+          "取消"
+        ],
+        "fields": []
+      }
+    },
+    {
+      "key": "blacklist",
+      "name": "黑名单",
+      "ok": true,
+      "url": "/trial-ctrm/setting/client_manage/blacklist",
+      "buttons": [
+        "退出",
+        "查询",
+        "重置",
+        "添加",
+        "移出"
+      ],
+      "addButton": "添加",
+      "urlAfter": "http://public.inner.ai-xinke.com/trial-ctrm/setting/client_manage/blacklist",
+      "navigated": false,
+      "form": {
+        "host": "dialog",
+        "title": "添加黑名单客户",
+        "buttons": [
+          "查询",
+          "重置",
+          "确定",
+          "取消"
+        ],
+        "fields": []
+      }
+    }
+  ]
+}

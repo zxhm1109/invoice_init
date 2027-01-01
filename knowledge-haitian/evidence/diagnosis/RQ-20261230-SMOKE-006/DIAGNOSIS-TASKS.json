@@ -1,0 +1,210 @@
+{
+ "round": "RQ-20261230-SMOKE-006",
+ "generatedAt": "2026-12-31T05:41:35.777Z",
+ "tasks": [
+  {
+   "caseId": "TC-BL-004",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-BL-004.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.55,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-BL-008",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-BL-008.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.6,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-BL-012",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-BL-012.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.5,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-CU-003",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-CU-003.json",
+   "diagnosis": {
+    "category": "NAV",
+    "confidence": 0.85,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-DH-004",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-DH-004.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.75,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-DH-005",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-DH-005.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.6,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-DH-006",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-DH-006.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.7,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-IN-002",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-IN-002.json",
+   "diagnosis": {
+    "category": "PRODUCT",
+    "confidence": 0.7,
+    "reason": "发票匹配弹「请求的接口不存在」，manualMatchAsync 疑缺失",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-IN-007",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-IN-007.json",
+   "diagnosis": {
+    "category": "NAV",
+    "confidence": 0.6,
+    "reason": "销项用例落在采购发票页",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-MD-001",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-MD-001.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.85,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-RG-001",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-RG-001.json",
+   "diagnosis": {
+    "category": "CASE_DEF",
+    "confidence": 0.75,
+    "reason": "计划 reverse 路由与实际合同创建动作错配",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-ST-005",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-ST-005.json",
+   "diagnosis": {
+    "category": "CASE_DEF",
+    "confidence": 0.7,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-ST-012",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-ST-012.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.8,
+    "reason": "截图证伪台账：库存变更单表单存在",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-ST-019",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-ST-019.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.9,
+    "reason": "截图见完整变更表单+保存草稿/提交审核",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-SY-002",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-SY-002.json",
+   "diagnosis": {
+    "category": "CASE_DEF",
+    "confidence": 0.8,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-WL-002",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-WL-002.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.85,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  },
+  {
+   "caseId": "TC-WL-006",
+   "verdict": "BLOCKED",
+   "status": "diagnosed",
+   "bundle": "bundles/TC-WL-006.json",
+   "diagnosis": {
+    "category": "FORM_GAP",
+    "confidence": 0.9,
+    "reason": "",
+    "reviewer": "blind-d1d2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+id: TC-MD-001
+title: "主数据手动维护（总口径）与公司主体/仓库启停"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-10-01", "REQ-10-04", "REQ-10-05", "REQ-10-06", "REQ-10-07"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/common/warehouse"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在主数据菜单权限"
+data:
+  needs: ["公司主体", "仓库"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工新增/编辑主体与仓库｜入口=/setting/common/warehouse｜按钮=「新增」/「修改」"
+    ui: {route: '/setting/common/warehouse', buttons: ['新增', '修改'], fields: ['仓库名称'], unresolved: false}
+  - action: "停用主体后尝试新签合同与开票"
+    ui: {route: '/setting/common/warehouse', buttons: ['修改'], fields: [], unresolved: false}
+  - action: "停用有在库/无在库仓库"
+    ui: {route: '/setting/common/warehouse', buttons: ['修改'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "主数据均为手动维护、Excel 导入仅便利非数据来源、导入失败不影响手工维护；主体停用不可新签合同与开票、历史可查；仓库 5 类、停用前在库须＝0、启用中才可选为交提货地"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, MD]
+

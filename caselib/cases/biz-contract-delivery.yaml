@@ -1,0 +1,159 @@
+# 提货单与结算（contractDelivery）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.3
+# 基线：提货明细 368 条、已结算明细 212 条、合同订单 257 个
+- id: BIZ-CD-01
+  title: 结算金额 = 结算量 × 结算价
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/detail/query]
+  data: {needs: [全部已结算明细], pool: readonly}
+  steps:
+    - action: 批量校验 settleAmount 与 settleNum × settlePrice
+  assertions:
+    - {kind: db, expr: "settleAmount == settleNum*settlePrice，或 settleMethod=3 时按 applyNum 计算"}
+  result: {status: pass, at: "2026-11-18", note: "211/212 相等；id=4338 按申请量结算可解释"}
+  tags: [biz, data, batch]
+
+- id: BIZ-CD-02
+  title: 税额自洽
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/detail/query]
+  data: {needs: [含税额的明细], pool: readonly}
+  steps:
+    - action: 校验 taxAmount 两种口径
+  assertions:
+    - {kind: db, expr: "taxAmount == 金额 - 金额/(1+税率) 或 金额*税率"}
+  result: {status: pass, at: "2026-11-18", note: "有税额字段的记录全部吻合"}
+  tags: [biz, data, batch]
+
+- id: BIZ-CD-03
+  title: 结算量或金额为负
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/detail/query]
+  data: {needs: [全部 368 条明细], pool: readonly}
+  steps:
+    - action: 扫描负值
+  assertions:
+    - {kind: db, expr: "不存在 settleNum<0 或 settleAmount<0 的记录"}
+  result: {status: pass, at: "2026-11-18", note: "0 条"}
+  tags: [biz, data, batch]
+
+- id: BIZ-CD-04
+  title: 提货单主单与明细一致
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/query, GET /huanghe/contractDelivery/getDetailById]
+  data: {needs: [抽查 40 张提货单], pool: readonly, refs: ["contractDelivery:4955"]}
+  steps:
+    - action: 抽查主单量/金额与明细合计
+  assertions:
+    - {kind: db, expr: "主单量 == 明细量合计 且 主单金额 == 明细金额合计"}
+  result: {status: fail, at: "2026-11-18", note: "39 张相等；4955 主单 11.98t/37719.02，明细 0.98t/979.02，补关联明细仍差 11t/36740"}
+  defects: [D-01]
+  tags: [biz, data, p0]
+
+- id: BIZ-CD-05
+  title: 提货结算量不超合同订单量
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/detail/query]
+  data: {needs: [257 个合同订单], pool: readonly, refs: ["order:177161", "order:177162"]}
+  steps:
+    - action: 汇总每个订单的提货结算量并对比订单量
+  assertions:
+    - {kind: db, expr: "sum(settleNum) <= 订单数量（或容差内）"}
+  result: {status: fail, at: "2026-11-18", note: "32 个订单超量；177161 合同 16t、结算 23.88t（+49%）"}
+  defects: [D-02]
+  tags: [biz, data, p0]
+
+- id: BIZ-CD-06
+  title: 重量容差上下限
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/detail/query]
+  data: {needs: [明细 4445], pool: readonly, refs: ["deliveryDetail:4445"]}
+  steps:
+    - action: 申请 1 吨、结算 8.88 吨，检查 weightToleranceNum
+  assertions:
+    - {kind: field, expr: "容差在业务允许区间内（建议 ±10%）"}
+  result: {status: fail, at: "2026-11-18", note: "weightToleranceNum=-7.88，即 -788% 被接受"}
+  defects: [D-03]
+  tags: [biz, data]
+
+- id: BIZ-CD-07
+  title: 结算接口重复调用
+  domain: delivery
+  module: contractDelivery
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 缺陷回归
+  routes: [POST /huanghe/contractDelivery/settle]
+  data: {needs: [已结算明细], pool: readonly, refs: ["deliveryDetail:已结算"]}
+  steps:
+    - action: 对同一提货明细重复调用结算
+  assertions:
+    - {kind: body, expr: "拒绝 或 幂等（金额不叠加）"}
+  result: {status: fail, at: "2026-11-18", note: "前端定义 GET ?deliveryId= 返回 method not supported；后端 POST /settle 重复调用未验证幂等 → 需补测"}
+  defects: [B-08]
+  tags: [biz, state, todo]
+
+- id: BIZ-CD-08
+  title: 结算接口空 body
+  domain: delivery
+  module: contractDelivery
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/contractDelivery/settle]
+  steps:
+    - action: 空 body 调用
+      input: '{}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示提货明细不存在"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 提货明细不存在: null"}
+  tags: [biz, negative]
+
+- id: BIZ-CD-09
+  title: 作废接口 HTTP 方法
+  domain: delivery
+  module: contractDelivery
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes: [GET /huanghe/contractDelivery/invalid]
+  steps:
+    - action: 分别以 GET 与 POST 调作废
+  assertions:
+    - {kind: manual, expr: "写操作应为 POST；GET 不应改变状态"}
+  result: {status: fail, at: "2026-11-18", note: "GET ?id= 可直接作废，POST 返回 method not supported"}
+  defects: [P2-13]
+  tags: [biz, method]

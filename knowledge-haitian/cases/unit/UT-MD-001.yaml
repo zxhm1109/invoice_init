@@ -1,0 +1,59 @@
+id: UT-MD-001
+title: "五维实时在库库存唯一键与 Σ入库-Σ出库>=0 恒等式"
+layer: unit
+domain: inventory
+module: MD
+type: 数据一致性
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-10-02
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "五维坐标(corporation_id,stock_id,location_id,goods_id,bu_code)数据集"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "以同一五维坐标连续执行入库与出库，读取 dbs_stockhouse/existing_num 与 dbs_stock_log"
+- action: "尝试以相同五维坐标重复建一条在库记录"
+- action: "尝试出库量大于实时在库量"
+assertions:
+- kind: field
+  expr: "唯一键 uk_corp_stock_loc_goods_bu 全列 NOT NULL，无库位仓库 location_id=0（严禁 NULL），同坐标仅 1 行"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.1 五维实时在库库存
+    note: "CR-002 唯一键"
+- kind: field
+  expr: "恒等式 existing_num = Σ入库 - Σ出库 >= 0，仅由出入库单行锁原子增减，无负库存"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.1 五维实时在库库存
+    note: "防负库存"
+- kind: field
+  expr: "出库事务行锁强校验 biz_num <= existing_num，超额出库被拦截且不改库存"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.2 出入库单
+    note: "负向"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

@@ -1,0 +1,177 @@
+# 规则定义注册表（Oracle: rule 的落点）
+# 背景：历史 26 个 rule: 引用悬空（见 2026-12-14 16:07 会话缺口），本表统一登记，用例方可引用。
+# 约定：oracle: {kind: rule, ref: "rule:<key>"} 中的 <key> 必须在本表 definition 中存在，否则 lint 报悬空。
+# 取值来源：enum = 业务枚举含义（来自需求/源码枚举）；required = 必填约束；含义型 = 业务口径。
+version: 1
+updated: 2026-12-24
+definitions:
+  # ===== 本次海天提货库存改造（需求真源 EV-HAITIAN-INV-20261214）=====
+  TradeModeEnum.valid:
+    kind: enum
+    value: "1,2,3,4,5"
+    meaning: "1内贸/2外贸一般进口(完税)/3外贸保税进口/4外贸出口/5转口贸易"
+    source: EV-HAITIAN-INV-20261214.json#trade_modes
+    status: draft
+    note: "需求真源定义；源码尚未落地枚举类，改造后须与源码枚举核对"
+  BuCodeEnum.valid:
+    kind: enum
+    value: "ST,WT,BD,BL"
+    meaning: "ST完税现货/WT标准仓单/BD保税货/BL海运提单"
+    source: EV-HAITIAN-INV-20261214.json#bu_codes
+    status: draft
+    note: "源码当前仅ST/WT，BD/BL为本次改造新增，未落地"
+  BuCodeEnum.WT:
+    kind: meaning
+    meaning: "WT=标准仓单，选中时交易所代码exchange_code必填"
+    source: EV-HAITIAN-INV-20261214.json#required_fields.contract
+    status: draft
+  StockTypeEnum.valid:
+    kind: enum
+    value: "1,2,3,4,5"
+    meaning: "1内部仓/2外部仓/3保税仓/4交易所交割库/5海运提单虚拟仓"
+    source: EV-HAITIAN-INV-20261214.json#dict_extensions.stock_type
+    status: draft
+  DeliveryMethodEnum.valid:
+    kind: enum
+    value: "1,2,3,4"
+    meaning: "1买家自提/2卖家配送/3仓库货转/4仓单过户"
+    source: EV-HAITIAN-INV-20261214.json#dict_extensions.delivery_method
+    status: draft
+  Contract.tradeModeBuCode.required:
+    kind: required
+    meaning: "trade_mode与bu_code为合同两个正交必填维度，缺一不可"
+    source: EV-HAITIAN-INV-20261214.json#required_fields.contract
+    status: draft
+  ContractOrder.baseDiff.requiredWhenBasePrice:
+    kind: required
+    meaning: "价格类型为基差时，合约月domain_code与基差base_diff_price必填"
+    source: EV-HAITIAN-INV-20261214.json#required_fields.contract_order
+    status: draft
+  ContractOrder.domainCode.sameInOneContract:
+    kind: meaning
+    meaning: "同一合同下多条商品明细的期货合约保持一致：新增或修改任一行所选期货合约会同步到同合同其余商品行，新增行自动继承既有合约；基差多商品合同不得出现同一合同内不同商品行期货合约不一致"
+    source: "用户 2026-12-24 评审意见（补多商品合同及其「基差多商品合约约束」用例）+ 前端海天分支 b9cb739c src/views/contract/purchase/apply/edit/createModify/addContract.vue 的 handleItemChange/addRowsAfter（改任一行全表同步、新行继承已有合约）+ 同步逻辑同 split/addContract.vue；需求真源未显式描述，待产品确认"
+    status: draft
+    note: "按界面现状登记；后端未见逐行一致性校验。若产品确认允许同一合同多商品使用不同期货合约，则作废本规则并调整 TC-CT-041"
+  # --- 2026-12-25 裁决：调拨单并入「库存变更」、一次全部入库不分批（恢复 12-15 §11；键名保留 StockAllocate.* 以兼容既有引用）---
+  StockAllocate.crossStock.required:
+    kind: required
+    meaning: "库存变更场景 1 调拨改仓（跨库）仅用于同公司主体、同品类、同商品、同货物属性下的跨库实物转移：调出仓与调入仓必须不同且均为启用中仓库；同仓换库位及库存类型变更走场景 2~5"
+    source: "用户 2026-12-25 裁决 + requirements/source/CTRM单据状态与操作说明_20261215.md §11 + 调拨单说明书 §1/§2.1"
+    status: draft
+  StockAllocate.buCode.limited:
+    kind: enum
+    value: "ST,BD"
+    meaning: "库存变更跨库场景（场景 1）明细货物属性仅限 ST 完税现货 / BD 保税货（WT 标准仓单、BL 海运提单不可跨库调拨），且仓型与货物属性匹配"
+    source: "用户 2026-12-25 裁决 + 调拨单说明书 §2.2/§3（跨库建单校验口径保留）"
+    status: draft
+  StockAllocate.outNum.stockCap:
+    kind: required
+    meaning: "变更/调出数量>0，建单实时读取商品库存量校验，同单按（商品+货物属性+调出仓库位）合并的调出数量≤实时库存量；审核通过时事务内加锁复核调出仓库存充足及仓库/库位启用中"
+    source: "用户 2026-12-25 裁决 + 调拨单说明书 §2.2/§3"
+    status: draft
+  StockAllocate.location.requiredWhenEnabled:
+    kind: required
+    meaning: "调出仓有启用库位时必选库位且仅可选有库存库位（无库位仓存 0）；目标仓/调入仓有启用库位时必选入库库位，可选任意启用库位（含 0 库存库位）"
+    source: "用户 2026-12-25 裁决 + 调拨单说明书 §2.2/§3"
+    status: draft
+  StockAllocate.invalid.preOutboundOnly:
+    kind: meaning
+    meaning: "库存变更仅未生效前三态（草稿/待审核/审核驳回）可作废；审核通过已生成出入库单即已完成，禁止作废、不做冲红，错调另建反向库存变更单或盘点单；审核系统内不走 OA"
+    source: "用户 2026-12-25 裁决 + 12-15 说明书 §11（D-34 已关闭）"
+    status: draft
+  StockAllocate.inTransit.transitOnlyWhileMoving:
+    kind: meaning
+    meaning: "调拨在途量仅在调拨中状态计算=max(0, 调出数量−累计实入数量)，主表当前在途总量=Σ明细在途；手动调拨入库一次全部入库后累计实入=调出量、在途归 0；其他状态（已完成/已作废等）在途为 0；运单在途仍按第 85 条暂缓"
+    source: "用户 2026-12-25 补充裁决（状态机沿用原调拨单）+ 调拨单说明书 §2.1/§2.2"
+    status: draft
+  StockAllocate.complete.autoOnFullReceipt:
+    kind: meaning
+    meaning: "手动调拨入库一次全部入库、不分批（取消 1:N 分批）：本次实入量>0 必填；所有明细累计实入量≥调出数量（在途归 0）时单据自动流转已完成(40)，无需额外确认完成操作；本次实入超过调出量是否拦截见 D-32（缩窄重开）"
+    source: "用户 2026-12-25 两条裁决（合并改名 + 一次全部入库不分批 + 沿用原调拨单状态机）"
+    status: draft
+  # --- 2026-12-25 用户明确：库存变更四类变更对象（仓库/库位/数量/库存属性），D-40 待裁决细节 ---
+  StockAllocate.location.sameWarehouseChange:
+    kind: meaning
+    meaning: "库存变更支持变更库位（四类变更对象之一）：明细落 stack_no/target_stack_no；纯同仓换库位（同仓同商品同货物属性仅换垛位）的场景编码（change_scene 是否新增枚举或复用场景 2~5）与校验规则（目标库位启用、质检单不自动迁移）待定，见 D-40"
+    source: "用户 2026-12-25 裁决（库存变更要支持变更仓库库位、数量、库存属性（仓单、现货等））"
+    status: draft
+    note: "D-40 待裁决后细化并升级"
+  StockAllocate.quantity.change:
+    kind: meaning
+    meaning: "库存变更支持变更数量（四类变更对象之一，新增能力缺口）：纯数量变更（不改仓库/库位/货物属性，仅调整在库数量）的场景编码、数量语义（增减调整 vs 改为目标值）、校验规则（减少是否限在库、审核是否加锁复核）与是否生成调整出入库单（盘点先例为生成盘盈/亏出入库单）均未明确，见 D-40"
+    source: "用户 2026-12-25 裁决（库存变更要支持变更仓库库位、数量、库存属性（仓单、现货等））"
+    status: draft
+    note: "D-40 待裁决后细化并升级；现有场景 1~5 中数量=调出量（属性互转场景数量不变）"
+  # --- 2026-12-15 正交二维纠正新增（负责人裁决）---
+  Contract.tradeModeBuCode.orthogonal:
+    kind: meaning
+    meaning: "trade_mode 与 bu_code 是两个正交维度，取值互不影响；二者组合构成业务上的「贸易形式」，贸易形式非独立字段"
+    source: GLOSSARY.md#7.1 + 负责人裁决 2026-12-15
+    status: draft
+    note: "替代旧表述「bu_code 取值受 trade_mode 联动约束」"
+  Contract.tradeModeBuCode.comboBlock:
+    kind: meaning
+    meaning: "trade_mode×bu_code 必须落在 6 个合法组合内（①内贸+ST ②内贸+WT ③外贸一般进口+ST ④外贸保税进口+BD ⑤外贸出口+BL ⑥转口贸易+BL）；非法组合（20−6=14 个）必须被拦截并提示；trade_mode 联动约束可选 bu_code"
+    source: 负责人裁决 2026-12-17（原话：贸易形式要收拢，不然库存没法生成了，根据产品需求收拢）+ 海天CTRM_多贸易形式模型与库表改造方案261214 §二矩阵
+    status: draft
+    note: "推翻 2026-12-15「一期不收拢」旧裁决（旧 key Contract.tradeModeBuCode.noComboBlock 已作废）"
+  Contract.contractNo.format:
+    kind: format
+    value: "公司抬头-日期-品种代码-当日内置编号-买卖方向（如 NBHC-20260404-Y-003B）"
+    meaning: "主合同编号五段格式：①公司抬头代码 ②当日日期 YYYYMMDD ③品种代码（产品对应品种代码、正常=期货合约代码大写，示例豆油=Y）④当日内置编号（3 位，与买卖方向合写为 001B/002B）⑤买卖方向（采购=B/销售=S）"
+    source: "第 89 条《合同号生成逻辑.docx》2026-12-24 入库（requirements/source/恒创合同编号自动生成逻辑_20261224.md）"
+    status: draft
+    note: "抬头映射：宁波海天恒创=NBHC、海天恒创（成都）=CDHC、海天恒创（上海）=SHHC、宁波恒创鼎泰=HCDT、宁波海天鑫创=HTXC、宁波海天志诚=HTZC"
+  Contract.contractNo.autoWhenOurTemplate:
+    kind: meaning
+    meaning: "合同模板为我方时主合同编号自动生成；合同模板为对方时不自动生成、可手动填写；合同编号需要能修改（可能存在对方合同编号）"
+    source: "第 89 条《合同号生成逻辑.docx》2026-12-24"
+    status: draft
+    note: "待澄清：修改是否限对方模板场景、我方模板自动生成后是否允许修改——按对方模板可手填、生成后编号可修改登记，评审确认"
+  Contract.contractNo.seqPerDayCompanyDirection:
+    kind: meaning
+    meaning: "当日内置编号=该品种+该公司抬头+购销业务的当日次数：当天第 1 次采购=001B、第 2 次=002B；采购与销售分开计数（销售第 1 笔=001S）；跨品种/跨抬头/跨日期互不累计"
+    source: "第 89 条《合同号生成逻辑.docx》2026-12-24"
+    status: draft
+    note: "并发同日建单时的取号原子性未明确，提测入场自检"
+  Contract.paymentMethod.supplement:
+    kind: enum
+    value: "现有值 + D/P + T/T + 信用证（即期LC/远期LC）"
+    meaning: "付款方式为「补齐」而非「替换」：现有 `ContractPaymentMethodEnum` 1银行转账/2电汇/3承兑汇票/4其他 保留不动，在其上追加 D/P、T/T、信用证；即期 LC/远期 LC 是信用证的两个期限形态，归属「信用证」大类，不是独立的第四/第五种付款方式"
+    source: REQ-01-01「付款方式补齐 D/P、T/T、信用证（即期/远期 LC）」+ 负责人裁决 2026-12-17（原话：合同支付方式：即/远期 LC=信用证！）+ 负责人 2026-12-17 追加确认（补齐=在现有基础上加这三个）
+    status: draft
+    note: "D6 落差：现有枚举 4 值与流水侧 PayWayEnum(1银行转账/2支付宝/3微信/4现金) 值 2/3/4 语义不同，新增值不得与 pay_way 串值；D/P、T/T、信用证的具体枚举编码待开发给（§7.2 D6）"
+  StockOut.buCode.sameTypeOnly:
+    kind: meaning
+    meaning: "出库（含提货出库）只能扣减与出库单 bu_code 相同的库存；其他 bu_code 库存数量不变；同 bu_code 库存不足必须拒绝，不得跨 bu_code 抵补"
+    source: 负责人裁决 2026-12-15（原话：库存类型不同，出库时限制了只能选相同类型的库存） + EV-HAITIAN-INV-20261214.json#inventory_definition.in_stock
+    status: draft
+    note: "源码佐证分账键：DbsStockhouseDao.java:144-161 getStockhouseByCondtion 含 buCode；但 StockhouseService.java:313-327 checkOutNum 未 setBuCode，疑似缺陷，见 API-HT-011 defects"
+
+  # ===== 历史主数据域（补齐悬空引用，来源见各用例 source）=====
+  StockTypeEnum.2: {kind: enum, meaning: "2=外部仓库", status: draft}
+  EnableStatusEnum.1: {kind: enum, meaning: "1=启用", status: draft}
+  UserTypeEnum.2: {kind: enum, meaning: "2=租户", status: draft}
+  CustomerTypeEnum.valid: {kind: enum, value: "1,2", meaning: "1集团/2非集团", status: draft}
+  CustomerTypeEnum.2: {kind: enum, meaning: "2=非集团客户", status: draft}
+  PriceStatusEnum.valid: {kind: enum, value: "1,2", meaning: "1上架/2下架", status: draft}
+  PriceStatusEnum.2: {kind: enum, meaning: "2=下架", status: draft}
+  IsBlackEnum.1: {kind: enum, meaning: "1=白名单", status: draft}
+  IsBlackEnum.2: {kind: enum, meaning: "2=黑名单", status: draft}
+  BrandAddDTO.name.required: {kind: required, meaning: "品牌名称必填", status: draft}
+  CategoryAddDTO.brandIdList.required: {kind: required, meaning: "品类关联品牌必填", status: draft}
+  CategoryAddDTO.futureCode.required: {kind: required, meaning: "品类期货代码必填", status: draft}
+  CurrencyAddDTO.iosNo.required: {kind: required, meaning: "币别IOS代码必填", status: draft}
+  CustomerAddDTO.customerName.required: {kind: required, meaning: "客户名称必填", status: draft}
+  CustomerAddDTO.maxLength=256: {kind: maxLength, value: 256, meaning: "客户名称最大长度256", status: draft}
+  DomainAddDTO.name.required: {kind: required, meaning: "合约月名称必填", status: draft}
+  ExchangeRateAddDTO.exchangeRate.required: {kind: required, meaning: "汇率必填", status: draft}
+  GoodsAddDTO.brandId.required: {kind: required, meaning: "商品品牌必填", status: draft}
+  GoodsAddDTO.categoryId.required: {kind: required, meaning: "商品品类必填", status: draft}
+  GoodsAddDTO.modelSpecIdList.required: {kind: required, meaning: "商品型号规格必填", status: draft}
+  GoodsAddDTO.modelSpecValue.required: {kind: required, meaning: "商品型号规格值必填", status: draft}
+  GoodsAddDTO.unitId.required: {kind: required, meaning: "商品单位必填", status: draft}
+  GoodsPriceAddDTO.onePrice.required: {kind: required, meaning: "报价一口价必填", status: draft}
+  GroupAddDTO.groupName.required: {kind: required, meaning: "集团名称必填", status: draft}
+  LogisticsAddDTO.companyName.required: {kind: required, meaning: "物流公司名称必填", status: draft}

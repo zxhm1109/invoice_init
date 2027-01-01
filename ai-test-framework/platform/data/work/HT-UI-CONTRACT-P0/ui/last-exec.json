@@ -1,0 +1,1 @@
+{"steps": [{"action": "click", "locator": ".el-form > div:nth-child(9) > button.primary", "role": "button", "name": "提交审批"}], "heals": [{"decision": "human", "confidence": 1.0, "original_locator": ".el-form > div:nth-child(9) > button.primary", "new_locator": "[data-qa=\"contract-submit-approve\"]", "reason": "P0 自愈强制人工确认", "reversible": true}]}

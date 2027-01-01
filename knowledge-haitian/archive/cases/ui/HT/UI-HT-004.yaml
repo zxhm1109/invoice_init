@@ -1,0 +1,45 @@
+id: UI-HT-004
+title: 库存变更单办理仓转现的界面操作
+layer: ui
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-005]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "matrix_6_scenarios[1] / inventory_change_actions[4]"
+  confidence: high
+preconditions:
+  - 测试账号已登录且有库存变更权限
+  - 交割库存在标准仓单库存
+data:
+  needs: [标准仓单库存, 交割库]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销变更单
+steps:
+  - action: 进入库存变更单新增页，选择变更场景「仓转现」
+  - action: 选择交割库、商品与仓单，录入变更数量 Q 并提交确认
+  - action: 进入库存查询页查看标准仓单在库数量
+  - action: 在库存查询页查看完税现货在库数量
+expect:
+  - 变更单提交成功
+  - 标准仓单在库=变更前-Q
+  - 完税现货在库=变更前+Q
+assertions:
+  - kind: ui
+    expr: 库存查询页标准仓单在库数量=变更前-Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[0]"}
+  - kind: ui
+    expr: 库存查询页完税现货在库数量=变更前+Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[0]"}
+exec: []
+exec_note: 本用例为需求预先设计，库存变更单为需求描述的目标功能，验收以其为准。路由待开发实现后按真实菜单回填 routes；未填 exec 前不可执行。一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [库存变更单, 仓转现, pair_with:API-HT-004]

@@ -1,0 +1,43 @@
+id: TC-ST-034
+title: "质检单 Excel 导入与交割注销清单批导（行级错误/部分成功/1垛1COA）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-10]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["通用质检单导入模板含缺字段/重复/垛位不存在/1垛多COA行", "交割注销垛位号与质检单号清单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按通用模板导入含非法行的质检单"
+  - action: "按批导接口导入交割注销垛位号与质检单号清单"
+  - action: "核对PDF附件上传下载与明细备忘是否参与自动扣减"
+assertions:
+  - kind: ui
+    expr: "Excel导入校验必填/重复/垛位存在/1垛1COA，失败给行级错误提示、可部分成功；交割注销清单批导同样校验并支持"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "正向+反向·导入校验"}
+  - kind: ui
+    expr: "质检单PDF复用系统文件记录支持单条查看下载、不做批量打包；子表明细仅作查看备忘不参与自动库存扣减、化验指标不建结构化列"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "正向·附件与备忘"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 质检单导入, 正向反向]

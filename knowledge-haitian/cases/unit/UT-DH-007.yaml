@@ -1,0 +1,55 @@
+id: UT-DH-007
+title: 结算量差/磅差（weight_bill_num 双分支）与 2‰ 边界（分母 D-38 待裁决）
+layer: unit
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-03-06
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+- '规则键待在 rules/RULES.yaml 登记 kind: formula 并确认非 draft 后升级 oracle 为 rule'
+data:
+  needs:
+  - 合同订单基准数据集（42.5/3.0/7.5/1.0/2.5/4.0/25.0/3.0/20.0）
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: apply_num=store_num=20.0、settle_num=19.8，计算 |loss_num| 与 2‰ 阈值
+- action: settle_num=19.96（恰好 2‰）
+- action: settle_num=19.95（超 2‰）
+assertions:
+- kind: field
+  expr: '|loss_num|=0.2，2‰ 阈值=0.04，超 2‰ 部分按我方承担口径处理（D-38 分母待裁决）'
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_提货单数据结构与业务流程说明_20261225.md#§3.4 结算量差与磅差区分 / §5 待确认事项 1
+    note: 04 定稿 CR-007；两分支均不改合同量，loss_num 分母仍待裁决（D-38）
+- kind: field
+  expr: '|loss_num|=0.04 恰好等于 2‰ 不超差；0.05 超差，边界含等号'
+  oracle:
+    kind: spec
+    ref: requirements/source/CTRM需求与GAP改造说明书_20261215.md#第三章 3.2 提货订单关键变量清单
+    note: 2‰ 边界/负向
+exec: []
+exec_note: '纯计算规则，以 12-15 说明书第三章公式为 Oracle；待 RULES.yaml 登记对应 kind: formula 规则并确认后升级 rule。'
+pending: true
+pending_ref: D-38
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.0补建
+- L1规则单元
+- 28公式

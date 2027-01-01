@@ -1,0 +1,138 @@
+{
+ "caseId": "TC-DH-006",
+ "module": "DH",
+ "title": "\"背靠背提货匹配〔不经仓〕与提货模式分流（同规格校验、无出入库）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对销售合同新增提货单：模式=不经仓（背靠背）、申请量=15 吨，选择上游采购合同匹配并保存提交审核，完成审核｜入口=/delivery/purchase/apply｜按钮=「新增」/「添加」/「确认批量支付」/「保存」",
+   "ui": "{route: '/delivery/purchase/apply', buttons: ['新增'], fields: ['申请量', '提货模式'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "查匹配状态与上游采购合同未提量追踪",
+   "ui": "{route: '/delivery/purchase/apply', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "对该不经仓提货单查出入库操作入口与仓库在库量",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "另建背靠背提货单尝试匹配规格不一致的上游合同（豆粕（张家港,喜盈盈,45%,片65kg））并保存",
+   "ui": "{route: '/delivery/purchase/apply', buttons: ['新增'], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "对销售合同新增提货单：模式=不经仓（背靠背）、申请量=15 吨，选择上游采购合同匹配并保存提交审核，完成审核｜入口=/delivery/purchase/apply｜按钮=「新增」/「添加」/「确认批",
+   "clicked": [
+    "新增"
+   ],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "查匹配状态与上游采购合同未提量追踪",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_DETAIL_INSUFFICIENT：前端控件真源目录未匹配到本步骤可执行控件，未发起猜测性点击",
+   "messages": []
+  },
+  {
+   "index": 3,
+   "action": "对该不经仓提货单查出入库操作入口与仓库在库量",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 2 未成功，本步骤停止执行",
+   "messages": []
+  },
+  {
+   "index": 4,
+   "action": "\"另建背靠背提货单尝试匹配规格不一致的上游合同（豆粕（张家港,喜盈盈,45%,片65kg））并保存",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 2 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-006-A1 背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨",
+   "expected": "背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=1次[新增] 真实请求=5条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"背靠背提货单匹配上游采购合同成功，校验同规格通过，匹配状态更新，上游采购合同未提量由 15 吨追踪为 0 吨\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-006-A2 不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）",
+   "expected": "不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=1次[新增] 真实请求=5条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"不经仓提货单不生成出入库单，仓库在库量保持不变（不产生在库）\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-006-A3 不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串",
+   "expected": "不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串",
+   "actual": "NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录｜｜真实交互=1次[新增] 真实请求=5条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"不经仓提货单无出入库操作入口；经仓/不经仓入口互斥不串\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "知识库业务断言未取得可确证证据（4 条；真实交互=1步，DB变化=0；NOT_CREATED：DH 业务单据未实际创建：未触发保存/提交请求，且数据库无新增记录）",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"contract_delivery_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"1\",\"futureType\":null,\"warrantType\":null,\"selectValue\":3}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"salesType\":1,\"deliveryStatus\":3}}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"salesType\":1,\"deliveryStatus\":3}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:59:21%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/contractDelivery/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"contract_delivery_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"1\",\"futureType\":null,\"warrantType\":null,\"selectValue\":3}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/category/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/stockHouse/select",
+   "postData": "",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-DH-006.png"
+}

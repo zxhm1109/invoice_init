@@ -1,0 +1,57 @@
+id: TC-CT-027
+title: "变更 TT·全量修改（原合同修改中/互斥拦截）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-027"
+  confidence: high
+preconditions:
+  - "原合同生效中：数量 42.5 吨、单价 11866.56 元/吨"
+  - "合同 C 已有在途变更 TT 待审批"
+data:
+  needs: ["生效中原合同", "在途 TT 的合同 C"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表，对原合同行点击「操作」→「修改」打开「合同修改申请」弹窗，将单价由 11866.56 改为 12485.68 后点击「提交」
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "进入原合同详情查询合同状态；返回列表对处于修改中的同一原合同行点击「操作」→「修改」并点击「提交」｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「操作」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['操作'], unresolved: false}
+  - action: "对合同 C 行点击「操作」→「修改」并点击「提交」｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「操作」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['操作'], unresolved: false}
+  - action: "原修改 TT 经 OA 首次 APPROVAL 回调生效后查询合同状态与单价"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "全量修改 TT 提交后原合同状态变为修改中"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "原合同修改中期间再次发起变更 TT 被拦截并提示存在在途变更"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "已有在途变更 TT 的合同 C 再次发起变更 TT 同样被拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "修改 TT 审批通过后原合同恢复生效中，单价显示 12485.68 元/吨，合同总金额重算为 530641.40 元（42.5×12485.68）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 / 第 35 条"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

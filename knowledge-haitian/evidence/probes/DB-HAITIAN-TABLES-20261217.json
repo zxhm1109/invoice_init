@@ -1,0 +1,821 @@
+{
+ "database": "haitian-ctrm",
+ "tables": [
+  {
+   "name": "dbai_business_event",
+   "comment": "业务事件",
+   "est_rows": 2205,
+   "cols": 18
+  },
+  {
+   "name": "dbai_manifest",
+   "comment": "Agent任务清单表",
+   "est_rows": 0,
+   "cols": 27
+  },
+  {
+   "name": "dbai_task",
+   "comment": "Agent任务表",
+   "est_rows": 0,
+   "cols": 38
+  },
+  {
+   "name": "dbai_task_log",
+   "comment": "Agent任务日志表",
+   "est_rows": 0,
+   "cols": 23
+  },
+  {
+   "name": "dba_oa_approval_platform_log",
+   "comment": "平台审批日志表",
+   "est_rows": 2628,
+   "cols": 22
+  },
+  {
+   "name": "dba_oa_approval_status_log",
+   "comment": "审批状态变更记录表",
+   "est_rows": 1857,
+   "cols": 21
+  },
+  {
+   "name": "dba_oa_approval_task",
+   "comment": "业务审批任务表",
+   "est_rows": 930,
+   "cols": 23
+  },
+  {
+   "name": "dba_oa_approval_template",
+   "comment": "业务场景审批模板配置表",
+   "est_rows": 2,
+   "cols": 14
+  },
+  {
+   "name": "dbb_area",
+   "comment": "单位",
+   "est_rows": 0,
+   "cols": 11
+  },
+  {
+   "name": "dbb_brand",
+   "comment": "品牌",
+   "est_rows": 44,
+   "cols": 10
+  },
+  {
+   "name": "dbb_business_bank_account",
+   "comment": "银行账号",
+   "est_rows": 342,
+   "cols": 14
+  },
+  {
+   "name": "dbb_business_contact",
+   "comment": "联系人",
+   "est_rows": 200,
+   "cols": 14
+  },
+  {
+   "name": "dbb_business_invoice",
+   "comment": "发票信息",
+   "est_rows": 105,
+   "cols": 14
+  },
+  {
+   "name": "dbb_category",
+   "comment": "品类",
+   "est_rows": 5,
+   "cols": 22
+  },
+  {
+   "name": "dbb_category_type",
+   "comment": "品类分类",
+   "est_rows": 3,
+   "cols": 11
+  },
+  {
+   "name": "dbb_contract_template_config",
+   "comment": "合同模板配置",
+   "est_rows": 18,
+   "cols": 19
+  },
+  {
+   "name": "dbb_corporation",
+   "comment": "公司主体",
+   "est_rows": 4,
+   "cols": 17
+  },
+  {
+   "name": "dbb_corporation_business",
+   "comment": "公司主体业务线",
+   "est_rows": 16,
+   "cols": 16
+  },
+  {
+   "name": "dbb_corporation_stock_house",
+   "comment": "主体仓库",
+   "est_rows": 0,
+   "cols": 11
+  },
+  {
+   "name": "dbb_currency",
+   "comment": "币别",
+   "est_rows": 0,
+   "cols": 11
+  },
+  {
+   "name": "dbb_customer",
+   "comment": "客户信息",
+   "est_rows": 108,
+   "cols": 32
+  },
+  {
+   "name": "dbb_customer_business",
+   "comment": "客户业务线",
+   "est_rows": 114,
+   "cols": 35
+  },
+  {
+   "name": "dbb_customer_change",
+   "comment": "客户变更记录",
+   "est_rows": 7,
+   "cols": 19
+  },
+  {
+   "name": "dbb_domain",
+   "comment": "合约月",
+   "est_rows": 12,
+   "cols": 10
+  },
+  {
+   "name": "dbb_exchange_rate",
+   "comment": "汇率",
+   "est_rows": 0,
+   "cols": 12
+  },
+  {
+   "name": "dbb_goods",
+   "comment": "商品信息",
+   "est_rows": 172,
+   "cols": 21
+  },
+  {
+   "name": "dbb_goods_price",
+   "comment": "商品报价",
+   "est_rows": 0,
+   "cols": 20
+  },
+  {
+   "name": "dbb_group",
+   "comment": "集团",
+   "est_rows": 0,
+   "cols": 15
+  },
+  {
+   "name": "dbb_investor",
+   "comment": "期货账户",
+   "est_rows": 0,
+   "cols": 14
+  },
+  {
+   "name": "dbb_logistics",
+   "comment": "物流公司表",
+   "est_rows": 0,
+   "cols": 17
+  },
+  {
+   "name": "dbb_model_spec",
+   "comment": "型号规格",
+   "est_rows": 166,
+   "cols": 11
+  },
+  {
+   "name": "dbb_seq",
+   "comment": "序号",
+   "est_rows": 0,
+   "cols": 2
+  },
+  {
+   "name": "dbb_stock_house",
+   "comment": "仓库",
+   "est_rows": 179,
+   "cols": 21
+  },
+  {
+   "name": "dbb_template",
+   "comment": "模板",
+   "est_rows": 14,
+   "cols": 17
+  },
+  {
+   "name": "dbb_template_copy1",
+   "comment": "模板",
+   "est_rows": 11,
+   "cols": 17
+  },
+  {
+   "name": "dbb_unit",
+   "comment": "单位",
+   "est_rows": 0,
+   "cols": 11
+  },
+  {
+   "name": "dbb_user_business",
+   "comment": "用户业务线",
+   "est_rows": 4,
+   "cols": 17
+  },
+  {
+   "name": "dbf_account_asset",
+   "comment": "期货账户头寸",
+   "est_rows": 2,
+   "cols": 23
+  },
+  {
+   "name": "dbf_command_execute",
+   "comment": "指令执行单",
+   "est_rows": 6,
+   "cols": 23
+  },
+  {
+   "name": "dbf_command_ticket",
+   "comment": "期货指令[计划|定价|套保]",
+   "est_rows": 4,
+   "cols": 35
+  },
+  {
+   "name": "dbf_deal",
+   "comment": "指令成交",
+   "est_rows": 5,
+   "cols": 44
+  },
+  {
+   "name": "dbf_future_log",
+   "comment": "操作日志",
+   "est_rows": 0,
+   "cols": 16
+  },
+  {
+   "name": "dbf_future_ticket",
+   "comment": "指令挂单[单条|复合]",
+   "est_rows": 6,
+   "cols": 33
+  },
+  {
+   "name": "dbf_gts_log",
+   "comment": "GTS回调接口日志",
+   "est_rows": 0,
+   "cols": 22
+  },
+  {
+   "name": "dbf_hedge_apply",
+   "comment": "套保申请表",
+   "est_rows": 0,
+   "cols": 32
+  },
+  {
+   "name": "dbf_plan",
+   "comment": "计划期货|现货]",
+   "est_rows": 0,
+   "cols": 33
+  },
+  {
+   "name": "dbf_plan_detail",
+   "comment": "计划对象信息",
+   "est_rows": 0,
+   "cols": 18
+  },
+  {
+   "name": "dbf_plan_execute",
+   "comment": "计划执行【建仓|平仓】",
+   "est_rows": 0,
+   "cols": 27
+  },
+  {
+   "name": "dbf_price_apply",
+   "comment": "定价单[点价|转月|反点价]",
+   "est_rows": 14,
+   "cols": 35
+  },
+  {
+   "name": "dbf_spot_relation",
+   "comment": "现货执行关联",
+   "est_rows": 0,
+   "cols": 23
+  },
+  {
+   "name": "dbi_open_api_log",
+   "comment": "",
+   "est_rows": 10,
+   "cols": 18
+  },
+  {
+   "name": "dbp_account",
+   "comment": "客户账户",
+   "est_rows": 114,
+   "cols": 35
+  },
+  {
+   "name": "dbp_account_item",
+   "comment": "客户账户明细",
+   "est_rows": 14,
+   "cols": 20
+  },
+  {
+   "name": "dbp_account_snapshot",
+   "comment": "客户账户每日快照表",
+   "est_rows": 0,
+   "cols": 25
+  },
+  {
+   "name": "dbp_account_withdraw",
+   "comment": "客户账户提现",
+   "est_rows": 0,
+   "cols": 28
+  },
+  {
+   "name": "dbp_bank_payment",
+   "comment": "银行付款流水",
+   "est_rows": 0,
+   "cols": 36
+  },
+  {
+   "name": "dbp_bank_receive",
+   "comment": "银行收款流水",
+   "est_rows": 1,
+   "cols": 34
+  },
+  {
+   "name": "dbp_bank_receive_entry",
+   "comment": "收款归集明细表",
+   "est_rows": 1,
+   "cols": 24
+  },
+  {
+   "name": "dbp_contract_account",
+   "comment": "合同账户",
+   "est_rows": 27,
+   "cols": 29
+  },
+  {
+   "name": "dbp_contract_deposit",
+   "comment": "合同保证金明细",
+   "est_rows": 16,
+   "cols": 19
+  },
+  {
+   "name": "dbp_contract_prepayment",
+   "comment": "合同预付款明细",
+   "est_rows": 2,
+   "cols": 16
+  },
+  {
+   "name": "dbp_invoice",
+   "comment": "发票管理",
+   "est_rows": 0,
+   "cols": 43
+  },
+  {
+   "name": "dbp_invoice_detail",
+   "comment": "开票明细",
+   "est_rows": 0,
+   "cols": 21
+  },
+  {
+   "name": "dbp_invoice_relation",
+   "comment": "开票关联",
+   "est_rows": 0,
+   "cols": 24
+  },
+  {
+   "name": "dbp_pay_examine_log",
+   "comment": "财务审核日志",
+   "est_rows": 0,
+   "cols": 16
+  },
+  {
+   "name": "dbp_pay_order",
+   "comment": "支付订单",
+   "est_rows": 50,
+   "cols": 45
+  },
+  {
+   "name": "dbp_pay_order_item",
+   "comment": "支付订单明细",
+   "est_rows": 8,
+   "cols": 15
+  },
+  {
+   "name": "dbp_pay_payment",
+   "comment": "应付记录",
+   "est_rows": 2,
+   "cols": 34
+  },
+  {
+   "name": "dbp_pay_receivable",
+   "comment": "应收记录",
+   "est_rows": 0,
+   "cols": 35
+  },
+  {
+   "name": "dbp_settle_period",
+   "comment": "结期管理",
+   "est_rows": 0,
+   "cols": 30
+  },
+  {
+   "name": "dbs_examine_log",
+   "comment": "审核日志",
+   "est_rows": 0,
+   "cols": 16
+  },
+  {
+   "name": "dbs_stockhouse",
+   "comment": "仓库库位表",
+   "est_rows": 6,
+   "cols": 28
+  },
+  {
+   "name": "dbs_stock_allocate",
+   "comment": "库存调拨",
+   "est_rows": 0,
+   "cols": 25
+  },
+  {
+   "name": "dbs_stock_allocate_item",
+   "comment": "调拨明细",
+   "est_rows": 0,
+   "cols": 24
+  },
+  {
+   "name": "dbs_stock_check",
+   "comment": "库存盘点",
+   "est_rows": 0,
+   "cols": 23
+  },
+  {
+   "name": "dbs_stock_check_item",
+   "comment": "盘点明细",
+   "est_rows": 0,
+   "cols": 26
+  },
+  {
+   "name": "dbs_stock_in",
+   "comment": "库存入库",
+   "est_rows": 4,
+   "cols": 29
+  },
+  {
+   "name": "dbs_stock_in_item",
+   "comment": "入库商品明细",
+   "est_rows": 2,
+   "cols": 24
+  },
+  {
+   "name": "dbs_stock_item",
+   "comment": "入库商品明细",
+   "est_rows": 0,
+   "cols": 17
+  },
+  {
+   "name": "dbs_stock_log",
+   "comment": "库存变更日志",
+   "est_rows": 6,
+   "cols": 37
+  },
+  {
+   "name": "dbs_stock_out",
+   "comment": "库存出库",
+   "est_rows": 2,
+   "cols": 29
+  },
+  {
+   "name": "dbs_stock_out_item",
+   "comment": "出库商品明细",
+   "est_rows": 2,
+   "cols": 24
+  },
+  {
+   "name": "dbs_warrant",
+   "comment": "仓单",
+   "est_rows": 0,
+   "cols": 25
+  },
+  {
+   "name": "dbs_warrant_item",
+   "comment": "盘点明细",
+   "est_rows": 0,
+   "cols": 30
+  },
+  {
+   "name": "dbt_contract",
+   "comment": "合同",
+   "est_rows": 29,
+   "cols": 105
+  },
+  {
+   "name": "dbt_contract_delivery",
+   "comment": "提货申请单",
+   "est_rows": 11,
+   "cols": 71
+  },
+  {
+   "name": "dbt_contract_delivery_detail",
+   "comment": "提货单明细",
+   "est_rows": 8,
+   "cols": 60
+  },
+  {
+   "name": "dbt_contract_delivery_detail_log",
+   "comment": "提货订单明细事件表",
+   "est_rows": 0,
+   "cols": 56
+  },
+  {
+   "name": "dbt_contract_deriver",
+   "comment": "提货司机表",
+   "est_rows": 4,
+   "cols": 16
+  },
+  {
+   "name": "dbt_contract_history",
+   "comment": "合同历史",
+   "est_rows": 44,
+   "cols": 74
+  },
+  {
+   "name": "dbt_contract_order",
+   "comment": "合同商品明细",
+   "est_rows": 36,
+   "cols": 45
+  },
+  {
+   "name": "dbt_contract_price_order",
+   "comment": "定价单",
+   "est_rows": 0,
+   "cols": 32
+  },
+  {
+   "name": "dbt_contract_price_order_detail",
+   "comment": "定价明细",
+   "est_rows": 0,
+   "cols": 26
+  },
+  {
+   "name": "dbt_contract_transaction",
+   "comment": "合同变更记录",
+   "est_rows": 29,
+   "cols": 23
+  },
+  {
+   "name": "dbt_delivery_balance",
+   "comment": "提货结算单",
+   "est_rows": 0,
+   "cols": 35
+  },
+  {
+   "name": "dbt_delivery_bill",
+   "comment": "运单",
+   "est_rows": 0,
+   "cols": 37
+  },
+  {
+   "name": "dbt_delivery_bill_detail",
+   "comment": "运单明细表",
+   "est_rows": 0,
+   "cols": 35
+  },
+  {
+   "name": "dbt_delivery_confirm",
+   "comment": "提货确认表",
+   "est_rows": 2,
+   "cols": 24
+  },
+  {
+   "name": "dbt_examine_log",
+   "comment": "审核日志",
+   "est_rows": 167,
+   "cols": 16
+  },
+  {
+   "name": "dbt_invoice_apply",
+   "comment": "申请开票",
+   "est_rows": 1,
+   "cols": 37
+  },
+  {
+   "name": "dbt_invoice_apply_detail",
+   "comment": "发票申请明细",
+   "est_rows": 1,
+   "cols": 43
+  },
+  {
+   "name": "dbt_protocol",
+   "comment": "协议",
+   "est_rows": 43,
+   "cols": 39
+  },
+  {
+   "name": "dbt_trade",
+   "comment": "点转反申请单",
+   "est_rows": 14,
+   "cols": 49
+  },
+  {
+   "name": "dbt_trade_change",
+   "comment": "改撤单记录",
+   "est_rows": 0,
+   "cols": 26
+  },
+  {
+   "name": "dbt_trade_deal",
+   "comment": "点转反成交记录",
+   "est_rows": 12,
+   "cols": 22
+  },
+  {
+   "name": "dbt_trade_goods",
+   "comment": "点转反商品明细",
+   "est_rows": 18,
+   "cols": 37
+  },
+  {
+   "name": "dbt_trade_ticket",
+   "comment": "合同申请单",
+   "est_rows": 35,
+   "cols": 63
+  },
+  {
+   "name": "dbt_tt_close",
+   "comment": "合同申请单关闭",
+   "est_rows": 0,
+   "cols": 11
+  },
+  {
+   "name": "dbt_tt_detail",
+   "comment": "合同申请单明细",
+   "est_rows": 31,
+   "cols": 43
+  },
+  {
+   "name": "dbt_tt_goods",
+   "comment": "合同申请商品明细",
+   "est_rows": 41,
+   "cols": 36
+  },
+  {
+   "name": "dbt_tt_log",
+   "comment": "申请单记录",
+   "est_rows": 32,
+   "cols": 16
+  },
+  {
+   "name": "spot_report",
+   "comment": "VIEW",
+   "est_rows": null,
+   "cols": 20
+  },
+  {
+   "name": "sys_bussiness_event",
+   "comment": "业务操作事件表",
+   "est_rows": 924,
+   "cols": 27
+  },
+  {
+   "name": "sys_company",
+   "comment": "",
+   "est_rows": 3,
+   "cols": 18
+  },
+  {
+   "name": "sys_config",
+   "comment": "",
+   "est_rows": 10,
+   "cols": 12
+  },
+  {
+   "name": "sys_dept",
+   "comment": "",
+   "est_rows": 19,
+   "cols": 18
+  },
+  {
+   "name": "sys_dict",
+   "comment": "字典",
+   "est_rows": 691,
+   "cols": 13
+  },
+  {
+   "name": "sys_file_business",
+   "comment": "文件业务表",
+   "est_rows": 6223,
+   "cols": 27
+  },
+  {
+   "name": "sys_file_info",
+   "comment": "",
+   "est_rows": 6002,
+   "cols": 15
+  },
+  {
+   "name": "sys_inmail",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 21
+  },
+  {
+   "name": "sys_interface_log",
+   "comment": "支付回调接口日志表",
+   "est_rows": 121,
+   "cols": 15
+  },
+  {
+   "name": "sys_log",
+   "comment": "",
+   "est_rows": 682,
+   "cols": 17
+  },
+  {
+   "name": "sys_menu",
+   "comment": "菜单",
+   "est_rows": 140,
+   "cols": 16
+  },
+  {
+   "name": "sys_msg_business_template",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 18
+  },
+  {
+   "name": "sys_msg_template",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 15
+  },
+  {
+   "name": "sys_permission",
+   "comment": "权限表",
+   "est_rows": 338,
+   "cols": 16
+  },
+  {
+   "name": "sys_permission_bak",
+   "comment": "权限表",
+   "est_rows": 298,
+   "cols": 16
+  },
+  {
+   "name": "sys_role",
+   "comment": "角色信息表",
+   "est_rows": 17,
+   "cols": 16
+  },
+  {
+   "name": "sys_role_menu",
+   "comment": "",
+   "est_rows": 534,
+   "cols": 9
+  },
+  {
+   "name": "sys_role_permission",
+   "comment": "角色权限关联表",
+   "est_rows": 1284,
+   "cols": 9
+  },
+  {
+   "name": "sys_role_user",
+   "comment": "用户角色关联表",
+   "est_rows": 25,
+   "cols": 9
+  },
+  {
+   "name": "sys_send_task",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 23
+  },
+  {
+   "name": "sys_tag",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 14
+  },
+  {
+   "name": "sys_tag_relative",
+   "comment": "",
+   "est_rows": 0,
+   "cols": 12
+  },
+  {
+   "name": "sys_tenant",
+   "comment": "租户信息表",
+   "est_rows": 0,
+   "cols": 33
+  },
+  {
+   "name": "sys_user",
+   "comment": "用户",
+   "est_rows": 19,
+   "cols": 29
+  }
+ ]
+}

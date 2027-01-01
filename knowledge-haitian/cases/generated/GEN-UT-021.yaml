@@ -1,0 +1,45 @@
+id: GEN-UT-021
+title: 规则 Contract.contractNo.autoWhenOurTemplate（meaning）口径核查
+layer: unit
+domain: rule
+module: GEN
+type: 规则
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 规则库
+req:
+  []
+routes:
+  []
+source:
+  file: rules/RULES.yaml
+  locator: definitions.Contract.contractNo.autoWhenOurTemplate
+  confidence: medium
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 规则注册表当前状态为 draft，实测结果仅作口径核对证据，不冒充已确认 rule
+steps:
+  - action: 按 Contract.contractNo.autoWhenOurTemplate 的定义（合同模板为我方时主合同编号自动生成；合同模板为对方时不自动生成、可手动填写；合同编号需要能修改（可能存在对方合同编号））在 haitian-ctrm 真实库行/字典接口中核对落值
+  - action: 记录真实观测值，未确证项如实记 FAIL 并写明原因
+assertions:
+  - kind: field
+    expr: 合同模板为我方时主合同编号自动生成；合同模板为对方时不自动生成、可手动填写；合同编号需要能修改（可能存在对方合同编号）
+    oracle:
+      kind: spec
+      ref: "rules/RULES.yaml#Contract.contractNo.autoWhenOurTemplate"
+      note: 规则注册表定义（status=draft）
+exec:
+  - use: HT-UT/generated
+    args:
+      ruleKey: Contract.contractNo.autoWhenOurTemplate
+exec_note: 规则注册表定义真源自动绑定；按真实库行/字典接口逐断言核对，未确证不判 PASS
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 规则真源
+  - 全量规则覆盖

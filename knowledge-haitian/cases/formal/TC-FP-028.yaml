@@ -1,0 +1,41 @@
+id: "TC-FP-028"
+title: "期现一次性成交与自动分配直达 30 / 手动分配 20 禁作废"
+layer: "ui"
+domain: "fp"
+module: FP
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-02-02", "REQ-02-04"]
+routes: ["/contract/sale/reverse", "/ftrm/pricingManger/pricingList"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.2 期现管理（成交与分配）", confidence: "high"}
+preconditions: ["申请单 A 已关联单条合同订单", "申请单 B 无合同发起", "OA APPROVAL 模拟桩"]
+data: {needs: ["期现申请单 ×2", "合同订单"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "对申请单 A 录入成交方式/价格/成交量并一次性提交成交，查询申请单状态与自动分配记录"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "对申请单 B 录入成交并提交，尝试作废落 20 成交待分配的申请单"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "对申请单 B 手动分配至合同订单，超出本次成交量或合同可点价量时观察拦截"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "成交一次性完结、无「部分成交」中间态；A 满足「已关联单条合同订单且全量成交」自动分配直达 30 已完成"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "03 定稿"}
+  - kind: "ui"
+    expr: "B 落 20 成交待分配且禁作废；分配量≤本次成交量且≤合同可点价量，超限/未选合同/分配量 0 被拦"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "03 定稿"}
+  - kind: "ui"
+    expr: "分配后生成定价 TT，OA 首次 APPROVAL 回调即回写合同定价量；期现侧不生成保证金账单"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "02/03 定稿"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "FP", "03定稿"]

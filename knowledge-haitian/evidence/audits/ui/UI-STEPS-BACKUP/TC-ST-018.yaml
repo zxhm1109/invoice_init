@@ -1,0 +1,47 @@
+id: TC-ST-018
+title: "库存变更作废边界（仅未出库前三态）与审核不走 OA"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P2
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /warehouse
+  - /warehouse/query
+  - /warehouse/allot
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 库存变更 / §8 D-34（已关闭）"
+  confidence: high
+preconditions:
+  - "分别存在草稿、审核驳回、待审核、调拨中、已完成态的库存变更单；系统配置 OA 开关（验证不走 OA）"
+data:
+  needs: ["五态库存变更单", "OA 开关"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别对草稿、审核驳回、待审核态库存变更单执行作废并查询出库单"
+  - action: "分别对调拨中、已完成态库存变更单尝试作废"
+  - action: "对已完成库存变更单检查冲红入口，并核对审核/驳回/作废过程是否触发 OA 审批流或回调"
+assertions:
+  - kind: ui
+    expr: "草稿/审核驳回/待审核作废成功→已作废且未生成调出仓出库单；调拨中（已实际出库）/已完成作废被拦截并提示已出库不可作废"
+    oracle: {kind: rule, ref: "rule:StockAllocate.invalid.preOutboundOnly", note: "用户 2026-12-25 补充裁决（D-34 已关闭）"}
+  - kind: ui
+    expr: "已完成库存变更单无冲红入口、错调按指引另建反向库存变更单；审核驳回/作废过程无 OA 审批流与回调产生（审核人/时间/意见落单主表）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "12-15 状态说明"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, ST, 库存变更]

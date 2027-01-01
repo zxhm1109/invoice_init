@@ -1,0 +1,54 @@
+id: TC-CT-010
+title: "TT 新增·提货方式约定（自提/配送/货转/仓单过户）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "R-015（2026-12-31 人工评审）：提货方式为单字段零散专项，并入 TC-CT-004 全字段用例；retired_ref: 人读版V1.6_全量人工评审意见台账 R-015"
+retired_ref: "reports/评审输入/人读版V1.6_全量人工评审意见台账_20261231.md"
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-010"
+  confidence: high
+preconditions:
+  - "提货方式字典含 买家自提、卖家配送、仓库货转、仓单过户"
+  - "下游提货单菜单可用"
+data:
+  needs: ["4 种提货方式 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，展开提货方式下拉查看可选项
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "分别选择提货方式=买家自提、卖家配送、仓库货转、仓单过户并填写其余必填项后点击「保存草稿」"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "打开草稿 TT 详情查询提货方式；提交并经 OA 首次 APPROVAL 回调生效后进入下游提货单详情查询提货方式显示值
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "提货方式字段下拉共 4 项：买家自提、卖家配送、仓库货转、仓单过户，4 种均可保存成功"
+    oracle: {kind: rule, ref: "rule:DeliveryMethodEnum.valid", note: "4 种提货方式"}
+  - kind: ui
+    expr: "草稿 TT 详情提货方式与所选一致（提货方式带默认值且允许按多维正交自由改选，草稿态不锁量），提交审核时锁量；提货单详情带出提货方式默认值并允许按业务改选"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "约定外的提货方式（如 送货上门）不可选，直传该值被拒绝并提示取值非法"
+    oracle: {kind: rule, ref: "rule:DeliveryMethodEnum.valid", note: "非枚举值拒绝"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [retired-mapping: 并入 TC-CT-004（R-015：提货方式为单字段专项，并入全字段用例）,核心用例, CT, 合同]
+

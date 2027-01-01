@@ -1,0 +1,48 @@
+id: TC-BL-027
+title: "收款流水归集认领拆分与应收台账勾稽"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-07]
+routes:
+  - /finance/bank-satement/receive
+  - /payment/payOrder/sales
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.7 收款流水与应收"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["CBS/模板导入收款流水", "金额之和等于流水额的多张销售账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "收款流水归集认领拆分"
+    ui: {route: '/finance/bank-satement/receive', buttons: ['新增', '确定'], fields: []}
+  - action: "应收台账勾稽核对（账单核销）"
+    ui: {route: '/payment/payOrder/sales', buttons: ['核销', '确认支付'], fields: []}
+assertions:
+  - kind: ui
+    expr: "收款流水归集认领到账单支持N:N、单笔拆分认领多账单并写核销记录，状态部分归集/已归集正确"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.7 收款流水与应收", note: "正向·归集拆分"}
+  - kind: ui
+    expr: "重复流水号按判重规则拦截；应收/实收/未收与销售账单核销数据一致"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.7 收款流水与应收", note: "反向+正向·判重与勾稽"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 收款流水, 正向反向]
+
+

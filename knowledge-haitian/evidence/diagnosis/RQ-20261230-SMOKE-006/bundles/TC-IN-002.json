@@ -1,0 +1,45 @@
+{
+ "caseId": "TC-IN-002",
+ "module": "HT-IN",
+ "title": "\"匹配采购提货订单（两级链）/取消匹配/作废边界\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "经发票明细关联采购提货订单→合同订单",
+   "ui": "{route: '/finance/invoice/income', buttons: ['发票匹配'], fields: ['发票号码'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "部分/全额匹配",
+   "ui": "{route: '/finance/invoice/income', buttons: ['发票匹配'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "取消匹配",
+   "ui": "{route: '/finance/invoice/income', buttons: ['解绑'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "对已匹配与待分配发票分别作废",
+   "ui": "{route: '/finance/invoice/income', buttons: ['查询'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-IN-002-A1 两级链为发票→提货订单→合同订单（非发票直接关联合同）；蓝字已收票量额＋、红字负数发票 −、支持匹配数量为负；部分分配/已分配状态正确；取消匹配回退量额；",
+   "expected": "两级链为发票→提货订单→合同订单（非发票直接关联合同）；蓝字已收票量额＋、红字负数发票 −、支持匹配数量为负；部分分配/已分配状态正确；取消匹配回退量额；仅待分配可作废、已匹配须先取消匹配",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，IN 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=2次[发票匹配/发票匹配] 真实请求=2条 提示=[请求的接口不存在|请求的接口不存在] DB变化=无；逐句证据覆盖=0%,0%,0%,0%,0%；断言原文=\"两级链为发票→提货订单→合同订单（非发票直接关联合同）；蓝字已收票量额＋、红字负数发票 −、支持匹配数量为负；部分分配/已分配状态正确；取消匹配回退量额；仅待分配可作废、已匹配须先\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-IN-002-A2 跳过提货订单直接匹配合同订单被拒；已分配发票再次匹配被拦",
+   "expected": "跳过提货订单直接匹配合同订单被拒；已分配发票再次匹配被拦",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，IN 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=2次[发票匹配/发票匹配] 真实请求=2条 提示=[请求的接口不存在|请求的接口不存在] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"跳过提货订单直接匹配合同订单被拒；已分配发票再次匹配被拦\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-IN-002.png"
+}

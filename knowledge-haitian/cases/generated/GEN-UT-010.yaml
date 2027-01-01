@@ -1,0 +1,45 @@
+id: GEN-UT-010
+title: 规则 StockAllocate.buCode.limited（enum）口径核查
+layer: unit
+domain: rule
+module: GEN
+type: 规则
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 规则库
+req:
+  []
+routes:
+  []
+source:
+  file: rules/RULES.yaml
+  locator: definitions.StockAllocate.buCode.limited
+  confidence: medium
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 规则注册表当前状态为 draft，实测结果仅作口径核对证据，不冒充已确认 rule
+steps:
+  - action: 按 StockAllocate.buCode.limited 的定义（ST,BD）在 haitian-ctrm 真实库行/字典接口中核对落值
+  - action: 记录真实观测值，未确证项如实记 FAIL 并写明原因
+assertions:
+  - kind: field
+    expr: 库存变更跨库场景（场景 1）明细货物属性仅限 ST 完税现货 / BD 保税货（WT 标准仓单、BL 海运提单不可跨库调拨），且仓型与货物属性匹配
+    oracle:
+      kind: spec
+      ref: "rules/RULES.yaml#StockAllocate.buCode.limited"
+      note: 规则注册表定义（status=draft）
+exec:
+  - use: HT-UT/generated
+    args:
+      ruleKey: StockAllocate.buCode.limited
+exec_note: 规则注册表定义真源自动绑定；按真实库行/字典接口逐断言核对，未确证不判 PASS
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 规则真源
+  - 全量规则覆盖

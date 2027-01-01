@@ -1,0 +1,403 @@
+{
+  "_readme": "测试环境配置单一真源。所有脚本（gateway/DB/ERP/仓库/账号）只从这里取，禁止在脚本里硬编码。每个 profile 必须带 project 字段，对应 config/projects.json 中的项目身份；执行前做项目指纹自检，不符即停机。切换 profile：bash tools/ft tools/qa.mjs config use <名字>，或任一命令加 --profile=<名字>，或设置环境变量 CASELIB_PROFILE。敏感项可用环境变量覆盖（CASELIB_DB_PASSWORD / CASELIB_ERP_PASSWORD / CASELIB_CTRM_TOKEN / CASELIB_CTRM_API / CASELIB_CTRM_WEB / CASELIB_BACKEND_PATH / CASELIB_FRONTEND_PATH / CASELIB_CHROME）。",
+  "version": 3,
+  "activeProfile": "ctrm-full",
+  "profiles": {
+    "ctrm-full": {
+      "project": "ctrm",
+      "name": "甲农 CTRM 测试环境 · 全链路（ttc）",
+      "tester": "ttc",
+      "note": "默认档：UT+ST+核心回归+headless UI，含 DB 断言与 ERP 造数。",
+      "layers": {
+        "ut": true,
+        "st": true,
+        "regression": true,
+        "ui": true,
+        "dbassert": true,
+        "erp": true
+      },
+      "systems": {
+        "CTRM": {
+          "label": "甲农 CTRM",
+          "enabled": true,
+          "web": "http://public.inner.efunong.com/ctrm-base-01",
+          "api": "http://public.inner.efunong.com/ctrm-base-01-api",
+          "auth": {
+            "mode": "token-file",
+            "file": "raw/ui_auth.json",
+            "field": "token",
+            "account": "ttc",
+            "systemId": 1,
+            "password": "***已脱敏***"
+          }
+        },
+        "YCT": {
+          "label": "益创通 YCT",
+          "enabled": true,
+          "web": "",
+          "api": "",
+          "repository": null,
+          "auth": {
+            "mode": "none"
+          },
+          "note": "无本地仓库与直连地址；银行流水上传属 MCP 能力，按红线不参与自动化执行，功能差异走 CTRM 侧流水表验证。"
+        },
+        "ERP": {
+          "label": "下游 ERP 测试环境",
+          "enabled": true,
+          "web": "http://192.168.1.34:11006/erp",
+          "api": "http://public.inner.efunong.com/gateway/erp/",
+          "auth": {
+            "mode": "form-login",
+            "account": "admin",
+            "password": "***已脱敏***",
+            "stateFile": "raw/erp/state.json"
+          },
+          "mallApi": "http://public.inner.efunong.com/gateway/dealer-web/",
+          "approvalWeb": "http://public.inner.efunong.com/erpwx",
+          "approvalApi": "http://public.inner.efunong.com/gateway/vx-erp/"
+        }
+      },
+      "repos": {
+        "backend": {
+          "path": "F:/ctrm-src/backend",
+          "branch": "feature_20260929",
+          "system": "CTRM",
+          "role": "被测后端",
+          "remote": "http://192.168.0.243:5580/git/funong/jianong-ctrm.git"
+        },
+        "frontend": {
+          "path": "F:/ctrm-src/frontend",
+          "branch": "dev_jianong_delivery",
+          "system": "CTRM",
+          "role": "被测前端",
+          "remote": "http://192.168.0.243:5580/git/grp-yinlong/ctrm-base-html.git"
+        },
+        "backendMirror": {
+          "path": "../../repos/ctrm-backend",
+          "relToCaselib": true,
+          "optional": true,
+          "role": "镜像校验",
+          "remote": "http://192.168.0.243:5580/git/funong/jianong-ctrm.git"
+        }
+      },
+      "db": {
+        "enabled": true,
+        "system": "CTRM",
+        "host": "192.168.1.20",
+        "port": 3306,
+        "user": "root",
+        "password": "***已脱敏***",
+        "database": "jianong-ctrm",
+        "charset": "utf8mb4"
+      },
+      "logs": {
+        "enabled": true,
+        "system": "CTRM",
+        "host": "192.168.1.42",
+        "port": 22,
+        "user": "worker",
+        "channel": "powershell",
+        "file": "raw/server_auth.json",
+        "script": "tools/logs/server_logs.ps1",
+        "note": "22 端口通；Git-Bash ssh/node 被本机策略拦成伪 RST，只能走 PowerShell 通道。"
+      },
+      "runtime": {
+        "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "headless": true,
+        "uiStateFile": "raw/uistate/logged.json"
+      },
+      "data": {
+        "salesType": 1,
+        "rentName": "甜头菜",
+        "rentId": 11,
+        "deliveryPoolMin": 3,
+        "envTag": "test"
+      }
+    },
+    "ctrm-api-only": {
+      "project": "ctrm",
+      "name": "甲农 CTRM · 仅接口层（无 UI / 无 ERP / 只读 DB）",
+      "tester": "ttc",
+      "note": "换人做接口回归时用：禁用 headless UI 与 ERP 造数，DB 只读断言。",
+      "layers": {
+        "ut": true,
+        "st": true,
+        "regression": true,
+        "ui": false,
+        "dbassert": true,
+        "erp": false
+      },
+      "systems": {
+        "CTRM": {
+          "label": "甲农 CTRM",
+          "enabled": true,
+          "web": "http://public.inner.efunong.com/ctrm-base-01",
+          "api": "http://public.inner.efunong.com/ctrm-base-01-api",
+          "auth": {
+            "mode": "token-file",
+            "file": "raw/ui_auth.json",
+            "field": "token",
+            "account": "ttc",
+            "systemId": 1,
+            "password": "***已脱敏***"
+          }
+        },
+        "YCT": {
+          "label": "益创通 YCT",
+          "enabled": false,
+          "web": "",
+          "api": "",
+          "repository": null,
+          "auth": {
+            "mode": "none"
+          }
+        },
+        "ERP": {
+          "label": "下游 ERP 测试环境",
+          "enabled": false,
+          "web": "http://192.168.1.34:11006/erp",
+          "api": "http://public.inner.efunong.com/gateway/erp/",
+          "auth": {
+            "mode": "form-login",
+            "account": "admin",
+            "password": "***已脱敏***",
+            "stateFile": "raw/erp/state.json"
+          },
+          "mallApi": "http://public.inner.efunong.com/gateway/dealer-web/",
+          "approvalWeb": "http://public.inner.efunong.com/erpwx",
+          "approvalApi": "http://public.inner.efunong.com/gateway/vx-erp/"
+        }
+      },
+      "repos": {
+        "backend": {
+          "path": "F:/ctrm-src/backend",
+          "branch": "feature_20260929",
+          "system": "CTRM",
+          "role": "被测后端",
+          "remote": "http://192.168.0.243:5580/git/funong/jianong-ctrm.git"
+        },
+        "frontend": {
+          "path": "F:/ctrm-src/frontend",
+          "branch": "dev_jianong_delivery",
+          "system": "CTRM",
+          "role": "被测前端",
+          "remote": "http://192.168.0.243:5580/git/grp-yinlong/ctrm-base-html.git"
+        }
+      },
+      "db": {
+        "enabled": true,
+        "system": "CTRM",
+        "host": "192.168.1.20",
+        "port": 3306,
+        "user": "root",
+        "password": "***已脱敏***",
+        "database": "jianong-ctrm",
+        "charset": "utf8mb4"
+      },
+      "logs": {
+        "enabled": false,
+        "system": "CTRM",
+        "host": "192.168.1.42",
+        "port": 22,
+        "user": "worker",
+        "channel": "powershell",
+        "file": "raw/server_auth.json",
+        "script": "tools/logs/server_logs.ps1"
+      },
+      "runtime": {
+        "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "headless": true,
+        "uiStateFile": "raw/uistate/logged.json"
+      },
+      "data": {
+        "salesType": 1,
+        "rentName": "甜头菜",
+        "rentId": 11,
+        "deliveryPoolMin": 3,
+        "envTag": "test"
+      }
+    },
+    "yct-only": {
+      "project": "ctrm",
+      "name": "益创通 YCT · 功能验证（无仓库 / 无 DB）",
+      "tester": "ttc",
+      "note": "只验 YCT 侧功能（银行流水等），不依赖 CTRM 仓库与库断言；执行前需人工导入流水后核验。",
+      "layers": {
+        "ut": false,
+        "st": false,
+        "regression": false,
+        "ui": false,
+        "dbassert": false,
+        "erp": false
+      },
+      "systems": {
+        "CTRM": {
+          "label": "甲农 CTRM",
+          "enabled": false,
+          "web": "",
+          "api": "",
+          "auth": {
+            "mode": "none"
+          }
+        },
+        "YCT": {
+          "label": "益创通 YCT",
+          "enabled": true,
+          "web": "",
+          "api": "",
+          "repository": null,
+          "auth": {
+            "mode": "none"
+          },
+          "note": "银行流水上传走 MCP import_bank_flow；bankCode 按开户行显式传（BCM/ICBC/SRCB/...）。"
+        },
+        "ERP": {
+          "label": "下游 ERP 测试环境",
+          "enabled": false,
+          "web": "http://192.168.1.34:11006/erp",
+          "api": "http://public.inner.efunong.com/gateway/erp/",
+          "auth": {
+            "mode": "form-login",
+            "account": "admin",
+            "password": "***已脱敏***",
+            "stateFile": "raw/erp/state.json"
+          },
+          "mallApi": "http://public.inner.efunong.com/gateway/dealer-web/",
+          "approvalWeb": "http://public.inner.efunong.com/erpwx",
+          "approvalApi": "http://public.inner.efunong.com/gateway/vx-erp/"
+        }
+      },
+      "repos": {},
+      "db": {
+        "enabled": false,
+        "system": "CTRM",
+        "host": "",
+        "port": 3306,
+        "user": "",
+        "password": "",
+        "database": "",
+        "charset": "utf8mb4"
+      },
+      "logs": {
+        "enabled": false,
+        "system": "YCT",
+        "host": "",
+        "port": 22,
+        "user": "",
+        "channel": "powershell",
+        "file": "raw/server_auth.json",
+        "script": "tools/logs/server_logs.ps1"
+      },
+      "runtime": {
+        "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "headless": true,
+        "uiStateFile": "raw/uistate/logged.json"
+      },
+      "data": {
+        "salesType": 1,
+        "rentName": "",
+        "rentId": 0,
+        "deliveryPoolMin": 0,
+        "envTag": "test"
+      }
+    },
+    "haitian-full": {
+      "project": "haitian",
+      "name": "海天恒创 CTRM 一期 · 独立测试档（未对接 ERP）",
+      "tester": "ttc",
+      "note": "海天独立档：知识库 qa/knowledge-haitian，后端 repos/ctrm-backend@haitian-ctrm，前端 repos/ctrm-frontend@dev_haitian_ctrm_v1.0，DB haitian-ctrm。API/凭据/DB 密码来自项目已有环境（复用 ctrm-full 同账号密码，token 独立存 raw/haitian_auth.json，浏览器登录态独立存 raw/uistate/haitian_logged.json）；UI 仅加载 cases-haitian；ERP/甲农回归层关闭，严禁跨项目串台。",
+      "layers": {
+        "ut": false,
+        "st": true,
+        "regression": false,
+        "ui": true,
+        "dbassert": true,
+        "erp": false
+      },
+      "systems": {
+        "CTRM": {
+          "label": "海天恒创 CTRM",
+          "enabled": true,
+          "web": "http://public.inner.ai-xinke.com/trial-ctrm",
+          "api": "http://public.inner.ai-xinke.com/trial-ctrm-api",
+          "auth": {
+            "mode": "token-file",
+            "file": "raw/haitian_auth.json",
+            "field": "token",
+            "account": "ttc",
+            "password": "***已脱敏***",
+            "systemId": 1
+          }
+        },
+        "YCT": {
+          "label": "益创通 YCT",
+          "enabled": false,
+          "web": "",
+          "api": "",
+          "repository": null,
+          "auth": {
+            "mode": "none"
+          }
+        },
+        "ERP": {
+          "label": "下游 ERP 测试环境",
+          "enabled": false,
+          "web": "",
+          "api": "",
+          "auth": {
+            "mode": "none"
+          }
+        }
+      },
+      "repos": {
+        "backend": {
+          "path": "../../repos/ctrm-backend",
+          "branch": "haitian-ctrm",
+          "system": "CTRM",
+          "role": "海天被测后端",
+          "remote": "http://192.168.0.243:5580/git/funong/haitian-ctrm.git"
+        },
+        "frontend": {
+          "path": "../../repos/ctrm-frontend",
+          "branch": "dev_haitian_ctrm_v1.0",
+          "system": "CTRM",
+          "role": "海天被测前端",
+          "remote": "http://192.168.0.243:5580/git/grp-yinlong/ctrn-base-html.git"
+        }
+      },
+      "db": {
+        "enabled": true,
+        "system": "CTRM",
+        "host": "192.168.1.20",
+        "port": 3306,
+        "user": "root",
+        "password": "***已脱敏***",
+        "database": "haitian-ctrm",
+        "charset": "utf8mb4"
+      },
+      "logs": {
+        "enabled": false,
+        "system": "CTRM",
+        "host": "",
+        "port": 22,
+        "user": "",
+        "channel": "powershell",
+        "file": "raw/server_auth.json",
+        "script": "tools/logs/server_logs.ps1"
+      },
+      "runtime": {
+        "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "headless": true,
+        "uiStateFile": "raw/uistate/haitian_logged.json"
+      },
+      "data": {
+        "salesType": 1,
+        "rentName": "",
+        "rentId": 0,
+        "deliveryPoolMin": 0,
+        "envTag": "haitian"
+      }
+    }
+  }
+}

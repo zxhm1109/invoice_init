@@ -1,0 +1,302 @@
+{
+  "at": "2026-12-30T11:49:43.426Z",
+  "channel": "IDE 内置浏览器（BrowserNavigate/Snapshot/Click/CDP/Console/Network）",
+  "web": "http://public.inner.ai-xinke.com/trial-ctrm",
+  "login": "ttc 已登录（FN CTRM 主框架可见）",
+  "consoleErrors": [
+    "Uncaught TypeError: Cannot read properties of null (reading getBoundingClientRect) ×3（19:39，采购合同列表页，页面交互异常，对应 BUG-20261230-132/133/134 同类 JS_ERROR）"
+  ],
+  "pages": [
+    {
+      "route": "/contract/purchase/list",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "刷新数据",
+        "合同创建",
+        "导出"
+      ],
+      "form": "采购合同创建",
+      "formFields": [
+        "业务合同编号",
+        "卖方",
+        "买方",
+        "合同类型",
+        "货物类型",
+        "采销类型",
+        "贸易方式",
+        "品类",
+        "币种",
+        "付款方式",
+        "保证金比例",
+        "提货地点",
+        "业务员"
+      ],
+      "formButtons": [
+        "取消",
+        "保存草稿",
+        "提交",
+        "添加商品",
+        "删除"
+      ],
+      "verified": "空表单点保存草稿触发必填校验（请选择卖方/请选择贸易方式/请输入交货周期），无保存请求"
+    },
+    {
+      "route": "/logistics/waybill",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增"
+      ],
+      "tabs": [
+        "草稿",
+        "待审核",
+        "审核驳回",
+        "待发货 1",
+        "在途 4",
+        "已完成 2",
+        "已作废 2",
+        "全部 9"
+      ],
+      "formRoute": "/logistics/waybill-update",
+      "formFields": [
+        "运单号",
+        "运单类型",
+        "关联业务",
+        "采销类型",
+        "收货公司",
+        "承运商",
+        "联系人",
+        "运输方式",
+        "装运地",
+        "运费"
+      ],
+      "formButtons": [
+        "添加",
+        "取消",
+        "提交"
+      ]
+    },
+    {
+      "route": "/setting/client_manage/customer",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增客户",
+        "修改",
+        "停用",
+        "删除"
+      ],
+      "headers": [
+        "客户编号",
+        "客户名称",
+        "客户性质",
+        "一口价保证金比例",
+        "基差保证金比例",
+        "暂定价保证金比例",
+        "点价后保证金比例",
+        "状态"
+      ],
+      "rows": 10
+    },
+    {
+      "route": "/setting/client_manage/group",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增集团"
+      ],
+      "formRoute": "/setting/client_manage/group/group-update",
+      "formFields": [
+        "集团名称",
+        "集团编号",
+        "地址",
+        "联系人",
+        "联系电话"
+      ],
+      "formButtons": [
+        "取消",
+        "提交"
+      ],
+      "rows": 9
+    },
+    {
+      "route": "/warehouse/warrant",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增"
+      ],
+      "headers": [
+        "变更单号",
+        "公司主体",
+        "调出仓",
+        "调入仓",
+        "变更日期",
+        "数量",
+        "在途数量",
+        "状态"
+      ],
+      "tabs": [
+        "草稿",
+        "待审核",
+        "审核驳回",
+        "调拨中",
+        "已完成 7",
+        "已作废 2",
+        "全部 9"
+      ],
+      "formRoute": "/warehouse/warrant-change/update",
+      "formFields": [
+        "公司主体",
+        "变更日期",
+        "品类",
+        "备注",
+        "附件"
+      ],
+      "formButtons": [
+        "添加",
+        "取消",
+        "保存草稿",
+        "提交审核"
+      ],
+      "verified": "空表单点保存草稿触发「请选择」校验，无保存 POST"
+    },
+    {
+      "route": "/delivery/purchase/apply",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增",
+        "批量结算",
+        "导出"
+      ],
+      "rows": 5
+    },
+    {
+      "route": "/payment/payOrder/purchase",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "结算补款"
+      ],
+      "rowMenus": [
+        "核销",
+        "作废"
+      ],
+      "rows": 10
+    },
+    {
+      "route": "/finance/invoice/income",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "发票匹配",
+        "导出"
+      ],
+      "rows": 0
+    },
+    {
+      "route": "/setting/common/warehouse",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增",
+        "商品信息",
+        "修改",
+        "停用",
+        "删除"
+      ],
+      "rows": 6
+    },
+    {
+      "route": "/system/role",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增",
+        "修改",
+        "删除",
+        "设置权限"
+      ],
+      "rows": 10
+    },
+    {
+      "route": "/setting/common/marketPrice",
+      "reachable": true,
+      "buttons": [
+        "查询",
+        "重置",
+        "新增",
+        "导入",
+        "下载模板",
+        "导出",
+        "修改",
+        "删除"
+      ],
+      "headers": [
+        "报价日期",
+        "品类",
+        "交易所编码",
+        "期货合约",
+        "取价口径",
+        "市场价格",
+        "数据来源方式",
+        "操作"
+      ],
+      "rows": 1
+    },
+    {
+      "route": "/setting/client_manage/businessBankAccount",
+      "reachable": true,
+      "note": "侧边栏银行账户菜单实测存在"
+    },
+    {
+      "route": "/setting/common/location",
+      "reachable": true,
+      "note": "侧边栏库位菜单实测存在"
+    }
+  ],
+  "findings": [
+    "TC-CU-003 步骤1按钮「新增/修改」与实际「新增集团」不符；步骤2字段「保证金比例」实际为「一口价保证金比例」等四档；已修",
+    "TC-CT-007 步骤2~4路由误写 /contract/sale/list，实际采购合同创建在 /contract/purchase/list；字段「金额/客户」实际「合同金额/买方」；已修",
+    "TC-WL-002/006 字段「车船号」在运单新增表单不存在，实际「承运商」；已修",
+    "TC-ST-012/019 步骤字段「调出仓/调入仓/货物属性/调出库位」在库存变更单新增页主表单无对应控件（仅公司主体/变更日期/品类/备注/附件），提交按钮为「保存草稿/提交审核」；依赖明细弹窗，保留 unresolved",
+    "采购合同列表页控制台 3 次 getBoundingClientRect TypeError，与已知 JS_ERROR 缺陷关联",
+    "实测侧边栏真源路由：/setting/client_manage/businessBankAccount(银行账户)、/setting/common/marketPrice(市场价格)、/setting/common/location(库位)；已将 TC-MD-025/026、TC-BL-031/032、TC-CU-041 过期路由修正",
+    "采购账单行级操作下拉含「核销/作废」，顶部按钮「结算补款」；库存变更单新增页为 /warehouse/warrant-change/update（按钮「保存草稿/提交审核」），集团新增为 /setting/client_manage/group/group-update（按钮「取消/提交」），运单新增为 /logistics/waybill-update（按钮「添加/取消/提交」）"
+  ],
+  "caseFixes": [
+    "TC-CT-007",
+    "TC-CU-003",
+    "TC-WL-002",
+    "TC-WL-006",
+    "TC-ST-005",
+    "TC-BL-004",
+    "TC-BL-008",
+    "TC-BL-012",
+    "TC-RG-001",
+    "TC-MD-026",
+    "TC-BL-031",
+    "TC-BL-032",
+    "TC-CU-041",
+    "TC-MD-025"
+  ],
+  "utApiSupplement": {
+    "utAdded": 9,
+    "utTotal": 45,
+    "apiAdded": 7,
+    "apiTotal": 36,
+    "validation": "schema 0 ERR / semantic 0 ERR"
+  }
+}

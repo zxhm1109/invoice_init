@@ -1,0 +1,20 @@
+{
+  "pending": [
+    {
+      "id": "RQ-20261225-001",
+      "root": "knowledge-haitian",
+      "task": "make-cases-executable",
+      "at": "2026-12-25T07:34:12.942Z",
+      "status": "pending",
+      "note": "只有一条用例？你怎么覆盖合同类型、货物类型等！！\r\n"
+    },
+    {
+      "id": "RQ-20261224-002",
+      "root": "knowledge-haitian",
+      "task": "attach-report-evidence",
+      "at": "2026-12-25T07:37:22.279Z",
+      "status": "pending",
+      "note": "测试"
+    }
+  ]
+}

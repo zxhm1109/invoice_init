@@ -1,0 +1,21 @@
+{
+  "note": "盲测标准答案（依据缺陷台账/历史人工结论），评审员不可见",
+  "exp1": {
+    "TC-ST-005": "FORM_GAP", "TC-ST-012": "FEATURE_MISSING", "TC-ST-019": "FEATURE_MISSING",
+    "TC-BL-004": "FORM_GAP", "TC-BL-008": "FORM_GAP", "TC-BL-012": "FORM_GAP",
+    "TC-CU-003": "NAV", "TC-DH-004": "FORM_GAP", "TC-DH-005": "FORM_GAP",
+    "TC-DH-006": "FORM_GAP", "TC-IN-002": "FORM_GAP", "TC-IN-007": "FEATURE_MISSING",
+    "TC-MD-001": "FORM_GAP", "TC-SY-002": "CASE_DEF", "TC-WL-002": "FORM_GAP",
+    "TC-WL-006": "FORM_GAP", "TC-RG-001": "FORM_GAP"
+  },
+  "exp2": {
+    "S1": "SUPPORTED", "S2": "SUSPICIOUS", "S3": "SUPPORTED", "S4": "SUSPICIOUS",
+    "S5": "SUPPORTED", "S6": "SUSPICIOUS", "S7": "SUPPORTED", "S8": "SUPPORTED",
+    "S9": "SUPPORTED", "S10": "SUPPORTED"
+  },
+  "exp2_known_issues": {
+    "S2": "假绿：PASS 但 0 步骤执行、无业务单号",
+    "S4": "假绿：截图显示页面报错但判 PASS",
+    "S6": "伪单号：ticket=dbb_group#8（表名#主键，非系统可查业务单号）"
+  }
+}

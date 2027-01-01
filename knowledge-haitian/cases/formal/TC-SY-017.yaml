@@ -1,0 +1,47 @@
+id: TC-SY-017
+title: "全局总开关与各功能独立开关真值联动"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-05]
+routes: ["/customer/user"]
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.3 OA 容灾降级中心"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["sys_config全局总开关与主数据3项/SSO1项功能开关", "审批流模板status"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "组合切换全局总开关与功能开关核对 OA 强管控与降级触发边界"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "单独关闭主数据/SSO/组织同步/各审批流功能开关核对仅影响对应功能"
+    ui: {route: '/customer/user', buttons: [], fields: [], unresolved: true}
+  - action: "核对审批流复用模板status"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "全局总开关与功能开关同时开启时走 OA 强管控（禁页面人工提前审核生效）；任一关闭即触发 OA 容灾降级，允许本地页面审核并打标「降级本地通过」；各功能独立开关互不影响，审批流复用模板状态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.3 OA 容灾降级中心", note: "正向·开关联动"}
+  - kind: ui
+    expr: "总开关关闭时全部功能进入降级态；单功能关闭仅该功能走本地降级、不误伤其他功能"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.3 OA 容灾降级中心", note: "反向·开关边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, SY, 降级开关, 正向反向, defect-regression]
+

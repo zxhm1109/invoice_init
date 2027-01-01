@@ -1,0 +1,30 @@
+id: R-HT-002
+statement: 当经仓业务发生采购运单发运或完结时，系统应在商品关联的非销售侧运单上正确增加或扣减在途库存，且销售侧运单不影响在途库存
+domain: stock
+module: 库存管理 / 在途库存 / 采购与调拨运单
+priority: P0
+criticality: B
+acceptance:
+  - 采购运单发运(我方自提承运或外贸进口海运)后，该商品在途库存增加发运数量Q
+  - 采购运单完结后，该商品在途库存扣减对应数量Q
+  - 跨库调拨运单发运时增加调拨侧在途Q，运单完结时扣减该在途Q
+  - 创建销售侧运单不改变在途库存
+  - 在途库存按主体+规格+bu_code维度分别统计，不同bu_code互不串账
+rules:
+  - 在途库存=商品关联的非销售侧未完结运单汇总
+  - 运单生效/发运增加在途，完结扣减在途，销售侧运单不计入在途
+state_machine:
+  - 无运单 → 发运(在途+Q) → 完结(在途-Q)
+ambiguities: []
+unmeasurable: []
+missing:
+  - 在途库存的查询入口与展示页面未在需求正文明确（仅定义口径），待负责人提供前端菜单后补UI用例
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: inventory_definition.in_transit / inventory_change_actions[0,1,5,6]
+    confidence: high
+status: draft
+req_refs: []
+owner: ""
+updated: 2026-12-14
+notes: 断言挂spec(库存增减口径)；db SQL断言待改造落地且表结构确认后再补，当前不写避免stale

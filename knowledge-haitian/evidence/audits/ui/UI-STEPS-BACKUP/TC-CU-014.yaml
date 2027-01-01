@@ -1,0 +1,43 @@
+id: TC-CU-014
+title: "销售提现校验≤可用余额并生成待核销付款账单"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P2
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-05]
+routes: []
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.2 客户现金账户"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["可用余额 100 元的现金账户", "提现 80 元与 120 元"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "发起超过可用余额的提现"
+  - action: "发起不超过可用余额的提现并核对付款账单"
+  - action: "核对冻结/扣减现金余额与后续应付核销链路"
+assertions:
+  - kind: ui
+    expr: "提现金额超过可用余额被拦截并提示余额不足"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.2 客户现金账户", note: "反向·余额上限"}
+  - kind: ui
+    expr: "合规提现直接生成待核销付款账单（非独立单据）、冻结/扣减现金余额，进入标准账单→应付单→付款核销链路；提现菜单已移除"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.2 客户现金账户", note: "正向·提现并入账单"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, CU, 提现, 资金关键点]

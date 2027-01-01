@@ -1,0 +1,316 @@
+# 接口契约与数据一致性（以结算期为样本；这类用例应推广到全部列表/详情接口）
+- id: C-01
+  title: 分页第 1 页
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 取第 1 页
+      input: '{"pageNo":1,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "code == 0 且 data.records 长度 == 5"}
+    - {kind: body, expr: "data.total == 51 且 data.totalPage == 11"}
+    - {kind: body, expr: "ids == [412,411,410,409,407]"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, paging, smoke]
+
+- id: C-02
+  title: 分页第 2 页不重复
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 取第 2 页
+      input: '{"pageNo":2,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "ids == [406,405,404,403,402] 且 与第 1 页无交集"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, paging]
+
+- id: C-03
+  title: 末页取数
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 取最后一页
+      input: '{"pageNo":11,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "records 长度 == 1 且 id == 1"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, paging]
+
+- id: C-04
+  title: pageNo=0
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageNo 传 0
+      input: '{"pageNo":0,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "code != 0 或 返回参数错误提示"}
+  result: {status: fail, at: "2026-11-18", note: "静默返回第 1 页 5 条，code=0"}
+  defects: [P2-09]
+  tags: [api, negative]
+
+- id: C-05
+  title: pageNo 为负
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageNo 传 -1
+      input: '{"pageNo":-1,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "code != 0 或 返回参数错误提示"}
+  result: {status: fail, at: "2026-11-18", note: "静默返回第 1 页"}
+  defects: [P2-09]
+  tags: [api, negative]
+
+- id: C-06
+  title: pageNo 越界
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageNo 传 999
+      input: '{"pageNo":999,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "records 为空 且 code == 0"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, paging]
+
+- id: C-07
+  title: pageSize=-1
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageSize 传 -1
+      input: '{"pageNo":1,"pageSize":-1}'
+  assertions:
+    - {kind: body, expr: "code != 0 或 返回条数 <= 默认上限"}
+  result: {status: fail, at: "2026-11-18", note: "返回全表 51 条"}
+  defects: [P2-08]
+  tags: [api, negative]
+
+- id: C-08
+  title: pageSize=0
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageSize 传 0
+      input: '{"pageNo":1,"pageSize":0}'
+  assertions:
+    - {kind: body, expr: "records 为空 且 total == 51"}
+  result: {status: pass, at: "2026-11-18", note: "totalPage=0，可接受"}
+  tags: [api, edge]
+
+- id: C-09
+  title: pageSize 超大
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: pageSize 传 100000
+      input: '{"pageNo":1,"pageSize":100000}'
+  assertions:
+    - {kind: body, expr: "拒绝 或 截断到上限（<=1000）"}
+  result: {status: fail, at: "2026-11-18", note: "返回全表 51 条，无上限控制"}
+  defects: [P2-08]
+  tags: [api, edge]
+
+- id: C-10
+  title: 使用 pageNum 代替 pageNo
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 用 pageNum 传页码
+      input: '{"pageNum":2,"pageSize":5}'
+  assertions:
+    - {kind: body, expr: "返回第 2 页 或 明确报未知参数"}
+  result: {status: fail, at: "2026-11-18", note: "始终返回第 1 页，参数被静默忽略"}
+  defects: [P2-09]
+  tags: [api, contract]
+
+- id: C-11
+  title: 详情-存在的主键
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById]
+  data: {needs: [已有结算期], pool: readonly, refs: ["settlePeriod:412"]}
+  steps:
+    - action: 查详情
+      input: '?id=412'
+  assertions:
+    - {kind: body, expr: "code == 0 且 data.id == 412"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, smoke]
+
+- id: C-12
+  title: 详情-不存在的主键
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById]
+  steps:
+    - action: 依次请求 id=999999999 / 0 / -1
+  assertions:
+    - {kind: body, expr: "code == 505 且 提示「结期记录不存在」"}
+    - {kind: body, expr: "响应不含 Java 堆栈"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [api, negative]
+
+- id: C-13
+  title: 主键类型错误
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById]
+  steps:
+    - action: id 传非数字
+      input: '?id=abc'
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示为通用参数错误"}
+    - {kind: body, expr: "响应不含 NumberFormatException / 包路径"}
+  result: {status: fail, at: "2026-11-18", note: "抛 NumberFormatException 原文"}
+  defects: [P1-04]
+  tags: [api, security]
+
+- id: C-14
+  title: 以数组代替对象
+  domain: api
+  module: settlePeriod
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: body 传数组
+      input: '[1,2,3]'
+  assertions:
+    - {kind: http, expr: "status == 400"}
+    - {kind: body, expr: "响应不含 com.funong 包路径"}
+  result: {status: fail, at: "2026-11-18", note: "HTTP200 + Cannot deserialize ... QueryDTO 全路径"}
+  defects: [P1-04]
+  tags: [api, security]
+
+# ---------------- D. 数据一致性 ----------------
+- id: D-01
+  title: 查询幂等性
+  domain: data
+  module: settlePeriod
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 同一查询连续执行 3 次
+  assertions:
+    - {kind: field, expr: "三次 id 序列与 total 完全一致"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [data]
+
+- id: D-02
+  title: 总量与总页数一致性
+  domain: data
+  module: settlePeriod
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 同一 total 用 pageSize=10 与 5 分别查询
+  assertions:
+    - {kind: field, expr: "totalPage 分别为 6 与 11"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [data]
+
+- id: D-03
+  title: 详情与列表一致性
+  domain: data
+  module: settlePeriod
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query, GET /huanghe/settlePeriod/getById]
+  data: {needs: [列表首条], pool: readonly, refs: ["settlePeriod:412"]}
+  steps:
+    - action: 列表取 id=412，再查详情
+  assertions:
+    - {kind: field, expr: "settleNo / 客户 / 金额 一致"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [data]
+
+- id: D-04
+  title: 结算期状态枚举映射
+  domain: data
+  module: settlePeriod
+  type: 数据一致性
+  priority: P3
+  status: active
+  basis: 源码
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 核对 status 1/2/3 与页面文案
+  assertions:
+    - {kind: manual, expr: "与业务方确认的状态机一致：1 待确认 / 2 已确认 / 3 已作废"}
+  result: {status: blocked, at: "2026-11-18", note: "无业务规则文档，映射取自代码，未做业务核验"}
+  tags: [data, blocked]

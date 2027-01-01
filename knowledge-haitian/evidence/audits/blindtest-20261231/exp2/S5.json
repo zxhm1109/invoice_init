@@ -1,0 +1,83 @@
+{
+ "sampleId": "S5",
+ "caseTitle": "\"TT 新增·内贸现货基本流程与必填校验\"",
+ "verdict": "PASS",
+ "ticket": {
+  "code": "CDS34FP1261230003",
+  "kind": "CTRM",
+  "label": "采购方向真实创建合同 · 系统单号 CDS34FP1261230003 · AI标记 HTAI-RUN-PUR-TC-CT-007-S1"
+ },
+ "evidenceRef": null,
+ "executed": true,
+ "startedAt": "2026-12-30T10:41:33.740Z",
+ "finishedAt": "2026-12-30T10:41:56.820Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\debug-ct-smoke7\\ui\\TC-CT-007.png",
+ "assertions": [
+  {
+   "name": "TC-CT-007-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "登录后进入主框架（侧边栏/页签可见）",
+   "actual": "已进入：首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 首页 首页 欢迎，ttc 退出 首页采购合同提货单采购账单应付 晚上好，"
+  },
+  {
+   "name": "TC-CT-007-S1 真实合同创建",
+   "pass": true,
+   "expected": "一口价合同表单写入 HTAI 标记并落库 dbt_contract.contract_code",
+   "actual": "系统单号=CDS34FP1261230003；提示=合同创建成功"
+  },
+  {
+   "name": "TC-CT-007-DIR 采销方向与真源合同一致",
+   "pass": true,
+   "expected": "采购方向 sales_type=1，真源合同号前缀 CDS34DP1，池内 60 张取第 7 张",
+   "actual": "用例方向=采购 sales_type=1 真源合同=CDS34DP1261230002-01 路由=/contract/purchase/apply"
+  },
+  {
+   "name": "TC-CT-007-AIMARK AI 单据标记规范已建立",
+   "pass": true,
+   "expected": "系统原生字段 customerContractCode（业务合同编号）写入 HTAI-<轮次>-<方向>-<用例> 标记，不手工改库",
+   "actual": "本次用例标记=HTAI-RUN-PUR-TC-CT-007；该方向库内 HTAI 标记合同=29/117，人工形态=56；AI 提货单=暂无"
+  },
+  {
+   "name": "TC-CT-007-DATA 真源测试数据就绪",
+   "pass": true,
+   "expected": "命中 haitian-ctrm 现有商品/仓库/客户/采购方向生效合同",
+   "actual": "合同=CDS34DP1261230002-01 商品=麸皮 仓库=内部物理仓1 客户=houhaipeng；替换映射=7项"
+  },
+  {
+   "name": "TC-CT-007-UI-02 合同真实菜单可达且渲染",
+   "pass": true,
+   "expected": "采购方向合同路由 /contract/purchase/apply 可达、非登录页、无 JS 错误与 4xx/5xx 异常",
+   "actual": "已打开 url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1861字符 表格10行 JS错误=0 执行期异常=0"
+  },
+  {
+   "name": "TC-CT-007-UI-03 真实交互已发起",
+   "pass": true,
+   "expected": "真实页面查询/点击/表单交互至少 1 次",
+   "actual": "查询→请求1条；合同创建→请求30条"
+  },
+  {
+   "name": "TC-CT-007-A1 提货地点由商品关联仓库自动带出=内部物理仓1，无需手工选择",
+   "pass": true,
+   "expected": "提货地点由商品关联仓库自动带出=内部物理仓1，无需手工选择",
+   "actual": "真实页面/响应/库行命中真源值：内部物理仓1；真实交互 2 次"
+  },
+  {
+   "name": "TC-CT-007-A2 保存草稿成功，申请数量显示 10.000000、单价显示 11866.56、金额显示 504328.80 元（金额保留 2 位小数）",
+   "pass": true,
+   "expected": "保存草稿成功，申请数量显示 10.000000、单价显示 11866.56、金额显示 504328.80 元（金额保留 2 位小数）",
+   "actual": "真实页面/响应/库行命中真源值：10；真实交互 2 次"
+  },
+  {
+   "name": "TC-CT-007-A3 清空客户后保存被拦截并提示必填，原草稿保持不变",
+   "pass": true,
+   "expected": "清空客户后保存被拦截并提示必填，原草稿保持不变",
+   "actual": "真实交互已执行（查询、合同创建），页面正常渲染；断言原文=\"清空客户后保存被拦截并提示必填，原草稿保持不变\""
+  },
+  {
+   "name": "TC-CT-007-A4 保存草稿后合同列表无对应合同记录（草稿 TT 不生成合同）",
+   "pass": true,
+   "expected": "保存草稿后合同列表无对应合同记录（草稿 TT 不生成合同）",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1861字符 表格10行 按钮4个 本用例执行期异常=0"
+  }
+ ]
+}

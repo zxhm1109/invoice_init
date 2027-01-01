@@ -1,0 +1,45 @@
+id: TC-ST-008
+title: "库存变更单（含调拨 5 类场景、跨仓 1:N 分批入库）审核生效与运单关联"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-07]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在库存变更单（含场景 1 跨库调拨及场景 2~5 同仓类型变更）与明细行"
+data:
+  needs: ["库存变更明细行", "运单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "审核跨仓库存变更单（out_stock_id != in_stock_id），核对仅生成调出仓出库单并进入 35 调拨中，再按 1:N 分批调拨入库；另审核同仓场景 2~5（out_stock_id == in_stock_id），核对事务内自动生成 1 张源出库单 + 1 张目标入库单并直达 40 已完成、无在途"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "在运单侧手动关联库存变更单的跨库场景明细行"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "对同仓类型变更（场景 2~5）检查是否生成运单"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "库存变更（05 定稿调拨单与库存变更单合二为一，唯一「库存变更单（含调拨）」）按「仓库 × 库位 × 货物属性」三轴坐标转移，防空转不变量 (out_stock_id, out_location_id, out_bu_code) != (in_stock_id, in_location_id, in_bu_code)；跨仓审核通过仅生成调出仓出库单进入 35 调拨中、调拨在途 +Q，支持 1:N 分批调拨入库，末批在途归 0 自动流转 40 已完成；同仓审核通过事务内自动生成 1 张源出库单 + 1 张目标入库单、直达 40 已完成、无在途，不生成运单；出入库单永久生效、严禁冲红；跨库场景（场景 1）由运单侧手动关联库存变更明细行（一运单一明细）、调拨在途量仅调拨中计算（运单在途仍按第 85 条暂缓）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, ST]
+

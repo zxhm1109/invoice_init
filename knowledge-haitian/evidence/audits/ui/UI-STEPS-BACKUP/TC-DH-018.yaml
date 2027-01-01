@@ -1,0 +1,43 @@
+id: TC-DH-018
+title: "审核通过按提货模式分流与货款账单、保证金冲抵带入"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-03]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 审核与驳回"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待审核经仓提货单", "待审核不经仓提货单", "合同保证金"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "审核通过经仓提货单并核对进入待提货与货款账单"
+  - action: "审核通过不经仓提货单核对分流支路"
+  - action: "核对合同保证金冲抵额仅在核销时带入可人工修改"
+assertions:
+  - kind: ui
+    expr: "审核通过后待审核转待提货，按货款总金额生成货款账单并按提货单选定模式分流至对应后续支路"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "正向·审核分流"}
+  - kind: ui
+    expr: "合同保证金冲抵额仅作核销带入、支持人工修改、不拆分成按预付比例的多张账单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.2 审核与驳回", note: "正向·保证金冲抵"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 审核, 正向]

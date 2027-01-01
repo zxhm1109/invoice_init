@@ -1,0 +1,70 @@
+id: API-HT-003
+title: 五类交易模式与货物属性的合法组合（收拢）与必填校验
+layer: api
+domain: trade
+type: 功能
+priority: P0
+criticality: B
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-001]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: matrix_6_scenarios / dict_extensions / required_fields.contract
+  confidence: high
+preconditions:
+  - 系统已配置 trade_mode 与 bu_code 字典项
+data:
+  needs: [六个合法组合合同样本, 非法组合样本]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束删除测试合同
+steps:
+  - action: 创建交易模式「内贸」、货物属性「完税现货」的合同
+  - action: 创建交易模式「内贸」、货物属性「标准仓单」但不填交易所代码的合同
+  - action: 创建交易模式「外贸一般进口」、货物属性「保税货」的合同（非法组合）
+  - action: 创建交易模式「外贸保税进口」、货物属性「保税货」的合同
+  - action: 创建交易模式「外贸出口」、货物属性「海运提单」的合同
+  - action: 创建交易模式「转口贸易」、货物属性「海运提单」的合同
+  - action: 创建交易模式「内贸」、货物属性「海运提单」的合同（非法组合）
+  - action: 创建不填交易模式或货物属性的合同
+expect:
+  - 6 个合法组合（内贸+ST、内贸+WT、外贸一般进口+ST、外贸保税进口+BD、外贸出口+BL、转口贸易+BL）均保存成功并如实记录所选值
+  - 非法组合（内贸+BL、外贸一般进口+BD 等）保存被拒并提示，系统联动约束可选 bu_code
+  - 标准仓单不填交易所被拒
+  - 交易模式或货物属性缺失被拒
+assertions:
+  - kind: body
+    expr: 内贸+完税现货合同保存成功且记录为所选交易模式与货物属性
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[1]"}
+  - kind: body
+    expr: 内贸+标准仓单合同亦保存成功且记录为所选值
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[1]"}
+  - kind: body
+    expr: 外贸一般进口+保税货组合保存被拒并提示（非法组合）
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[2]"}
+  - kind: body
+    expr: 内贸+海运提单组合保存被拒并提示（非法组合）
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[2]"}
+  - kind: body
+    expr: 交易模式取值域符合五值定义
+    oracle: {kind: rule, ref: "rule:TradeModeEnum.valid"}
+  - kind: body
+    expr: 货物属性取值域符合四值定义
+    oracle: {kind: rule, ref: "rule:BuCodeEnum.valid"}
+  - kind: body
+    expr: 两维组合必须落在 6 个合法组合内，非法组合被拦截
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock"}
+  - kind: body
+    expr: 标准仓单未填交易所代码时被拒并提示
+    oracle: {kind: spec, ref: "R-HT-001#acceptance[4]"}
+  - kind: body
+    expr: 交易模式或货物属性缺失时被拒并提示
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.required"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 收拢口径：负责人 2026-12-17 裁决「贸易形式必须收拢，否则库存没法生成」——含「非法组合被拒」类断言，推翻 12-15「一期不收拢」。
+owner: ""
+updated: 2026-12-17
+tags: [交易模式, 货物属性, 合法组合, 收拢, pair_with:UI-HT-003]

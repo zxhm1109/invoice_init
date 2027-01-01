@@ -1,0 +1,58 @@
+id: TC-CT-029
+title: "合同作废·前置校验（有效提货/关联账单状态门/未红冲资金/有效定价拦截）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-09"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-029"
+  confidence: high
+preconditions:
+  - "生效中合同 F：无有效提货/提货中、无未红冲已核销资金、无有效定价、关联业务账单均为 10 待核销/90 已作废（放行对照组，原合同 A 口径沿用其数据）"
+  - "生效中合同 E：关联业务账单存在 20 核销中（或 30 已核销未红冲）非作废账单，无有效提货与定价"
+  - "生效中合同 B：存在有效提货或提货中"
+  - "生效中合同 C：存在未红冲已核销资金"
+  - "生效中合同 D：存在有效定价记录"
+data:
+  needs: ["生效中合同 ×4（A/B/C/D）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在「合同-采购-合同」列表对合同 B、C、D、E 分别点击行「操作」→「取消」，在「合同关闭申请」弹窗点击「提交」，观察提示与状态
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "对合同 F（对照组）同样点击行「操作」→「取消」并提交，经 OA 首次 APPROVAL 回调生效后查询合同状态、保证金退回与操作入口｜入口=/contract/sale/list｜按钮=「取消」/「保存草稿」/「提交」｜控件=「操作」"
+    ui: {route: '/contract/sale/list', buttons: ['取消', '保存草稿', '提交'], fields: ['操作'], unresolved: false}
+  - action: "对已作废合同 F 尝试发起提货｜入口=/contract/sale/list｜按钮=「合同创建」/「取消」"
+    ui: {route: '/contract/sale/list', buttons: ['合同创建', '取消'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "合同 B 因有效提货（含提货中）作废被拦截并提示，状态保持生效中"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+  - kind: ui
+    expr: "合同 C 因存在未红冲已核销资金作废被拦截，合同 D 因存在有效定价记录作废被拦截；合同 E 因关联业务账单存在 20 核销中/30 已核销 等非待核销/已作废状态的中间态关联单作废被拦截并提示（12-31 裁决账单状态门），状态均保持不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+  - kind: ui
+    expr: "合同 F（关联账单均为 10 待核销/90 已作废、无其他拦截项）作废成功，状态=已作废；保证金 25216.44 元原路退回客户账户、合同账户余额为 0 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09 / Q3"}
+  - kind: ui
+    expr: "已作废合同 F 不得再发起提货或定价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同]
+

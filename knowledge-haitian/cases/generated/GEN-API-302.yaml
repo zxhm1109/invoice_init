@@ -1,0 +1,69 @@
+id: GEN-API-302
+title: "了结计划 · GET /huanghe/plan/finish（PlanController.finishPlan｜入参 (value = \"id\"）"
+layer: api
+domain: common
+module: MD
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/forward/PlanController.java
+  locator: PlanController.finishPlan @line 146
+  confidence: high
+  summary: 了结计划
+  params:
+    - "(value = \"id\""
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: "正向场景：按 @ApiOperation「了结计划」构造合法入参调用 GET /huanghe/plan/finish（源码入参 (value = \"id\"），核对 HTTP 与业务码"
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 了结计划 正向场景 GET /huanghe/plan/finish 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/forward/PlanController.java#146"
+      note: "@ApiOperation=了结计划；入参 (value = \"id\""
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/forward/PlanController.java#146"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-302
+      method: GET
+      path: /huanghe/plan/finish
+      rawPath: /huanghe/plan/finish
+      readLike: false
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/forward/PlanController.java
+      sourceLine: 146
+      controller: PlanController
+      methodName: finishPlan
+      summary: 了结计划
+      tag: 计划表
+      params:
+        - "(value = \"id\""
+      permissions:
+        - "spot:plan:end"
+        - "futrue:plan:end"
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

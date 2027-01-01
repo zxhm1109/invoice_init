@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-131",
+  "type": "用例与执行器缺口",
+  "severity": "严重",
+  "title": "资金模块 29/31 条 UI 用例 BLOCKED：步骤过粗且无专用资金执行器",
+  "caseIds": ["TC-BL-001~027", "TC-RG-003", "TC-RG-005"],
+  "discoveredIn": "RQ-20261230-ZJ-001",
+  "actual": "资金模块轮次 31 条用例 0 PASS / 2 FAIL / 29 BLOCKED；BLOCKED 原因聚类为「知识库 N 步均未在页面定位到可操作控件（步骤过粗=N，DB变化=0）」与「BL 业务单据未实际创建：未触发保存/提交请求」。控件真源目录已有真实可用控件：销售/采购账单「确认支付」、应付「新增/合并支付」、客户账户等，但 TC-BL-* 步骤无结构化 ui:{route,buttons,fields}，通用执行器只在账单页点「查询」，未驱动核销/认领/提现/合并支付等真实业务动作。",
+  "expected": "按 V2.0 §4.6（REQ-06-01~05 + REQ-07-01~08）与 reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md，把 TC-BL-* 步骤补成结构化 ui 步骤，并实现专用资金执行器（bill_ui.mjs：手工账单/核销/收款认领/保证金/作废红冲/抵扣/付款申请/OA 回调降级），逐条真实执行后按真实观测判定。",
+  "evidence": ["campaigns/RQ-20261230-ZJ-001/2-execute/result.json", "evidence/audits/ui/UI-CONTROL-CATALOG.json", "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"],
+  "repro": "CASELIB_PROFILE=haitian-full node caselib/tools/ui/run.mjs --cases=cases-haitian --only=TC-BL-001，查看 *-step-coverage.json（步骤过粗=N）与 *-page-facts.json（页面仅查询交互）。",
+  "retestCriteria": "1) TC-BL-* 步骤含明确路由/按钮/字段与预期值；2) 专用资金执行器逐步骤驱动真实控件；3) 复测 BLOCKED≤5 且每条 FAIL/BLOCKED 有可读分类与真实单号或证据编号；4) 打勾清单 ✅≥27/31。",
+  "owner": "用例与执行器修复",
+  "nextAction": "以 UI-CONTROL-CATALOG 为真源补全 BL 步骤并实现资金执行器后新轮次复测。",
+  "status": "OPEN"
+}

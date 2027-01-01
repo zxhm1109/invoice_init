@@ -1,0 +1,55 @@
+id: TC-CT-003
+title: "TT 新增表单·字段联动与必填校验"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-003"
+  confidence: high
+preconditions:
+  - "贸易方式字典含 内贸、外贸一般进口、外贸保税进口、外贸出口、转口贸易"
+  - "货物类型字典含 完税现货、标准仓单、保税货、海运提单"
+data:
+  needs: ["贸易方式", "货物类型", "字典下拉"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，不选择贸易方式与货物类型直接点击「保存草稿」"
+  - action: "选择贸易方式=内贸，展开货物类型下拉查看可选项"
+  - action: "将贸易方式改为外贸一般进口，再次展开货物类型下拉查看可选项"
+  - action: "选择贸易方式=内贸、货物类型=标准仓单，填写其余必填项后点击「保存草稿」"
+assertions:
+  - kind: ui
+    expr: "贸易方式、货物类型均未选时保存被拦截并提示必填，不生成 TT"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.required", note: "REQ-01-01"}
+  - kind: ui
+    expr: "贸易方式=内贸时货物类型下拉仅可选 完税现货、标准仓单 2 项"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock", note: "监督 6 合法组合"}
+  - kind: ui
+    expr: "贸易方式=外贸一般进口时货物类型下拉仅可选 完税现货 1 项"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock", note: "监督 6 合法组合"}
+  - kind: ui
+    expr: "贸易方式=内贸、货物类型=标准仓单 时保存成功生成草稿 TT，详情显示该组合"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

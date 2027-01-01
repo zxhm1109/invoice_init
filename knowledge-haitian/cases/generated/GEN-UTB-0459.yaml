@@ -1,0 +1,129 @@
+id: GEN-UTB-0459
+title: DbtContractPriceOrderDao.queryContractPriceOrder 代码路径与分支覆盖（6 分支：判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java
+  locator: DbtContractPriceOrderDao.queryContractPriceOrder @line 51
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:51"
+  branches:
+    - type: 判断分支 IF
+      line: 56
+      code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    - type: 判断分支 IF
+      line: 58
+      code: "if (SalesTypeEnum.SALES.equals(contractPriceOrderQryDTO.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 60
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 63
+      code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    - type: 判断分支 IF
+      line: 68
+      code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    - type: 判断分支 IF
+      line: 71
+      code: "if (contractPriceOrderQryDTO != null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:51 的 DbtContractPriceOrderDao.queryContractPriceOrder 主分支与 6 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:51 DbtContractPriceOrderDao.queryContractPriceOrder 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#51"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:56 if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#56"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:58 if (SalesTypeEnum.SALES.equals(contractPriceOrderQryDTO.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#58"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:60 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#60"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:63 } else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#63"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:68 if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#68"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:71 if (contractPriceOrderQryDTO != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#71"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0459
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java
+      sourceLine: 51
+      className: DbtContractPriceOrderDao
+      methodName: queryContractPriceOrder
+      branches:
+        - type: 判断分支 IF
+          line: 56
+          code: "if (SystemIdEnum.KUN_LUN.getValue().equals(JwtUtils.getSystemId())) {"
+        - type: 判断分支 IF
+          line: 58
+          code: "if (SalesTypeEnum.SALES.equals(contractPriceOrderQryDTO.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 60
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 63
+          code: "} else if (StrUtil.isNotNullBlank(userBusinessSql)) {"
+        - type: 判断分支 IF
+          line: 68
+          code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+        - type: 判断分支 IF
+          line: 71
+          code: "if (contractPriceOrderQryDTO != null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

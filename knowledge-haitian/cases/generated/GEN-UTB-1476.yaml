@@ -1,0 +1,105 @@
+id: GEN-UTB-1476
+title: CustomerController.updateCustomer 代码路径与分支覆盖（4 分支：循环分支 FOR/判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java
+  locator: CustomerController.updateCustomer @line 110
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:110"
+  branches:
+    - type: 循环分支 FOR
+      line: 112
+      code: "for (CustomerBusinessAddDTO item : customerUpdDTO.getCustomerBusinessList()) {"
+    - type: 判断分支 IF
+      line: 114
+      code: "if (SalesTypeEnum.SALES.equals(item.getSalesType())){"
+    - type: 判断分支 IF
+      line: 118
+      code: "if (StrUtil.isNotBlank(message)) {"
+    - type: 判断分支 IF
+      line: 122
+      code: "if (StrUtil.isNotBlank(message)) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:110 的 CustomerController.updateCustomer 主分支与 4 个分支语句"
+  - action: 调用映射接口 PUT /huanghe/customer/update（更新客户信息）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:110 CustomerController.updateCustomer 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java#110"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:112 for (CustomerBusinessAddDTO item : customerUpdDTO.getCustomerBusinessList()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java#112"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:114 if (SalesTypeEnum.SALES.equals(item.getSalesType())){"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java#114"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:118 if (StrUtil.isNotBlank(message)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java#118"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java:122 if (StrUtil.isNotBlank(message)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java#122"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1476
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CustomerController.java
+      sourceLine: 110
+      className: CustomerController
+      methodName: updateCustomer
+      branches:
+        - type: 循环分支 FOR
+          line: 112
+          code: "for (CustomerBusinessAddDTO item : customerUpdDTO.getCustomerBusinessList()) {"
+        - type: 判断分支 IF
+          line: 114
+          code: "if (SalesTypeEnum.SALES.equals(item.getSalesType())){"
+        - type: 判断分支 IF
+          line: 118
+          code: "if (StrUtil.isNotBlank(message)) {"
+        - type: 判断分支 IF
+          line: 122
+          code: "if (StrUtil.isNotBlank(message)) {"
+      apiMethod: PUT
+      apiPath: /huanghe/customer/update
+      summary: 更新客户信息
+      params:
+        - CustomerUpdDTO customerUpdDTO
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,30 @@
+id: R-HT-005
+statement: 当使用统一库存变更单办理同仓货物属性互转时，系统应在原形态bu_code上扣减数量Q、在目标形态bu_code上增加数量Q，且总量守恒
+domain: stock
+module: 库存管理 / 库存变更单 / 同仓属性互转
+priority: P1
+criticality: B
+acceptance:
+  - 库存变更单办理WT→ST(仓转现)时，WT在库-Q、ST在库+Q，同一仓库
+  - 办理ST→WT(现转仓)时，ST在库-Q、WT在库+Q
+  - 办理BD→ST(保税完税转现货)时，BD在库-Q、ST在库+Q
+  - 办理ST→BL(现货转海运提单)时，ST在库-Q、BL在库+Q
+  - 每次属性互转生成一出一入两张单据(出库单+入库单)，两bu_code数量变化相等、库存总量守恒
+rules:
+  - 同仓属性互转:原形态-Q,目标形态+Q,总量不变
+  - 四种互转场景=WT↔ST/BD→ST/ST→BL
+state_machine:
+  - 原形态在库 → 变更单(原-Q/目标+Q) → 目标形态在库
+ambiguities: []
+unmeasurable: []
+missing:
+  - 库存变更单的字段(change_scene/target_stock_id/from_bu_code/target_bu_code)来自docx库表参考，尚未落地，不作为断言依据；业务场景本身为需求真源，验收以需求为准
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: inventory_change_actions[4] / matrix_6_scenarios[1,3,4]
+    confidence: high
+status: draft
+req_refs: [R-HT-003]
+owner: ""
+updated: 2026-12-15
+notes: 断言挂spec(数量守恒与增减)；总量守恒为跨bu_code勾稽，改造落地后可补db断言。本需求尚未开发，用例按需求目标状态预先设计，不以当前系统实现状态为验收依据。

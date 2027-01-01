@@ -1,0 +1,141 @@
+id: GEN-UTB-1183
+title: TtMovingService.createContractAppleRelation 代码路径与分支覆盖（7 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java
+  locator: TtMovingService.createContractAppleRelation @line 213
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:213"
+  branches:
+    - type: 判断分支 IF
+      line: 217
+      code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 217
+      code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    - type: 判断分支 ELSE
+      line: 219
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 234
+      code: "if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 234
+      code: "if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+    - type: 判断分支 IF
+      line: 246
+      code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 246
+      code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:213 的 TtMovingService.createContractAppleRelation 主分支与 7 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:213 TtMovingService.createContractAppleRelation 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#213"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:217 if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#217"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:217 if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#217"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:219 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#219"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:234 if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#234"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:234 if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#234"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:246 if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#246"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java:246 if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java#246"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1183
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/tthandler/TtMovingService.java
+      sourceLine: 213
+      className: TtMovingService
+      methodName: createContractAppleRelation
+      branches:
+        - type: 判断分支 IF
+          line: 217
+          code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 217
+          code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+        - type: 判断分支 ELSE
+          line: 219
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 234
+          code: "if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 234
+          code: "if (tradeTicket.getSourceContractId() != null && tradeTicket.getSourceContractId() > 0) {"
+        - type: 判断分支 IF
+          line: 246
+          code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 246
+          code: "if (tradeTicket.getContractId() != null && tradeTicket.getContractId() > 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

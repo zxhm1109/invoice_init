@@ -1,0 +1,50 @@
+id: TC-FP-010
+title: "套保流程与套保后能否提货"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-03", "REQ-02-05"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes: ["/contract/sale/reverse"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-010"
+  confidence: high
+preconditions:
+  - "存在套保申请 1 条（业务类型=套保、手数=10、申请数量=42.5 吨）"
+data:
+  needs: ["套保申请单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「期现管理-期现申请」点击「新增」，业务类型=套保，填写手数=10、申请数量=42.5 吨后保存，依次完成成交录入、提交与分配"
+  - action: "查询套保申请单在各节点状态与分配记录"
+  - action: "查看套保结果是否出现提货入口或提货联动操作"
+assertions:
+  - kind: ui
+    expr: "套保申请可发起并走与定价相同的流程：待成交→成交待分配→已完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-03"}
+  - kind: ui
+    expr: "套保成交分配结果与分配记录、合同回写一致（分配 42.5 吨）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-03"}
+  - kind: ui
+    expr: "套保申请未完成成交分配前不生成定价 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-03"}
+  - kind: ui
+    expr: "需求待定（D-04：套保后能否提货待产品确认，确认前不设计提货联动断言、不判通过或失败）"
+    oracle: {kind: exploratory, ref: "—", note: "D-04 套保后能否提货；确认后补可判定预期并升级 spec/rule"}
+exec: []
+exec_note: "需求待定核心用例（D-04）：对应断言写「需求待定」，待口径明确后补齐预期并升级 spec/rule；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-04"
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现, 需求待定]

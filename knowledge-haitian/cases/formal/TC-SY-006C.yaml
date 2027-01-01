@@ -1,0 +1,54 @@
+id: TC-SY-006C
+title: 业务附件落库与平台裁剪独立校验
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-08
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4.10 组织权限与 OA 容灾平台
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 在合同/提货/运单分别上传过程文件与归档文件
+- action: 核对 sys_file_business 区分与签章状态字段
+- action: 尝试上传恶意类型/超限附件
+assertions:
+- kind: db
+  expr: 业务附件统一落 sys_file_business 且区分过程/归档文件、不维护签章状态
+  sql: SELECT COUNT(*) FROM sys_file_business WHERE biz_type='<动态类型>' AND is_deleted=0
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台
+    note: 附件统一落库
+- kind: manual
+  expr: 恶意类型/超限附件被拒且无落库副作用
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 安全
+    note: 负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- SY

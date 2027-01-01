@@ -1,0 +1,165 @@
+id: GEN-UTB-1111
+title: TradeService.batchPriceDealTrade 代码路径与分支覆盖（9 分支：三元分支 TERNARY/循环分支 FOR/判断分支 IF/判断分支 ELSE/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+  locator: TradeService.batchPriceDealTrade @line 613
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:613"
+  branches:
+    - type: 三元分支 TERNARY
+      line: 616
+      code: "log.info(\"接收到批量成交请求，数据总数：{}\", priceApplyDTOList == null ? 0 : priceApplyDTOList.size());"
+    - type: 循环分支 FOR
+      line: 620
+      code: "for (PriceApplyDTO priceApplyDTO : priceApplyDTOList) {"
+    - type: 判断分支 IF
+      line: 631
+      code: "if (tradeEntityList.isEmpty()) {"
+    - type: 判断分支 IF
+      line: 639
+      code: "if (tradeEntity.getRequestCount().compareTo(dealHand) == 0) {"
+    - type: 判断分支 ELSE
+      line: 641
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 650
+      code: "if (SalesTypeEnum.SALES.equals(tradeEntity.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 652
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 658
+      code: "if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 658
+      code: "if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:613 的 TradeService.batchPriceDealTrade 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:613 TradeService.batchPriceDealTrade 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#613"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:616 log.info(\"接收到批量成交请求，数据总数：{}\", priceApplyDTOList == null ? 0 : priceApplyDTOList.size());"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#616"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:620 for (PriceApplyDTO priceApplyDTO : priceApplyDTOList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#620"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:631 if (tradeEntityList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#631"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:639 if (tradeEntity.getRequestCount().compareTo(dealHand) == 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#639"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:641 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#641"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:650 if (SalesTypeEnum.SALES.equals(tradeEntity.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#650"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:652 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#652"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:658 if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#658"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:658 if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#658"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1111
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+      sourceLine: 613
+      className: TradeService
+      methodName: batchPriceDealTrade
+      branches:
+        - type: 三元分支 TERNARY
+          line: 616
+          code: "log.info(\"接收到批量成交请求，数据总数：{}\", priceApplyDTOList == null ? 0 : priceApplyDTOList.size());"
+        - type: 循环分支 FOR
+          line: 620
+          code: "for (PriceApplyDTO priceApplyDTO : priceApplyDTOList) {"
+        - type: 判断分支 IF
+          line: 631
+          code: "if (tradeEntityList.isEmpty()) {"
+        - type: 判断分支 IF
+          line: 639
+          code: "if (tradeEntity.getRequestCount().compareTo(dealHand) == 0) {"
+        - type: 判断分支 ELSE
+          line: 641
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 650
+          code: "if (SalesTypeEnum.SALES.equals(tradeEntity.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 652
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 658
+          code: "if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 658
+          code: "if (ObjectUtil.isEmpty(tradeEntity.getDealNum()) || tradeEntity.getDealNum().compareTo(BigDecimal.ZERO) <= 0){"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

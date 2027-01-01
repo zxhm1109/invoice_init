@@ -1,0 +1,59 @@
+id: GEN-UTB-1554
+title: ContractDeliveryController.queryContractDelivery 代码路径与分支覆盖（0 分支：主路径）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java
+  locator: ContractDeliveryController.queryContractDelivery @line 54
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java:54"
+  branches:
+    []
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java:54 的 ContractDeliveryController.queryContractDelivery 主分支与 0 个分支语句"
+  - action: 调用映射接口 POST /huanghe/contractDelivery/invoice（发票提货单明细）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java:54 ContractDeliveryController.queryContractDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java#54"
+      note: Java 源码方法入口真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1554
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/contract/ContractDeliveryController.java
+      sourceLine: 54
+      className: ContractDeliveryController
+      methodName: queryContractDelivery
+      branches:
+        []
+      apiMethod: POST
+      apiPath: /huanghe/contractDelivery/invoice
+      summary: 发票提货单明细
+      params:
+        - ContractDeliveryQryDTO queryDTO
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

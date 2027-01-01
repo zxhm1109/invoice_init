@@ -1,0 +1,35 @@
+id: "TC-CT-098"
+title: "CR-001 合同主表价格术语/款票顺序/溢短装比例/作价方/补货比例全字段落库与镜像"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-01-01", "RG-06"]
+routes: ["/contract/sale/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["采购与销售合同主子表", "价格术语与款票顺序字典", "溢短装比例与作价方"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "新建草稿 TT 并填写 price_term（价格术语）、payment_invoice_order（款票先后顺序）、tolerance_ratio（溢短装比例）、pricing_party（作价方）、replenish_ratio（补货比例）"
+  - action: "经 OA 首次 APPROVAL 回调生效生成正式合同，查询合同主表与 TT 详情对应字段值"
+  - action: "分别录入非法枚举与超范围溢短装比例保存草稿，观察拦截"
+assertions:
+  - kind: "ui"
+    expr: "CR-001 5 个业务字段在草稿 TT 与正式合同主表 dbt_contract 均完整落库且取值一致，字段无丢失"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "CR-001 / BUG-010"}
+  - kind: "ui"
+    expr: "price_term、payment_invoice_order、pricing_party 仅允许字典合法枚举；tolerance_ratio、replenish_ratio 为 0~100 比例值且小数位符合全域精度，非法值保存被拒"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "CR-001 字段校验"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "CR-001", "BUG-010"]

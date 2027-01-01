@@ -1,0 +1,50 @@
+id: UI-HT-005
+title: 外贸保税进口的海运在途与保税入库及转现货界面操作
+layer: ui
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-001, R-HT-002, R-HT-003, R-HT-005]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "matrix_6_scenarios[3]"
+  confidence: high
+preconditions:
+  - 测试账号已登录且有海运运单、入库、库存变更权限
+  - 存在保税商品与保税仓
+data:
+  needs: [保税进口合同, 保税货商品, 保税仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销单据
+steps:
+  - action: 在合同录入页选择「外贸保税进口」与「保税货」保存
+  - action: 新建海运采购运单并发运，在库存查询页查看在途数量
+  - action: 运单完结后办理进区入库到保税仓
+  - action: 在库存查询页查看保税货在库数量
+  - action: 通过库存变更单办理保税转现货
+  - action: 刷新库存查询页查看保税货与完税现货在库数量
+expect:
+  - 海运发运后在途增加、完结后回落
+  - 进区入库后保税货在库=入库量
+  - 保税货转完税现货后保税货在库减少、完税现货在库增加
+assertions:
+  - kind: ui
+    expr: 海运发运后在途数量增加，运单完结后在途数量回落
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[0]"}
+  - kind: ui
+    expr: 进区入库后库存查询页保税货在库数量增加对应入库量
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[0]"}
+  - kind: ui
+    expr: 保税转现货后库存查询页保税货在库数量减少、完税现货在库数量增加
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [保税进口, 保税货, pair_with:API-HT-005]

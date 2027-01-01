@@ -1,0 +1,1578 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-POWER-001
+  title: 权限-Menu-deleteMenu
+  domain: power
+  module: Menu
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/deleteMenu/{menuId}
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/deleteMenu/{menuId}
+    input: '{"query": {"menuId": 999999999}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Failed to convert value of type 'java.lang.String' to requir
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Failed to convert value of type 'java.lang.String' to requir
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: API-POWER-002
+  title: 权限-Menu-getMenuByCode
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/getMenuByCode/{code}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/getMenuByCode/{code}
+    input: '{"query": {"code": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/menu/getMenuByCode/{code}
+    query:
+      code: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 23
+    result: ok
+- id: API-POWER-003
+  title: 权限-Menu-getMenuById
+  domain: power
+  module: Menu
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/getMenuById/{menuId}
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/getMenuById/{menuId}
+    input: '{"query": {"menuId": 999999999}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Failed to convert value of type 'java.lang.String' to requir
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Failed to convert value of type 'java.lang.String' to requir
+  _probe:
+    code: 505
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-POWER-004
+  title: 权限-Menu-getMenuListByRoleCodeList
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/getMenuListByRoleCodeList
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/getMenuListByRoleCodeList
+    input: '{"query": {"roleCodeList": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/menu/getMenuListByRoleCodeList
+    query:
+      roleCodeList: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-POWER-005
+  title: 权限-Menu-getMenuTree
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/getMenuTree
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/getMenuTree
+    input: '{"query": {"systemId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/menu/getMenuTree
+    query:
+      systemId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-POWER-006
+  title: 权限-Menu-下拉选择菜单
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/select
+    input: '{"query": {"systemId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/menu/select
+    query:
+      systemId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 31
+    result: ok
+- id: API-POWER-007
+  title: 权限-Menu-updateMenuStatus
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/menu/updateMenuStatus
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/menu/updateMenuStatus
+    input: '{"query": {"menuId": 999999999, "status": 1}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/menu/updateMenuStatus
+    query:
+      menuId: 999999999
+      status: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 27
+    result: ok
+- id: API-POWER-008
+  title: 权限-Menu-queryMenuByCondition
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/menu/queryMenuByCondition
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/menu/queryMenuByCondition
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/menu/queryMenuByCondition
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 34
+    result: ok
+- id: API-POWER-009
+  title: 权限-Menu-saveOrUpdateMenu
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/menu/saveOrUpdateMenu
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/menu/saveOrUpdateMenu
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/menu/saveOrUpdateMenu
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 139
+    result: ok
+- id: API-POWER-010
+  title: 权限-Menu-saveRoleMenu
+  domain: power
+  module: Menu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/menu/saveRoleMenu
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/menu/saveRoleMenu
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/menu/saveRoleMenu
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-POWER-011
+  title: 权限-Permission-下拉选择权限表
+  domain: power
+  module: Permission
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/permission/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/permission/select
+    input: '{"query": {"systemId": 999999999, "groupType": 1}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/permission/select
+    query:
+      systemId: 999999999
+      groupType: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 7
+    result: ok
+- id: API-POWER-012
+  title: 权限-Permission-deletePermission
+  domain: power
+  module: Permission
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/permission/deletePermission
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/permission/deletePermission
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/permission/deletePermission
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 30
+    result: biz_reject
+- id: API-POWER-013
+  title: 权限-Permission-queryPermissionList
+  domain: power
+  module: Permission
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/permission/queryPermissionList
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/permission/queryPermissionList
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/permission/queryPermissionList
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 39
+    result: ok
+- id: API-POWER-014
+  title: 权限-Permission-savePermission
+  domain: power
+  module: Permission
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/permission/savePermission
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/permission/savePermission
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/permission/savePermission
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：权限不足
+  _probe:
+    code: 505
+    http: 200
+    ms: 26
+    result: biz_reject
+- id: API-POWER-015
+  title: 权限-Permission-updatePermission
+  domain: power
+  module: Permission
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/permission/updatePermission
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/permission/updatePermission
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/permission/updatePermission
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 12
+    result: ok
+- id: API-POWER-016
+  title: 权限-Role-queryByRoleCode
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/queryByRoleCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/queryByRoleCode
+    input: '{"query": {"roleCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/role/queryByRoleCode
+    query:
+      roleCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-POWER-017
+  title: 权限-Role-queryByUserId
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/queryByUserId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/queryByUserId
+    input: '{"query": {"userId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/role/queryByUserId
+    query:
+      userId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 27
+    result: ok
+- id: API-POWER-018
+  title: 权限-Role-queryPermissionListByRoleCode
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/queryPermissionListByRoleCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/queryPermissionListByRoleCode
+    input: '{"query": {"roleCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/role/queryPermissionListByRoleCode
+    query:
+      roleCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 61
+    result: biz_reject
+- id: API-POWER-019
+  title: 权限-Role-queryRoleUserByUserId
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/queryRoleUserByUserId
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/queryRoleUserByUserId
+    input: '{"query": {"userId": 999999999}, "body": null}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: GET
+    path: /huanghe/role/queryRoleUserByUserId
+    query:
+      userId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: API-POWER-020
+  title: 权限-Role-queryUsersByRoleCode
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/queryUsersByRoleCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/queryUsersByRoleCode
+    input: '{"query": {"roleCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/role/queryUsersByRoleCode
+    query:
+      roleCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 16
+    result: ok
+- id: API-POWER-021
+  title: 权限-Role-deleteRole
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/deleteRole
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/deleteRole
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/role/deleteRole
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 33
+    result: biz_reject
+- id: API-POWER-022
+  title: 权限-Role-queryRoleList
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/queryRoleList
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/queryRoleList
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/role/queryRoleList
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 35
+    result: ok
+- id: API-POWER-023
+  title: 权限-Role-saveRole
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/saveRole
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/saveRole
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/role/saveRole
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 88
+    result: ok
+- id: API-POWER-024
+  title: 权限-Role-角色授权
+  domain: power
+  module: Role
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/saveRoleAuth
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/saveRoleAuth
+    input: '{"query": {}, "body": {}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/role/saveRoleAuth
+    query: {}
+    body: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：角色编码为空
+  _probe:
+    code: 506
+    http: 200
+    ms: 24
+    result: biz_reject
+- id: API-POWER-025
+  title: 权限-Role-saveRolePermission
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/saveRolePermission
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/saveRolePermission
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/role/saveRolePermission
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 25
+    result: biz_reject
+- id: API-POWER-026
+  title: 权限-Role-saveRoleUser
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/saveRoleUser
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/saveRoleUser
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/role/saveRoleUser
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 25
+    result: biz_reject
+- id: API-POWER-027
+  title: 权限-Role-saveUserRole
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/saveUserRole
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/saveUserRole
+    input: '{"query": {}, "body": {"userId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/role/saveUserRole
+    query: {}
+    body:
+      userId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 32
+    result: biz_reject
+- id: API-POWER-028
+  title: 权限-Role-updateRole
+  domain: power
+  module: Role
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/updateRole
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/updateRole
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/role/updateRole
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 24
+    result: ok
+- id: API-POWER-029
+  title: 权限-Role-updateRoleStatus
+  domain: power
+  module: Role
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/role/updateRoleStatus
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/role/updateRoleStatus
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/role/updateRoleStatus
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 32
+    result: biz_reject
+- id: API-POWER-030
+  title: 权限-RoleMenu-queryMenuCodeByRoleCode
+  domain: power
+  module: RoleMenu
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/menu/queryMenuCodeByRoleCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/menu/queryMenuCodeByRoleCode
+    input: '{"query": {"roleCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/role/menu/queryMenuCodeByRoleCode
+    query:
+      roleCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 30
+    result: ok
+- id: API-POWER-031
+  title: 权限-RolePermission-queryPermissionCodeByRoleCode
+  domain: power
+  module: RolePermission
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/role/permission/queryPermissionCodeByRoleCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/role/permission/queryPermissionCodeByRoleCode
+    input: '{"query": {"roleCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/role/permission/queryPermissionCodeByRoleCode
+    query:
+      roleCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok

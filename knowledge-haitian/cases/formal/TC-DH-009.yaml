@@ -1,0 +1,54 @@
+id: TC-DH-009
+title: "磅差与补退款（磅差按资金结算、不改合同量）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-009"
+  confidence: high
+preconditions:
+  - "提货单（经仓）：申请量 20 吨、合同单价 11866.56 元/吨，出库完成=待结算，货款账单 237331.20 元待核销"
+  - "磅单实结算量 19.8 吨（磅差 0.2 吨、占申请量 1%、超 2‰），结算单价 12485.68 元/吨"
+data:
+  needs: ["待结算提货单", "磅单（19.8 吨）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对该提货单提交结算确认：结算量=19.8 吨（按磅单）、结算单价=12485.68 元/吨，进入结算中｜入口=/delivery/sale/apply｜按钮=「确认批量支付」/「确定」/「结算确认」｜控件=「结算单价」"
+    ui: {route: '/delivery/sale/apply', buttons: ['确认批量支付', '确定', '结算确认'], fields: ['结算单价'], unresolved: false}
+  - action: "结算审核通过，查结算金额、结算账单、合同可提量与已提量｜入口=/delivery/sale/apply｜按钮=「结算确认」｜控件=「结算金额」"
+    ui: {route: '/delivery/sale/apply', buttons: ['结算确认'], fields: ['结算金额'], unresolved: false}
+  - action: "[核对] 对照断言 1..4 逐项取证：1) 结算金额=19.8×12485.68=247216.46 元，与已生货款 237；2) 磅差 0.2 吨按资金结算：合同量按申请量 20 吨结转，合同可提量与已提量不因；3) 2‰ 仅作前端磅差提示标签展示，不触发自动拆账、我方承担拆分或拦截；4) 2‰ 边界黄金值：申请量 20 吨的 2‰=0.04 吨，磅差恰为 0.04 吨"
+assertions:
+  - kind: ui
+    expr: "结算金额=19.8×12485.68=247216.46 元，与已生货款 237331.20 元差额生成结算补款账单 9885.26 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06"}
+  - kind: ui
+    expr: "磅差 0.2 吨按资金结算：合同量按申请量 20 吨结转，合同可提量与已提量不因磅差变化，不存在结算侧额外归还额度"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 磅差不改合同量"}
+  - kind: ui
+    expr: "2‰ 仅作前端磅差提示标签展示，不触发自动拆账、我方承担拆分或拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 边界 2‰"}
+  - kind: ui
+    expr: "2‰ 边界黄金值：申请量 20 吨的 2‰=0.04 吨，磅差恰为 0.04 吨或超 2‰ 时均仅展示标签，结算补退款一律按 settle_num × settle_price 与已生货款之差计算，合同量仍按 20 吨结转"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 恰好 2‰ 边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]
+

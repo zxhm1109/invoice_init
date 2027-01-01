@@ -1,0 +1,60 @@
+id: TC-CT-007
+title: "TT 新增·内贸现货基本流程与必填校验"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: retired
+retired_reason: "R-012（2026-12-31 人工评审）：内贸现货场景与 TC-CT-005 合并版重复；基本流程并入 TC-CT-001 生命周期链；retired_ref: 人读版V1.6_全量人工评审意见台账 R-012"
+retired_ref: "reports/评审输入/人读版V1.6_全量人工评审意见台账_20261231.md"
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-007"
+  confidence: high
+preconditions:
+  - "商品「豆粕」关联仓库=海天物理仓"
+  - "采购主体、客户、业务员已维护"
+  - "测试账号有合同录入权限"
+data:
+  needs: ["内贸现货商品", "物理仓", "采购主体", "客户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，选择贸易方式=内贸、货物类型=完税现货、采销=采购、主体=上海甜头菜供应链有限公司、客户=益海（泰州）粮油工业有限公司1、业务员=CTRM
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "选择商品=豆粕，填写申请数量=42.5、单价=11866.56、税率=13%、币别=人民币、付款方式=银行转账，观察提货地点显示值"
+    ui: {route: '/contract/purchase/list', buttons: ['添加商品'], fields: [], unresolved: true}
+  - action: "点击「保存草稿」后打开 TT 详情查询提货地点与金额｜入口=/contract/purchase/list｜按钮=「保存草稿」/「提交」｜控件=「合同金额」"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿', '提交'], fields: ['合同金额'], unresolved: false}
+  - action: "清空买方后再次点击「保存草稿」｜入口=/contract/purchase/list｜按钮=「保存草稿」/「提交」｜控件=「买方」"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿', '提交'], fields: ['买方'], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "提货地点由商品关联仓库自动带出=海天物理仓，无需手工选择"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "保存草稿成功，申请数量显示 42.5、单价显示 11866.56、金额显示 504328.80 元（金额保留 2 位小数）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 35 条"}
+  - kind: ui
+    expr: "清空客户后保存被拦截并提示必填，原草稿保持不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "保存草稿后合同列表无对应合同记录（草稿 TT 不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 15 条"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [retired-mapping: 并入 TC-CT-005 合并版 + TC-CT-001 生命周期链（R-012：内贸现货场景重复）,核心用例, CT, 合同]
+

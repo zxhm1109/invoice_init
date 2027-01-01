@@ -1,0 +1,47 @@
+id: "API-IN-002"
+title: "电税局导入解析/预览过滤/3 级匹配/尾差拦截契约"
+layer: "api"
+domain: "invoice"
+module: "IN"
+type: "功能"
+priority: "P1"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req: ["REQ-08-01", "REQ-08-02"]
+routes: []
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.7 发票管理（07 V1.1 接口改造清单）", confidence: "high"}
+preconditions: ["测试环境已部署被测版本；接口鉴权与 Swagger 规格已确认"]
+data: {needs: ["电税局原表 xlsx", "混合预览文件", "鉴权凭据（环境变量注入）"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序"}
+steps:
+  - action: "调用电税局原表导入解析与预览接口（解析信息汇总表、折扣行合并、已存在幂等跳过、非货款票默认过滤标灰）"
+  - action: "调用确认导入、一键自动匹配（L1/L2/L3 预匹配 match_type）、确认落账、取消匹配接口"
+  - action: "对超收票上限 >1.00 元的落账请求与已分配发票作废请求直调"
+assertions:
+  - kind: "http"
+    expr: "解析接口返回按发票聚合主子表与预览汇总（解析总张数/默认勾选/重复跳过/默认过滤）；已存在非作废票号返回跳过明细、90 已作废允许覆盖"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#五 研发改造重点与历史接口裁剪清单
+      note: 07 V1.1 电税局直导接口
+  - kind: "body"
+    expr: "自动匹配返回预匹配结果含 match_type（1 红字直连/2 精准命中/3 FIFO/4 人工调整）与待人工处理项；确认落账校验收票上限 ±1.00 元，超额返回 409 并携带超额订单号与差额；取消匹配同步回退提货订单已收票量额"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.3 尾差收口、超额控制与作废保护
+      note: 07 V1.1 匹配/拦截契约
+  - kind: "http"
+    expr: "OA FINAL 回调 POST /api/oa/callback 以 requestId+callbackStage 幂等：重复回调返回幂等成功且不重复落库；已分配(20/30)发票作废返回 409"
+    oracle:
+      kind: spec
+      ref: requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.2 销项开票申请
+      note: 07 V1.1 FINAL 幂等契约
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [契约用例, IN, 电税局直导, 3级匹配]

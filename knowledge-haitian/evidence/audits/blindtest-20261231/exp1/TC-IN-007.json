@@ -1,0 +1,112 @@
+{
+ "caseId": "TC-IN-007",
+ "module": "IN",
+ "title": "\"销项发票落库与销项红冲（≠作废）/作废保护\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "分别通过 OA 回调落库与标准 Excel 导入按发票号码覆盖/补全已有销项发票",
+   "ui": "{route: '/finance/invoice/income', buttons: [], fields: ['发票号码'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "基于蓝字发起红字开票至完结",
+   "ui": "{route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "对已关联开票申请与未关联手工导入发票分别作废",
+   "ui": "{route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "分别通过 OA 回调落库与标准 Excel 导入按发票号码覆盖/补全已有销项发票",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_DETAIL_INSUFFICIENT：前端控件真源目录未匹配到本步骤可执行控件，未发起猜测性点击",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "\"基于蓝字发起红字开票至完结",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 1 未成功，本步骤停止执行",
+   "messages": []
+  },
+  {
+   "index": 3,
+   "action": "对已关联开票申请与未关联手工导入发票分别作废",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 1 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-IN-007-A1 OA 回调自动建或标准 Excel 导入按发票号码覆盖/补全已有销项发票（并按开票申请单号初次关联匹配）；红字开票完结原蓝字置「已红冲",
+   "expected": "OA 回调自动建或标准 Excel 导入按发票号码覆盖/补全已有销项发票（并按开票申请单号初次关联匹配）；红字开票完结原蓝字置「已红冲」、扣减对应销售提货订单已开票量额（红冲≠作废）；已关联开票申请禁直接作废（界面与直调两层）、仅未关联手工导入发票可作废并释放量额",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 3 步均未在页面定位到对应控件/保存动作，IN 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%；断言原文=\"OA 回调自动建或标准 Excel 导入按发票号码覆盖/补全已有销项发票（并按开票申请单号初次关联匹配）；红字开票完结原蓝字置「已红冲」、扣减对应销售提货订单已开票量额（红冲≠作废\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "步骤未执行：知识库 3 步均未在页面定位到可操作控件（详细步骤=0，步骤过粗=3，DB变化=0），未发起真实业务操作",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUserPremiseMenu?userId=2",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2019:00:39%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2019:00:40%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/customer/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/invoice/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"pay_invoice_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":\"1\",\"futureType\":null,\"warrantType\":null,\"selectValue\":\"\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/invoice/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"salesType\":1}}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/invoice/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"salesType\":1}}",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-IN-007.png"
+}

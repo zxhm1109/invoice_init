@@ -1,0 +1,52 @@
+id: TC-CT-018
+title: "带附件用印二次回调·用印文件挂 TT"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-03", "REQ-01-04"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-018"
+  confidence: high
+preconditions:
+  - "TT 已提交待审批并带附件「合同正文.pdf」"
+  - "OA 流程含用印环节"
+data:
+  needs: ["待审批 TT", "用印文件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入待审批 TT 详情查询附件列表，确认已有附件「合同正文.pdf」"
+  - action: "模拟 OA 审批通过后进入用印环节，模拟用印完成二次回调并回传用印文件「合同用印双签.pdf」"
+  - action: "进入该 TT 附件列表查询所有附件"
+  - action: "进入关联合同详情附件列表查询附件"
+assertions:
+  - kind: ui
+    expr: "用印完成二次回调后用印文件「合同用印双签.pdf」挂在该 TT 附件下"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "原附件「合同正文.pdf」保留且未被覆盖，TT 附件列表共 2 份附件"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "用印回调文件不得挂到其他 TT 或合同下，仅归属该 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

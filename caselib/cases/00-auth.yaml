@@ -1,0 +1,337 @@
+# 认证与鉴权
+# 来源：docs/03-测试用例集.md A/B 组，2026-11-18 执行
+# 说明：B 组判定方式为「用真实 HTTP 方法发请求，并让请求停在参数校验阶段」，
+#      避免产生写副作用的同时确认请求已越过鉴权层。新增同类用例必须沿用该方式。
+- id: A-01
+  title: 正确凭据登录
+  domain: auth
+  module: user
+  type: 功能
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  preconditions: [服务可访问, 账号 ttc 未被锁定]
+  data: {needs: [有效账号], pool: readonly, refs: ["user:ttc"]}
+  steps:
+    - action: 提交正确账号密码
+      input: '{"account":"ttc","password":"111111","systemId":1}'
+      expect: 返回 token 与用户信息
+  assertions:
+    - {kind: body, expr: "code == 0"}
+    - {kind: body, expr: "data.token 非空 且 data.id == 2 且 data.rentId == 11"}
+  result: {status: pass, at: "2026-11-18", evidence: "docs/03-测试用例集.md#A-01"}
+  tags: [smoke, auth]
+
+- id: A-02
+  title: 错误密码
+  domain: auth
+  module: user
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  data: {needs: [有效账号], pool: readonly, refs: ["user:ttc"]}
+  steps:
+    - action: 提交错误密码
+      input: '{"account":"ttc","password":"wrongpwd","systemId":1}'
+      expect: 拒绝登录
+  assertions:
+    - {kind: body, expr: "code != 0"}
+    - {kind: body, expr: "响应不含 token"}
+    - {kind: body, expr: "提示与账号不存在时一致（不可枚举）"}
+  result: {status: pass, at: "2026-11-18", note: "失败计数由 4 递减，执行后已用正确凭据登录重置"}
+  tags: [auth, negative]
+
+- id: A-03
+  title: 账号不存在
+  domain: auth
+  module: user
+  type: 安全
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  data: {needs: [不存在的账号], pool: synthetic}
+  steps:
+    - action: 提交不存在的账号
+      input: '{"account":"nosuchuser999","password":"111111","systemId":1}'
+  assertions:
+    - {kind: body, expr: "code != 0"}
+    - {kind: body, expr: "提示文案与 A-02 完全一致"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [auth, negative]
+
+- id: A-04
+  title: 账号密码为空
+  domain: auth
+  module: user
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 提交空账号空密码
+      input: '{"account":"","password":"","systemId":1}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 无 token"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [auth, negative]
+
+- id: A-05
+  title: 账号字段 SQL 注入
+  domain: auth
+  module: user
+  type: 安全
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 账号填入注入串
+      input: '{"account":"ttc'' or ''1''=''1","password":"111111","systemId":1}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 无 token"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, sqli]
+
+- id: A-06
+  title: 密码字段 SQL 注入
+  domain: auth
+  module: user
+  type: 安全
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 密码填入注入串
+      input: '{"account":"ttc","password":"'' or ''1''=''1","systemId":1}'
+  assertions:
+    - {kind: body, expr: "code != 0 且 无 token"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [security, sqli]
+
+- id: A-07
+  title: 缺少 systemId
+  domain: auth
+  module: user
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 只传 account 与 password
+      input: '{"account":"ttc","password":"111111"}'
+      expect: 应拒绝（systemId 必填）
+  assertions:
+    - {kind: body, expr: "code != 0"}
+  result: {status: fail, at: "2026-11-18", note: "登录成功并签发 token，systemId 非必填"}
+  defects: [P3-14]
+  tags: [auth, contract]
+
+- id: A-08
+  title: 不传验证码登录
+  domain: auth
+  module: user
+  type: 安全
+  priority: P2
+  status: active
+  basis: 源码
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 不传 captchaId / verifyCode 登录（前端代码声明了这两个字段）
+      input: '{"account":"ttc","password":"111111","systemId":1}'
+      expect: 要求验证码，或明确说明其非必填
+  assertions:
+    - {kind: body, expr: "code != 0 或 响应说明验证码非必填"}
+  result: {status: fail, at: "2026-11-18", note: "直接登录成功，验证码机制未生效"}
+  defects: [P3-14]
+  tags: [auth, security]
+
+# ---------------- B. 授权与鉴权 ----------------
+- id: B-01
+  title: 查询类接口无凭据访问
+  domain: authz
+  module: settlePeriod
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  preconditions: ["不带 token"]
+  steps:
+    - action: 无凭据请求列表
+      input: '{"pageNo":1,"pageSize":10}'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "code=0，返回 51 条结算期（含客户、银行流水、保证金余额）"}
+  defects: [P0-01]
+  tags: [authz, p0]
+
+- id: B-02
+  title: 详情类接口无凭据访问
+  domain: authz
+  module: settlePeriod
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById]
+  steps:
+    - action: 无凭据请求详情
+      input: '?id=412'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "code=0，返回完整结算期详情"}
+  defects: [P0-01]
+  tags: [authz, p0]
+
+- id: B-03
+  title: 写接口无凭据新增
+  domain: authz
+  module: deliveryConfirm
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/deliveryConfirm/add]
+  data: {needs: [空对象], pool: writable, cleanup: "执行后立即 DELETE 新增记录"}
+  steps:
+    - action: 无凭据新增
+      input: '{}'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+    - {kind: db, expr: "未新增任何记录"}
+  result: {status: fail, at: "2026-11-18", note: "新增成功 id=268，已删除恢复"}
+  defects: [P0-02]
+  tags: [authz, p0, write]
+
+- id: B-04
+  title: 删除接口无凭据调用
+  domain: authz
+  module: deliveryConfirm
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [DELETE /huanghe/deliveryConfirm/delete]
+  data: {needs: [B-03 新增的临时记录], pool: writable, cleanup: 记录已被删除即为清理完成}
+  steps:
+    - action: 无凭据删除
+      input: '?id=268'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "删除成功，总数 139→138"}
+  defects: [P0-02]
+  tags: [authz, p0, write]
+
+- id: B-05
+  title: 更新类接口无凭据调用
+  domain: authz
+  module: tag
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/tag/updateTag]
+  steps:
+    - action: 无凭据更新（空对象，停在参数校验）
+      input: '{}'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "code=0 处理成功"}
+  defects: [P0-02]
+  tags: [authz, write]
+
+- id: B-06
+  title: 无效 token 访问
+  domain: authz
+  module: dict
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/dict/query]
+  steps:
+    - action: 携带伪造 token 请求
+      input: 'token: abc；body {"pageNo":1,"pageSize":10}'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "code=0，正常返回字典数据"}
+  defects: [P0-01]
+  tags: [authz, p0]
+
+- id: B-07
+  title: 篡改 JWT payload 后访问
+  domain: authz
+  module: platform
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/dict/query]
+  steps:
+    - action: 修改 id/rentId/exp 后保留原签名访问
+  assertions:
+    - {kind: http, expr: "status == 401（签名校验失败）"}
+    - {kind: body, expr: "不返回数据"}
+  result: {status: blocked, at: "2026-11-18", note: "无任何接口校验 token，篡改前后行为一致，P0-01 修复后重测"}
+  tags: [authz, blocked]
+  review: {state: approved, by: qa}
+
+- id: B-08
+  title: 上传接口无凭据调用
+  domain: authz
+  module: file
+  type: 权限
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/file/singleUpload]
+  data: {needs: [15 字节 jpg], pool: synthetic, refs: ["evidence/probe.jpg"]}
+  steps:
+    - action: 无凭据上传
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "上传成功，返回文件 id=3095 与存储路径"}
+  defects: [P2-11]
+  tags: [authz, upload]
+
+- id: B-09
+  title: 无凭据绕过分页取全量
+  domain: authz
+  module: settlePeriod
+  type: 权限
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 无 token 且 pageSize=-1
+      input: '{"pageNo":1,"pageSize":-1}'
+  assertions:
+    - {kind: http, expr: "status == 401"}
+  result: {status: fail, at: "2026-11-18", note: "code=0，一次返回全部 51 条"}
+  defects: [P0-01, P2-08]
+  tags: [authz, p0]
+
+- id: B-10
+  title: 跨租户数据越权读取
+  domain: authz
+  module: platform
+  type: 权限
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  preconditions: ["需要第二个租户账号（rentId≠11）"]
+  steps:
+    - action: 用 rentId=11 凭据请求 rentId≠11 的数据
+  assertions:
+    - {kind: http, expr: "拒绝 或 仅返回本租户数据"}
+  result: {status: blocked, at: "2026-11-18", note: "缺第二租户账号，未验证"}
+  tags: [authz, blocked, tenant]

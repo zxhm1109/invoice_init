@@ -1,0 +1,52 @@
+id: TC-CT-035
+title: "点价追加保证金·部分点价只按已点价部分计算（待定 D-03）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-035"
+  confidence: high
+preconditions:
+  - "生效中基差合同：数量 42.5 吨、单价 11866.56 元/吨（合同总金额 504328.80 元）"
+  - "初始保证金比例 5%（初始保证金 25216.44 元）、点价后保证金比例 8%"
+data:
+  needs: ["生效中基差合同", "点价记录"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在「合同-采购-合同」列表对该合同行点击「操作」→「点价」，在「采购定价申请」弹窗填写操作量=21.25 吨（占合同量 50%）、申请价格=12485.68 元/吨，点击「提交申请」并经 OA 首次 APPROVAL 回调生效后"
+  - action: "进入「合同账单」查询点价追加保证金账单条数、金额及生成时点"
+  - action: "对剩余可点价量 21.25 吨再次点价并经 OA 首次 APPROVAL 回调生效后，查询追加保证金账单"
+  - action: "在期现申请创建、成交录入、成交分配环节查询是否生成保证金账单"
+assertions:
+  - kind: ui
+    expr: "定价 TT 审核完成后合同自动生成追加保证金账单 1 条"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "2026-12-22 触发点"}
+  - kind: ui
+    expr: "部分点价 21.25 吨（50%）的追加保证金仅按已点价部分 265320.70 元计算，不按合同整体 504328.80 元计算"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "2026-12-22 部分点价口径"}
+  - kind: ui
+    expr: "期现申请创建、成交录入、成交分配环节不生成保证金账单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08"}
+  - kind: ui
+    expr: "需求待定（D-03：部分点价差额计算公式与舍入精度未明确，确认前不判通过或失败）"
+    oracle: {kind: exploratory, ref: "—", note: "D-03 部分点价差额公式/舍入精度；确认后补可判定预期并升级 spec/rule"}
+exec: []
+exec_note: "需求待定核心用例（D-03）：对应断言写「需求待定」，待口径明确后补齐预期并升级 spec/rule；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-03"
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 需求待定]

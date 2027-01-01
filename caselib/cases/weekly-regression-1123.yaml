@@ -1,0 +1,28 @@
+# 最近一周(11-16起)测试环境提交回归
+# 分支: 后端 feature_20260929 / 前端 dev_jianong_delivery（用户确认的前端测试分支）
+# 功能簇按 diff 结构信号识别，不靠注释（注释多为 FIX 功能调整）
+# 簇A 合同来源筛选 c12e0a2+80a99180 / 簇B 销售合同筛选项 5aedc59a
+# 簇C 提货结算取值 77493c63+6ae381f2（疑似回归缺陷）/ 簇D 提货订单列 ef658e3f
+# 簇E 单合同PDF重生成 82d3c1d
+cases:
+  - id: WK-A-01
+    cluster: A-合同来源筛选
+    source: 后端 DbtContractDao.java:91 / 前端 config.js:96 (c12e0a2+80a99180)
+    assertions: contractSource=1/2/3/4/5 过滤计数 278/129/35/9/1，合计=全量452，结果行contractSource一致
+  - id: WK-B-01
+    cluster: B-销售合同筛选项
+    source: 前端 sale/contract/config.js:7-13,81 (5aedc59a)
+    assertions: 销售合同 contractCode/relationCode 筛选生效，精确匹配收敛到唯一合同
+  - id: WK-C-01
+    cluster: C-提货结算取值(回归缺陷)
+    source: 前端 batchSettleDialog.vue:180,244 (77493c63/6ae381f2)
+    assertions: 待结算单4732(明细applyNum=50,settleNum=0)打开批量结算弹窗，结算数量应为50(旧逻辑fallback)；实际=0 → 缺陷
+    severity: P1-回归缺陷
+  - id: WK-D-01
+    cluster: D-提货订单列调整
+    source: 前端 purchase/detailOrder/index.vue:33-35,271-283 (ef658e3f)
+    assertions: 表头含销售平台/客户，不含订单编码/货款金额/定金抵扣/结算差额；销售平台固定值渲染
+  - id: WK-E-01
+    cluster: E-单合同PDF重生成
+    source: 后端 AgentContractController.java:244 (82d3c1d)
+    assertions: 缺参403，contractId=0返回false，有效合同返回true

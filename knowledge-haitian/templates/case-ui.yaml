@@ -1,0 +1,46 @@
+# 界面用例模板 —— 复制后改名 UI-<域码>-NNN.yaml
+# 预期必须是业务可核对结果，不写「页面正常打开」
+id: UI-CT-001
+title: 在合同列表冻结与解冻合同
+layer: ui
+domain: contract
+type: 功能
+priority: P1
+status: draft
+maturity: draft
+basis: 需求
+req: [R-CT-001]
+routes: []
+source:
+  file: evidence/images/EV-IMG-20261211-001.png
+  locator: 合同列表页 操作列
+  confidence: medium
+preconditions:
+  - 测试账号已登录且有合同操作权限
+  - 列表中存在一条已生效的采购合同
+data:
+  needs: [已生效采购合同]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束恢复合同为原状态
+steps:
+  - action: 在合同列表定位目标合同
+  - action: 点击该行的「冻结」并确认
+  - action: 刷新列表查看该行状态
+  - action: 点击该行的「解冻」并确认
+expect:
+  - 状态列显示「已冻结」，解冻后恢复原状态
+assertions:
+  - kind: ui
+    expr: 状态列文本=已冻结
+    oracle:
+      kind: spec
+      ref: R-CT-001#acceptance[0]
+  - kind: ui
+    expr: 解冻后状态列不为已冻结
+    oracle:
+      kind: spec
+      ref: R-CT-001#acceptance[2]
+owner: ""
+updated: 2026-12-11
+tags: [合同冻结]

@@ -1,0 +1,60 @@
+id: UT-FP-002
+title: "期现一次性完结与加权均价全量重算"
+layer: unit
+domain: fp
+module: FP
+type: 数据一致性
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-02-02
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "期现申请单"
+  - "合同订单可点价量"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "对 10 待成交申请单录入成交 deal_num 小于/等于/大于 apply_num"
+- action: "成交后手动分配 Σalloc_num == deal_num，单行超订单可点价量"
+- action: "分配生效后核对目标合同订单 priced_avg_unit_price"
+assertions:
+- kind: field
+  expr: "一次性成交 0 < deal_num <= apply_num，无部分成交态；未成交余量自动释放回合同可点价量"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§4 状态机
+    note: "一次性完结"
+- kind: field
+  expr: "Σalloc_num == deal_num 且每行 alloc_num <= 目标订单可用可点价量；priced_num += alloc_num"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§4 状态机
+    note: "分配约束"
+- kind: field
+  expr: "priced_avg_unit_price = HALF_UP(Σ(alloc_num×spot_unit_price)/Σalloc_num, 4)，全量有效分配实时重算，严禁滚动二次平均"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§4 关键规则
+    note: "加权均价"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

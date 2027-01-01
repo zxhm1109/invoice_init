@@ -1,0 +1,47 @@
+id: TC-FP-013
+title: "手数↔吨数换算异常系数提示与手改留痕参与量控制"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-01]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 期现申请新增"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["品类税率系数", "异常/缺失系数", "手改吨数"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "填手数核对系统按品类系数换算吨数"
+  - action: "手动修改换算吨数并核对留痕与量控制"
+  - action: "模拟异常系数核对提示而非静默算错"
+assertions:
+  - kind: ui
+    expr: "用户填手数、系统按品类税率系数换算吨数，换算吨数可手动修改、手改值参与量控制与分配并留痕"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.1 期现申请新增", note: "正向·换算与手改"}
+  - kind: ui
+    expr: "换算规则错误/异常系数给提示而非静默算错；期现系数在品类维护必填不可能缺失"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.1 期现申请新增", note: "反向·异常系数"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, 换算, 正向反向]

@@ -1,0 +1,201 @@
+id: GEN-UTB-1879
+title: FileController.imagePreview 代码路径与分支覆盖（12 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/分支选择 SWITCH/分支选择 CASE/循环分支 WHILE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java
+  locator: FileController.imagePreview @line 501
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:501"
+  branches:
+    - type: 判断分支 IF
+      line: 502
+      code: "if (path == null || path.trim().isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 502
+      code: "if (path == null || path.trim().isEmpty()) {"
+    - type: 判断分支 IF
+      line: 506
+      code: "if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 506
+      code: "if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+    - type: 分支选择 SWITCH
+      line: 514
+      code: "switch (suffix.toLowerCase()) {"
+    - type: 分支选择 CASE
+      line: 515
+      code: "case \"png\":"
+    - type: 分支选择 CASE
+      line: 518
+      code: "case \"gif\":"
+    - type: 分支选择 CASE
+      line: 521
+      code: "case \"bmp\":"
+    - type: 分支选择 CASE
+      line: 524
+      code: "case \"webp\":"
+    - type: 判断分支 IF
+      line: 540
+      code: "if (ossStrategy != null && ossStrategy.exists(path)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 540
+      code: "if (ossStrategy != null && ossStrategy.exists(path)) {"
+    - type: 循环分支 WHILE
+      line: 558
+      code: "while ((bytesRead = is.read(buffer)) != -1) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:501 的 FileController.imagePreview 主分支与 12 个分支语句"
+  - action: 调用映射接口 GET /huanghe/file/imagePreview（图片预览）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:501 FileController.imagePreview 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#501"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:502 if (path == null || path.trim().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#502"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:502 if (path == null || path.trim().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#502"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:506 if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#506"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:506 if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#506"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 SWITCH ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:514 switch (suffix.toLowerCase()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#514"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:515 case \"png\":"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#515"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:518 case \"gif\":"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#518"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:521 case \"bmp\":"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#521"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "分支选择 CASE ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:524 case \"webp\":"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#524"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:540 if (ossStrategy != null && ossStrategy.exists(path)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#540"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:540 if (ossStrategy != null && ossStrategy.exists(path)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#540"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 WHILE ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:558 while ((bytesRead = is.read(buffer)) != -1) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#558"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1879
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java
+      sourceLine: 501
+      className: FileController
+      methodName: imagePreview
+      branches:
+        - type: 判断分支 IF
+          line: 502
+          code: "if (path == null || path.trim().isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 502
+          code: "if (path == null || path.trim().isEmpty()) {"
+        - type: 判断分支 IF
+          line: 506
+          code: "if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 506
+          code: "if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {"
+        - type: 分支选择 SWITCH
+          line: 514
+          code: "switch (suffix.toLowerCase()) {"
+        - type: 分支选择 CASE
+          line: 515
+          code: "case \"png\":"
+        - type: 分支选择 CASE
+          line: 518
+          code: "case \"gif\":"
+        - type: 分支选择 CASE
+          line: 521
+          code: "case \"bmp\":"
+        - type: 分支选择 CASE
+          line: 524
+          code: "case \"webp\":"
+        - type: 判断分支 IF
+          line: 540
+          code: "if (ossStrategy != null && ossStrategy.exists(path)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 540
+          code: "if (ossStrategy != null && ossStrategy.exists(path)) {"
+        - type: 循环分支 WHILE
+          line: 558
+          code: "while ((bytesRead = is.read(buffer)) != -1) {"
+      apiMethod: GET
+      apiPath: /huanghe/file/imagePreview
+      summary: 图片预览
+      params:
+        - "(\"path\""
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

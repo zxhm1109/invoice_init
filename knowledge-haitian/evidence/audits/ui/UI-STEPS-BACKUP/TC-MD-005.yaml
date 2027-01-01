@@ -1,0 +1,44 @@
+id: TC-MD-005
+title: "市场价格台账手工录入/编辑/删除与 Excel 导入/供 MTM·BI 取价"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-10]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /setting
+  - /setting/common
+  - /setting/goods
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在市场价格台账菜单"
+data:
+  needs: ["日期/品类/合约/取价口径", "价格来源附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "手工录入/编辑/删除价格记录"
+  - action: "Excel 导入并检查取价口径"
+  - action: "上传附件并核对 MTM/BI 取价"
+assertions:
+  - kind: ui
+    expr: "按日期/品类/合约/取价口径维护、删除无边界任意操作（已引用价格也可直接删）；导入取价口径随源数据以源数据为准；供盯市与 BI 追保风控取价、数据一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, MD]

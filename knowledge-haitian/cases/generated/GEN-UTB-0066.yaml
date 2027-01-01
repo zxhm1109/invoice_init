@@ -1,0 +1,141 @@
+id: GEN-UTB-0066
+title: LockAspect.around 代码路径与分支覆盖（7 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java
+  locator: LockAspect.around @line 45
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:45"
+  branches:
+    - type: 判断分支 IF
+      line: 53
+      code: "if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 53
+      code: "if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+    - type: 判断分支 ELSE
+      line: 56
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 62
+      code: "if (StrUtil.isAllNotEmpty(key, moduleName)) {"
+    - type: 判断分支 IF
+      line: 66
+      code: "if (flag) {"
+    - type: 判断分支 ELSE
+      line: 68
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 76
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:45 的 LockAspect.around 主分支与 7 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:45 LockAspect.around 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#45"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:53 if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#53"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:53 if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#53"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:56 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#56"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:62 if (StrUtil.isAllNotEmpty(key, moduleName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#62"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:66 if (flag) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#66"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:68 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#68"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java:76 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java#76"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0066
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/lock/LockAspect.java
+      sourceLine: 45
+      className: LockAspect
+      methodName: around
+      branches:
+        - type: 判断分支 IF
+          line: 53
+          code: "if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 53
+          code: "if (parameters.length > 0 && ClassUtil.isBasicType(parameters[0].getType())) {"
+        - type: 判断分支 ELSE
+          line: 56
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 62
+          code: "if (StrUtil.isAllNotEmpty(key, moduleName)) {"
+        - type: 判断分支 IF
+          line: 66
+          code: "if (flag) {"
+        - type: 判断分支 ELSE
+          line: 68
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 76
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

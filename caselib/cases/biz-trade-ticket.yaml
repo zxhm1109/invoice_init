@@ -1,0 +1,88 @@
+# 交易单审批流（tradeTicket）业务用例
+# 来源：docs/08-业务接口测试报告.md 3.4
+# 基线：已生效样本改用 1438（status=5）。1312 已在上一轮测试中被作废（status=6）且无法回滚，勿再作为正向样本。
+- id: BIZ-TT-01
+  title: 已生效单据重复提交
+  domain: trade
+  module: tradeTicket
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 缺陷回归
+  routes: [GET /huanghe/tradeTicket/commit]
+  data: {needs: [已生效交易单], pool: readonly, refs: ["tradeTicket:1438"]}
+  steps:
+    - action: 对 status=5 的单据再次提交
+  assertions:
+    - {kind: body, expr: "code != 0（幂等或拒绝）"}
+    - {kind: field, expr: "状态不变"}
+  result: {status: fail, at: "2026-11-18", note: "code=0 处理成功，状态未变"}
+  defects: [B-09]
+  tags: [biz, state]
+
+- id: BIZ-TT-02
+  title: 已生效单据再次生效
+  domain: trade
+  module: tradeTicket
+  type: 状态机
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/tradeTicket/takeEffect]
+  data: {needs: [已生效交易单], pool: readonly, refs: ["tradeTicket:1438"]}
+  steps:
+    - action: 对 status=5 的单据调用生效
+  assertions:
+    - {kind: body, expr: "code != 0"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 该申请关联的协议尚未处理完成（校验存在，但提示与场景不符）"}
+  tags: [biz, state]
+
+- id: BIZ-TT-03
+  title: 审核不传记录 ID
+  domain: trade
+  module: tradeTicket
+  type: 契约
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/tradeTicket/ttApprove]
+  steps:
+    - action: 不带 id 调用审核
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示没有记录ID"}
+  result: {status: pass, at: "2026-11-18", note: "code=505 没有记录ID，无法审核"}
+  tags: [biz, negative]
+
+- id: BIZ-TT-04
+  title: 已生效单据作废
+  domain: trade
+  module: tradeTicket
+  type: 状态机
+  priority: P0
+  status: active
+  basis: 缺陷回归
+  routes: [GET /huanghe/tradeTicket/invalid]
+  data: {needs: [已生效交易单], pool: readonly, refs: ["tradeTicket:1438"], cleanup: 状态已由 5 改为 6，无接口可回滚}
+  steps:
+    - action: 对 status=5 的单据作废
+  assertions:
+    - {kind: body, expr: "code != 0 且 status 不变"}
+  result: {status: fail, at: "2026-11-18", note: "code=0 处理成功，status 5→6。上一轮样本 1312 即因此作废"}
+  defects: [B-10]
+  tags: [biz, state, p0, destructive]
+
+- id: BIZ-TT-05
+  title: 提交/生效不存在的单据
+  domain: trade
+  module: tradeTicket
+  type: 功能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/tradeTicket/commit, GET /huanghe/tradeTicket/takeEffect]
+  steps:
+    - action: id 传 99999999
+  assertions:
+    - {kind: body, expr: "code != 0 且 提示记录不存在"}
+  result: {status: pass, at: "2026-11-18", note: "code=404 No message available（提示不友好）"}
+  tags: [biz, negative]

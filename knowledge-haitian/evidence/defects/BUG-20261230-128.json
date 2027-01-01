@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-128",
+  "type": "平台缺陷",
+  "severity": "中",
+  "title": "findBusinessTicket 用 `<表名>#<主键>` 冒充系统可查业务单号",
+  "caseIds": ["TC-CU-006"],
+  "discoveredIn": "RQ-20261230-UI-FULL-004",
+  "actual": "TC-CU-006 在 dbb_group 表存在新增/变更时，findBusinessTicket 因业务编码列为空而回退到 `${t}#${row.id}`，产生 ticket='dbb_group#8'；该字符串不是系统可查业务单号，真源核对判「系统真源查不到该单号」。",
+  "expected": "仅当取到真实业务编码列（contract_code/delivery_no/code/apply_no/customer_code 等）时才写 ticket；无业务编码时必须置空 ticket 并由套件给出独立 evidenceRef，不得造 `<表名>#<id>`。",
+  "evidence": ["evidence/audits/ui/TC-CU-006.pseudo-ticket.bak.json", "caselib/tools/ui/cases-haitian/kb_form_actions.mjs:419"],
+  "repro": "修复前执行 TC-CU-006，检查 evidence/TC-CU-006.json 的 ticket 字段与 verify_tickets.mjs 输出。",
+  "retestCriteria": "1) findBusinessTicket 不再返回 `[a-z_]+#\\d+` 形态；2) TC-CU-006 复测 ticket=''、evidenceRef=EVIDENCE:*:TC-CU-006；3) verify_tickets 与 audit_full_ui 的 ticketOk=469/469。",
+  "owner": "AITF 测试平台",
+  "nextAction": "已删除主键回退分支；TC-CU-006 已按真实浏览器复测并同步证据。",
+  "status": "FIXED"
+}

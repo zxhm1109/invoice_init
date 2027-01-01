@@ -1,0 +1,45 @@
+id: TC-CU-003
+title: "集团档案维护/本地业务线参数维护/启停与黑白名单"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-09-01", "REQ-09-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在集团与多家客户"
+data:
+  needs: ["集团档案", "黑白名单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "维护集团档案并使客户归属集团"
+    ui: {route: '/setting/client_manage/group', buttons: ['新增集团'], fields: ['集团名称'], unresolved: false}
+  - action: "维护本地业务线保证金参数"
+    ui: {route: '/setting/client_manage/customer', buttons: ['修改'], fields: ['一口价保证金比例'], unresolved: false}
+  - action: "停用客户并加入黑白名单后检查下游选择器"
+    ui: {route: '/setting/client_manage/customer', buttons: ['停用'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "客户可归属集团支撑集团级授信；本地仅维护业务线保证金参数；停用后不可用于新合同/提货/资金/发票、存量不受影响；黑白名单生效、下游单据客商选择器范围受控"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, CU]
+

@@ -1,0 +1,1020 @@
+{
+  "summary": {
+    "round": "RQ-20261230-ZJ-003",
+    "at": "2026-12-30T04:10:11.424Z",
+    "total": 31,
+    "checkedOk": 31,
+    "needFix": 0,
+    "verdicts": {
+      "FAIL": 24,
+      "BLOCKED": 7
+    },
+    "gates": {
+      "executed": 31,
+      "stepsAudited": 31,
+      "shotOk": 31,
+      "ticketOk": 31,
+      "readableFailures": 31,
+      "passStrict": 31
+    },
+    "byModule": {
+      "HT-BL": {
+        "total": 28,
+        "ok": 28,
+        "needFix": 0,
+        "PASS": 0,
+        "FAIL": 21,
+        "BLOCKED": 7
+      },
+      "HT-RG": {
+        "total": 3,
+        "ok": 3,
+        "needFix": 0,
+        "PASS": 0,
+        "FAIL": 3,
+        "BLOCKED": 0
+      }
+    },
+    "issueCodeCounts": {
+      "STEP_DETAIL_INSUFFICIENT": 30,
+      "EXECUTOR_STEP_SKIP": 7,
+      "FORM_FIELD_UNRESOLVED": 3
+    },
+    "problemCounts": {
+      "步骤覆盖 100%": 3,
+      "步骤覆盖 33%": 7,
+      "步骤覆盖 0%": 16,
+      "步骤覆盖 67%": 1,
+      "步骤覆盖 50%": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "TC-BL-004",
+      "title": "部分核销与付满/货款核销自动抵扣（人工控制）",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 1,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-004.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 100%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 5,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-008",
+      "title": "应付单独立菜单与生成/单笔应付触发付款申请单",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-008.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-012",
+      "title": "降级本地通过与 OA 关闭下付款主链路",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "CDS34DP1261230005-01",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": true,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-012.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-001",
+      "title": "系统自动生成账单与账单事件维度",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-001.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-002",
+      "title": "手工/特殊账单",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT",
+        "FORM_FIELD_UNRESOLVED"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-002.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT/FORM_FIELD_UNRESOLVED）"
+      ],
+      "assertionCount": 3,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-003",
+      "title": "分类型核销来源",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 1,
+      "issueCodes": [],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-003.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [],
+      "assertionCount": 3,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-005",
+      "title": "账单核销不足转应付与账单作废",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.667,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-005.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 67%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 3,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-006",
+      "title": "账单红冲与反向认领（恢复；认领流水后所有逆流程走反向认领，无自动解除认领）",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-006.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-007",
+      "title": "合同账户 1:1 与流水/合同间转款与余额退回",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-007.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-009",
+      "title": "多应付合并付款与付款申请单字段",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-009.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-010",
+      "title": "付款方式/对象随单与推 OA/付款申请单台账",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-010.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 5,
+      "failedAssertionCount": 3
+    },
+    {
+      "id": "TC-BL-011",
+      "title": "OA 通过回调两步闭环/驳回回调/幂等防重〔外部:OA〕",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-011.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 3,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-013",
+      "title": "付款流水来源/覆盖水单/流水认领/流水作废",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-013.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 3,
+      "failedAssertionCount": 1
+    },
+    {
+      "id": "TC-BL-014",
+      "title": "收款流水同步导入/归集认领/应收台账一致性",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-014.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-015",
+      "title": "CBS 收款流水同步/导入按流水号判重",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-015.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-016",
+      "title": "各业务事件自动生成账单触发点与伴生授信还款1:1挂接",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-016.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-017",
+      "title": "其他款项/手动账单子类与需实收付口径、红冲账单取现有逻辑",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT",
+        "FORM_FIELD_UNRESOLVED"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-017.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（STEP_DETAIL_INSUFFICIENT/FORM_FIELD_UNRESOLVED）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-018",
+      "title": "按账单类型核销来源矩阵与非法来源拦截",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 1,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-018.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 100%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-019",
+      "title": "部分核销/付满记录与定金抵扣人工控制",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.5,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-019.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 50%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-020",
+      "title": "账单作废边界与已核销账单红冲分类冲回",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 1,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-020.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 100%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-021",
+      "title": "合同账户1:1、两类收支与合同间转款/余额退回",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-021.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-022",
+      "title": "应付单1:1派生边界与单笔应付自动生成付款申请单（无人工新建）",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.5,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-022.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 50%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-023",
+      "title": "多应付合并付款同主体同客户同币种校验与付款中防重",
+      "module": "HT-BL",
+      "verdict": "BLOCKED",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-023.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-024",
+      "title": "付款方式对象随单、客户银行账户透传与LC字段校验",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT",
+        "FORM_FIELD_UNRESOLVED"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-024.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT/FORM_FIELD_UNRESOLVED）"
+      ],
+      "assertionCount": 5,
+      "failedAssertionCount": 3
+    },
+    {
+      "id": "TC-BL-025",
+      "title": "OA回调通过两步闭环、驳回、幂等防重与降级补推不重复核销",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-025.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-026",
+      "title": "付款流水覆盖水单保留认领、一笔流水认领多账单与作废边界",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-026.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-BL-027",
+      "title": "收款流水归集认领拆分与应收台账勾稽",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.5,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-BL-027.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 50%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-E2E-06",
+      "title": "[销售] E2E-06 复杂资金核销+伴生还款+提现",
+      "module": "HT-BL",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "CDS34DP2261229043",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": true,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-E2E-06.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 9,
+      "failedAssertionCount": 4
+    },
+    {
+      "id": "TC-RG-003",
+      "title": "RG-13 收款归集（流水认领多账单）",
+      "module": "HT-RG",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0.333,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-RG-003.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 33%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-RG-004",
+      "title": "RG-14 提现（客户账户直建提现账单，独立提现菜单已移除）",
+      "module": "HT-RG",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "EXECUTOR_STEP_SKIP",
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-RG-004.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（EXECUTOR_STEP_SKIP/STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    },
+    {
+      "id": "TC-RG-005",
+      "title": "RG-15 还款账单伴生生成（手动上/下家还款菜单已移除）",
+      "module": "HT-RG",
+      "verdict": "FAIL",
+      "ok": true,
+      "checks": {
+        "executed": true,
+        "stepsAudited": true,
+        "shotOk": true,
+        "ticketOk": true,
+        "readableFailures": true,
+        "passStrict": true
+      },
+      "ticket": "",
+      "pseudo": false,
+      "aiOnly": false,
+      "ticketInDb": false,
+      "stepCoverage": 0,
+      "issueCodes": [
+        "STEP_DETAIL_INSUFFICIENT"
+      ],
+      "shot": "..\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-ZJ-003\\ui\\TC-RG-005.png",
+      "failureCategory": "",
+      "failureSummary": "",
+      "problems": [
+        "步骤覆盖 0%（STEP_DETAIL_INSUFFICIENT）"
+      ],
+      "assertionCount": 4,
+      "failedAssertionCount": 2
+    }
+  ]
+}

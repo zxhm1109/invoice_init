@@ -1,0 +1,50 @@
+id: TC-CT-011
+title: "TT 新增·付款方式补齐（D/P、T/T、即期/远期信用证）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "R-016（2026-12-31 人工评审）：付款方式为单字段零散专项，并入 TC-CT-004 全字段用例；retired_ref: 人读版V1.6_全量人工评审意见台账 R-016"
+retired_ref: "reports/评审输入/人读版V1.6_全量人工评审意见台账_20261231.md"
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-011"
+  confidence: high
+preconditions:
+  - "付款方式字典已补齐 D/P、T/T、即期信用证、远期信用证"
+  - "存在可流转的合同账单、应付单、付款申请单链路"
+data:
+  needs: ["付款方式各取值 TT", "账单/应付/付款申请单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，展开付款方式下拉查看可选项"
+  - action: "分别选择付款方式=银行转账、电汇、承兑汇票、其他、D/P、T/T、信用证（即期/远期 LC 为期限形态）并填写其余必填项后点击「保存草稿」"
+  - action: "将付款方式=即期信用证 的 TT 提交并经 OA 首次 APPROVAL 回调生效后，进入合同账单、应付单、付款申请单查询付款方式显示值"
+assertions:
+  - kind: ui
+    expr: "付款方式下拉保留银行转账/电汇/承兑汇票/其他并追加 D/P、T/T、信用证；即期/远期 LC 为信用证的期限形态、不独立计数（枚举编码待开发给，见 D-36），均可保存成功"
+    oracle: {kind: rule, ref: "rule:Contract.paymentMethod.supplement", note: "现有 4 值保留 + 补齐 3 类"}
+  - kind: ui
+    expr: "合同生效后账单、应付单、付款申请单均显示付款方式=即期信用证（随链路传递供付款审批可见）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "字典外付款方式 现金 保存被拦截并提示取值非法"
+    oracle: {kind: rule, ref: "rule:Contract.paymentMethod.supplement", note: "非枚举值拒绝"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-36"
+owner: "
+updated: "2026-12-31"
+tags: [retired-mapping: 并入 TC-CT-004（R-016：付款方式为单字段专项，并入全字段用例）,核心用例, CT, 合同]

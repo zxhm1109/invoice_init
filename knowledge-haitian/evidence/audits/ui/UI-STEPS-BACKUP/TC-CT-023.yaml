@@ -1,0 +1,51 @@
+id: TC-CT-023
+title: "OA 关闭环境下提交 TT·不推 OA 并生成待生效合同"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-02", "REQ-01-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-023"
+  confidence: high
+preconditions:
+  - "OA 总开关已关闭（降级环境）"
+  - "内贸完税现货商品与仓库已备"
+data:
+  needs: ["降级环境", "草稿 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入管理后台将 OA 总开关关闭，进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗填写内贸完税现货采购 TT 并点击「保存草稿」"
+  - action: "进入「合同-采购-合同」列表查询是否存在草稿合同"
+  - action: "进入「合同-采购-申请单」列表对该草稿 TT 点击「操作」→「提交」后查询 TT 状态、合同状态与 OA 审批记录"
+assertions:
+  - kind: ui
+    expr: "提交后 TT 状态=待审批、自动生成 1 条待生效合同；草稿阶段合同列表为 0 条（不生成草稿合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 第 15 条"}
+  - kind: ui
+    expr: "OA 关闭下提交不推送 OA、不产生 OA 审批编号，TT 保持待审批等待页面审批"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03 降级态"}
+  - kind: ui
+    expr: "页面审批通过前合同保持待生效、不生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

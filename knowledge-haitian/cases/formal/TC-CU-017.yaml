@@ -1,0 +1,44 @@
+id: TC-CU-017
+title: "授信核销伴生授信还款账单与还款后自动归还额度"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.3 客户授信账户与额度管控"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["货款账单", "授信账户额度"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "以授信核销货款账单"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+  - action: "核对 1:1 伴生授信还款账单"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+  - action: "核销授信还款账单并核对额度归还"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "货款用授信核销→1:1 伴生授信还款账单；授信还款核销后自动归还额度；无手动还款菜单入口"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.3 客户授信账户与额度管控", note: "正向·伴生与归还"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, CU, 授信还款, 资金关键点]
+

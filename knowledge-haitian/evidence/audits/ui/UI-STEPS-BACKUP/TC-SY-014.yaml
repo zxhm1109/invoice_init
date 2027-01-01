@@ -1,0 +1,43 @@
+id: TC-SY-014
+title: "SSO 免登按 OA Token 规范验签与本地账号兜底"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-03]
+routes: []
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.2 SSO 与 OA 底座"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["合法OA Token", "伪造/过期/缺失Token", "本地账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "使用合法OA Token从OA门户免登跳转CTRM"
+  - action: "使用伪造、过期或缺失Token尝试免登"
+  - action: "使用本地账号独立登录核对兜底"
+assertions:
+  - kind: ui
+    expr: "OA门户免登跳转按OA Token规范验签成功进入CTRM，匹配键以OA规范为准不预设字段"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.2 SSO 与 OA 底座", note: "正向·免登"}
+  - kind: ui
+    expr: "非法/过期/缺失Token被拒且不进入业务；本地账号可独立登录兜底"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.2 SSO 与 OA 底座", note: "反向·验签与兜底"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, SY, SSO, 正向反向]

@@ -1,0 +1,43 @@
+id: TC-ST-003
+title: "双视图展示与禁止手填"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P2
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-09]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /warehouse
+  - /warehouse/query
+  - /warehouse/inoutbound
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在在库台账"
+data:
+  needs: ["四维汇总视图", "五维垛位视图"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "切换四维汇总视图与五维垛位视图"
+  - action: "尝试手工维护在库数量"
+assertions:
+  - kind: ui
+    expr: "四维汇总（主体+仓库+商品+货物属性聚合在库总吨数）与五维垛位视图（逐垛仓库/垛位号/商品/在库吨数＋质检单类型/编号/PDF/状态）并列切换正确；无手工维护入口"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, ST]

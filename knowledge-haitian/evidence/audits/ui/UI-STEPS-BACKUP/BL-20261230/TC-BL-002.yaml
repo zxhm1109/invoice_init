@@ -1,0 +1,48 @@
+id: TC-BL-002
+title: "手工/特殊账单"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-01]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment
+  - /payment/payOrder
+  - /payment/sales
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在生效合同与已核销账单"
+data:
+  needs: ["追加保证金", "其他款项/手动账单", "红冲账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】合同账单页手工新增追加保证金"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】新增其他款项账单并区分需/无需实收付"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对已核销账单执行红冲"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "追加保证金一期无 OA 追保审批；其他款项必选子类、无需实收付仅挂账不进应付；红冲取现有逻辑"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL]
+

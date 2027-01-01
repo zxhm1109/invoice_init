@@ -1,0 +1,51 @@
+id: TC-WL-005
+title: "运单费用录入（仅记录、不参与计算、不生成账单）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /logistics
+  - /logistics/waybill
+  - /logistics/waybill-update
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-005"
+  confidence: high
+preconditions:
+  - "待发货运单 1 张（关联提货订单、数量 10 吨）"
+  - "账单模块当前无该业务相关待核销物流账单"
+data:
+  needs: ["待发货运单", "费用明细（运费/装卸费）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在该运单录入运费=3500.00 元、装卸费=200.00 元并保存，查费用显示"
+  - action: "进入账单模块查询是否新增运费类账单"
+  - action: "修改装卸费 200→250.00 元保存，查费用修改记录"
+assertions:
+  - kind: ui
+    expr: "运费 3500.00 元、装卸费 200.00 元录入保存成功并正确显示"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 费用可录"}
+  - kind: ui
+    expr: "费用录入后不参与任何金额计算，账单模块未生成运费/物流类账单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "仅记录 负向"}
+  - kind: ui
+    expr: "装卸费修改为 250.00 元保存生效，费用记录可查可追溯"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "可查可追溯"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, WL, 物流]

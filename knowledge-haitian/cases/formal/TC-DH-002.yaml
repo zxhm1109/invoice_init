@@ -1,0 +1,59 @@
+id: TC-DH-002
+title: "提货单新增（选择合同订单（在结果列表中勾选目标行））·按合同业务类型分流（一口价/已定价基差/移库子合同/未定价拦截）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-002"
+  confidence: high
+preconditions:
+  - "一口价采购合同生成的合同订单：数量 20 吨、单价 12000.00 元/吨，剩余可提量 20 吨"
+  - "已定价基差采购合同生成的合同订单：数量 42.5 吨、合同单价 11866.56 元/吨，已点价 21.25 吨、加权均价 12485.68 元/吨，剩余可提量 42.5 吨"
+  - "移库子合同（先提后点）生成的合同订单：未定价、约定价 11866.56 元/吨，可提量 10 吨"
+  - "普通基差合同生成的合同订单：未定价，可提量 15 吨"
+data:
+  needs: ["四类合同各 1 条", "提货申请量 10/10/5/5 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向] 对一口价合同订单新增提货单：申请量=10 吨、模式=经仓，保存提交审核并完成审核，查货款账单"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "[正向] 对已定价基差合同订单新增提货单：申请量=10 吨、模式=经仓，保存提交审核并完成审核，查货款账单"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "[正向] 对移库子合同订单新增提货单：申请量=5 吨、模式=经仓，保存提交审核并完成审核，查货款账单单价"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "[正向] 对未定价普通基差合同订单新增提货单：申请量=5 吨、模式=经仓，点击保存"
+    ui: {route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 一口价合同提货单创建成功，货款账单=12000.00×10=120000.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01"}
+  - kind: ui
+    expr: "[正向] 已定价基差合同提货单创建成功，货款账单=11866.56×10=118665.60 元（按合同单价计）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01"}
+  - kind: ui
+    expr: "[正向] 移库子合同未定价允许提货，货款账单按约定价 11866.56×5=59332.80 元生成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 移库先提后点"}
+  - kind: ui
+    expr: "[反向] 普通基差合同订单未定价提货被拦截并提示需先定价，不生成提货单，合同订单可提量保持 15 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]
+

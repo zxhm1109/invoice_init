@@ -1,0 +1,54 @@
+id: TC-DH-004
+title: "审核通过/驳回分流与编辑边界（仅草稿/驳回可编辑）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-03", "REQ-03-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /delivery
+  - /delivery/sale
+  - /delivery/apply
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-004"
+  confidence: high
+preconditions:
+  - "生效中采购基差合同生成的合同订单：数量 42.5 吨、单价 11866.56 元/吨，合同订单可提量 42.5 吨"
+data:
+  needs: ["生效中合同（可提量 42.5 吨）", "审核账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "选择该合同订单新增提货单 A：申请量=20 吨、模式=经仓，保存提交审核并审核通过，查状态、货款账单与合同订单可提量"
+  - action: "选择该合同订单新增提货单 B：申请量=10 吨、模式=经仓，保存提交审核并审核驳回，查状态与合同订单可提量"
+  - action: "对驳回的提货单 B 编辑申请量 10→12 吨并重新提交审核，查可提量"
+  - action: "对待提货的提货单 A 点击编辑基础信息"
+assertions:
+  - kind: ui
+    expr: "A 审核通过后=待提货，生成货款账单 237331.20 元（11866.56×20）；B 提交后合同订单可提量 42.5→12.5 吨（A20+B10 双锁定）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-03"}
+  - kind: ui
+    expr: "B 审核驳回后=审核驳回，合同订单可提量由 12.5 吨释放回 22.5 吨（B 的 10 吨释放），A 的 20 吨保持锁定"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-03 驳回释放"}
+  - kind: ui
+    expr: "B 驳回态可编辑申请量 10→12 吨并重新提交，重新锁定后合同订单可提量 22.5→10.5 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-02"}
+  - kind: ui
+    expr: "对待提货的 A 编辑被拦截并提示仅草稿/审核驳回可编辑，A 状态与账单不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-02 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]

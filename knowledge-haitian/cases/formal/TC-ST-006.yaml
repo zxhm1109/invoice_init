@@ -1,0 +1,47 @@
+id: TC-ST-006
+title: "统一库存变更单（场景 2~5）与保税完税税额校验"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-05-06", "REQ-05-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-09"
+  confidence: high
+preconditions:
+  - "存在源仓在库与保税货"
+data:
+  needs: ["change_scene 2~5", "customs_tax_amount"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别新增场景 2~5（现转仓/仓转现/保税完税/现货转提单）并校验变更量≤源仓在库"
+  - action: "场景 4 填写 customs_tax_amount 后提交审核"
+  - action: "审核通过检查源仓出库与目标仓入库"
+assertions:
+  - kind: ui
+    expr: "需求待定（保税完税税额校验规则与归属待评审，见 D-09；已定：场景 2~5 字段选择与变更量≤源仓在库、审核通过自动生成源 -Q＋目标 +Q、账货守恒、明细落 location_id）"
+    oracle: {kind: exploratory, ref: "—", note: "保税完税税额校验归属与口径"}
+  - kind: ui
+    expr: "待定项 D-09 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-09"}
+  - kind: ui
+    expr: "变更量超过源仓在库量时被拦并提示可选上限，源仓/目标仓库存与出入库记录不变；账货不守恒的保存被拒"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "变更量上限/负向"}
+exec: []
+exec_note: "需求待定核心用例（D-09）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-09"
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, ST, 需求待定]

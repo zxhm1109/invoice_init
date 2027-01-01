@@ -1,0 +1,44 @@
+id: TC-IN-012
+title: "进项发票自动匹配入口与合入主分支口径〔已退役：07 V1.1 3 级引擎定案〕"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+maturity: draft
+basis: 需求
+req: [REQ-08-01]
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 进项发票导入与匹配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待分配进项发票", "自动匹配入口"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在进项发票入口触发自动匹配"
+  - action: "核对匹配结果来源与主分支合入情况"
+assertions:
+  - kind: ui
+    expr: "自动匹配入口转发外部 agent 执行匹配；匹配功能须合入主分支；是否保留自动匹配或改规则待评审确认（用户 2026-12-22），确认前不判通过/失败"
+    oracle: {kind: exploratory, ref: "—", note: "待评审·自动匹配保留与否"}
+  - kind: ui
+    expr: "待定项澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "待定项"}
+exec: []
+retired_reason: "07 发票管理 V1.1（2026-12-31）定案 3 级极简自动匹配规则（L1 红字直连/L2 精准命中/L3 FIFO 分摊+人工调整），外部 agent 转发方案废弃；由 TC-IN-003 承接"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-31 需求真源更新（07 V1.1）；D-21 关闭"
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [核心用例, IN, 进项匹配, 需求待定]

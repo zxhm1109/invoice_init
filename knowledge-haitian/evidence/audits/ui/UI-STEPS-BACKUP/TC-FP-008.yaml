@@ -1,0 +1,51 @@
+id: TC-FP-008
+title: "分配量控制与已完成态不可调整"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-02"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-008"
+  confidence: high
+preconditions:
+  - "成交待分配单 1 条：本次成交量 27.5 吨、单条合同订单可点价量 42.5 吨"
+data:
+  needs: ["成交待分配单", "超量/空合同/零分配数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入分配环节，分别填写分配量=32.5 吨（超过本次成交量）、不选择合同、分配量=0 吨后点击「提交」"
+  - action: "按合规分配量 27.5 吨完成分配，查询申请单状态"
+  - action: "对已完成状态申请单尝试补录成交、修改价格与分配数量、调整关联合同"
+assertions:
+  - kind: ui
+    expr: "分配总量 32.5 吨超过本次成交量 27.5 吨时提交被拦截并提示超量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "未选择合同或分配量为 0 吨时提交被拦截并提示"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "已完成状态不可再补录成交、修改价格或数量、调整关联关系，仅可追溯查看"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现]

@@ -1,0 +1,43 @@
+id: TC-MD-009
+title: "仓库 5 类新增与仓型枚举合法性校验"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-02]
+routes: []
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["内部仓/外部物理仓/保税仓/交割库/海运提单虚拟仓", "非法仓型值"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "依次新增 5 类仓库并选择对应仓型保存"
+  - action: "尝试以枚举外仓型值保存仓库"
+  - action: "编辑仓库仓型并保存"
+assertions:
+  - kind: ui
+    expr: "5 类仓型全部可新增成功并显示正确：内部仓/外部物理仓/保税仓/交割库/海运提单虚拟仓"
+    oracle: {kind: rule, ref: "rule:StockTypeEnum.valid", note: "正向·枚举完整"}
+  - kind: ui
+    expr: "枚举外仓型值保存被拦截并提示仓型非法"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "反向·非法枚举"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, MD, 仓库, 正向反向]

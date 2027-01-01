@@ -1,0 +1,51 @@
+id: TC-BL-020
+title: "账单作废边界与已核销账单红冲分类冲回"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.2 账单核销"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["未核销未生应付账单", "已核销账单含现金/保证金/授信来源", "已认领流水逆流程场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "已核销账单尝试作废（应拦截并走红冲分类冲回）"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+  - action: "未核销账单作废边界核对"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+  - action: "[核对] 对照断言 1..3 逐项取证：1) 10 待核销账单作废：直接置 90 已作废；关联未发起付款的待支付应付单级联作废；2) 20 核销中账单存在时，相关业务（合同/提货单）作废或回退被强拦截；3) 已核销账单逆流程走 4 步铁律（作废+明细红冲+账户冲回+流水认领直接更新关联量"
+assertions:
+  - kind: ui
+    expr: "10 待核销账单作废：直接置 90 已作废；关联未发起付款的待支付应付单级联作废"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "20 核销中账单存在时，相关业务（合同/提货单）作废或回退被强拦截"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "已核销账单逆流程走 4 步铁律（作废+明细红冲+账户冲回+流水认领直接更新关联量不加红冲记录），不产生独立「反向认领」记录"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, BL, 作废与红冲, 正向反向]
+
+
+

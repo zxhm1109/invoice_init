@@ -1,0 +1,50 @@
+id: TC-BL-013
+title: "付款流水来源/覆盖水单/流水认领/流水作废"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-07-04", "REQ-07-05"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment/pay
+  - /payment/payment
+  - /payment/payment-detail
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在付款流水"
+data:
+  needs: ["CBS 同步/导入/手录水单", "银行回单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】按不同来源落付款流水台账"
+    ui: {route: '/finance/bank-satement/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】按流水号覆盖补全银行明细"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】一笔流水认领多张账单"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】尝试作废流水"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "CBS 直连同步/模板导入/手录待覆盖水单；覆盖补全银行明细保留已认领核销关系、不重复核销；一笔流水可按金额认领多账单（多对多）、Σ认领额≤流水金额、未认领部分可继续认领、银行回单挂同一流水；仅未认领手录水单可作废"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL]
+

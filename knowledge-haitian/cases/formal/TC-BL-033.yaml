@@ -1,0 +1,36 @@
+id: "TC-BL-033"
+title: "CR-010 L1 源头账号白名单：cbs_sync_flag 隔离非业务专户"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06", "REQ-10-01"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§3.1 第一层：源头账号白名单 / §7.1 TC-01", confidence: "high"}
+preconditions: ["我方业务账户（owner_type=1, status=1, cbs_sync_flag=1）1 个", "薪酬/税费专户（owner_type=1, cbs_sync_flag=0）1 个", "专户侧存在 CBS 流水"]
+data: {needs: ["业务账户", "cbs_sync_flag=0 专户"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "在我方银行账户主数据维护页将薪酬专户「同步 CBS 流水」开关置为关"
+    ui: {route: '/base/bankAccount', buttons: ['编辑'], fields: ['同步 CBS 流水'], unresolved: true}
+  - action: "触发 CBS8 3.1.4 定时/手动同步并核对 accountNoList 与入库结果"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "dbb_business_bank_account 新增 cbs_sync_flag（TINYINT DEFAULT 1，仅 owner_type=1 我方账户生效）；调 CBS8 3.1.4 时 accountNoList 仅含 owner_type=1 AND status=1 AND cbs_sync_flag=1 业务账号，cbs_sync_flag=0 专户流水完全不进入系统（源头不拉取、不进库）"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.1 第一层：源头账号白名单", note: "CR-010 TC-01"}
+  - kind: "ui"
+    expr: "owner_type=2 客户直连账户不受 cbs_sync_flag 影响（开关仅对 owner_type=1 展示生效）"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#6.2 前端改造点", note: "CR-010 主数据页"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

@@ -1,0 +1,27 @@
+{
+  "id": "BUG-20261230-138",
+  "type": "用例与执行器缺口",
+  "severity": "高",
+  "title": "资金模块缺每轮造数前置：核销类用例互相消耗测试数据状态",
+  "caseIds": [
+    "TC-BL-003",
+    "TC-BL-004",
+    "TC-BL-005",
+    "TC-BL-018",
+    "TC-BL-019",
+    "TC-E2E-06",
+    "TC-RG-003"
+  ],
+  "discoveredIn": "RQ-20261230-ZJ-010",
+  "actual": "debug-verify-8 单条验证真实核销了账单 POS34DP1261230012（billSettlement/settle 200 + 核销成功）；后续轮次打开的「核销账单」弹窗变为「采购退款/提现·流水认领」形态（账单金额 111 元，需先选择待认领流水），现有填额策略对该形态无效 → 差额未清 → 确认核销无效 → STEP_VERIFY_FAIL，30 条 BLOCKED。",
+  "expected": "每轮执行前按用例前置经真实 API 造数：创建待核销保证金/货款/其他款项账单与待认领收款流水（带 HTAI 标记），轮次内核销消费的是本轮自造数据；流水认领型弹窗需支持「选择待认领流水→填认领金额→确认」交互。",
+  "evidence": [
+    "caselib/reports/ui/debug-verify-8/TC-BL-003-steps.json",
+    "caselib/reports/ui/aitf-haitian-RQ-20261230-ZJ-010/TC-BL-003-steps.json"
+  ],
+  "repro": "连续两轮执行 TC-BL-003，对比两轮打开的核销弹窗形态与账单金额。",
+  "retestCriteria": "1) 新增 bl_data_prep 造数前置并在轮次内实证创建账单/流水（DB 可查、HTAI 标记）；2) 核销/认领类用例操作对象为本轮自造单据；3) 连续两轮执行结果不互相依赖。",
+  "owner": "执行器与造数",
+  "nextAction": "实现 bl_data_prep.mjs（真实 API 造数）+ 流水认领弹窗交互支持，再复测。",
+  "status": "OPEN"
+}

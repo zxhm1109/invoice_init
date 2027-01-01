@@ -1,0 +1,60 @@
+id: UT-BL-002
+title: "账单 pay_status 状态机与分来源核销汇总恒等"
+layer: unit
+domain: finance
+module: BL
+type: 数据一致性
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-06-02
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "货款/补款账单"
+  - "保证金/现金/授信/银行流水"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "对 10 待核销账单部分核销，再付满"
+- action: "货款/补款账单以保证金与授信并用核销，核对分来源汇总"
+- action: "对 20 核销中账单尝试作废/回退"
+assertions:
+- kind: field
+  expr: "pay_status 10待核销/20核销中/30已核销/90已作废，verified_amount===total_amount 置 30 已核销"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§2.4 账单主表与核销明细
+    note: "状态机"
+- kind: field
+  expr: "deposit_paid_amount+balance_paid_amount+credit_paid_amount+bank_paid_amount === verified_amount，保证金与授信分别落账"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§2.4 账单主表与核销明细
+    note: "分来源并用"
+- kind: field
+  expr: "20 核销中一律禁止相关业务作废或回退"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§3.5 逆流程按账单状态裁决
+    note: "逆流程红线"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

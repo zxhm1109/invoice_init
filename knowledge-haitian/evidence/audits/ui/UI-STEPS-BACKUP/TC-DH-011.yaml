@@ -1,0 +1,55 @@
+id: TC-DH-011
+title: "提货委托单/提货确认单/三单独立（跨提货单合并、跨客户拦截）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-09", "REQ-03-10"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /delivery
+  - /delivery/sale
+  - /delivery/apply
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-011"
+  confidence: high
+preconditions:
+  - "同一客户甲名下 2 张提货单：申请量 10 吨与 5 吨，均=待提货"
+  - "另一客户乙名下提货单 1 张（10 吨）=待提货"
+data:
+  needs: ["同一客户 2 张提货单", "另一客户提货单 1 张"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "基于客户甲的 2 张提货订单合并新建提货委托单，审核生效并出具 PDF"
+  - action: "同样新建提货确认单合并 2 张提货订单并出具 PDF"
+  - action: "尝试新建委托单同时勾选客户甲与客户乙的提货订单；再尝试不关联任何提货订单直接新建委托单"
+  - action: "作废该委托单，查 2 张提货单状态"
+assertions:
+  - kind: ui
+    expr: "委托单跨 2 张提货单合并创建、审核生效并生成 PDF，状态流转草稿→待审核→已生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-09"}
+  - kind: ui
+    expr: "确认单同样合并 2 张提货订单创建并出具 PDF，状态与功能与委托单完全一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-10"}
+  - kind: ui
+    expr: "跨客户合并被拦截并提示须同一客户；无关联提货订单新建被拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-09 负向"}
+  - kind: ui
+    expr: "作废委托单后委托单=已作废，客户甲 2 张提货单状态仍=待提货不受影响"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-09 三单独立"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]

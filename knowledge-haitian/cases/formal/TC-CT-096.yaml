@@ -1,0 +1,41 @@
+id: "TC-CT-096"
+title: "CR-009 仓单 WT 经仓（货转/过户）与不经仓（背靠背）双模式"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-01-01", "REQ-03-01"]
+routes: ["/contract/purchase/list", "/delivery/sale/apply"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.1 合同管理（CR-009 仓单执行模式）", confidence: "high"}
+preconditions: ["标准仓单 WT 商品与上交/大商所编码已备", "对应交易对手方客商已启用"]
+data: {needs: ["WT 仓单合同 ×2", "上游采购合同"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "新建 WT 仓单合同 A，选择经仓执行与提货方式=3 仓库货转（或 4 仓单过户），提交并经 OA APPROVAL 生效"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "新建 WT 仓单合同 B，选择不经仓执行，提交并经 OA APPROVAL 生效后进入下游提货单"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "在合同 A、B 详情与下游提货单查询客户字段与资金对象继承值"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "WT 合同允许 is_through_warehouse=1（货转/仓单过户）与 0（背靠背）两种模式，仅转口贸易锁 0"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "02 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "经仓仓单提货生成出入库与仓单过户记录；不经仓仓单按背靠背匹配、不生成出入库与在库"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "02 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "两类提货单客户字段均锚定合同交易对手方，不随资金对象切至交易所"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "CR-009 货票流/资金流解耦"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "CR-009"]

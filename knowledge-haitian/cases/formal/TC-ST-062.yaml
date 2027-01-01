@@ -1,0 +1,43 @@
+id: "TC-ST-062"
+title: "库存变更跨仓 1:N 分批调拨入库与在途归零自动完成"
+layer: "ui"
+domain: "inventory"
+module: ST
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-05-02", "REQ-05-06"]
+routes: ["/warehouse/warrant"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.5 仓储与库存（跨仓自动分支）", confidence: "high"}
+preconditions: ["跨仓两启用仓库均有匹配仓型与货物属性", "调出仓有可用实时库存"]
+data: {needs: ["调出仓", "调入仓", "调出量 100 吨"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "新建跨仓库存变更单（调出仓≠调入仓，调出量 100 吨）并提交审核"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "审核通过，查询生成的调出仓出库单、调拨中状态与调拨在途量"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "第 1 次调拨入库 40 吨，第 2 次调拨入库 35 吨，第 3 次调拨入库 25 吨；每次查询状态与在途量"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "累计实入后再次尝试调拨入库 1 吨，观察拦截提示"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "跨仓审核通过仅生成 1 张调出仓出库单（-Q）、进入 35 调拨中、调拨在途 +100 吨，不生成调入仓入库单"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 库存变更状态机", note: "05 定稿跨仓分支"}
+  - kind: "ui"
+    expr: "支持 1:N 分批调拨入库（40+35+25），前两批保持 35 调拨中且在途分别 60/25 吨，末批在途归 0 自动流转 40 已完成"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "05 定稿 1:N 分批"}
+  - kind: "ui"
+    expr: "累计实入达调出量后再入库、或单次实入超过剩余待入量均被拦截"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 库存变更状态机", note: "负向边界 / 05 定稿超额强拦"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "ST", "05定稿"]

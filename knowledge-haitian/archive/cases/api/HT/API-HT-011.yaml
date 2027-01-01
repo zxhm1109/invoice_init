@@ -1,0 +1,67 @@
+id: API-HT-011
+title: 同仓同商品两套货物属性库存独立记账与出库只扣同类型
+layer: api
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-003, R-HT-001]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: inventory_definition.in_stock / required_fields.stockhouse
+  confidence: high
+dev_notes:
+  - 本用例为需求预先设计，验收标准以需求 R-HT-003 为准，不依赖当前系统实现状态
+  - 开发改造关注点：提货出库链路须保证按 bu_code 匹配库存。现状仅为背景参考（改造完成后作废）——DeliveryRmcEvents.checStockNum 现签名未含 buCode、StockhouseService.checkOutNum 构造日志时未 setBuCode；这些是「改造要点」，不是缺陷，因本轮需求尚未开发
+preconditions:
+  - 存在同一主体、同一物理仓、同一商品
+  - 该商品同时有完税现货与标准仓单两种货物属性可入库
+  - 测试账号有出入库与库存查询权限
+data:
+  needs: [完税现货入库Qa, 标准仓单入库Qb, 同仓同商品双属性]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销出入库单据并还原两套库存
+steps:
+  - action: 同主体同仓同商品先办理完税现货入库，数量 Qa
+  - action: 再办理标准仓单入库（仓单过户），数量 Qb
+  - action: 查询库存台货明细，查看该商品在该仓的货物属性行
+  - action: 以完税现货出库，数量 Q1（Q1<=Qa）
+  - action: 再次查询两套库存数量
+  - action: 将完税现货库存清零后，再以完税现货出库尝试出库 Q2
+  - action: 查询两套库存数量
+expect:
+  - 库存明细中该商品在该仓出现两条记录，货物属性分别为完税现货与标准仓单，数量各自为 Qa 与 Qb
+  - 完税现货出库后，完税现货数量=Qa-Q1，标准仓单数量仍=Qb 不变
+  - 完税现货清零后以完税现货出库被拒并提示库存不足
+  - 被拒后标准仓单数量仍=Qb，未被扣减抵补
+assertions:
+  - kind: state
+    expr: 两套库存并存时同一商品同一仓库存在两条独立记录，完税现货=Qa 且标准仓单=Qb
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[3]"}
+  - kind: state
+    expr: 完税现货出库Q1后完税现货数量=Qa-Q1
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[1]"}
+  - kind: state
+    expr: 完税现货出库Q1后标准仓单数量仍为Qb，未被扣减
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[4]"}
+  - kind: db
+    sql: "SELECT bu_code, existing_num FROM dbs_stockhouse WHERE goods_id = :goodsId AND stock_id = :stockId AND corporation_id = :corpId AND is_deleted = 0 ORDER BY bu_code"
+    expect: 返回两行，ST 行 existing_num=Qa-Q1，WT 行 existing_num=Qb
+    oracle: {kind: rule, ref: "rule:StockOut.buCode.sameTypeOnly"}
+    note: db 断言为需求预先设计，按目标库结构（含 bu_code 分账键）编写；开发落地后按真实表结构核对 SQL 字段。
+  - kind: body
+    expr: 完税现货库存为0时以完税现货出库被拒并提示库存不足
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[4]"}
+  - kind: state
+    expr: 出库被拒后标准仓单数量仍为Qb，未以其他货物属性库存抵补
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[4]"}
+exec: []
+exec_note: 本用例为需求预先设计，验收标准以需求为准，不依赖当前系统实现状态。改造未落地，接口路径与参数待开发提测后填入；db 断言按目标库结构编写，落地后按真实表结构核对。未填 exec 前不可执行。
+owner: ""
+updated: 2026-12-15
+tags: [货物属性分账, 出库同类型, 跨类型负向, pair_with:UI-HT-011]

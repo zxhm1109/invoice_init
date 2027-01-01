@@ -1,0 +1,67 @@
+id: TC-E2E-01
+title: E2E-01 内贸基差经仓全链（含 OA 解耦）
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-01-01
+- REQ-02-01
+- REQ-03-01
+- REQ-05-02
+- REQ-06-02
+- REQ-08-02
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 按内贸基差创建采购 TT 与销售 TT，正常启用 OA 态由首次 APPROVAL 回调生效、成交分配定价
+- action: [前置·点价] 基差合同在期现管理发起点价（点价单绑定本合同、数量=订单可提量），点价确认后合同订单进入可提货状态
+- action: 创建经仓提货单并审核、执行出库与入库、提货结算（前置：点价完成，添加提货合同弹窗按 contractType+提货期过滤后应可见本合同订单）
+- action: 手动关联运单、生成货款账单并核销应付、按销售合同结算量发起销项开票
+- action: OA 归档回调到达后核对已发生业务
+assertions:
+- kind: ui
+  expr: 合同→定价→提货→出入库→运单→账单→应付→发票全链节点状态与账货票款勾稽一致
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-01
+    note: E2E-01
+- kind: ui
+  expr: 正常启用 OA 态页面人工提前审核生效入口禁用，首次 APPROVAL 回调即生效并放行下游；ARCHIVE 二次回调仅补双签 PDF 与归档编号，不二次生效、不冲毁已发生业务
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-01
+    note: OA 解耦
+- kind: manual
+  expr: 人为重复触发归档回调，业务单据状态与核销/开票笔数不变
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-01
+    note: 负向/回调幂等
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

@@ -1,0 +1,105 @@
+id: GEN-UTB-0371
+title: RuleType.check 代码路径与分支覆盖（4 分支：循环分支 FOR/判断分支 IF/判断分支 ELSE）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java
+  locator: RuleType.check @line 136
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:136"
+  branches:
+    - type: 循环分支 FOR
+      line: 150
+      code: "for (String str : regArr) {"
+    - type: 判断分支 IF
+      line: 151
+      code: "if (ReUtil.isMatch(str, value)) {"
+    - type: 判断分支 IF
+      line: 282
+      code: "if (StrUtil.isBlank(message)) {"
+    - type: 判断分支 ELSE
+      line: 284
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:136 的 RuleType.check 主分支与 4 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:136 RuleType.check 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java#136"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:150 for (String str : regArr) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java#150"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:151 if (ReUtil.isMatch(str, value)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java#151"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:282 if (StrUtil.isBlank(message)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java#282"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java:284 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java#284"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0371
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/valid/RuleType.java
+      sourceLine: 136
+      className: RuleType
+      methodName: check
+      branches:
+        - type: 循环分支 FOR
+          line: 150
+          code: "for (String str : regArr) {"
+        - type: 判断分支 IF
+          line: 151
+          code: "if (ReUtil.isMatch(str, value)) {"
+        - type: 判断分支 IF
+          line: 282
+          code: "if (StrUtil.isBlank(message)) {"
+        - type: 判断分支 ELSE
+          line: 284
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

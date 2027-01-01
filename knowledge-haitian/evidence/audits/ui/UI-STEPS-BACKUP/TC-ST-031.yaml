@@ -1,0 +1,43 @@
+id: TC-ST-031
+title: "跨库库存变更与运单明细行关联、同仓场景不生成运单"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["场景1跨库库存变更多明细", "场景2~5同仓库存变更"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在运单侧手动关联跨库库存变更明细行（多明细一运单一明细）"
+  - action: "核对同仓类型变更是否生成运单"
+  - action: "核对调拨中在途量计算口径"
+assertions:
+  - kind: ui
+    expr: "跨库场景由运单侧手动关联库存变更明细行，支持多明细且一运单一明细；调拨在途量仅在调拨中计算为调出量减累计实入"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向·运单关联"}
+  - kind: ui
+    expr: "同仓类型变更（场景2~5）不生成运单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向·同仓无运单"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 运单关联]

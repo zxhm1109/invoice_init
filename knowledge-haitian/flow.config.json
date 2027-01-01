@@ -1,0 +1,9 @@
+{
+  "project": "haitian",
+  "framework": "../../ai-test-framework",
+  "campaignsDir": "campaigns",
+  "runner": "bash",
+  "runnerArgs": ["tools/ft", "tools/qa.mjs", "run", "--profile=haitian-full"],
+  "runnerCwd": "../caselib",
+  "note": "海天恒创 CTRM 一期受控执行器绑定：当前处于需求预先设计阶段，haitian-full 档执行层全关，提测后补 API 地址与凭据并开启对应层；项目指纹自检 fail-closed。"
+}

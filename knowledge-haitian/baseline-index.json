@@ -1,0 +1,4045 @@
+{
+  "features": {
+    "FEAT-7AF372DBFF": {
+      "name": "海天全量UI用例真执行与逐条核对（严格真源口径）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CT-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-ST-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "GEN-UI-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/GEN-UI-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "GEN-UI-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/GEN-UI-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "GEN-UI-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/GEN-UI-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "GEN-UI-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/GEN-UI-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "GEN-UI-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/GEN-UI-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-01",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-01.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-02",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-02.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-03",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-03.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-04",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-04.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-05",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-05.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-A11Y-06",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-A11Y-06.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-01",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-01.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-02",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-02.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-03",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-03.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-04",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-04.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-05",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-05.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-06",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-06.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-07",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-07.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-08",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-08.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-09",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-09.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-10",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-10.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-11",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-11.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CP-12",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CP-12.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CT-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-002.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-010.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-013.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-015.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-017.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-018.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-019.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-021.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-022.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-023.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-026.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-027.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-028",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-028.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-029",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-029.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-030",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-030.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-031",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-031.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-032",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-032.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-033",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-033.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-034",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-034.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-035",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-035.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-036",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-036.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-037",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-037.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-038",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-038.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-039",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-039.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-040",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-040.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-041",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-041.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-042",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-042.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-043",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-043.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-044",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-044.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-045",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-045.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-046",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-046.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-047",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-047.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-048",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-048.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-049",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-049.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-050",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-050.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-051",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-051.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-052",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-052.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-053",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-053.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-054",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-054.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-055",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-055.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-056",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-056.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-057",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-057.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-058",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-058.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-059",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-059.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-060",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-060.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-061",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-061.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-062",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-062.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-063",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-063.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-064",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-064.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-065",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-065.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-066",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-066.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-067",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-067.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-068",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-068.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-069",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-069.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-070",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-070.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-071",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-071.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-072",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-072.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-073",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-073.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-074",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-074.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-075",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-075.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-076",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-076.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-077",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-077.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-078",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-078.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-079",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-079.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-080",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-080.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-081",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-081.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-082",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-082.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-083",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-083.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-084",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-084.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-085",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-085.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-086",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-086.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-087",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-087.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-088",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-088.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-089",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-089.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-090",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-090.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-091",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-091.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-092",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-092.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-093",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-093.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-094",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CT-094.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-002.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-021.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-023.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-027.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-028",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-028.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-030",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-030.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-031",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-031.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-032",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-032.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-033",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-033.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-034",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-034.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-035",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-035.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-036",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-036.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-037",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-037.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-038",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-038.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-039",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-039.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-040",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-CU-040.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-002.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-010.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-013.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-022.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-028",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-028.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-029",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-029.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-030",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-030.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-031",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-031.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-032",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-032.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-033",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-033.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-034",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-034.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-035",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-035.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-036",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-036.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-037",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-037.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-038",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-038.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-039",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-039.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-040",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-040.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-041",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-041.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-042",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-042.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-043",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-043.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-044",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-044.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-045",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-045.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-046",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-046.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-047",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-047.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-048",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-048.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-049",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-049.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-050",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-050.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-DH-051",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-DH-051.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-01",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-01.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-02",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-02.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-03",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-03.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-04",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-04.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-05",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-05.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-07",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-07.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-08",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-E2E-08.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-002.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-FP-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-013.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-015.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-018.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-021.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-022.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-FP-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-023.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-FP-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-023.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-026.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-028",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-028.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-029",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-029.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-030",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-030.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-031",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-IN-031.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-013.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-015.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-021.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-022.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-023.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-MD-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-MD-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-01",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-01.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-02",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-02.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-03",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-03.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-04",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-04.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-05",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-05.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-PERF-06",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-PERF-06.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-01",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-01.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-02",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-02.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-03",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-03.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-04",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-04.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-05",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-05.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-REL-06",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-REL-06.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-010.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-RG-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-002",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-026",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-027",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-028",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-028.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-029",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-029.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-030",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-030.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-031",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-031.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-032",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-032.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-033",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-033.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-034",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-034.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-035",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-035.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-036",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-036.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-037",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-037.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-038",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-038.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-039",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-039.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-040",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-040.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-041",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-041.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-042",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-042.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-043",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-043.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-044",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-044.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-045",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-045.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-046",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-046.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-047",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-047.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-048",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-048.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-049",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-049.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-050",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-050.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-051",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-051.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-052",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-052.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-053",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-053.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-054",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-054.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-055",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-055.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-056",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-056.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-057",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-057.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-058",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-058.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-059",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-059.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-060",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-ST-060.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-006",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-006A",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-006A.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-006B",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-006B.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-006C",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-006C.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-025",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-SY-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-001",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-003",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-004",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-005",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-007",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-008",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-009",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-010",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-011",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-012",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-013",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-014",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-015",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-016",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-017",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-018",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-019",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-020",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-021",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-022",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-023",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-024",
+            "file": "campaigns/RQ-20261230-UI-FULL-004/1-plan/cases/TC-WL-024.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T02:16:09.402Z"
+    },
+    "FEAT-5C1674CA55": {
+      "name": "海天资金模块（账单与资金财务）全量测试与逐条核对",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-001/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T03:09:55.566Z"
+    },
+    "FEAT-5B20ECAC96": {
+      "name": "海天资金模块步骤真源重写复测",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-002/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "FAIL"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T03:44:55.614Z"
+    },
+    "FEAT-ED126F9680": {
+      "name": "海天资金模块步骤真源复测（执行器修复后）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-003/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "FAIL"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T04:08:57.724Z"
+    },
+    "FEAT-9B04F9EDCC": {
+      "name": "海天资金模块并行执行验证",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-004/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T04:36:31.677Z"
+    },
+    "FEAT-CC4DE9DB0D": {
+      "name": "海天资金模块新口径复测（20261230定案）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-005/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T06:02:12.617Z"
+    },
+    "FEAT-642CBC432D": {
+      "name": "海天资金模块复测（无头+逐步截图回放+链路守卫）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-009/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T07:40:21.704Z"
+    },
+    "FEAT-0B7CE3FC71": {
+      "name": "海天资金模块复测（菜单导航修复）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-001",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-002",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-003",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-005",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-006",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-007",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-009",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-009.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-010",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-010.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-011",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-011.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-013",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-013.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-014",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-014.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-015",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-015.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-016",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-016.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-017",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-017.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-018",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-018.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-019",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-020",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-020.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-021",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-021.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-022",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-022.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-023",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-023.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-024",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-024.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-025",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-025.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-026",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-026.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-027",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-BL-027.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-E2E-06",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-E2E-06.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-RG-003",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-RG-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-004",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-RG-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-005",
+            "file": "campaigns/RQ-20261230-ZJ-010/1-plan/cases/TC-RG-005.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T07:58:54.752Z"
+    },
+    "FEAT-7BA25C4125": {
+      "name": "海天冒烟23条有头执行（菜单导航根治）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CT-007",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-CT-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-020",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-CT-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-024",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-CT-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-003",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-CU-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-004",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-DH-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-005",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-DH-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-006",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-DH-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-FP-001",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-FP-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-005",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-FP-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-006",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-FP-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-002",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-IN-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-007",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-IN-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-001",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-MD-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-001",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-RG-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-005",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-ST-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-012",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-ST-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-019",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-ST-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-002",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-SY-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-002",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-WL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-006",
+            "file": "campaigns/RQ-20261230-SMOKE-003/1-plan/cases/TC-WL-006.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T08:41:45.548Z"
+    },
+    "FEAT-77778F3504": {
+      "name": "海天冒烟23条有头执行（真人节奏执行器）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CT-007",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-CT-007.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-020",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-CT-020.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CT-024",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-CT-024.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-CU-003",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-CU-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-004",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-DH-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-005",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-DH-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-006",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-DH-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-FP-001",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-FP-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-005",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-FP-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-006",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-FP-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-002",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-IN-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-007",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-IN-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-001",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-MD-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-001",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-RG-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-005",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-ST-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-012",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-ST-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-019",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-ST-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-002",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-SY-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-002",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-WL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-006",
+            "file": "campaigns/RQ-20261230-SMOKE-004/1-plan/cases/TC-WL-006.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T09:57:32.385Z"
+    },
+    "FEAT-76CAE4F700": {
+      "name": "海天冒烟23条（生效链路+造数前置）",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CT-007",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-CT-007.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-020",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-CT-020.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CT-024",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-CT-024.case.json",
+            "verdict": "PASS"
+          },
+          {
+            "id": "TC-CU-003",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-CU-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-004",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-DH-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-005",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-DH-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-006",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-DH-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-FP-001",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-FP-001.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-005",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-FP-005.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-FP-006",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-FP-006.case.json",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "TC-IN-002",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-IN-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-007",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-IN-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-001",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-MD-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-001",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-RG-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-005",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-ST-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-012",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-ST-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-019",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-ST-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-002",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-SY-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-002",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-WL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-006",
+            "file": "campaigns/RQ-20261230-SMOKE-005/1-plan/cases/TC-WL-006.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T10:49:56.747Z"
+    },
+    "FEAT-A89AB83A55": {
+      "name": "冒烟阻塞17条菜单真源+步骤结构化验证",
+      "project": "haitian",
+      "status": "baseline",
+      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceParts": [],
+      "assets": {
+        "cases": [
+          {
+            "id": "TC-BL-004",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-BL-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-008",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-BL-008.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-BL-012",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-BL-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-CU-003",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-CU-003.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-004",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-DH-004.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-005",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-DH-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-DH-006",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-DH-006.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-002",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-IN-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-IN-007",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-IN-007.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-MD-001",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-MD-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-RG-001",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-RG-001.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-005",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-ST-005.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-012",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-ST-012.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-ST-019",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-ST-019.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-SY-002",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-SY-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-002",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-WL-002.case.json",
+            "verdict": "BLOCKED"
+          },
+          {
+            "id": "TC-WL-006",
+            "file": "campaigns/RQ-20261230-SMOKE-006/1-plan/cases/TC-WL-006.case.json",
+            "verdict": "BLOCKED"
+          }
+        ],
+        "ui": [],
+        "api": [],
+        "steps": []
+      },
+      "updatedAt": "2026-12-30T11:01:45.837Z"
+    }
+  },
+  "project": "haitian"
+}

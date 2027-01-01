@@ -1,0 +1,45 @@
+id: GEN-UT-019
+title: 规则 Contract.tradeModeBuCode.comboBlock（meaning）口径核查
+layer: unit
+domain: rule
+module: GEN
+type: 规则
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 规则库
+req:
+  []
+routes:
+  []
+source:
+  file: rules/RULES.yaml
+  locator: definitions.Contract.tradeModeBuCode.comboBlock
+  confidence: medium
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 规则注册表当前状态为 draft，实测结果仅作口径核对证据，不冒充已确认 rule
+steps:
+  - action: 按 Contract.tradeModeBuCode.comboBlock 的定义（trade_mode×bu_code 必须落在 6 个合法组合内（①内贸+ST ②内贸+WT ③外贸一般进口+ST ④外贸保税进口+BD ⑤外贸出口+BL ⑥转口贸易+BL）；非法组合（20−6=14 个）必须被拦截并提示；trade_mode 联动约束可选 bu_code）在 haitian-ctrm 真实库行/字典接口中核对落值
+  - action: 记录真实观测值，未确证项如实记 FAIL 并写明原因
+assertions:
+  - kind: field
+    expr: trade_mode×bu_code 必须落在 6 个合法组合内（①内贸+ST ②内贸+WT ③外贸一般进口+ST ④外贸保税进口+BD ⑤外贸出口+BL ⑥转口贸易+BL）；非法组合（20−6=14 个）必须被拦截并提示；trade_mode 联动约束可选 bu_code
+    oracle:
+      kind: spec
+      ref: "rules/RULES.yaml#Contract.tradeModeBuCode.comboBlock"
+      note: 规则注册表定义（status=draft）
+exec:
+  - use: HT-UT/generated
+    args:
+      ruleKey: Contract.tradeModeBuCode.comboBlock
+exec_note: 规则注册表定义真源自动绑定；按真实库行/字典接口逐断言核对，未确证不判 PASS
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 规则真源
+  - 全量规则覆盖

@@ -1,0 +1,47 @@
+id: TC-DH-024
+title: "待提货执行信息编辑留痕与提货模式选定不可改"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-02]
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 待提货主操作（按提货类型分）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待提货状态提货单", "司机/车辆/提货日期"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在待提货态修改司机、车辆、提货日期并核对修改记录"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "核对合同可提量与已生成货款账单金额不受影响"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "尝试修改已选定的提货模式（界面与）"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "待提货态执行信息可修改并记录操作人/时间/修改前后，不改变合同可提量与已生成货款账单金额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "正向·留痕"}
+  - kind: ui
+    expr: "提货模式选定后不可更改，界面入口不可用且被拒绝"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.3 待提货主操作（按提货类型分）", note: "反向·模式锁定"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, DH, 信息编辑, 正向反向]
+

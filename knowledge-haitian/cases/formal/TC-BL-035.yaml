@@ -1,0 +1,43 @@
+id: "TC-BL-035"
+title: "CR-010 L3 业务白名单准入（账号/标准化户名/交易所打标）与兜底落 50"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§3.3 第三层 / §3.4 灰区裁决 / §7.1 TC-05 TC-06 TC-07 TC-08", confidence: "high"}
+preconditions: ["已建档客户及其已登记银行账户", "客户主档户名含全角括号、CBS 报文户名含空格差异的流水", "期货交易所类型客商的入金（付款）与出金（收款）流水", "未建档新客户的打款流水"]
+data: {needs: ["已登记账户流水", "户名差异流水", "交易所流水", "未建档客户流水"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "同步已登记账号客户打款流水，核对账号白名单准入"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "同步户名含空格/全角括号差异流水，核对标准化清洗匹配"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "同步交易所客商出入金流水，核对 flow_biz_type 打标"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "同步未建档新客户流水，核对兜底落 50 与 customer_id 置空"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "对方账号去空格与连字符后精确命中 dbb_business_bank_account(owner_type=2) 唯一客商 → 准入 10 待认领自动赋 customer_id；oppositeName 与 customer_name 标准化清洗（去首尾及连续空格、全角括号（）转半角()、英文转大写）后精确相等 → 准入 10 待认领"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.3 第三层：业务白名单准入", note: "CR-010 TC-05/TC-06"}
+  - kind: "ui"
+    expr: "命中「期货交易所」类型客商时自动打标 flow_biz_type：付款方向(flow_direction=2)→2 交易所入金、收款方向(=1)→3 交易所出金；普通客商默认 flow_biz_type=1（联动 CR-009）"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.3 第三层：业务白名单准入", note: "CR-010 TC-07"}
+  - kind: "ui"
+    expr: "未命中任何白名单（新客户先打款/未登记代付账号/未知杂项）统一落 50 其他流水，filter_reason='未命中白名单：对方户名/账号未匹配到CTRM客商'，customer_id 置空"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.3 第三层：业务白名单准入", note: "CR-010 TC-08"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

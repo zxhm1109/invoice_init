@@ -1,0 +1,52 @@
+id: TC-BL-014
+title: "收款流水同步导入/直接拆分认领/账单核销状态同步"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-07-08", "REQ-07-07"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/account/bank-satement"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8；06 资金管理 V1.1 银行流水 N:N 认领"
+  confidence: high
+preconditions:
+  - "存在收款流水与销售账单"
+data:
+  needs: ["收款流水", "销售账单核销数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "收款流水同步导入"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "手工新增收款流水"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "按金额拆分认领到待核销账单并核对账单状态"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "收款流水经 CBS 同步/标准模板导入/手工录入进入 10 待认领，按 cbs_serial_no 唯一判重"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "银行流水页直接选择 1 笔流水按金额拆分认领到 1~N 张待核销账单，强校验 Σ认领额≤流水剩余额 且单行≤账单待核销额；一期不保留独立应收台账"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "认领驱动流水状态 待认领→部分认领→已认领 并同步更新账单状态"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, BL]
+
+

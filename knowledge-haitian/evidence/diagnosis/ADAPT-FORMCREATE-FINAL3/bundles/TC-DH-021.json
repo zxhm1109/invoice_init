@@ -1,0 +1,81 @@
+{
+ "caseId": "TC-DH-021",
+ "module": "DH",
+ "title": "\"库存提货（经仓）分批出入库方向与库存实时增减及超额拦截\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "销售提货单分批出库并核对在库递减与出库记录",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 2,
+   "action": "采购提货单入库并核对在库递增与入库记录",
+   "ui": "{route: '/delivery/purchase/apply', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "尝试超过剩余可提量或可用库存出库",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/sale/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-021-A 销售出库与采购入库方向正确，分批操作实时增减在库并逐笔生成出入库记录",
+   "expected": "销售出库与采购入库方向正确，分批操作实时增减在库并逐笔生成出入库记录",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231005 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-021-A 超出剩余可提量或可用库存的出库被拦截，库存与出入库记录不脏写",
+   "expected": "超出剩余可提量或可用库存的出库被拦截，库存与出入库记录不脏写",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231005 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

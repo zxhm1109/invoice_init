@@ -1,0 +1,17 @@
+{
+  "name": "ai-test-framework",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AITF：标准且专业的 AI 测试任务流工具（人拍板、AI 干活、防线不可绕过）",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "c8 --all --include \"core/**\" --include \"adapters/**\" --include \"bin/**\" --check-coverage --branches 80 --lines 80 node --test",
+    "contract:check": "node --test tests/framework.test.mjs --test-name-pattern \"B7：契约一致性\"",
+    "ci": "npm run coverage"
+  },
+  "devDependencies": {
+    "c8": "^10"
+  }
+}

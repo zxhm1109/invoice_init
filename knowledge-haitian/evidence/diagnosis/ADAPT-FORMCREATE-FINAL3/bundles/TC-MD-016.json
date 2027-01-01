@@ -1,0 +1,68 @@
+{
+ "caseId": "TC-MD-016",
+ "module": "MD",
+ "title": "\"合约月新增/编辑/删除与品类期货代码组合生成期货合约\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "新增合约月并与品类期货代码组合生成期货合约｜入口=/setting/basic/category｜按钮=「新增」",
+   "ui": "{route: '/setting/basic/category', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "编辑合约月保存｜入口=/setting/common/goods｜按钮=「修改」",
+   "ui": "{route: '/setting/common/goods', buttons: ['修改'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "删除未被引用合约月与尝试删除已引用合约月",
+   "ui": "{route: '/setting/common/goods', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /setting/basic/contract-month",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^确定$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-016-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "保存后库内未查到新增行"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

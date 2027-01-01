@@ -1,0 +1,57 @@
+id: TC-CT-042
+title: "多商品合同·全量修改（按行修改数量与暂定价、合计重算、修改中互斥拦截）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-042"
+  confidence: high
+preconditions:
+  - "生效中多商品基差合同：第 1 行多晶硅（致密料）20 吨、暂定价 11866.56 元/吨；第 2 行多晶硅（颗粒料）17.25 吨、暂定价 12000.00 元/吨"
+  - "合同数量 37.25 吨、合同总金额 444331.20 元"
+data:
+  needs: ["生效中多商品基差合同", "多商品合同修改 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表，对该多商品合同行点击「操作」→「修改」打开「合同修改申请」弹窗，将第 1 行暂定价由 11866.56 改为 12000、第 2 行数量清空后点击「提交」，观察页面提示
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "在第 2 行数量填入 15 后再次点击「提交」，进入原合同详情查询合同状态与两行商品明细"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "返回列表对处于修改中的该合同行再次点击「操作」→「修改」并点击「提交」，观察页面提示｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「操作」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['操作'], unresolved: false}
+  - action: "原修改 TT 经 OA 首次 APPROVAL 回调生效后进入合同详情，查询合同状态、两行商品明细、合同数量与合同总金额
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "第 2 行数量为空时点击「提交」被拦截并提示必填，不生成修改 TT，合同保持生效中、合同数量仍为 37.25 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "第 2 行数量填入 15 后提交成功，原合同状态变为修改中；修改中期间再次发起修改 TT 被拦截并提示存在在途变更"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "修改 TT 审批通过后原合同恢复生效中：第 1 行数量 20 吨、暂定价 12000.00 元/吨、金额 240000.00 元；第 2 行数量 15 吨、暂定价 12000.00 元/吨、金额 180000.00 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+  - kind: ui
+    expr: "修改生效后合同数量重算为 35 吨（20+15）、合同总金额重算为 420000.00 元（240000.00+180000.00），合同仍为 1 条并保持 2 条商品明细"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]
+

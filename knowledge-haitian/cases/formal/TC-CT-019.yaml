@@ -1,0 +1,53 @@
+id: TC-CT-019
+title: "OA 双节点回调·首次 APPROVAL 即生效、ARCHIVE 补归档、页面禁止提前审核"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/sale/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-019"
+  confidence: high
+preconditions:
+  - "3 条已提交待审批 TT（订单 1、2、3），各自合同均为待生效；OA 总开关与场景开关均开启"
+data:
+  needs: ["待审批 TT ×3；OA 回调模拟桩（APPROVAL / ARCHIVE）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对订单 1 模拟 OA 首次 APPROVAL 回调（requestId+APPROVAL 幂等键），查询 TT、合同状态与初始保证金账单"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "对订单 1 用印双签完成后模拟 ARCHIVE 二次回调（requestId+ARCHIVE），查询双签 PDF、归档编号与合同状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "订单 2 在 OA 已开启态尝试页面人工提前审核生效，并模拟 APPROVAL 回调重复到达 3 次，查询 TT 与合同状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "订单 3 仅完成 APPROVAL 回调、不触发 ARCHIVE，尝试进入下游点价与提货单，查询合同与下游单据状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "订单 1 与订单 2 两种先后顺序经 OA 首次 APPROVAL 回调生效后，合同状态均变为生效中、TT 状态均为审批完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "订单 3 仅完成 APPROVAL 回调即生效为「生效中」、TT 置「审批完成」，生成初始保证金账单并放行下游点价与提货单；ARCHIVE 二次回调仅补双签 PDF 与归档编号，不二次生效、不重建账户/账单、不冲毁已发生业务"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "正常启用 OA 态页面人工提前审核生效入口禁用（接口被拦），APPROVAL 回调到达前合同不得提前生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

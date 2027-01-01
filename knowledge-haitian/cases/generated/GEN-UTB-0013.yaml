@@ -1,0 +1,285 @@
+id: GEN-UTB-0013
+title: DataConverter.toName 代码路径与分支覆盖（19 分支：判断分支 IF/循环分支 FOR/短路分支 SHORT-CIRCUIT/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java
+  locator: DataConverter.toName @line 250
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:250"
+  branches:
+    - type: 判断分支 IF
+      line: 251
+      code: "if (obj == null) {"
+    - type: 判断分支 IF
+      line: 256
+      code: "if (StrUtil.isEmpty(fieldNames)) {"
+    - type: 判断分支 IF
+      line: 260
+      code: "if (StrUtil.isNotEmpty(fieldNames)) {"
+    - type: 循环分支 FOR
+      line: 261
+      code: "for (int i = 0; i < fieldNames.length; i++) {"
+    - type: 判断分支 IF
+      line: 265
+      code: "if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 265
+      code: "if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+    - type: 判断分支 ELSE
+      line: 267
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 272
+      code: "if (obj instanceof Map) {"
+    - type: 判断分支 IF
+      line: 273
+      code: "if (((Map) obj).get(fieldName) != null) {"
+    - type: 判断分支 ELSE
+      line: 278
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 280
+      code: "if (ReflectUtil.hasField(clz, fieldName)) {"
+    - type: 判断分支 IF
+      line: 283
+      code: "if (fieldValue instanceof List || fieldValue instanceof Set) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 283
+      code: "if (fieldValue instanceof List || fieldValue instanceof Set) {"
+    - type: 判断分支 IF
+      line: 284
+      code: "if (DataType.MODEL_SPEC.equals(dataType)) {"
+    - type: 判断分支 ELSE
+      line: 286
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 289
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 292
+      code: "if (StrUtil.isNotBlank(id)) {"
+    - type: 判断分支 IF
+      line: 294
+      code: "if (ReflectUtil.hasField(clz, labelField)) {"
+    - type: 判断分支 ELSE
+      line: 297
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:250 的 DataConverter.toName 主分支与 19 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:250 DataConverter.toName 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#250"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:251 if (obj == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#251"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:256 if (StrUtil.isEmpty(fieldNames)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#256"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:260 if (StrUtil.isNotEmpty(fieldNames)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#260"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:261 for (int i = 0; i < fieldNames.length; i++) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#261"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:265 if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#265"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:265 if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#265"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:267 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#267"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:272 if (obj instanceof Map) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#272"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:273 if (((Map) obj).get(fieldName) != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#273"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:278 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#278"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:280 if (ReflectUtil.hasField(clz, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#280"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:283 if (fieldValue instanceof List || fieldValue instanceof Set) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#283"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:283 if (fieldValue instanceof List || fieldValue instanceof Set) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#283"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:284 if (DataType.MODEL_SPEC.equals(dataType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#284"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:286 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#286"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:289 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#289"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:292 if (StrUtil.isNotBlank(id)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#292"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:294 if (ReflectUtil.hasField(clz, labelField)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#294"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java:297 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java#297"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0013
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/convertor/DataConverter.java
+      sourceLine: 250
+      className: DataConverter
+      methodName: toName
+      branches:
+        - type: 判断分支 IF
+          line: 251
+          code: "if (obj == null) {"
+        - type: 判断分支 IF
+          line: 256
+          code: "if (StrUtil.isEmpty(fieldNames)) {"
+        - type: 判断分支 IF
+          line: 260
+          code: "if (StrUtil.isNotEmpty(fieldNames)) {"
+        - type: 循环分支 FOR
+          line: 261
+          code: "for (int i = 0; i < fieldNames.length; i++) {"
+        - type: 判断分支 IF
+          line: 265
+          code: "if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 265
+          code: "if (fieldName.endsWith(\"Id\") || fieldName.endsWith(\"Ids\")) {"
+        - type: 判断分支 ELSE
+          line: 267
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 272
+          code: "if (obj instanceof Map) {"
+        - type: 判断分支 IF
+          line: 273
+          code: "if (((Map) obj).get(fieldName) != null) {"
+        - type: 判断分支 ELSE
+          line: 278
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 280
+          code: "if (ReflectUtil.hasField(clz, fieldName)) {"
+        - type: 判断分支 IF
+          line: 283
+          code: "if (fieldValue instanceof List || fieldValue instanceof Set) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 283
+          code: "if (fieldValue instanceof List || fieldValue instanceof Set) {"
+        - type: 判断分支 IF
+          line: 284
+          code: "if (DataType.MODEL_SPEC.equals(dataType)) {"
+        - type: 判断分支 ELSE
+          line: 286
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 289
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 292
+          code: "if (StrUtil.isNotBlank(id)) {"
+        - type: 判断分支 IF
+          line: 294
+          code: "if (ReflectUtil.hasField(clz, labelField)) {"
+        - type: 判断分支 ELSE
+          line: 297
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

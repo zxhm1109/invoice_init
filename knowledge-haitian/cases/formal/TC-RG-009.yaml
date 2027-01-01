@@ -1,0 +1,53 @@
+id: TC-RG-009
+title: RG-21 租户管理
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- RG-21
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4.11 存量功能回归
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 以不同租户登录并查询合同/台账
+- action: 跨租户他人数据
+assertions:
+- kind: ui
+  expr: 租户对数据隔离作用正确，各租户仅见本租户数据
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归
+    note: RG-21
+- kind: manual
+  expr: 跨租户访问被拦且数据零污染
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归
+    note: 隔离/负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- 存量回归
+- RG

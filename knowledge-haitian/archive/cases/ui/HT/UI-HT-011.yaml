@@ -1,0 +1,50 @@
+id: UI-HT-011
+title: 库存查询页同商品两套货物属性分列显示与出库后仅对应行变化
+layer: ui
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-003]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: inventory_definition.in_stock / required_fields.stockhouse
+  confidence: high
+preconditions:
+  - 存在同一主体、同一仓、同一商品，且有完税现货与标准仓单两种货物属性库存
+  - 测试账号有库存查询与出库操作权限
+data:
+  needs: [同仓同商品双属性库存, 库存查询权限]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销单据还原库存
+steps:
+  - action: 进入「库存 - 库存查询」页，按该商品与仓库筛选
+  - action: 查看列表中的货物类型列，确认出现两行
+  - action: 记下两行的现存量数值
+  - action: 以完税现货办理出库后，回到库存查询页刷新再查看
+  - action: 查看两行的现存量变化
+expect:
+  - 同一商品在同一仓库下显示两行，货物类型列分别为完税现货与标准仓单
+  - 两行现存量各自独立显示，数值分别为入库量
+  - 完税现货出库后，仅完税现货行的现存量减少
+  - 标准仓单行的现存量保持不变
+assertions:
+  - kind: ui
+    expr: 库存查询列表同一商品同一仓库显示两行，货物类型列分别为完税现货与标准仓单
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[3]"}
+  - kind: ui
+    expr: 两行现存量分别显示为各自入库数量，互不相加也不相互覆盖
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[2]"}
+  - kind: ui
+    expr: 完税现货出库后仅完税现货行现存量减少，标准仓单行现存量保持原值
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[4]"}
+exec: []
+exec_note: 本用例为需求预先设计，验收标准以需求为准，不依赖当前系统实现状态。菜单路径与出库入口待开发实现后按真实界面回填 routes；未填 exec 前不可执行。
+owner: ""
+updated: 2026-12-15
+tags: [货物属性分账, 库存查询双行, 界面可见, pair_with:API-HT-011]

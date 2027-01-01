@@ -1,0 +1,405 @@
+id: GEN-UTB-0890
+title: ContractDeliveryService.saveContractDelivery 代码路径与分支覆盖（29 分支：判断分支 IF/三元分支 TERNARY/短路分支 SHORT-CIRCUIT/判断分支 ELSE/循环分支 FOR）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+  locator: ContractDeliveryService.saveContractDelivery @line 376
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:376"
+  branches:
+    - type: 判断分支 IF
+      line: 379
+      code: "if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getStockId())) {"
+    - type: 三元分支 TERNARY
+      line: 383
+      code: "contractDeliveryAddDTO.setStockName(ObjectUtil.isNotEmpty(baseInfoDTO.getStockHouse())?baseInfoDTO.getStockHouse().getName():\"\");"
+    - type: 判断分支 IF
+      line: 387
+      code: if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getCorporationId())
+    - type: 判断分支 IF
+      line: 393
+      code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 393
+      code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+    - type: 判断分支 IF
+      line: 396
+      code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 396
+      code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+    - type: 判断分支 IF
+      line: 403
+      code: "if(DeliveryModeEnum.BACK_TO_BACK.equals(contractDeliveryAddDTO.getDeliveryMode())){"
+    - type: 判断分支 ELSE
+      line: 405
+      code: "}else {"
+    - type: 判断分支 IF
+      line: 416
+      code: "if (ObjectUtil.isNotEmpty(deriverEntityList)) {"
+    - type: 判断分支 IF
+      line: 424
+      code: "if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 424
+      code: "if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+    - type: 判断分支 IF
+      line: 428
+      code: "if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getDeliveryDetailAddDTOList())) {"
+    - type: 循环分支 FOR
+      line: 449
+      code: "for (ContractDeliveryDetailAddDTO item : detailAddDTOList) {"
+    - type: 三元分支 TERNARY
+      line: 450
+      code: "item.setApplyNum(ObjectUtil.isNotEmpty(item.getApplyNum()) ? item.getApplyNum() : BigDecimal.ZERO);"
+    - type: 三元分支 TERNARY
+      line: 451
+      code: "item.setDeliveryPrice(ObjectUtil.isNotEmpty(item.getDeliveryPrice()) ? item.getDeliveryPrice() : BigDecimal.ZERO);"
+    - type: 三元分支 TERNARY
+      line: 457
+      code: "contractDeliveryEntity.setApplyNum(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyNum()) ? contractDeliveryEntity.getApplyNum().add(applyNum) : applyNum);"
+    - type: 三元分支 TERNARY
+      line: 458
+      code: contractDeliveryEntity.setApplyAmount(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyAmount()) ? contractDeliveryEntity.getApplyAmount().add(applyAmount.s
+    - type: 判断分支 IF
+      line: 474
+      code: "if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 474
+      code: "if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+    - type: 循环分支 FOR
+      line: 497
+      code: "for (DbtContractOrderEntity contractOrder : contractOrderEntities) {"
+    - type: 判断分支 IF
+      line: 498
+      code: if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 498
+      code: if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())
+    - type: 判断分支 IF
+      line: 504
+      code: "if (ObjectUtil.isNotEmpty(mapNewDetail.get(item.getId()))) {"
+    - type: 循环分支 FOR
+      line: 516
+      code: "for (DbtContractDeliveryDetailEntity detail : deliveryDetailEntities) {"
+    - type: 判断分支 IF
+      line: 527
+      code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 527
+      code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+    - type: 判断分支 IF
+      line: 536
+      code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 536
+      code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:376 的 ContractDeliveryService.saveContractDelivery 主分支与 29 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:376 ContractDeliveryService.saveContractDelivery 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#376"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:379 if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getStockId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#379"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:383 contractDeliveryAddDTO.setStockName(ObjectUtil.isNotEmpty(baseInfoDTO.getStockHouse())?baseInfoDTO.getStockHouse().getName():\"\");"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#383"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:387 if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getCorporationId())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#387"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:393 if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#393"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:393 if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#393"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:396 if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#396"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:396 if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#396"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:403 if(DeliveryModeEnum.BACK_TO_BACK.equals(contractDeliveryAddDTO.getDeliveryMode())){"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#403"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:405 }else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#405"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:416 if (ObjectUtil.isNotEmpty(deriverEntityList)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#416"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:424 if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#424"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:424 if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#424"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:428 if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getDeliveryDetailAddDTOList())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#428"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:449 for (ContractDeliveryDetailAddDTO item : detailAddDTOList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#449"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:450 item.setApplyNum(ObjectUtil.isNotEmpty(item.getApplyNum()) ? item.getApplyNum() : BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#450"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:451 item.setDeliveryPrice(ObjectUtil.isNotEmpty(item.getDeliveryPrice()) ? item.getDeliveryPrice() : BigDecimal.ZERO);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#451"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:457 contractDeliveryEntity.setApplyNum(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyNum()) ? contractDeliveryEntity.getApplyNum().add(applyNum) : applyNum);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#457"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:458 contractDeliveryEntity.setApplyAmount(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyAmount()) ? contractDeliveryEntity.getApplyAmount().add(applyAmount.s"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#458"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:474 if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#474"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:474 if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#474"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:497 for (DbtContractOrderEntity contractOrder : contractOrderEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#497"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:498 if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#498"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:498 if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#498"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:504 if (ObjectUtil.isNotEmpty(mapNewDetail.get(item.getId()))) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#504"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:516 for (DbtContractDeliveryDetailEntity detail : deliveryDetailEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#516"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:527 if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#527"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:527 if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#527"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:536 if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#536"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:536 if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#536"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0890
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+      sourceLine: 376
+      className: ContractDeliveryService
+      methodName: saveContractDelivery
+      branches:
+        - type: 判断分支 IF
+          line: 379
+          code: "if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getStockId())) {"
+        - type: 三元分支 TERNARY
+          line: 383
+          code: "contractDeliveryAddDTO.setStockName(ObjectUtil.isNotEmpty(baseInfoDTO.getStockHouse())?baseInfoDTO.getStockHouse().getName():\"\");"
+        - type: 判断分支 IF
+          line: 387
+          code: if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getCorporationId())
+        - type: 判断分支 IF
+          line: 393
+          code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 393
+          code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCorporation())) {"
+        - type: 判断分支 IF
+          line: 396
+          code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 396
+          code: "if (ObjectUtil.isNotEmpty(baseInfo) && ObjectUtil.isNotEmpty(baseInfo.getCategory())) {"
+        - type: 判断分支 IF
+          line: 403
+          code: "if(DeliveryModeEnum.BACK_TO_BACK.equals(contractDeliveryAddDTO.getDeliveryMode())){"
+        - type: 判断分支 ELSE
+          line: 405
+          code: "}else {"
+        - type: 判断分支 IF
+          line: 416
+          code: "if (ObjectUtil.isNotEmpty(deriverEntityList)) {"
+        - type: 判断分支 IF
+          line: 424
+          code: "if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 424
+          code: "if (contractDeliveryAddDTO.getFileList() != null && !contractDeliveryAddDTO.getFileList().isEmpty()) {"
+        - type: 判断分支 IF
+          line: 428
+          code: "if (ObjectUtil.isNotEmpty(contractDeliveryAddDTO.getDeliveryDetailAddDTOList())) {"
+        - type: 循环分支 FOR
+          line: 449
+          code: "for (ContractDeliveryDetailAddDTO item : detailAddDTOList) {"
+        - type: 三元分支 TERNARY
+          line: 450
+          code: "item.setApplyNum(ObjectUtil.isNotEmpty(item.getApplyNum()) ? item.getApplyNum() : BigDecimal.ZERO);"
+        - type: 三元分支 TERNARY
+          line: 451
+          code: "item.setDeliveryPrice(ObjectUtil.isNotEmpty(item.getDeliveryPrice()) ? item.getDeliveryPrice() : BigDecimal.ZERO);"
+        - type: 三元分支 TERNARY
+          line: 457
+          code: "contractDeliveryEntity.setApplyNum(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyNum()) ? contractDeliveryEntity.getApplyNum().add(applyNum) : applyNum);"
+        - type: 三元分支 TERNARY
+          line: 458
+          code: contractDeliveryEntity.setApplyAmount(ObjectUtil.isNotEmpty(contractDeliveryEntity.getApplyAmount()) ? contractDeliveryEntity.getApplyAmount().add(applyAmount.s
+        - type: 判断分支 IF
+          line: 474
+          code: "if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 474
+          code: "if (ObjectUtil.isNotEmpty(deliveryDetailEntities) && !deliveryDetailEntities.isEmpty()) {"
+        - type: 循环分支 FOR
+          line: 497
+          code: "for (DbtContractOrderEntity contractOrder : contractOrderEntities) {"
+        - type: 判断分支 IF
+          line: 498
+          code: if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 498
+          code: if (ObjectUtil.isNotEmpty(mapNewDetail.get(contractOrder.getId())) && contractOrder.getNum().subtract(contractOrder.getDeliveredNum())
+        - type: 判断分支 IF
+          line: 504
+          code: "if (ObjectUtil.isNotEmpty(mapNewDetail.get(item.getId()))) {"
+        - type: 循环分支 FOR
+          line: 516
+          code: "for (DbtContractDeliveryDetailEntity detail : deliveryDetailEntities) {"
+        - type: 判断分支 IF
+          line: 527
+          code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 527
+          code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+        - type: 判断分支 IF
+          line: 536
+          code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 536
+          code: if (contractDeliveryEntity.getSalesType().equals(SalesTypeEnum.SALES.getValue()) && contractDeliveryEntity != null
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

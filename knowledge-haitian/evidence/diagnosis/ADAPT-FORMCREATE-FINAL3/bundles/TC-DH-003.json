@@ -1,0 +1,86 @@
+{
+ "caseId": "TC-DH-003",
+ "module": "DH",
+ "title": "\"提货单新增·货物类型分流与提货方式约定（ST/WT/BD/BL）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对完税现货合同订单新增提货单（模式=经仓，查提货方式与创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "对标准仓单合同订单新增提货单（模式=经仓、提货方式=仓单过户），查交易所编码显示与创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "对保税货合同订单新增提货单（模式=经仓、提货方式=配送），查创建结果｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增', '添加'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "对海运提单合同订单新增提货单（模式=不经仓背靠背），查出入库入口；再回到完税现货提货单查出入库入口",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/purchase/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-003-A 四类货物类型（完税现货/标准仓单/保税货/海运提单）提货单均可创建并按类型分流：完税现货与保税货走库存出入库、标准仓单走仓单过户、海运提单走背靠背",
+   "expected": "四类货物类型（完税现货/标准仓单/保税货/海运提单）提货单均可创建并按类型分流：完税现货与保税货走库存出入库、标准仓单走仓单过户、海运提单走背靠背",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231030 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  },
+  {
+   "name": "TC-DH-003-A 提货方式（自提/配送/货转/仓单过户）由合同订单对应合同只读带出，各提货单显示值与合同约定一致且不可改",
+   "expected": "提货方式（自提/配送/货转/仓单过户）由合同订单对应合同只读带出，各提货单显示值与合同约定一致且不可改",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP1261231030 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

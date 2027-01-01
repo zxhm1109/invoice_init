@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { McpClient } from './mcp_client.mjs';
+const inv=JSON.parse(fs.readFileSync('reports/mcp/20261210-093611/erp-tools.json','utf8'));
+const c=new McpClient('http://192.168.1.34:8000/mcp/streamable/','erp');
+await c.init();
+const r=await c.callTool('agent_gateway_mcp_list_tools',{},60000);
+const gw=JSON.parse(r.contentText).tools.map(t=>t.name);
+const exposed=inv.tools.map(t=>t.name);
+console.log('exposed',exposed.length,'gateway',gw.length);
+console.log('exposed-only:',exposed.filter(n=>!gw.includes(n)));
+console.log('gateway-only:',gw.filter(n=>!exposed.includes(n)));

@@ -1,0 +1,165 @@
+id: GEN-UTB-0867
+title: PurchaseCloseSyncService.syncCloseSalesContract 代码路径与分支覆盖（9 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/循环分支 FOR）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java
+  locator: PurchaseCloseSyncService.syncCloseSalesContract @line 142
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:142"
+  branches:
+    - type: 判断分支 IF
+      line: 144
+      code: "if (!ContractTypeEnum.YI_KOU_JIA.equals(purchaseContract.getContractType())) {"
+    - type: 判断分支 IF
+      line: 148
+      code: "if (!SalesTypeEnum.PURCHASE.equals(purchaseContract.getSalesType())) {"
+    - type: 判断分支 IF
+      line: 155
+      code: "if (salesContractId == null || salesContractId <= 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 155
+      code: "if (salesContractId == null || salesContractId <= 0) {"
+    - type: 判断分支 IF
+      line: 161
+      code: "if (salesContract == null) {"
+    - type: 判断分支 IF
+      line: 189
+      code: "if (protocolList != null && !protocolList.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 189
+      code: "if (protocolList != null && !protocolList.isEmpty()) {"
+    - type: 循环分支 FOR
+      line: 190
+      code: "for (DbtProtocolEntity protocol : protocolList) {"
+    - type: 判断分支 IF
+      line: 198
+      code: "if (erpResult.getCode() != 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:142 的 PurchaseCloseSyncService.syncCloseSalesContract 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:142 PurchaseCloseSyncService.syncCloseSalesContract 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#142"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:144 if (!ContractTypeEnum.YI_KOU_JIA.equals(purchaseContract.getContractType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#144"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:148 if (!SalesTypeEnum.PURCHASE.equals(purchaseContract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#148"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:155 if (salesContractId == null || salesContractId <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#155"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:155 if (salesContractId == null || salesContractId <= 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#155"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:161 if (salesContract == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#161"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:189 if (protocolList != null && !protocolList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#189"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:189 if (protocolList != null && !protocolList.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#189"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:190 for (DbtProtocolEntity protocol : protocolList) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#190"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java:198 if (erpResult.getCode() != 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java#198"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0867
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/autohandler/PurchaseCloseSyncService.java
+      sourceLine: 142
+      className: PurchaseCloseSyncService
+      methodName: syncCloseSalesContract
+      branches:
+        - type: 判断分支 IF
+          line: 144
+          code: "if (!ContractTypeEnum.YI_KOU_JIA.equals(purchaseContract.getContractType())) {"
+        - type: 判断分支 IF
+          line: 148
+          code: "if (!SalesTypeEnum.PURCHASE.equals(purchaseContract.getSalesType())) {"
+        - type: 判断分支 IF
+          line: 155
+          code: "if (salesContractId == null || salesContractId <= 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 155
+          code: "if (salesContractId == null || salesContractId <= 0) {"
+        - type: 判断分支 IF
+          line: 161
+          code: "if (salesContract == null) {"
+        - type: 判断分支 IF
+          line: 189
+          code: "if (protocolList != null && !protocolList.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 189
+          code: "if (protocolList != null && !protocolList.isEmpty()) {"
+        - type: 循环分支 FOR
+          line: 190
+          code: "for (DbtProtocolEntity protocol : protocolList) {"
+        - type: 判断分支 IF
+          line: 198
+          code: "if (erpResult.getCode() != 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,1765 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: REG-CONTRACT-001
+  title: 合同-Contract-计算合同剩余预付款金额
+  domain: contract
+  module: Contract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contract/calcRemainPrepaymentAmount
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contract/calcRemainPrepaymentAmount
+    input: '{"query": {"contractId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/contract/calcRemainPrepaymentAmount
+    query:
+      contractId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 32
+    result: ok
+- id: REG-CONTRACT-002
+  title: 合同-Contract-合同关闭校验接口
+  domain: contract
+  module: Contract
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contract/closeValidate
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contract/closeValidate
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/contract/closeValidate
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：合同信息不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 91
+    result: biz_reject
+- id: REG-CONTRACT-003
+  title: 合同-Contract-根据ID查询合同：合同基本信息，商品信息
+  domain: contract
+  module: Contract
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contract/getContractById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contract/getContractById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/contract/getContractById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 22
+    result: ok
+- id: REG-CONTRACT-004
+  title: 合同-Contract-根据ID查询合同：合同基本信息，商品信息，定价(商品定价字段)，提货(商品提货字段)，变更记录，账单信息
+  domain: contract
+  module: Contract
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contract/getDetailById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contract/getDetailById
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/contract/getDetailById
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：Required Integer parameter 'id' is not p
+  _probe:
+    code: 403
+    http: 200
+    ms: 8
+    result: biz_reject
+- id: REG-CONTRACT-005
+  title: 合同-ContractDelivery-提货单明细查询
+  domain: contract
+  module: ContractDelivery
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractDelivery/detail/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractDelivery/detail/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 63
+    result: ok
+- id: REG-CONTRACT-006
+  title: 合同-ContractDelivery-根据ID查询提货单
+  domain: contract
+  module: ContractDelivery
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractDelivery/getDetailById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractDelivery/getDetailById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/contractDelivery/getDetailById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 29
+    result: biz_reject
+- id: REG-CONTRACT-007
+  title: 合同-ContractDelivery-作废提货单
+  domain: contract
+  module: ContractDelivery
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/contractDelivery/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/contractDelivery/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/contractDelivery/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 35
+    result: biz_reject
+- id: REG-CONTRACT-008
+  title: 合同-ContractDelivery-条件查询提货单
+  domain: contract
+  module: ContractDelivery
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractDelivery/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractDelivery/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 139
+    result: ok
+- id: REG-CONTRACT-009
+  title: 合同-ContractDelivery-提货结算操作
+  domain: contract
+  module: ContractDelivery
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/contractDelivery/settle
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/contractDelivery/settle
+    input: '{"query": {}, "body": {"payOrderId": 999999999, "contractId": 999999999, "deliveryId": 999999999, "deliveryDetailId": 99'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/settle
+    query: {}
+    body:
+      payOrderId: 999999999
+      contractId: 999999999
+      deliveryId: 999999999
+      deliveryDetailId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：提货单不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 28
+    result: biz_reject
+- id: REG-CONTRACT-010
+  title: 合同-DeliveryConfirm-新增提货确认
+  domain: contract
+  module: DeliveryConfirm
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/deliveryConfirm/add
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/deliveryConfirm/add
+    input: '{"query": {}, "body": {"corporationId": 999999999, "categoryId": 999999999, "sellerId": 999999999, "buyerId": 999999999}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/deliveryConfirm/add
+    query: {}
+    body:
+      corporationId: 999999999
+      categoryId: 999999999
+      sellerId: 999999999
+      buyerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 66
+    result: ok
+- id: REG-CONTRACT-011
+  title: 合同-DeliveryConfirm-删除提货确认
+  domain: contract
+  module: DeliveryConfirm
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/deliveryConfirm/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/deliveryConfirm/delete
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: DELETE
+    path: /huanghe/deliveryConfirm/delete
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：提货确认记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: REG-CONTRACT-012
+  title: 合同-DeliveryConfirm-查询提货确认详情
+  domain: contract
+  module: DeliveryConfirm
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/deliveryConfirm/detail
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/deliveryConfirm/detail
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/deliveryConfirm/detail
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：提货确认记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: REG-CONTRACT-013
+  title: 合同-DeliveryConfirm-分页查询提货确认列表
+  domain: contract
+  module: DeliveryConfirm
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/deliveryConfirm/page
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/deliveryConfirm/page
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/deliveryConfirm/page
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 43
+    result: ok
+- id: REG-CONTRACT-014
+  title: 合同-DeliveryConfirm-更新提货确认
+  domain: contract
+  module: DeliveryConfirm
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/deliveryConfirm/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/deliveryConfirm/update
+    input: '{"query": {}, "body": {"id": 999999999, "corporationId": 999999999, "categoryId": 999999999, "sellerId": 999999999, "buy'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/deliveryConfirm/update
+    query: {}
+    body:
+      id: 999999999
+      corporationId: 999999999
+      categoryId: 999999999
+      sellerId: 999999999
+      buyerId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：提货确认记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 33
+    result: biz_reject
+- id: REG-CONTRACT-015
+  title: 合同-TradeTicket-申请单直接提交
+  domain: contract
+  module: TradeTicket
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/tradeTicket/commit
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/tradeTicket/commit
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/tradeTicket/commit
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 31
+    result: biz_reject
+- id: REG-CONTRACT-016
+  title: 合同-TradeTicket-作废申请单
+  domain: contract
+  module: TradeTicket
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/tradeTicket/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/tradeTicket/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/tradeTicket/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 21
+    result: biz_reject
+- id: REG-CONTRACT-017
+  title: 合同-TradeTicket-合同申请申单生效
+  domain: contract
+  module: TradeTicket
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/tradeTicket/takeEffect
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/tradeTicket/takeEffect
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: GET
+    path: /huanghe/tradeTicket/takeEffect
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 21
+    result: biz_reject
+- id: REG-CONTRACT-018
+  title: 合同-TradeTicket-OA审批结果调用
+  domain: contract
+  module: TradeTicket
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/tradeTicket/ttApprove
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/tradeTicket/ttApprove
+    input: '{"query": {"ttId": 999999999, "approveStatus": 1}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/tradeTicket/ttApprove
+    query:
+      ttId: 999999999
+      approveStatus: 1
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 20
+    result: ok
+- id: REG-PAY-001
+  title: 资金-SettlePeriod-确认结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/confirm
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/confirm
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/confirm
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：结期记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: REG-PAY-002
+  title: 资金-SettlePeriod-删除结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/delete
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/delete
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：结期记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 32
+    result: biz_reject
+- id: REG-PAY-003
+  title: 资金-SettlePeriod-根据ID查询结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/settlePeriod/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/settlePeriod/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/settlePeriod/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：结期记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 9
+    result: biz_reject
+- id: REG-PAY-004
+  title: 资金-SettlePeriod-作废结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/invalid
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/invalid
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/invalid
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：结期记录不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 21
+    result: biz_reject
+- id: REG-PAY-005
+  title: 资金-SettlePeriod-条件查询结期（分页）
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 65
+    result: ok
+- id: REG-PAY-006
+  title: 资金-SettlePeriod-新增结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/save
+    input: '{"query": {}, "body": {}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/save
+    query: {}
+    body: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少客户ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: REG-PAY-007
+  title: 资金-SettlePeriod-修改结期
+  domain: pay
+  module: SettlePeriod
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/settlePeriod/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/settlePeriod/update
+    input: '{"query": {}, "body": {}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/settlePeriod/update
+    query: {}
+    body: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少ID
+  _probe:
+    code: 506
+    http: 200
+    ms: 14
+    result: biz_reject
+- id: REG-SYSTEM-001
+  title: 系统-Dict-生成字典枚举类
+  domain: system
+  module: Dict
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/dict/generator
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/dict/generator
+    input: '{"query": {"id": 999999999, "moduleName": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/dict/generator
+    query:
+      id: 999999999
+      moduleName: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 28
+    result: biz_reject
+- id: REG-SYSTEM-002
+  title: 系统-Dict-根据父编码获取子项
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/dict/getByParentCode
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/dict/getByParentCode
+    input: '{"query": {"systemId": 999999999, "parentCode": "QA_NOT_EXIST"}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/dict/getByParentCode
+    query:
+      systemId: 999999999
+      parentCode: QA_NOT_EXIST
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：字典不存在
+  _probe:
+    code: 505
+    http: 200
+    ms: 31
+    result: biz_reject
+- id: REG-SYSTEM-003
+  title: 系统-Dict-条件查询字典
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/dict/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/dict/query
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；list:records
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/dict/query
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 35
+    result: ok
+- id: REG-SYSTEM-004
+  title: 系统-File-单个文件上传
+  domain: system
+  module: File
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/file/singleUpload
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/file/singleUpload
+    input: '{"query": {"file": 1, "bizModule": "QA_PROBE", "bizCategory": "QA_PROBE"}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Current request is not a multipart request
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Current request is not a multipart request
+  _probe:
+    code: 505
+    http: 200
+    ms: 18
+    result: biz_reject
+- id: REG-SYSTEM-005
+  title: 系统-Tag-saveTag
+  domain: system
+  module: Tag
+  type: 可用性
+  priority: P0
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/tag/saveTag
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/tag/saveTag
+    input: '{"query": {}, "body": {"parentId": 999999999, "userId": 999999999, "systemId": 999999999}}'
+    expect: json；http=200；no_leak；code!=505
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=505
+  exec:
+  - method: POST
+    path: /huanghe/tag/saveTag
+    query: {}
+    body:
+      parentId: 999999999
+      userId: 999999999
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=505
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 数据库结构缺失/异常原文外泄
+  _probe:
+    code: 505
+    http: 200
+    ms: 31
+    result: biz_reject
+- id: REG-SYSTEM-006
+  title: 系统-Tag-updateTag
+  domain: system
+  module: Tag
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/tag/updateTag
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/tag/updateTag
+    input: '{"query": {}, "body": {"parentId": 999999999, "userId": 999999999, "systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/tag/updateTag
+    query: {}
+    body:
+      parentId: 999999999
+      userId: 999999999
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 24
+    result: ok
+- id: REG-USER-001
+  title: 用户-User-queryUserPremiseMenu
+  domain: user
+  module: User
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/user/queryUserPremiseMenu
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/user/queryUserPremiseMenu
+    input: '{"query": {"userId": 999999999}, "body": null}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: GET
+    path: /huanghe/user/queryUserPremiseMenu
+    query:
+      userId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 20
+    result: ok
+- id: REG-USER-002
+  title: 用户-User-userLogin
+  domain: user
+  module: User
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/user/userLogin
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/user/userLogin
+    input: '{"query": {}, "body": {"userId": 999999999, "systemId": 999999999, "captchaId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/user/userLogin
+    query: {}
+    body:
+      userId: 999999999
+      systemId: 999999999
+      captchaId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：账户已被锁定，请30分钟后再试
+  _probe:
+    code: 505
+    http: 200
+    ms: 11
+    result: biz_reject

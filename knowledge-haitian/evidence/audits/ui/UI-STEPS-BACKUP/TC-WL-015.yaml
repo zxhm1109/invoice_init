@@ -1,0 +1,43 @@
+id: TC-WL-015
+title: "待发货→发运与在途→完结的状态流转及信息校验"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-03]
+routes: []
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 发运与完结（在途库存联动暂缓）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待发货运单", "承运商/车船号/装运信息", "到达日期/签收量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "待发货态校验承运商/车船号/装运信息并发运至在途"
+  - action: "缺承运商信息尝试发运"
+  - action: "在途态校验到达日期与签收量并完结至已完成"
+assertions:
+  - kind: ui
+    expr: "承运商/车船号/装运信息齐全时转在途、到达日期与签收量合规时转已完成"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.3 发运与完结（在途库存联动暂缓）", note: "正向·发运完结"}
+  - kind: ui
+    expr: "发运信息缺失被拦截；运单在途库存量按第 85 条暂缓、不设计在途数量断言"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.3 发运与完结（在途库存联动暂缓）", note: "反向·校验与暂缓边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, WL, 发运完结, 正向反向]

@@ -1,0 +1,98 @@
+{
+ "caseId": "TC-BL-012",
+ "module": "BL",
+ "title": "\"降级本地通过与 OA 关闭下付款主链路\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "降级模式下本地审核通过付款主链路",
+   "ui": "{route: '/payment/pay/payment', buttons: ['支付', '确定'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "OA 关闭后付款主链路与打标核对",
+   "ui": "{route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "降级模式下本地审核通过付款主链路",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "EXECUTOR_STEP_SKIP：结构化步骤中的按钮在当前真实页面不可见或已禁用，未执行",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "OA 关闭后付款主链路与打标核对",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 1 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-BL-012-A1 跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销",
+   "expected": "跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 2 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%；断言原文=\"跳过推 OA、本地审核通过置已付款并打标、同步核销应付与原账单；OA 恢复后按需补推不重复核销\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "步骤未执行：知识库 2 步均未在页面定位到可操作控件（详细步骤=0，步骤过粗=2，DB变化=0），未发起真实业务操作",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"status\":1}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:59:46%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"pay_payment_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":null,\"futureType\":null,\"warrantType\":null,\"selectValue\":1}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/customer/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/corporation/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/category/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/account/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"memo\":\"\",\"name\":\"\",\"categoryId\":2}}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/account/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"memo\":\"\",\"name\":\"\",\"categoryId\":2}}",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-BL-012.png"
+}

@@ -1,0 +1,47 @@
+id: TC-ST-017
+title: "库存变更手动入库完毕自动完成（累计实入≥调出量、在途归 0）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /warehouse
+  - /warehouse/query
+  - /warehouse/allot
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 库存变更状态机 / §8 D-33（已关闭）"
+  confidence: high
+preconditions:
+  - "存在调拨中库存变更单：调出 10 吨、调拨在途 10 吨"
+data:
+  needs: ["一次全部实入 10 吨", "调出量 10 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "操作调拨入库填实入数量 10（一次全部入库）提交"
+  - action: "查询库存变更单状态、该张入库单与调拨在途量"
+  - action: "在累计实入<调出量的单据上查找人工「完成/确认完成」操作入口"
+assertions:
+  - kind: ui
+    expr: "一次全部入库 10 吨后生成调入仓入库单，单据自动流转已完成、调拨在途量归 0，全程无需人工确认完成操作"
+    oracle: {kind: rule, ref: "rule:StockAllocate.complete.autoOnFullReceipt", note: "用户 2026-12-25 补充裁决（D-33 已关闭）"}
+  - kind: ui
+    expr: "累计实入<调出量时单据保持调拨中，无人工「完成」入口可提前触发完成"
+    oracle: {kind: rule, ref: "rule:StockAllocate.inTransit.transitOnlyWhileMoving", note: "在途仅调拨中计算"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, ST, 库存变更]

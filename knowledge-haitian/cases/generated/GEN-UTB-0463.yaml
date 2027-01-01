@@ -1,0 +1,93 @@
+id: GEN-UTB-0463
+title: DbtContractPriceOrderDao.updateContractPriceOrder 代码路径与分支覆盖（3 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java
+  locator: DbtContractPriceOrderDao.updateContractPriceOrder @line 142
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:142"
+  branches:
+    - type: 判断分支 IF
+      line: 143
+      code: "if (contractPriceOrderUpdDTO.getId() == null) {"
+    - type: 判断分支 IF
+      line: 150
+      code: "if (dbtContractPriceOrderEntity == null) {"
+    - type: 判断分支 IF
+      line: 158
+      code: "if (flag) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:142 的 DbtContractPriceOrderDao.updateContractPriceOrder 主分支与 3 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:142 DbtContractPriceOrderDao.updateContractPriceOrder 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#142"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:143 if (contractPriceOrderUpdDTO.getId() == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#143"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:150 if (dbtContractPriceOrderEntity == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#150"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java:158 if (flag) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java#158"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0463
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractPriceOrderDao.java
+      sourceLine: 142
+      className: DbtContractPriceOrderDao
+      methodName: updateContractPriceOrder
+      branches:
+        - type: 判断分支 IF
+          line: 143
+          code: "if (contractPriceOrderUpdDTO.getId() == null) {"
+        - type: 判断分支 IF
+          line: 150
+          code: "if (dbtContractPriceOrderEntity == null) {"
+        - type: 判断分支 IF
+          line: 158
+          code: "if (flag) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

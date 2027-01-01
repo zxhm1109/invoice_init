@@ -1,0 +1,1129 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-SYSTEM-001
+  title: 系统-Config-deleteConfig
+  domain: system
+  module: Config
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/config/deleteConfig
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/config/deleteConfig
+    input: '{"query": {"configId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/config/deleteConfig
+    query:
+      configId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 9
+    result: ok
+- id: API-SYSTEM-002
+  title: 系统-Config-getConfig
+  domain: system
+  module: Config
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/config/getConfig
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/config/getConfig
+    input: '{"query": {"configKey": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/config/getConfig
+    query:
+      configKey: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 8
+    result: ok
+- id: API-SYSTEM-003
+  title: 系统-Config-queryConfigByCondition
+  domain: system
+  module: Config
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/config/queryConfigByCondition
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/config/queryConfigByCondition
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/config/queryConfigByCondition
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 16
+    result: ok
+- id: API-SYSTEM-004
+  title: 系统-Config-saveOrUpdateConfig
+  domain: system
+  module: Config
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/config/saveOrUpdateConfig
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/config/saveOrUpdateConfig
+    input: '{"query": {}, "body": {"systemId": 999999999}}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: POST
+    path: /huanghe/config/saveOrUpdateConfig
+    query: {}
+    body:
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 60
+    result: ok
+- id: API-SYSTEM-005
+  title: 系统-Dict-删除字典
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/dict/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/dict/delete
+    input: '{"query": {"ids": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/dict/delete
+    query:
+      ids: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 28
+    result: ok
+- id: API-SYSTEM-006
+  title: 系统-Dict-根据ID查询字典
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/dict/getById
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/dict/getById
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/dict/getById
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 29
+    result: ok
+- id: API-SYSTEM-007
+  title: 系统-Dict-下拉选择字典
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/dict/select
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/dict/select
+    input: '{"query": {"systemId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/dict/select
+    query:
+      systemId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 22
+    result: ok
+- id: API-SYSTEM-008
+  title: 系统-Dict-新增字典
+  domain: system
+  module: Dict
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/dict/save
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/dict/save
+    input: '{"query": {}, "body": {"parentId": 999999999, "systemId": 999999999}}'
+    expect: json；http=200；code!=0；msg~缺少
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~缺少
+  exec:
+  - method: POST
+    path: /huanghe/dict/save
+    query: {}
+    body:
+      parentId: 999999999
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~缺少
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：缺少排重字段【dictCode】
+  _probe:
+    code: 505
+    http: 200
+    ms: 7
+    result: biz_reject
+- id: API-SYSTEM-009
+  title: 系统-Dict-更新字典
+  domain: system
+  module: Dict
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - PUT /huanghe/dict/update
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 PUT /huanghe/dict/update
+    input: '{"query": {}, "body": {"parentId": 999999999, "systemId": 999999999}}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: PUT
+    path: /huanghe/dict/update
+    query: {}
+    body:
+      parentId: 999999999
+      systemId: 999999999
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：没有记录ID，无法更新
+  _probe:
+    code: 505
+    http: 200
+    ms: 26
+    result: biz_reject
+- id: API-SYSTEM-010
+  title: 系统-File-根据业务模块、业务ID、文件类型删除文件
+  domain: system
+  module: File
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - DELETE /huanghe/file/delete
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 DELETE /huanghe/file/delete
+    input: '{"query": {"fileId": 999999999, "bizModule": "QA_PROBE", "bizCategory": "QA_PROBE", "bizId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: DELETE
+    path: /huanghe/file/delete
+    query:
+      fileId: 999999999
+      bizModule: QA_PROBE
+      bizCategory: QA_PROBE
+      bizId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 30
+    result: ok
+- id: API-SYSTEM-011
+  title: 系统-File-文件下载
+  domain: system
+  module: File
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/file/download
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/file/download
+    input: '{"query": {"path": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/file/download
+    query:
+      path: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：下载文件不存在!
+  _probe:
+    code: 505
+    http: 200
+    ms: 6
+    result: biz_reject
+- id: API-SYSTEM-012
+  title: 系统-File-文件下载
+  domain: system
+  module: File
+  type: 功能
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/file/downloadZip
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/file/downloadZip
+    input: '{"query": {"path": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；code!=0；msg~不存在
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~不存在
+  exec:
+  - method: GET
+    path: /huanghe/file/downloadZip
+    query:
+      path: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~不存在
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 守卫文案：下载文件不存在!
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-SYSTEM-013
+  title: 系统-File-图片预览
+  domain: system
+  module: File
+  type: 契约
+  priority: P2
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/file/imagePreview
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/file/imagePreview
+    input: '{"query": {"path": "QA_PROBE"}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 待补充
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: null
+    http: 404
+    ms: 23
+    result: not_json
+- id: API-SYSTEM-014
+  title: 系统-File-获取OSS文件预签名预览URL
+  domain: system
+  module: File
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/file/previewUrl
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/file/previewUrl
+    input: '{"query": {"objectKey": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/file/previewUrl
+    query:
+      objectKey: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：OSS存储未启用
+  _probe:
+    code: 506
+    http: 200
+    ms: 19
+    result: biz_reject
+- id: API-SYSTEM-015
+  title: 系统-File-根据业务模块、业务ID、文件类型查询文件
+  domain: system
+  module: File
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/file/query
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/file/query
+    input: '{"query": {"bizModule": "QA_PROBE", "bizCategory": "QA_PROBE", "bizId": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/file/query
+    query:
+      bizModule: QA_PROBE
+      bizCategory: QA_PROBE
+      bizId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 当前环境该查询结果为空，空集属正常（见 testdata/测试数据清单.md 空表）
+  _probe:
+    code: 0
+    http: 200
+    ms: 25
+    result: ok
+- id: API-SYSTEM-016
+  title: 系统-File-图片上传
+  domain: system
+  module: File
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/file/imageUpload
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/file/imageUpload
+    input: '{"query": {"file": 1, "bizModule": "QA_PROBE", "bizCategory": "QA_PROBE"}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Current request is not a multipart request
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Current request is not a multipart request
+  _probe:
+    code: 505
+    http: 200
+    ms: 27
+    result: biz_reject
+- id: API-SYSTEM-017
+  title: 系统-File-多个文件上传
+  domain: system
+  module: File
+  type: 契约
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/file/multiUpload
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/file/multiUpload
+    input: '{"query": {"fileList": 1}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 探测请求体与实际入参不符：Current request is not a multipart request
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 探测请求体与实际入参不符：Current request is not a multipart request
+  _probe:
+    code: 505
+    http: 200
+    ms: 25
+    result: biz_reject
+- id: API-SYSTEM-018
+  title: 系统-FileMigration-预览待迁移文件总数（启动前先看看有多少需要迁）
+  domain: system
+  module: FileMigration
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/file/migration/preview
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/file/migration/preview
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-SYSTEM-019
+  title: 系统-FileMigration-查询迁移进度
+  domain: system
+  module: FileMigration
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/file/migration/progress
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/file/migration/progress
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-SYSTEM-020
+  title: 系统-FileMigration-启动迁移任务（异步执行，不阻塞HTTP请求）
+  domain: system
+  module: FileMigration
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/file/migration/start
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/file/migration/start
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-SYSTEM-021
+  title: 系统-FileMigration-停止迁移任务（安全中断，已迁移的文件不会回滚）
+  domain: system
+  module: FileMigration
+  type: 功能
+  priority: P3
+  status: draft
+  basis: 源码
+  routes:
+  - GET /huanghe/file/migration/stop
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 None /huanghe/file/migration/stop
+    input: '{}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 黑名单：高危副作用
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 黑名单：高危副作用
+- id: API-SYSTEM-022
+  title: 系统-Log-querySysLogByCondition
+  domain: system
+  module: Log
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/log/querySysLogByCondition
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/log/querySysLogByCondition
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/log/querySysLogByCondition
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 27
+    result: ok
+- id: API-SYSTEM-023
+  title: 系统-Tag-deleteTag
+  domain: system
+  module: Tag
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/tag/deleteTag
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/tag/deleteTag
+    input: '{"query": {"id": 999999999}, "body": null}'
+    expect: json；http=200；code=0
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  exec:
+  - method: GET
+    path: /huanghe/tag/deleteTag
+    query:
+      id: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 30
+    result: ok
+- id: API-SYSTEM-024
+  title: 系统-Tag-queryTag
+  domain: system
+  module: Tag
+  type: 功能
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/tag/queryTag
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/tag/queryTag
+    input: '{"query": {}, "body": {"pageNo": 1, "pageSize": 10, "condition": {}}}'
+    expect: json；http=200；code=0；has:data
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:data
+  exec:
+  - method: POST
+    path: /huanghe/tag/queryTag
+    query: {}
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:data
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: 0
+    http: 200
+    ms: 12
+    result: ok

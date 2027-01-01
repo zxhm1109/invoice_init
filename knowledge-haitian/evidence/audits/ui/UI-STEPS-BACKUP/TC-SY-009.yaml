@@ -1,0 +1,43 @@
+id: TC-SY-009
+title: "组织人员 OA 定时同步与本地组织编辑、建号关闭"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-01]
+routes: []
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.1 组织与权限"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["OA组织人员数据", "本地用户与OA人员ID"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "触发定时同步核对人员组织拉取与本地用户OA人员ID落库"
+  - action: "在OA同步正常态尝试本地编辑组织与新建账号"
+  - action: "核对同步人数仅作观测不作断言"
+assertions:
+  - kind: ui
+    expr: "正常态按定时拉取同步组织人员，本地用户保存OA人员ID并与OA对齐"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "正向·OA同步"}
+  - kind: ui
+    expr: "同步正常时关闭组织编辑与本地建号，界面入口不可用且接口直调被拒；同步人数不作断言"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "反向·本地操作关闭"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, SY, 组织同步, 正向反向]

@@ -1,0 +1,40 @@
+id: TC-IN-017
+title: "OA 通过回调生成销项发票并回写已开票量额"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 OA 转诺税通开票与回调"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["开票中开票申请", "OA 通过回调（发票号/票面链接）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "审核通过推 OA 转诺税通并记录 requestid"
+  - action: "触发 OA 通过回调返回发票号与票面链接"
+  - action: "核对销项发票主子表与销售提货订单已开票量额"
+assertions:
+  - kind: ui
+    expr: "审核通过调转单至诺税通、记录 requestid、申请置开票中；回调一并返回审批+开票结果→申请置已开票、自动生成销项发票主子表并回写已开票量额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.3 OA 转诺税通开票与回调", note: "正向·回调闭环"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, OA回调]

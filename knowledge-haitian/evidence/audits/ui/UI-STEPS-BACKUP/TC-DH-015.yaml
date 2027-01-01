@@ -1,0 +1,43 @@
+id: TC-DH-015
+title: "提货单新增申请量超合同可提量拦截与货款账单按总金额生成"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-01]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 提货单新增（按类型）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["合同订单及剩余可提量", "合同单价"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "填写超过合同订单可提量的申请量提交"
+  - action: "填写不超过可提量的申请量提交并核对锁定量"
+  - action: "核对货款账单金额为合同单价乘以提货量、无预付比例拆分"
+assertions:
+  - kind: ui
+    expr: "申请量超过合同订单可提量时创建被拦截、不生成提货单也不锁量"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "反向·超可提量"}
+  - kind: ui
+    expr: "合规申请量创建后锁定对应可提量，货款账单金额按合同单价乘以提货量一次生成、不按预付比例多次拆分"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "正向·锁量与货款账单"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 新增边界, 正向反向]

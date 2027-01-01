@@ -1,0 +1,100 @@
+{
+ "at": "2026-12-31T06:55:58.219Z",
+ "total": 438,
+ "fixable": 393,
+ "keep": 45,
+ "fixableByRoute": {
+  "/payment/payOrder/purchase": 1,
+  "/payment/pay/payment": 1,
+  "/finance/account/customer": 27,
+  "/contract/sale/list": 42,
+  "/contract/purchase/list": 18,
+  "/setting/client_manage/customer": 24,
+  "/delivery/sale/apply": 21,
+  "/delivery/purchase/apply": 4,
+  "/delivery/purchase/deliveryLetter": 2,
+  "/delivery/sale/confirm": 1,
+  "/contract/sale/reverse": 23,
+  "/ftrm/pricingManger/pricingList": 4,
+  "/finance/invoice/income": 40,
+  "/finance/invoice/invoiceDetailPurchase/invoice": 12,
+  "/setting/basic/category": 1,
+  "/setting/common/goods": 2,
+  "/setting/basic/currency": 3,
+  "/setting/basic/unit": 8,
+  "/setting/common/marketPrice": 8,
+  "/setting/common/corporation": 3,
+  "/setting/common/warehouse": 6,
+  "/finance/bank-satement/receive": 2,
+  "/warehouse/warrant": 64,
+  "/warehouse/inventory": 4,
+  "/system/menu": 30,
+  "/customer/user": 4,
+  "/system/permission": 1,
+  "/system/role": 2,
+  "/logistics/waybill": 35
+ },
+ "keepSample": [
+  {
+   "id": "TC-BL-028",
+   "route": "/finance/account/customer",
+   "action": "- action: \"对资金对象为交易所的 WT 合同模拟 OA APPROVAL 生效，查询合同账户与初始保证金账单的客商字段\"",
+   "cls": "not-impl:OA 回调外联（轨道 2 联调）"
+  },
+  {
+   "id": "TC-BL-029",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"通过 CBS8 同步/手工录入/Excel 模板导入交易所入金付款流水（flow_biz_type=2），绑定「期货交",
+   "cls": "not-impl:CBS8/交易所外联（CR-009）"
+  },
+  {
+   "id": "TC-BL-029",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"将入金付款流水按同主体+同币种+同客商 1:N 拆分认领到 2 张仓单采购账单（其中 1 张已有未发起的 10 待支付",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-029",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"导入交易所出金收款流水（flow_biz_type=3），同三同 1:N 认领到 2 张仓单销售账单\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-029",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"对普通客商货款付款流水尝试直接进入拆分认领绕过应付→付款申请单，观察拦截\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-030",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"对 10 待认领纯调拨流水点击「标记无需认领」，查询状态\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-030",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"对 20 部分认领流水点击「标记无需认领」并查询状态与已认领金额\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-030",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"分别对两条 40 无需认领流水点击「撤销无需认领」，查询回退状态与可认领余额\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-033",
+   "route": "/base/bankAccount",
+   "action": "- action: \"在我方银行账户主数据维护页将薪酬专户「同步 CBS 流水」开关置为关\"",
+   "cls": "route-no-catalog"
+  },
+  {
+   "id": "TC-BL-033",
+   "route": "/finance/account/bank-satement",
+   "action": "- action: \"触发 CBS8 3.1.4 定时/手动同步并核对 accountNoList 与入库结果\"",
+   "cls": "not-impl:CBS8/交易所外联（CR-009）"
+  }
+ ],
+ "note": "fixable=路由在真源控件目录且有控件，环境恢复后可批量补 buttons/fields 并复测；keep=依赖未实现外联/无目录路由，保留诚实阻塞"
+}

@@ -1,0 +1,27 @@
+{
+  "total": 5,
+  "repeats": [],
+  "byUrl": [
+    {
+      "api": "GET http://public.inner.ai-xinke.com/trial-ctrm/version.json",
+      "method": "GET",
+      "count": 3,
+      "params": "",
+      "status": {
+        "200": 3
+      },
+      "repeat": false
+    },
+    {
+      "api": "GET http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUserPremiseMenu",
+      "method": "GET",
+      "count": 2,
+      "params": "",
+      "status": {
+        "200": 1
+      },
+      "repeat": false
+    }
+  ],
+  "errors": []
+}

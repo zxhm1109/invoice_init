@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-22T02:46:06.120Z",
+  "sources": {
+    "frontend": {
+      "dir": "frontend"
+    },
+    "backend": {
+      "dir": "backend"
+    },
+    "tables": {
+      "dir": "db"
+    }
+  },
+  "summary": {
+    "modules": 2,
+    "apis": 2,
+    "tables": 1,
+    "with_api": 2
+  },
+  "modules": [
+    {
+      "module_id": "M-CONTRACT-FIXED-PRICE-CREATE-C86050",
+      "route": "/contract/fixed-price/create",
+      "name": "",
+      "title": "",
+      "source_file": "frontend/routes.js",
+      "api": [
+        "/api/fixedPrice",
+        "/contract/create"
+      ],
+      "tables": [
+        "dbt_fixed_price_contract"
+      ],
+      "confidence": "medium",
+      "status": "draft"
+    },
+    {
+      "module_id": "M-CONTRACT-FIXED-PRICE-LIST-BDDA34",
+      "route": "/contract/fixed-price/list",
+      "name": "",
+      "title": "",
+      "source_file": "frontend/routes.js",
+      "api": [
+        "/api/fixedPrice",
+        "/contract/create"
+      ],
+      "tables": [
+        "dbt_fixed_price_contract"
+      ],
+      "confidence": "medium",
+      "status": "draft"
+    }
+  ]
+}

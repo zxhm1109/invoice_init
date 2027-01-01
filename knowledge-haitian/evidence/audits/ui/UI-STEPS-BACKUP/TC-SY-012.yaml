@@ -1,0 +1,43 @@
+id: TC-SY-012
+title: "合同六页签及提货/运单/出入库/发票台账按公司数据隔离"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P3
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-02]
+routes: []
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.1 组织与权限"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["A、B两公司业务单据", "仅A公司业务范围账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "以A公司角色登录逐页签查看合同六页签与提货/运单/出入库/发票台账"
+  - action: "以A公司账号按条件查询B公司单据或直调详情接口"
+  - action: "核对汇总统计与明细是否均按业务范围过滤"
+assertions:
+  - kind: ui
+    expr: "合同六页签及提货、运单、出入库、发票等台账均按业务范围隔离，A公司角色只见本公司数据，汇总与明细一致"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "正向·台账隔离"}
+  - kind: ui
+    expr: "跨公司条件查询与详情接口直调被拦，不泄露B公司单据"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "反向·跨公司拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, SY, 数据隔离, 正向反向]

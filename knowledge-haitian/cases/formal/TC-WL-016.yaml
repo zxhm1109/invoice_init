@@ -1,0 +1,47 @@
+id: TC-WL-016
+title: "已完结运单禁作废与待发货/在途作废及附件保留"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-04]
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 作废与附件"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已完成/待发货/在途运单", "回单附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对已完结运单尝试界面与作废"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "对待发货/在途运单执行作废并核对回单附件"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "上传回单附件核对落库"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "已完结运单作废被拦（界面与两层）；待发货/在途作废放行、附件保留"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.4 作废与附件", note: "正向+反向·作废边界"}
+  - kind: ui
+    expr: "回单附件统一落文件记录并挂运单，可在文档中心按单据汇总查询与下载；在途量释放按第 85 条暂缓"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.4 作废与附件", note: "正向·附件"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, WL, 作废附件, defect-regression]
+

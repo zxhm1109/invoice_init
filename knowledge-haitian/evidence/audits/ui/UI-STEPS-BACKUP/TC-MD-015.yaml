@@ -1,0 +1,40 @@
+id: TC-MD-015
+title: "计量单位新增启停与停用后不被商品及新单据引用"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P2
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-06]
+routes: []
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["计量单位", "引用单位商品"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增并启用计量单位"
+  - action: "停用已被商品引用的计量单位"
+  - action: "新建商品与新单据尝试选用停用单位"
+assertions:
+  - kind: ui
+    expr: "计量单位新增/启用成功；停用后不可被商品与新单据引用并提示已停用"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "正向+反向·引用拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, MD, 计量单位]

@@ -1,0 +1,43 @@
+id: TC-BL-016
+title: "各业务事件自动生成账单触发点与伴生授信还款1:1挂接"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-01]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.1 账单生成与手工账单"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["生效合同", "提货审核与结算单据", "定价TT审核通过", "伴生授信还款父账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "逐一触发合同生效、提货审核/结算、结算补款/退款、定价TT审核完成、变更/拆分保证金、账户余额提现"
+  - action: "核对各触发点生成的账单类型与待核销状态"
+  - action: "核对伴生授信还款与父账单1:1挂接"
+assertions:
+  - kind: ui
+    expr: "初始保证金、货款、结算补款/退款、变更/拆分保证金、余额提现付款账单在各自触发点生成待核销账单，点价保证金在定价TT审核完成后自动生成"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.1 账单生成与手工账单", note: "正向·触发点"}
+  - kind: ui
+    expr: "伴生授信还款与父账单1:1挂接，不独立触发额外账单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.1 账单生成与手工账单", note: "正向·伴生挂接"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 账单生成]

@@ -1,0 +1,44 @@
+id: TC-SY-016
+title: "OA 统一回调规律：通过带审批与业务结果、驳回仅状态回"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-04]
+routes: ["/system/menu"]
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.2 SSO 与 OA 底座"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["合同/资金/发票审批回调报文"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别模拟合同、资金、发票通过回调核对审批结果与业务结果"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "分别模拟驳回回调核对仅状态回传"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "核对各业务方案承接一致"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "通过回调同时携带审批结果与业务结果并驱动业务落账，驳回回调仅回状态不改业务数据，三业务模块承接一致"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.2 SSO 与 OA 底座", note: "正向+反向·回调规律"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, SY, 回调规律]
+

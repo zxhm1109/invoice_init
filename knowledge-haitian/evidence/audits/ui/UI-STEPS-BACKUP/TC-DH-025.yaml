@@ -1,0 +1,43 @@
+id: TC-DH-025
+title: "结算两段流转与单价数量解耦（手调不改合同量）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-06]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 结算"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["待结算提货单", "合同加权均价/暂定价", "结算审核通过/不通过场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "提交结算确认核对进入结算中、审核通过进入已完成"
+  - action: "手调结算单价与结算数量核对合同定价与可提量"
+  - action: "结算审核不通过核对结算数据重置与状态回退"
+assertions:
+  - kind: ui
+    expr: "待结算经提交结算确认到结算中、审核通过到已完成，结算单价默认带合同加权均价或暂定价且可手调、结算数量可取可不取出入库数"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.4 结算", note: "正向·两段与解耦"}
+  - kind: ui
+    expr: "单价数量手调只影响结算金额与结算账单，不改合同定价/合同量/可提量；审核不通过重置结算数据回退"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.4 结算", note: "正向+反向·边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 结算, 正向反向]

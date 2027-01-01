@@ -1,0 +1,55 @@
+id: TC-PERF-01
+title: 登录/SSO 并发梯度性能
+layer: api
+domain: system
+module: SY
+type: 性能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-02
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §3.7 性能
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 按 perf/locustfile.py 固定梯度执行 10/30/50/80 VU 阶梯 5min+稳态 15min；采集响应时间、错误率、资源水位
+- action: 与 perf/baseline.json 对比并产出同构报告
+assertions:
+- kind: manual
+  expr: 10/30/50/80 VU 阶梯 5min+稳态 15min；采集响应时间、错误率、资源水位：候选 SLO 与资源水位（CPU≤70%/内存≤80%/DB连接≤80%）待负责人确认
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 性能
+    note: 性能设计
+- kind: manual
+  expr: 差异>10% 告警并附瓶颈定位证据；未授权 execute 前不得判达标（负向）
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.7 性能
+    note: 未实测/负向
+exec: []
+exec_note: api 层接口压测（perf/locustfile.py），并发梯度按恒创全员约 80 人校准为 10/30/50/80 VU；候选 SLO（CPU≤70%/内存≤80%/DB连接≤80%/错误率≤1%）须负责人书面确认后方可判达标，未授权 execute 前不得判达标。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags: [非功能参考, 不进自动执行,
+- V2.0补建
+- 非功能-性能
+- 未实测
+- api层压测
+- SLO待确认

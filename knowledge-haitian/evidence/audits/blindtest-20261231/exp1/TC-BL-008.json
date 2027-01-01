@@ -1,0 +1,114 @@
+{
+ "caseId": "TC-BL-008",
+ "module": "BL",
+ "title": "\"应付单独立菜单与生成/单笔应付触发付款申请单\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "检查前端应付单菜单与 1:1 派生",
+   "ui": "{route: '/payment/pay/payment', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "对单张应付发起支付并触发付款申请单",
+   "ui": "{route: '/payment/pay/payment', buttons: ['支付', '确定'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "检查付款申请单字段与人工新建入口（一期无人工新建）",
+   "ui": "{route: '/payment/pay/payment', buttons: [], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "index": 1,
+   "action": "检查前端应付单菜单与 1:1 派生",
+   "clicked": [
+    "查询"
+   ],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "index": 2,
+   "action": "对单张应付发起支付并触发付款申请单",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "EXECUTOR_STEP_SKIP：结构化步骤中的按钮在当前真实页面不可见或已禁用，未执行",
+   "messages": []
+  },
+  {
+   "index": 3,
+   "action": "检查付款申请单字段与人工新建入口（一期无人工新建）",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "STEP_CHAIN_BROKEN：前置步骤 2 未成功，本步骤停止执行",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-BL-008-A1 前端独立露出应付单菜单；应付与账单 1:1、非每账单都有应付；单笔应付发起支付自动生成 1:1 付款申请单、进入付款中、无人工新建入口",
+   "expected": "前端独立露出应付单菜单；应付与账单 1:1、非每账单都有应付；单笔应付发起支付自动生成 1:1 付款申请单、进入付款中、无人工新建入口；核心字段＝关联应付单/账单 ID/requestid/OA 审批 ID/OA 回调付款流水号",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 3 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=1次[查询] 真实请求=1条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%,0%；断言原文=\"前端独立露出应付单菜单；应付与账单 1:1、非每账单都有应付；单笔应付发起支付自动生成 1:1 付款申请单、进入付款中、无人工新建入口；核心字段＝关联应付单/账单 ID/reque\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "知识库业务断言未取得可确证证据（1 条；真实交互=1步，DB变化=0；STEP_NOT_EXECUTED：步骤未执行：知识库 3 步均未在页面定位到对应控件/保存动作，BL 业务单据未实际创建（属执行器覆盖缺口或步骤需细化））",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/category/select",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=pay_payment_type&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=pay_payment_status&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/total",
+   "postData": "{\"bizTypes\":null,\"dictCode\":\"pay_payment_status\",\"totalUrl\":null,\"totalParams\":{},\"salesType\":null,\"futureType\":null,\"warrantType\":null,\"selectValue\":1}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"status\":1}}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/dict/getByParentCode?parentCode=pay_payment_type&systemId=1",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"status\":1}}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/payPayment/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"status\":1}}",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-BL-008.png"
+}

@@ -1,0 +1,52 @@
+{
+ "caseId": "TC-MD-005",
+ "module": "MD",
+ "title": "\"市场价格台账手工录入/编辑/删除与 Excel 导入（仅台账维护）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "手工录入/编辑/删除价格记录｜入口=/setting/common/goods｜按钮=「新增」/「修改」",
+   "ui": "{route: '/setting/common/marketPrice', buttons: ['新增', '修改'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "Excel 导入并检查取价口径",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "上传附件并核对本期仅台账维护、不含 BI 视图与风控联动",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "API 造数（POST /huanghe/marketPrice/save，与 UI 同接口同 token）",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对 + UI 列表核验",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-005-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "API 造数失败：http=200 resp={\"success\":false,\"message\":\"该报价日期、品类、期货合约、取价口径已存在市场价格记录\",\"code\":506,\"data\":null,\"pageNum\":0,\"pageSize\":0,\"totalCount\":0,\"totalPage\":0}"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

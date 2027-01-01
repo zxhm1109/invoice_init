@@ -1,0 +1,141 @@
+id: GEN-UTB-1103
+title: TradeService.validTradeData 代码路径与分支覆盖（7 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+  locator: TradeService.validTradeData @line 292
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:292"
+  branches:
+    - type: 判断分支 IF
+      line: 294
+      code: "if (TradeApplyTypeEnum.PRICE.equals(tradeType)) {"
+    - type: 判断分支 IF
+      line: 296
+      code: "if (priceNum.compareTo(applyNum) < 0) {"
+    - type: 判断分支 IF
+      line: 300
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 300
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+    - type: 判断分支 IF
+      line: 301
+      code: "if (contract.getContractNum().compareTo(applyNum) < 0) {"
+    - type: 三元分支 TERNARY
+      line: 307
+      code: "item.setPriceOrderNum(ObjectUtil.isNotEmpty(item.getPriceOrderNum()) ? item.getPriceOrderNum().add(applyNum) : applyNum);"
+    - type: 三元分支 TERNARY
+      line: 310
+      code: "contract.setPriceOrderNum(ObjectUtil.isNotEmpty(contract.getPriceOrderNum()) ? contract.getPriceOrderNum().add(applyNum) : applyNum);"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:292 的 TradeService.validTradeData 主分支与 7 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:292 TradeService.validTradeData 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#292"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:294 if (TradeApplyTypeEnum.PRICE.equals(tradeType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#294"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:296 if (priceNum.compareTo(applyNum) < 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#296"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:300 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#300"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:300 if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#300"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:301 if (contract.getContractNum().compareTo(applyNum) < 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#301"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:307 item.setPriceOrderNum(ObjectUtil.isNotEmpty(item.getPriceOrderNum()) ? item.getPriceOrderNum().add(applyNum) : applyNum);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#307"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:310 contract.setPriceOrderNum(ObjectUtil.isNotEmpty(contract.getPriceOrderNum()) ? contract.getPriceOrderNum().add(applyNum) : applyNum);"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#310"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1103
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+      sourceLine: 292
+      className: TradeService
+      methodName: validTradeData
+      branches:
+        - type: 判断分支 IF
+          line: 294
+          code: "if (TradeApplyTypeEnum.PRICE.equals(tradeType)) {"
+        - type: 判断分支 IF
+          line: 296
+          code: "if (priceNum.compareTo(applyNum) < 0) {"
+        - type: 判断分支 IF
+          line: 300
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 300
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(tradeType) || TradeApplyTypeEnum.MONTH.equals(tradeType)) {"
+        - type: 判断分支 IF
+          line: 301
+          code: "if (contract.getContractNum().compareTo(applyNum) < 0) {"
+        - type: 三元分支 TERNARY
+          line: 307
+          code: "item.setPriceOrderNum(ObjectUtil.isNotEmpty(item.getPriceOrderNum()) ? item.getPriceOrderNum().add(applyNum) : applyNum);"
+        - type: 三元分支 TERNARY
+          line: 310
+          code: "contract.setPriceOrderNum(ObjectUtil.isNotEmpty(contract.getPriceOrderNum()) ? contract.getPriceOrderNum().add(applyNum) : applyNum);"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

@@ -1,0 +1,43 @@
+id: TC-IN-009
+title: "进项发票标准模板导入（蓝字/红字）与红字字段落库"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-01]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 进项发票导入与匹配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["标准 Excel 模板（发票记录表+明细表）", "蓝字进项票", "红字进项票含冲销原票号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按标准模板导入蓝字进项发票并检查主子表"
+  - action: "导入红字进项发票并核对红字标识与冲销原票号"
+  - action: "导入字段缺失/格式错误的模板行"
+assertions:
+  - kind: ui
+    expr: "蓝字/红字均导入生成待分配主子表，红字标识、冲销原票号正确落入"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.1 进项发票导入与匹配", note: "正向·模板导入"}
+  - kind: ui
+    expr: "字段缺失或格式错误行给行级错误提示、不生成错误主子表；模板字段随海天导入信息而定（暂定，见 §4）"
+    oracle: {kind: exploratory, ref: "—", note: "反向·行级校验+待定字段"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, 进项发票]

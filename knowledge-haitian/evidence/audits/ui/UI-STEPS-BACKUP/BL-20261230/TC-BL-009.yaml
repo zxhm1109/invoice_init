@@ -1,0 +1,47 @@
+id: TC-BL-009
+title: "多应付合并付款与付款申请单字段"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-07-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment/pay
+  - /payment/payment
+  - /payment/payment-detail
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-14"
+  confidence: high
+preconditions:
+  - "存在多张待付款应付单"
+data:
+  needs: ["同主体同客户同币种应付", "不同主体/客户/币种应付"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "勾选 N 张同主体同客户同币种应付合并付款"
+  - action: "勾选不同主体/客户/币种应付尝试合并"
+  - action: "核对付款申请单其余字段"
+assertions:
+  - kind: ui
+    expr: "需求待定（付款申请单核心 6 字段之外其余字段待开发确认，见 D-14；已定：合并自动生成 1 张付款申请单 N:1、合并校验同付款主体＋同客户＋同币种、不一致被拦）"
+    oracle: {kind: exploratory, ref: "—", note: "付款申请单核心 6 字段之外其余字段"}
+  - kind: ui
+    expr: "待定项 D-14 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-14"}
+exec: []
+exec_note: "需求待定核心用例（D-14）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-14"
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL, 需求待定]

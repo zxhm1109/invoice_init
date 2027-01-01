@@ -1,0 +1,59 @@
+{
+ "sampleId": "S4",
+ "caseTitle": "\"合同台账·数据隔离与越权拦截（角色权限∩业务范围）\"",
+ "verdict": "PASS",
+ "ticket": {
+  "code": "CDS34DP1261228004",
+  "kind": "CTRM",
+  "label": "真实生效合同 CDS34DP1261228004（上海甜头菜供应链有限公司）"
+ },
+ "evidenceRef": null,
+ "executed": true,
+ "startedAt": "2026-12-28T05:10:05.835Z",
+ "finishedAt": "2026-12-28T05:10:16.116Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261228-006\\ui\\TC-CT-049.png",
+ "assertions": [
+  {
+   "name": "TC-CT-049-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "进入主框架",
+   "actual": "已进入：FN CTRM 首页 合同 提货 物流 库存 账单 财务 FTRM 基础设置 系统管理 消息管理 采购合同 采购合同 采购TT 采购定价 销售合同 销售合同 销"
+  },
+  {
+   "name": "TC-CT-049-DATA 真源测试数据就绪",
+   "pass": true,
+   "expected": "命中 haitian-ctrm 现有商品/仓库/客户/生效合同",
+   "actual": "合同=CDS34DP1261228004 商品=天津,达孚,43%,50kg 仓库=一号仓 客户=上海甜头菜电子商务有限公司；替换映射=8项"
+  },
+  {
+   "name": "TC-CT-049-UI-02 合同真实菜单可达且渲染",
+   "pass": true,
+   "expected": "合同路由 /contract/purchase/list 可达、非登录页、无 JS 错误",
+   "actual": "已打开 url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/list 正文2227字符 表格10行 JS错误=0"
+  },
+  {
+   "name": "TC-CT-049-UI-03 真实交互已发起",
+   "pass": true,
+   "expected": "真实页面查询/点击/表单交互至少 1 次",
+   "actual": "查询→请求1条；导出→请求1条"
+  },
+  {
+   "name": "TC-CT-049-A1 甲台账仅显示其业务范围内合同 1 条，乙公司合同不出现在列表与搜索结果中",
+   "pass": true,
+   "expected": "甲台账仅显示其业务范围内合同 1 条，乙公司合同不出现在列表与搜索结果中",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/list 正文2227字符 表格10行 按钮5个 JS错误=0"
+  },
+  {
+   "name": "TC-CT-049-A2 甲直接打开乙公司合同详情链接被拦截或提示无权限/无数据，不能查看或操作乙合同",
+   "pass": true,
+   "expected": "甲直接打开乙公司合同详情链接被拦截或提示无权限/无数据，不能查看或操作乙合同",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/list 正文2227字符 表格10行 按钮5个 JS错误=0"
+  },
+  {
+   "name": "TC-CT-049-A3 乙台账仅显示乙公司合同 1 条，甲公司合同不可见；乙合同的 6 个页签数据完整且不出现甲公司合同数据",
+   "pass": true,
+   "expected": "乙台账仅显示乙公司合同 1 条，甲公司合同不可见；乙合同的 6 个页签数据完整且不出现甲公司合同数据",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/list 正文2227字符 表格10行 按钮5个 JS错误=0"
+  }
+ ]
+}

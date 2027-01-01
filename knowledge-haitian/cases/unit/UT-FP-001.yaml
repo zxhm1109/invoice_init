@@ -1,0 +1,52 @@
+id: "UT-FP-001"
+title: "calc_lots 含税手数换算等价类与 HALF_UP 边界"
+layer: "unit"
+domain: "fp"
+module: "FP"
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-02-02"
+routes: []
+source:
+  file: "requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md"
+  locator: "§3.1 含税手数换算"
+  confidence: "high"
+preconditions:
+- "按 03 定稿公式与 RULES.yaml 登记口径核对，使用合成数据集"
+data:
+  needs:
+  - "apply_num/future_rate/tax_rate 黄金值组"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "取 apply_num=100、future_rate=10、tax_rate=0.13 计算 calc_lots 并与旧公式 *(1-tax_rate) 结果比对"
+- action: "取 apply_num=5.65、future_rate=10、tax_rate=0.13 验证 0.5 手 HALF_UP 进位边界"
+- action: "取 apply_num=56.5、future_rate=10、tax_rate=0.13 验证整除 5 手与 request_lots 手工微调正整数限制"
+- action: "构造 future_rate=0 或品类税率系数缺失的组合，观察是否提示而非静默按 0/1 算错"
+assertions:
+- kind: "field"
+  expr: "calc_lots = HALF_UP(apply_num / (future_rate * (1 + tax_rate)), 0)：100/(10*1.13)=8.8496→9 手，而非旧公式 100/(10*0.87)→11 手，且已除 (1+tax_rate) 未漏除"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§3.1 含税手数换算", note: "03 定稿 Bug 纠偏"}
+- kind: "field"
+  expr: "5.65/(10*1.13)=0.5 按 HALF_UP 进位为 1 手；56.5/(10*1.13)=5.0 精确 5 手，request_lots 默认=calc_lots 且手工微调仅允许 >=1 整数"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "2026-12-30 定稿对齐"}
+- kind: "field"
+  expr: "future_rate <=0 或 tax_rate 缺失时提示并阻断计算，不落 calc_lots=0 或静默按 1 计算"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "纯计算规则；接口路径与控件真源待开发提测后补齐，未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L1规则单元"
+- "CR-含税手数"

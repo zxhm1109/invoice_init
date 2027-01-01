@@ -1,0 +1,52 @@
+id: TC-DH-008
+title: "结算两段流转/单价数量解耦/不支持再次结算与退还合同"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-008"
+  confidence: high
+preconditions:
+  - "提货单（经仓）：申请量 20 吨、合同单价 11866.56 元/吨，出库完成=待结算，货款账单 237331.20 元待核销"
+  - "合同已点价 21.25 吨、加权均价 12485.68 元/吨"
+data:
+  needs: ["待结算提货单 20 吨", "结算审核账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对该提货单点击提交结算确认，查结算单价默认值与结算量，确认进入结算中；对结算审核执行驳回后重新提交"
+  - action: "结算审核通过，查结算金额、结算账单与提货单状态"
+  - action: "查合同已定价量、加权均价、合同量与可提量"
+  - action: "对已完成提货单查再次结算入口与「退还合同」入口"
+assertions:
+  - kind: ui
+    expr: "提交结算确认后待结算→结算中；结算单价默认带已点价加权均价 12485.68 元/吨（未点价带暂定价）、结算量=出入库量 20 吨；结算审核驳回后退回待结算、量继续占用"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 两段流转"}
+  - kind: ui
+    expr: "结算审核通过后=已完成；结算金额=12485.68×20=249713.60 元，与已生货款 237331.20 元差额生成结算补款账单 12382.40 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 多退少补"}
+  - kind: ui
+    expr: "结算单价可手调但不影响合同定价：合同已定价量 21.25 吨、加权均价 12485.68 元/吨、合同量与可提量均不变（结算单价数量解耦、不做硬控制）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 解耦"}
+  - kind: ui
+    expr: "已完成提货单无再次结算入口，重复发起结算被拦截；「退还合同」分支前端隐藏、后端接口移除并对返回拒绝（settleMethod=2 已彻底移除）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "负向；结算审核不回滚已完成出入库"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]

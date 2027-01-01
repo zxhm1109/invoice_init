@@ -1,0 +1,46 @@
+id: TC-BL-019
+title: "部分核销/付满记录与定金抵扣人工控制"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.2 账单核销"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["带保证金占用的合同与货款账单", "部分核销金额"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "部分核销与定金抵扣人工控制"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+  - action: "付满后账单状态与记录核对"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "部分核销置核销中、付满置已核销，写核销记录并实时扣减归还余额/额度，保证金与授信并用时分别记录金额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "正向·部分与付满"}
+  - kind: ui
+    expr: "货款账单不自动抵扣定金；系统预填抵扣金额供人工修改、可抵可不抵，抵扣额加其他实付等于核销额并扣减定金占用"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "正向+反向·人工控制抵扣"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, BL, 部分核销与抵扣, 正向反向]
+
+

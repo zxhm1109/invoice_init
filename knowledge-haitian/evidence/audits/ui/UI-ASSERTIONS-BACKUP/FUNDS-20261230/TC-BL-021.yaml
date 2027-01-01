@@ -1,0 +1,47 @@
+id: TC-BL-021
+title: "合同账户1:1、两类收支与合同间转款/余额退回"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-03]
+routes:
+  - /finance/account/customer
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.3 合同账户"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["生效合同账户", "现金账户", "两合同间保证金划转"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "合同账户 1:1 与两类收支核对（账户明细）"
+    ui: {route: '/finance/account/customer', buttons: ['查看明细'], fields: []}
+  - action: "合同间转款与余额退回"
+    ui: {route: '/finance/account/customer', buttons: ['账户划转', '确定', '余额提现', '确定'], fields: ['划转金额']}
+assertions:
+  - kind: ui
+    expr: "合同生效生成1:1合同账户，记录业务与划转两类收支，合同详情实时展示余额与明细；合同间转款及余额退回现金账户流水可追溯"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.3 合同账户", note: "正向·账户与转款"}
+  - kind: ui
+    expr: "超过账户可用余额的转款或余额退回被拦截、不产生负余额"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.3 合同账户", note: "反向·余额不足"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 合同账户, 正向反向]
+
+

@@ -1,0 +1,27 @@
+{
+  "id": "TC-743990-01",
+  "featureId": "FEAT-F307743990",
+  "title": "创建一口价采购合同",
+  "module_id": "",
+  "layer": "e2e",
+  "priority": "P0",
+  "oracle": "spec",
+  "status": "executable",
+  "reused": true,
+  "use": [
+    "M-FP-CREATE/create"
+  ],
+  "args": {
+    "code": "QA-FP-001"
+  },
+  "assertions": [
+    {
+      "kind": "spec",
+      "expr": "创建一口价采购合同"
+    }
+  ],
+  "expect": {
+    "verdict": "PASS"
+  },
+  "source": "baseline"
+}

@@ -1,0 +1,49 @@
+id: TC-BL-025
+title: "OA回调通过两步闭环、驳回、幂等防重与降级补推不重复核销"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-05]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.5 OA 回调与降级"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["推OA付款申请单与requestid", "通过/驳回/重复回调报文"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】凭requestid模拟通过回调逐步核对申请单已付款与应付核销、按流水号建流水并认领原账单"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】模拟驳回回调核对申请单已驳回与应付回退待付款且无流水"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】重复同一requestid回调并核对幂等"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】OA关闭本地通过后恢复OA按需补推"
+    ui: {route: '/payment/payOrder/sales', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "通过回调按①申请单已付款并核销1~N应付单、②按回调流水号建流水认领原账单逐步执行，前序未完成则后序不发生；驳回回调置已驳回、应付回退待付款、无流水"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.5 OA 回调与降级", note: "正向·两步闭环与驳回"}
+  - kind: ui
+    expr: "同一requestid重复回调不重复建流水/核销，付款中禁重复发起，源账单作废联动应付作废；降级补推不重复核销"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.5 OA 回调与降级", note: "反向·幂等与降级"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, OA回调, 正向反向]
+

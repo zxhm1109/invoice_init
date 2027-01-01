@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "root": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\repos\\ctrm-backend",
+  "scanned_at": "2026-12-15T01:04:48Z",
+  "total_files": 1761,
+  "source_files": 1674,
+  "other_files": 87,
+  "truncated": false,
+  "max_files": 20000,
+  "languages": {
+    "Java": 1655,
+    "SQL": 19
+  },
+  "primary_language": "Java",
+  "test_frameworks": [],
+  "test_files": [
+    "ctrm-approval/src/test/java/com/funong/ctrm/approval/service/impl/ApprovalApplyServiceImplTest.java",
+    "ctrm-approval/src/test/resources/application-test.yml",
+    "ctrm-common/src/main/java/com/funong/ctrm/common/util/ListMergeUtilsTest.java",
+    "ctrm-matrix/src/test/java/com/funong/matrix/FunongMatrixApplicationTests.java"
+  ],
+  "test_file_count": 4,
+  "feature_files": [],
+  "gherkin_step_dirs": [],
+  "dependency_files": [
+    "ctrm-approval/pom.xml",
+    "ctrm-base/pom.xml",
+    "ctrm-common/pom.xml",
+    "ctrm-contract/pom.xml",
+    "ctrm-esb/pom.xml",
+    "ctrm-forward/pom.xml",
+    "ctrm-matrix/pom.xml",
+    "ctrm-pay/pom.xml",
+    "ctrm-report/pom.xml",
+    "ctrm-rule/pom.xml",
+    "ctrm-stock/pom.xml",
+    "ctrm-support/pom.xml",
+    "ctrm-web/ctrm-web-huanghe/pom.xml",
+    "ctrm-web/ctrm-web-kunlun/pom.xml",
+    "ctrm-web/pom.xml",
+    "pom.xml"
+  ],
+  "ci_systems": [],
+  "coverage_configs": [],
+  "process_documents": [],
+  "notes": [
+    "未发现 .feature 文件，无法判断项目是否采用 Gherkin/BDD"
+  ]
+}

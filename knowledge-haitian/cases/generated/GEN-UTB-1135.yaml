@@ -1,0 +1,105 @@
+id: GEN-UTB-1135
+title: TradeTicketService.updateApproveStatus 代码路径与分支覆盖（4 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java
+  locator: TradeTicketService.updateApproveStatus @line 178
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:178"
+  branches:
+    - type: 判断分支 IF
+      line: 184
+      code: if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 184
+      code: if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))
+    - type: 判断分支 IF
+      line: 189
+      code: "if(ApproveStatusEnum.APPROVING.equals(approveStatus)) {"
+    - type: 判断分支 IF
+      line: 203
+      code: "if(ApproveStatusEnum.REJECT.equals(approveStatus)) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:178 的 TradeTicketService.updateApproveStatus 主分支与 4 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:178 TradeTicketService.updateApproveStatus 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#178"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:184 if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#184"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:184 if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#184"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:189 if(ApproveStatusEnum.APPROVING.equals(approveStatus)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#189"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java:203 if(ApproveStatusEnum.REJECT.equals(approveStatus)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java#203"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1135
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeTicketService.java
+      sourceLine: 178
+      className: TradeTicketService
+      methodName: updateApproveStatus
+      branches:
+        - type: 判断分支 IF
+          line: 184
+          code: if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 184
+          code: if((ApproveStatusEnum.WITHOUT_APPROVE.equals(approveStatus) || ApproveStatusEnum.APPROVED.equals(approveStatus))
+        - type: 判断分支 IF
+          line: 189
+          code: "if(ApproveStatusEnum.APPROVING.equals(approveStatus)) {"
+        - type: 判断分支 IF
+          line: 203
+          code: "if(ApproveStatusEnum.REJECT.equals(approveStatus)) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

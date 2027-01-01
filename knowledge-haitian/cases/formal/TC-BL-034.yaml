@@ -1,0 +1,41 @@
+id: "TC-BL-034"
+title: "CR-010 P0 最高优直通 PayApplyRemark2 与 L2 黑名单一票否决"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-05", "REQ-07-06"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§2.2 / §3.2 黑名单 / §7.1 TC-02 TC-03 TC-04", confidence: "high"}
+preconditions: ["付款流水带 PayApplyRemark2 精确命中 CTRM 付款申请单号（摘要含「费/税」字样）", "业务户手续费流水（摘要「电汇手续费」）与结息流水（摘要「季度结息」）", "我方 A 户向 B 户同名内部划转流水"]
+data: {needs: ["PayApplyRemark2 付款流水", "手续费/结息流水", "同名互转流水"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "同步带 PayApplyRemark2 命中付款申请单的付款流水，核对直通与覆盖结果"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "同步手续费/结息/行政税费/薪酬社保类流水，核对黑名单拦截与 filter_reason"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+  - action: "同步我方同名内部互转流水，核对收付双方落 50"
+    ui: {route: '/finance/account/bank-satement', buttons: ['同步'], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "付款(loanType=1)且 PayApplyRemark2 精确命中真实付款申请单号的流水最高优直通（置于黑名单之前）：同键覆盖预建流水/关联付款申请置 30 已认领，绝不二次核销；即使摘要含「费/税」字样也不被黑名单误伤"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#2.2 为什么 PayApplyRemark2 放在黑名单之前", note: "CR-010 TC-02"}
+  - kind: "ui"
+    expr: "命中 L2 黑名单（BLK_BANK_FEE_INT 手续费利息/BLK_HR_ADMIN 薪酬社保行政/BLK_ADMIN_TAX 常规行政税费/BLK_GROUP_POOL 集团资金池/BLK_PAY_NATURE 款项性质码）落 50 其他流水并记录 filter_rule_code 与 filter_reason；2~5 字精确词组不误拦「仓储费/运费/货款」"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.2 第二层：黑名单一票否决", note: "CR-010 TC-03"}
+  - kind: "ui"
+    expr: "我方同名内部互转（oppositeAccount 命中我方 owner_type=1 账号或标准化 oppositeName 等于我方主体名）收付双方均落 50 其他流水"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.2 第二层：黑名单一票否决", note: "CR-010 TC-04"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

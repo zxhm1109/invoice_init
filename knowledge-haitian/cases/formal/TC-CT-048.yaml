@@ -1,0 +1,64 @@
+id: TC-CT-048
+title: "合同列表·6 页签展示与汇总数字（列表与关联载体实时汇总）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-05", "REQ-01-11"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-048"
+  confidence: high
+preconditions:
+  - "生效中采购基差合同：数量 42.5 吨、单价 11866.56 元/吨、合同总金额 504328.80 元；初始保证金比例 5%、初始保证金账单 25216.44 元"
+  - "已完成一次点价：操作量 21.25 吨、申请价格 12485.68 元/吨并OA 首次 APPROVAL 回调生效，定价 TT 审核完成后已生成 1 条追加保证金账单；已定价量 21.25 吨、加权均价 12485.68 元/吨、可点价量 21.25 吨"
+  - "已完成一次提货：提货 10 吨并出库完成，生成货款账单 124856.80 元（10×12485.68）待核销；剩余可提量 32.5 吨"
+  - "该合同自 TT 新增生效后未发起变更/修改/拆分，无子合同"
+data:
+  needs: ["带点价与提货记录的生效中合同", "合同台账 6 页签"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」台账列表，查询该合同行摘要列的数量、已定价量、已提货量与合同状态"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "打开该合同详情「合同订单」页签查询各汇总量与上限变量，再切换「变更记录」页签查询记录条数"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "切换「合同账单」页签查询账单条数、类型、金额、状态与生成时点"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "切换「定价记录」页签查询点价记录条数与量价，再切换「提货订单」页签查询提货单条数与提货量"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "切换「合同溯源」页签查询溯源信息"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "台账列表与「合同订单」页签显示：数量 42.5 吨、已定价量 21.25 吨、可点价量 21.25 吨、已提货量 10 吨、剩余可提量 32.5 吨；已定价+可点价=合同量 42.5 吨、已提+剩余可提=42.5 吨，无重复计算或漏算"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05、REQ-01-11 汇总口径"}
+  - kind: ui
+    expr: "「变更记录」页签为空（无变更 TT）；「合同溯源」页签显示该合同为原始合同、无父子合同链"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 页签内容"}
+  - kind: ui
+    expr: "「合同账单」页签共 3 条：初始保证金 25216.44 元（待核销）、追加保证金 1 条（定价 TT 审核完成后生成；金额按 D-03 口径确认后核对，本用例只判条数与生成时点）、货款账单 124856.80 元（待核销）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 账单页签"}
+  - kind: ui
+    expr: "「定价记录」页签共 1 条：点价量 21.25 吨、单价 12485.68 元/吨，与合同已定价量、加权均价回写一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 定价页签"}
+  - kind: ui
+    expr: "「提货订单」页签共 1 张提货单：提货量 10 吨、已完成，与合同已提货量、剩余可提量一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-05 提货页签"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 台账, 评审增补]
+

@@ -1,0 +1,33 @@
+id: R-HT-004
+statement: 当发生背靠背提货或外贸转口业务时，系统应不产生库存记录、不生成出入库单据，直接进入结算流程
+domain: trade
+module: 多贸易形式 / 不经仓业务（背靠背提货与转口）
+priority: P1
+criticality: A
+acceptance:
+  - 背靠背提货单确认后，库存台账中该商品无在库数量记录
+  - 背靠背提货单不生成入库单与出库单
+  - 外贸转口业务完成后，库存台账中该商品无在库数量记录
+  - 背靠背提货直接生成结算数据，无需经过库存环节
+  - 不经仓业务未涉及我方非销售侧运单时，在途库存亦无记录
+rules:
+  - 背靠背提货单没有库存，直接结算，属现有业务流（非本次新增）
+  - "不经仓={背靠背提货,外贸转口}，均不生成出入库、不写库存台账"
+state_machine:
+  []
+ambiguities: []
+unmeasurable: []
+missing:
+  - 合同台账与 BI 头寸统计的查询入口未在需求正文给出，UI 断言待开发提测后补
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: "inventory_definition.no_warehouse / matrix_6_scenarios[0,5]"
+    confidence: high
+  - file: 负责人裁决记录 2026-12-15
+    locator: 第2条：背靠背提货单没有库存，直接结算的，是现有业务流
+    confidence: high
+status: draft
+req_refs: [R-HT-001]
+owner: ""
+updated: 2026-12-15
+notes: 负责人裁决 2026-12-15：背靠背提货无库存、直接结算，属现有业务流；故优先级由 P3 上调至 P1（现有业务回归必测），定级 A 档（只验无库存记录与结算生成，不验业务逻辑）。

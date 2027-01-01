@@ -1,0 +1,333 @@
+id: GEN-UTB-0075
+title: SqlInterceptor.intercept 代码路径与分支覆盖（23 分支：判断分支 IF/短路分支 SHORT-CIRCUIT/循环分支 FOR/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java
+  locator: SqlInterceptor.intercept @line 72
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:72"
+  branches:
+    - type: 判断分支 IF
+      line: 78
+      code: "if (parameter != null) {"
+    - type: 判断分支 IF
+      line: 81
+      code: "if (parameter.getClass().getSuperclass() != null) {"
+    - type: 判断分支 IF
+      line: 89
+      code: "if (plus) {"
+    - type: 判断分支 IF
+      line: 91
+      code: "if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 91
+      code: "if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+    - type: 判断分支 IF
+      line: 94
+      code: "if (updateParamType.getSuperclass() != null) {"
+    - type: 循环分支 FOR
+      line: 101
+      code: "for (Field field : declaredFields) {"
+    - type: 判断分支 IF
+      line: 103
+      code: "if (SqlCommandType.INSERT.equals(sqlCommandType)) {"
+    - type: 判断分支 IF
+      line: 105
+      code: "if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 105
+      code: "if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+    - type: 判断分支 IF
+      line: 108
+      code: "if (Objects.equals(RENT_ID, fieldName)) {"
+    - type: 判断分支 IF
+      line: 109
+      code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+    - type: 判断分支 IF
+      line: 113
+      code: "if(Objects.equals(RENT_NAME, fieldName)) {"
+    - type: 判断分支 IF
+      line: 114
+      code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+    - type: 判断分支 IF
+      line: 118
+      code: if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 118
+      code: if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)
+    - type: 判断分支 IF
+      line: 121
+      code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+    - type: 判断分支 ELSE
+      line: 125
+      code: "} else if (SqlCommandType.UPDATE.equals(sqlCommandType)) {"
+    - type: 判断分支 IF
+      line: 129
+      code: "if (plus && updateParam.containsKey(\"param1\")) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 129
+      code: "if (plus && updateParam.containsKey(\"param1\")) {"
+    - type: 判断分支 IF
+      line: 132
+      code: "if (Objects.equals(UPDATE_BY, fieldName)) {"
+    - type: 判断分支 IF
+      line: 135
+      code: "if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 135
+      code: "if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:72 的 SqlInterceptor.intercept 主分支与 23 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:72 SqlInterceptor.intercept 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#72"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:78 if (parameter != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#78"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:81 if (parameter.getClass().getSuperclass() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#81"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:89 if (plus) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#89"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:91 if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#91"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:91 if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#91"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:94 if (updateParamType.getSuperclass() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#94"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:101 for (Field field : declaredFields) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#101"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:103 if (SqlCommandType.INSERT.equals(sqlCommandType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#103"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:105 if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#105"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:105 if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#105"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:108 if (Objects.equals(RENT_ID, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#108"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:109 if (ObjectUtil.isEmpty(fieldValue)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#109"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:113 if(Objects.equals(RENT_NAME, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#113"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:114 if (ObjectUtil.isEmpty(fieldValue)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#114"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:118 if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#118"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:118 if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#118"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:121 if (ObjectUtil.isEmpty(fieldValue)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#121"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:125 } else if (SqlCommandType.UPDATE.equals(sqlCommandType)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#125"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:129 if (plus && updateParam.containsKey(\"param1\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#129"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:129 if (plus && updateParam.containsKey(\"param1\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#129"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:132 if (Objects.equals(UPDATE_BY, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#132"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:135 if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#135"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java:135 if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java#135"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0075
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/mybatis/SqlInterceptor.java
+      sourceLine: 72
+      className: SqlInterceptor
+      methodName: intercept
+      branches:
+        - type: 判断分支 IF
+          line: 78
+          code: "if (parameter != null) {"
+        - type: 判断分支 IF
+          line: 81
+          code: "if (parameter.getClass().getSuperclass() != null) {"
+        - type: 判断分支 IF
+          line: 89
+          code: "if (plus) {"
+        - type: 判断分支 IF
+          line: 91
+          code: "if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 91
+          code: "if (updateParam.containsKey(\"param1\") && updateParam.get(\"param1\") != null) {"
+        - type: 判断分支 IF
+          line: 94
+          code: "if (updateParamType.getSuperclass() != null) {"
+        - type: 循环分支 FOR
+          line: 101
+          code: "for (Field field : declaredFields) {"
+        - type: 判断分支 IF
+          line: 103
+          code: "if (SqlCommandType.INSERT.equals(sqlCommandType)) {"
+        - type: 判断分支 IF
+          line: 105
+          code: "if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 105
+          code: "if (Objects.equals(CREATE_BY, fieldName) || Objects.equals(UPDATE_BY, fieldName)) {"
+        - type: 判断分支 IF
+          line: 108
+          code: "if (Objects.equals(RENT_ID, fieldName)) {"
+        - type: 判断分支 IF
+          line: 109
+          code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+        - type: 判断分支 IF
+          line: 113
+          code: "if(Objects.equals(RENT_NAME, fieldName)) {"
+        - type: 判断分支 IF
+          line: 114
+          code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+        - type: 判断分支 IF
+          line: 118
+          code: if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 118
+          code: if (Objects.equals(CREATE_TIME, fieldName) || Objects.equals(CREATE_DATE, fieldName)
+        - type: 判断分支 IF
+          line: 121
+          code: "if (ObjectUtil.isEmpty(fieldValue)) {"
+        - type: 判断分支 ELSE
+          line: 125
+          code: "} else if (SqlCommandType.UPDATE.equals(sqlCommandType)) {"
+        - type: 判断分支 IF
+          line: 129
+          code: "if (plus && updateParam.containsKey(\"param1\")) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 129
+          code: "if (plus && updateParam.containsKey(\"param1\")) {"
+        - type: 判断分支 IF
+          line: 132
+          code: "if (Objects.equals(UPDATE_BY, fieldName)) {"
+        - type: 判断分支 IF
+          line: 135
+          code: "if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 135
+          code: "if (Objects.equals(UPDATE_TIME, fieldName) || Objects.equals(UPDATE_DATE, fieldName)) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

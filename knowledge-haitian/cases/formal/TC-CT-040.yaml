@@ -1,0 +1,57 @@
+id: TC-CT-040
+title: "多商品合同·TT 新增与生效（两行商品明细合计、按行生成合同订单、保证金按总额计算）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01", "REQ-01-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-040"
+  confidence: high
+preconditions:
+  - "品类「豆粕」下已维护商品「豆粕（张家港,喜盈盈,45%,片65kg）」「豆粕（张家港,喜盈盈,45%,片65kg）」，均已维护期货合约「M2708」"
+  - "仓库「海天物理仓」已启用；客户「华东测试客户」保证金比例=5%"
+data:
+  needs: ["两行商品明细的多商品合同", "两行合同订单", "客户保证金比例 5%"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向] 进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗填写贸易方式=内贸、货物类型=完税现货、合同类型=基差，选择客户=益海（泰州）粮油工业有限公司1，切换到「商品明细」页签"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: [], unresolved: false}
+  - action: "[正向] 点击「新增明细」填写第 1 行：商品=豆粕（张家港,喜盈盈,45%,片65kg）、期货合约=M2708、基差价=185.5、暂定价=11866.56、数量=20；点击「新增明细」填写第 2 行：商品=豆粕（张家港,喜盈盈,45%,片65kg）、基差价=185.5、暂定价=12000、数量=17.25"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: [], unresolved: false}
+  - action: "[正向] 点击「保存草稿」后打开该草稿 TT 详情查询商品明细与合计；再将第 2 行数量清空后点击「保存草稿」，观察页面提示，随后恢复数量=17.25"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: [], unresolved: false}
+  - action: "[正向] 对该草稿 TT 点击「提交」，经 OA 首次 APPROVAL 回调生效后进入合同详情查询合同状态、商品明细、合同总金额与合同账单"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 两行商品明细保存成功：第 1 行数量 20 吨、暂定价 11866.56 元/吨、金额 237331.20 元；第 2 行数量 17.25 吨、暂定价 12000.00 元/吨、金额 207000.00 元；商品明细合计数量 37.25 吨、合同总金额 444331.20 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "[正向] OA 首次 APPROVAL 回调生效后合同状态=生效中，生成 1 条合同并含 2 条商品明细：豆粕（张家港,喜盈盈,45%,片65kg）20 吨、金额 237331.20 元；豆粕（张家港,喜盈盈,45%,片65kg）17.25 吨、金额 207000.00 元，合同数量 37.25 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "[正向] 自动生成初始保证金账单 1 条，金额=444331.20×5%=22216.56 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 保证金比例按客户配置"}
+  - kind: ui
+    expr: "[反向] 第 2 行数量为空时点击「保存草稿」被拦截并提示必填，不生成该草稿 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]
+

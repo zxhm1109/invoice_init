@@ -1,0 +1,51 @@
+id: "UT-CT-023"
+title: "CR-009 合同资金对象条件必填与资金账户锚点映射"
+layer: "unit"
+domain: "contract"
+module: "CT"
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-01-01"
+- "REQ-06-01"
+routes: []
+source:
+  file: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md"
+  locator: "§2.1 合同资金对象与账户锚点"
+  confidence: "high"
+preconditions:
+- "交易对手方客商、DCE/ZCE/SHFE/GFEX 期货交易所类型客商已建档启用"
+data:
+  needs:
+  - "ST/WT 合同样本"
+  - "交易对手方与交易所客商"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "对非仓单 bu_code=ST 合同计算资金对象默认值与 fund_customer_id"
+- action: "对标准仓单 bu_code=WT 合同分别以 fund_party_type=1/2 计算资金对象并按 exchange_code 过滤"
+- action: "核对合同下游合同账户、客户现金账户、账单、应付、付款申请与银行流水的 customer_id 来源"
+- action: "核对提货单与进销项发票购/销方客商来源"
+assertions:
+- kind: "field"
+  expr: "非仓单合同 fund_party_type=1 锁定且 fund_customer_id 自动等于交易对手方；WT 仓单可选 1 交易对手方或 2 已建档「期货交易所」类型客商（按 exchange_code 匹配 DCE/ZCE/SHFE/GFEX）"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md#§2.1 资金对象", note: "02 V1.1 CR-009"}
+- kind: "field"
+  expr: "合同账户、客户现金账户、账单、应付、付款申请、收付款流水 customer_id 一律继承 fund_customer_id；提货单与进销项发票购/销方始终锚定交易对手方，货票流与资金流解耦"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "纯规则校验；接口路径与控件真源待开发提测后补齐，未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L1规则单元"
+- "CR-009"

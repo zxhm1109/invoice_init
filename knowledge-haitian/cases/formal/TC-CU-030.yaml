@@ -1,0 +1,48 @@
+id: TC-CU-030
+title: "期初导入（客商 T02 / 银行账户 T01）正反向与唯一性校验"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P2
+criticality: B
+core: false
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02, REQ-09-08]
+routes: ["/setting/client_manage/customer"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.2 客商主档状态与操作矩阵（新增/期初导入 T02）/ §2.3 独立银行账户状态与默认操作矩阵（新增/导入 T01）"
+  confidence: high
+preconditions:
+  - "已按 §1.2/§1.3 准备合法与非法的期初导入模板各 1 份（客商模板含企业/个人两类行；银行账户模板含主体/客户两类归属行）"
+  - "导入入口（客商 T02、银行账户 T01）已在页面开放；测试账号具备导入权限"
+data:
+  needs: ["客商期初导入模板", "银行账户期初导入模板", "非法行样本（缺必填/证件非法/账号重复）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记导入批次与回滚顺序
+steps:
+  - action: "用合法客商模板执行期初导入（含 1 行企业客商与 1 行个人客商），查询导入结果与客商档案"
+  - action: "用含非法行的客商模板导入：企业行缺 credit_code、个人行 id_card_no 为 17 位、customer_code 与库中重复各 1 行，观察整批/逐行报错方式"
+  - action: "用合法银行账户模板执行期初导入（主体与客户归属各 1 行，主体行勾选默认），查询账户与默认标记"
+  - action: "用含非法行的银行账户模板导入：同归属 account_no 重复、currency 非法枚举各 1 行，观察报错与是否部分入库"
+assertions:
+  - kind: ui
+    expr: "合法客商模板导入成功：企业/个人客商均按 §2.2 新建行规则落库（status=1、is_black=0、证件按 nature 校验），导入结果明细可查"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵（新增/期初导入 T02）", note: "正向·导入落库"}
+  - kind: ui
+    expr: "非法行导入被拒绝或整批回滚（按系统导入策略二选一，实测登记），不生成非法客商档案；错误提示定位到行号与字段"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（证件必填与唯一约束）", note: "反向·导入校验"}
+  - kind: ui
+    expr: "合法银行账户模板导入成功且首条自动默认/勾选默认落库正确；非法行（同归属账号重复、币种非法）被拒绝且无脏写"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.3 独立银行账户状态与默认操作矩阵（新增/导入 T01）", note: "正向+反向·账户导入"}
+exec: []
+exec_note: "期初导入入口与模板规则未开发；开发提测后按实际导入策略（整批/逐行）回填并评审断言口径。"
+pending: true
+pending_ref: "期初导入入口（T01/T02）未开发，导入策略（整批回滚 or 逐行报错）需产品确认"
+owner: "
+updated: "2026-12-29"
+tags: [CU, 客商主档, 银行账户, 期初导入, 正向反向]

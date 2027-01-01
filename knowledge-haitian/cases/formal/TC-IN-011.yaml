@@ -1,0 +1,47 @@
+id: TC-IN-011
+title: "进项发票取消匹配与已匹配发票作废拦截"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-01]
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 进项发票导入与匹配"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已分配/部分分配进项票", "待分配进项票"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对已分配进项票执行取消匹配并核对状态与量额回退"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "对已匹配进项票尝试作废"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "对待分配（未匹配）进项票执行作废"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "取消匹配释放该发票对提货订单已收票量额增减影响、状态回退至待分配"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.1 进项发票导入与匹配", note: "正向·取消匹配"}
+  - kind: ui
+    expr: "已匹配发票作废被拦（须先取消匹配）；仅待分配未匹配发票可作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.1 进项发票导入与匹配", note: "反向·作废边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, IN, 进项匹配, 正向反向]
+

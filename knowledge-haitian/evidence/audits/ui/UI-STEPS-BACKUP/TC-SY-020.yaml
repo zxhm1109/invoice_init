@@ -1,0 +1,43 @@
+id: TC-SY-020
+title: "平台裁剪与 BI 只读视图口径一致性"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-08, REQ-11-09]
+routes: []
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.5 平台裁剪与 BI 视图"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["帆软BI只读视图", "合同库存/保值库存/头寸盈亏/追保风控数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "核对5张润乾报表下线无报错入口、FTRM菜单隐藏仅留期现申请与期货成交、7条空名脏菜单清理"
+  - action: "逐项核对BI只读视图四项口径与CTRM实库数据一致"
+  - action: "核对BI视图是否只读不可写回"
+assertions:
+  - kind: ui
+    expr: "润乾报表下线且菜单无报错入口，FTRM期货计划/指令/账户头寸隐藏，空名脏菜单清理干净"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.5 平台裁剪与 BI 视图", note: "正向·平台裁剪"}
+  - kind: ui
+    expr: "BI只读视图的合同库存/保值库存/头寸盈亏/追保风控口径与CTRM实库一致，视图只读不写回"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.5 平台裁剪与 BI 视图", note: "正向+反向·BI一致性"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, SY, 平台裁剪与BI, 正向反向]

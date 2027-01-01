@@ -1,0 +1,20 @@
+{
+  "id": "BUG-20261230-126",
+  "type": "平台缺陷",
+  "severity": "严重",
+  "title": "「无报错」宽松断言分支把未执行业务步骤的用例误判为 PASS（假绿）",
+  "caseIds": ["TC-SY-007"],
+  "discoveredIn": "RQ-20261230-UI-FULL-004",
+  "actual": "TC-SY-007 的 3 条知识库步骤均未执行（stepCoverage=0/3，issueCodes=STEP_DETAIL_INSUFFICIENT），无真实业务单号，A1 断言「5 张报表下线无报错入口、FTRM 菜单隐藏仅留期现申请单与期货成交记录、7 条脏菜单已清理」却因命中 /无报错|不报错|无异常/ 且 clauses<=2 快捷分支，仅凭「真实请求=6条 失败=0 后端5xx=0」判 pass=true，最终 verdict=PASS、ticket=''，触发 AITF 报告 L0 R05 阻塞。",
+  "expected": "仅当断言纯粹判定「无报错/无异常」且不涉及必须逐项确证的业务对象（下线/隐藏/清理/仅留/拦截/被拦/副作用/菜单/报表/接口直调等）时，才可使用零错误快捷判据；否则必须走逐句证据锚定，未确证一律 inconclusive/BLOCKED，绝不判 PASS；UI PASS 必须有真实系统可查业务单号。",
+  "evidence": [
+    "evidence/audits/ui/TC-SY-007.false-green.bak.json (SHA256 fc5876ec86e46b3483ac64bd1b62af60b5f1aa85a21eb87e6c36cf6f32feec67)",
+    "evidence/defects/DEFECT-REGISTER.json",
+    "caselib/tools/ui/cases-haitian/kb_form_actions.mjs:369"
+  ],
+  "repro": "以修复前 kb_form_actions.mjs 执行 TC-SY-007；观察 A1 actual='真实请求=6条 失败=0 后端5xx=0 JS错误=0 页面异常=0' 且 pass=true、verdict=PASS、ticket=''。",
+  "retestCriteria": "1) judgeKbAssertions 对 TC-SY-007 A1 判 pass=false 且 inconclusive=true；2) 单用例真实复跑 verdict=BLOCKED、断言 3/4、stepCoverage=0/3；3) AITF 报告 L0 R05 blocking=[]，且 PASS 数由 7 降为 6，无空单号 PASS。",
+  "owner": "AITF 测试平台",
+  "nextAction": "已修复纯无报错快捷判据白名单；TC-SY-007 步骤细化与执行器覆盖另见 BUG-20261230-127。",
+  "status": "FIXED"
+}

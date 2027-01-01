@@ -1,0 +1,51 @@
+id: TC-CT-021
+title: "审批不通过·普通 TT 作废并作废关联合同"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/sale/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-021"
+  confidence: high
+preconditions:
+  - "已提交普通 TT A（待审批、合同待生效）、降级态待审批普通 TT B 各 1 条"
+data:
+  needs: ["普通 TT ×2"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对普通 TT A 模拟 OA 审批驳回，进入 TT 与合同详情查询状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "进入下游提货单、账单列表查询是否有下游单据产生"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "OA 降级态下对普通 TT B 在页面审批列表点击「审批不通过」，查询 TT 与合同状态"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "OA 驳回后普通 TT A 状态=已作废、合同 A 状态=已作废"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "仅降级态页面审批不通过后普通 TT B 作废、合同 B 一并作废；正常启用 OA 态页面无此入口"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-03"}
+  - kind: ui
+    expr: "作废后不生成初始保证金账单与提货单等下游单据（账单列表 0 条、提货单列表 0 条）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "§4.1 审批不通过"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

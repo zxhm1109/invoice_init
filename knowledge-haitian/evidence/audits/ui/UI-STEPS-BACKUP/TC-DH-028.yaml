@@ -1,0 +1,43 @@
+id: TC-DH-028
+title: "附件可追溯与提货单作废、作废级联拦截"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-02, REQ-03-07]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.6 附件、作废与回退"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["带磅单附件的提货单", "出入库/委托/运单/已开票依赖场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "上传下载删除磅单凭证并核对附件落系统文件记录与单据关联"
+  - action: "在存在有效出入库、未作废委托、未作废运单或已开票依赖时尝试作废"
+  - action: "无拦截依赖且货款账单已核销时作废并核对释放可提量、账单红冲及附件可追溯"
+assertions:
+  - kind: ui
+    expr: "附件统一落系统文件记录并挂提货单；单据作废或结算回退时附件保持可追溯、不单独删除、不维护签章状态"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.6 附件、作废与回退", note: "正向·附件可追溯"}
+  - kind: ui
+    expr: "有有效出入库/未作废委托/未作废运单/已开票时禁止作废；账单是否核销不作为作废前置，已核销仅触发红冲及流水处理、不解绑运单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.6 附件、作废与回退", note: "反向+正向·作废级联"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 附件与作废, 正向反向]

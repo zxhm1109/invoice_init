@@ -1,0 +1,50 @@
+id: TC-CT-019
+title: "双审批顺序·OA 先/页面先均通过才生效"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-019"
+  confidence: high
+preconditions:
+  - "3 条已提交待审批 TT（订单 1、2、3），各自合同均为待生效"
+data:
+  needs: ["待审批 TT ×3"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对订单 1 先模拟 OA 审批通过回调，再进入页面审批列表点击「审批通过」，查询合同状态"
+  - action: "对订单 2 先在页面审批列表点击「审批通过」，再模拟 OA 审批通过回调，查询合同状态"
+  - action: "订单 3 仅完成 OA 审批通过、不操作页面审批，查询 TT 与合同状态"
+assertions:
+  - kind: ui
+    expr: "订单 1 与订单 2 两种先后顺序完成双审批后，合同状态均变为生效中、TT 状态均为审批完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "订单 3 仅一路通过时合同保持待生效、TT 保持待审批，且不生成初始保证金账单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "页面审批通过但 OA 未通过时合同不得提前生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

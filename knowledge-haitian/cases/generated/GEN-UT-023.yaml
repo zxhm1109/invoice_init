@@ -1,0 +1,45 @@
+id: GEN-UT-023
+title: 规则 Contract.paymentMethod.supplement（enum）口径核查
+layer: unit
+domain: rule
+module: GEN
+type: 规则
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 规则库
+req:
+  []
+routes:
+  []
+source:
+  file: rules/RULES.yaml
+  locator: definitions.Contract.paymentMethod.supplement
+  confidence: medium
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 规则注册表当前状态为 draft，实测结果仅作口径核对证据，不冒充已确认 rule
+steps:
+  - action: 按 Contract.paymentMethod.supplement 的定义（现有值 + D/P + T/T + 信用证（即期LC/远期LC））在 haitian-ctrm 真实库行/字典接口中核对落值
+  - action: 记录真实观测值，未确证项如实记 FAIL 并写明原因
+assertions:
+  - kind: field
+    expr: 付款方式为「补齐」而非「替换」：现有 `ContractPaymentMethodEnum` 1银行转账/2电汇/3承兑汇票/4其他 保留不动，在其上追加 D/P、T/T、信用证；即期 LC/远期 LC 是信用证的两个期限形态，归属「信用证」大类，不是独立的第四/第五种付款方式
+    oracle:
+      kind: spec
+      ref: "rules/RULES.yaml#Contract.paymentMethod.supplement"
+      note: 规则注册表定义（status=draft）
+exec:
+  - use: HT-UT/generated
+    args:
+      ruleKey: Contract.paymentMethod.supplement
+exec_note: 规则注册表定义真源自动绑定；按真实库行/字典接口逐断言核对，未确证不判 PASS
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 规则真源
+  - 全量规则覆盖

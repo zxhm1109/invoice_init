@@ -1,0 +1,78 @@
+{"ts": 1798261035.727, "task_id": "local-settings", "event": "settings.updated", "detail": {"fields": ["aitf_roots", "default_execution_mode", "default_generation_mode", "default_project_root", "model_name", "model_provider"]}}
+{"ts": 1798261036.248, "task_id": "HT-UT-CFG", "event": "task.created", "detail": {"type": "ut", "priority": "P1", "execution_mode": "real"}}
+{"ts": 1798261036.365, "task_id": "HT-UT-CFG", "event": "node.fetch", "detail": {"tokens": 0, "budget": 8000}}
+{"ts": 1798261036.455, "task_id": "HT-UT-CFG", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261036.538, "task_id": "HT-UT-CFG", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261036.637, "task_id": "HT-UT-CFG", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261036.73, "task_id": "HT-UT-CFG", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261049.861, "task_id": "HT-UT-CFG", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261049.95, "task_id": "HT-UT-CFG", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261050.042, "task_id": "HT-UT-CFG", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261050.126, "task_id": "HT-UT-CFG", "event": "node.accept", "detail": {}}
+{"ts": 1798261050.46, "task_id": "HT-API-LOCAL-CONTRACT", "event": "task.created", "detail": {"type": "api", "priority": "P1", "execution_mode": "real"}}
+{"ts": 1798261050.557, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.fetch", "detail": {"tokens": 0, "budget": 15000}}
+{"ts": 1798261050.642, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261050.726, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261050.809, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261050.901, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261051.185, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261051.275, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261051.359, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261051.443, "task_id": "HT-API-LOCAL-CONTRACT", "event": "node.accept", "detail": {}}
+{"ts": 1798261051.794, "task_id": "HT-UI-PRICING-HEAL", "event": "task.created", "detail": {"type": "ui", "priority": "P1", "execution_mode": "real"}}
+{"ts": 1798261051.899, "task_id": "HT-UI-PRICING-HEAL", "event": "node.fetch", "detail": {"tokens": 0, "budget": 40000}}
+{"ts": 1798261051.984, "task_id": "HT-UI-PRICING-HEAL", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261052.067, "task_id": "HT-UI-PRICING-HEAL", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261052.151, "task_id": "HT-UI-PRICING-HEAL", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261052.246, "task_id": "HT-UI-PRICING-HEAL", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261052.552, "task_id": "HT-UI-PRICING-HEAL", "event": "node.execute", "detail": {"status": "self_healed", "failure_class": "self_healed"}}
+{"ts": 1798261052.643, "task_id": "HT-UI-PRICING-HEAL", "event": "node.classify", "detail": {"failure_class": "self_healed"}}
+{"ts": 1798261052.729, "task_id": "HT-UI-PRICING-HEAL", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261052.982, "task_id": "HT-UI-PRICING-HEAL", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261053.051, "task_id": "HT-UI-PRICING-HEAL", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261053.181, "task_id": "HT-UI-PRICING-HEAL", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261053.301, "task_id": "HT-UI-PRICING-HEAL", "event": "node.accept", "detail": {}}
+{"ts": 1798261053.711, "task_id": "HT-UI-CONTRACT-P0", "event": "task.created", "detail": {"type": "ui", "priority": "P0", "execution_mode": "real"}}
+{"ts": 1798261053.808, "task_id": "HT-UI-CONTRACT-P0", "event": "node.fetch", "detail": {"tokens": 0, "budget": 40000}}
+{"ts": 1798261054.015, "task_id": "HT-UI-CONTRACT-P0", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261054.085, "task_id": "HT-UI-CONTRACT-P0", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261054.168, "task_id": "HT-UI-CONTRACT-P0", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261054.255, "task_id": "HT-UI-CONTRACT-P0", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261054.443, "task_id": "HT-UI-CONTRACT-P0", "event": "node.execute", "detail": {"status": "human_required", "failure_class": "self_heal_human_confirm"}}
+{"ts": 1798261054.585, "task_id": "HT-UI-CONTRACT-P0", "event": "node.classify", "detail": {"failure_class": "human_required"}}
+{"ts": 1798261054.668, "task_id": "HT-UI-CONTRACT-P0", "event": "node.escalate", "detail": {"reason": "self_heal_human_confirm"}}
+{"ts": 1798261054.905, "task_id": "HT-UI-CONTRACT-P0", "event": "human.decision", "detail": {"decision": "accept", "idempotency_key": "ht-p0-approve-1"}}
+{"ts": 1798261056.494, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "task.created", "detail": {"type": "ai", "priority": "P1", "execution_mode": "real"}}
+{"ts": 1798261056.595, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.fetch", "detail": {"tokens": 0, "budget": 20000}}
+{"ts": 1798261056.732, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261056.802, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261056.885, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261057.052, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261057.229, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261057.319, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261057.408, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261057.499, "task_id": "HT-AI-RAG-CONTRACT-NO", "event": "node.accept", "detail": {}}
+{"ts": 1798261057.829, "task_id": "HT-AI-AGENT-CTRM", "event": "task.created", "detail": {"type": "ai", "priority": "P1", "execution_mode": "real"}}
+{"ts": 1798261057.941, "task_id": "HT-AI-AGENT-CTRM", "event": "node.fetch", "detail": {"tokens": 0, "budget": 20000}}
+{"ts": 1798261058.041, "task_id": "HT-AI-AGENT-CTRM", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261058.125, "task_id": "HT-AI-AGENT-CTRM", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261058.199, "task_id": "HT-AI-AGENT-CTRM", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261058.333, "task_id": "HT-AI-AGENT-CTRM", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261058.538, "task_id": "HT-AI-AGENT-CTRM", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261058.624, "task_id": "HT-AI-AGENT-CTRM", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261058.708, "task_id": "HT-AI-AGENT-CTRM", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261058.791, "task_id": "HT-AI-AGENT-CTRM", "event": "node.accept", "detail": {}}
+{"ts": 1798261059.121, "task_id": "HT-AI-SEC-GUARD", "event": "task.created", "detail": {"type": "ai", "priority": "P0", "execution_mode": "real"}}
+{"ts": 1798261059.231, "task_id": "HT-AI-SEC-GUARD", "event": "node.fetch", "detail": {"tokens": 0, "budget": 20000}}
+{"ts": 1798261059.375, "task_id": "HT-AI-SEC-GUARD", "event": "node.route_explore", "detail": {"mode": "skip"}}
+{"ts": 1798261059.474, "task_id": "HT-AI-SEC-GUARD", "event": "node.plan", "detail": {"tokens": 0}}
+{"ts": 1798261059.566, "task_id": "HT-AI-SEC-GUARD", "event": "node.generate", "detail": {"tokens": 0, "source": "rules", "attempt": 0}}
+{"ts": 1798261059.658, "task_id": "HT-AI-SEC-GUARD", "event": "node.gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261059.866, "task_id": "HT-AI-SEC-GUARD", "event": "node.execute", "detail": {"status": "pass", "failure_class": "pass"}}
+{"ts": 1798261059.958, "task_id": "HT-AI-SEC-GUARD", "event": "node.classify", "detail": {"failure_class": "pass"}}
+{"ts": 1798261060.042, "task_id": "HT-AI-SEC-GUARD", "event": "node.post_gate", "detail": {"passed": true, "failed": []}}
+{"ts": 1798261060.133, "task_id": "HT-AI-SEC-GUARD", "event": "node.accept", "detail": {}}
+{"ts": 1798261060.44, "task_id": "HT-UT-CFG", "event": "defect.created", "detail": {"id": "DC-4a7919f1", "source": "haitian:RQ-20261224-002"}}
+{"ts": 1798261060.625, "task_id": "HT-UT-CFG", "event": "defect.updated", "detail": {"id": "DC-4a7919f1", "status": "确认"}}
+{"ts": 1798261060.844, "task_id": "knowledge", "event": "knowledge.created", "detail": {"id": "KB-62353F39", "title": "海天 TT 更新接口 404 与草稿明细未更新排查规范"}}
+{"ts": 1798261061.01, "task_id": "knowledge", "event": "knowledge.created", "detail": {"id": "KB-575D9FB0", "title": "海天前端 Element UI 弹窗补齐 L1 data-qa 定位规范"}}

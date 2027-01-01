@@ -1,0 +1,47 @@
+id: TC-BL-004
+title: "部分核销与付满/货款核销自动抵扣（人工控制）"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在货款账单与合同保证金"
+data:
+  needs: ["部分核销额", "冲抵额"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "部分核销后付满，核对部分核销与付满记录"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+  - action: "核销货款账单并检查合同保证金栏带入的抵扣额，人工修改抵扣额"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "部分核销→核销中、付满→已核销、余额/额度实时扣减归还、保证金与授信并用分别记录金额；定金＝保证金，货款账单不自动抵扣、核销时自动算好抵扣额带入且支持人工修改（可抵可不抵）、抵扣额＋其他实付＝核销额、定金占用扣减"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "核销金额超过账单未核销余额 0.01 元时被拦并提示可选抵扣上限，账单状态与账户余额不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "超额核销/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL]
+
+

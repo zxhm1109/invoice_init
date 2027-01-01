@@ -1,0 +1,43 @@
+id: TC-BL-018
+title: "按账单类型核销来源矩阵与非法来源拦截"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P2
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-02]
+routes: []
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.2 账单核销"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["货款/保证金/其他款项/授信还款/退款账单", "保证金/授信/余额/现金来源"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "货款账单用保证金与授信并用核销、保证金账单用授信核销"
+  - action: "尝试用保证金核销保证金账单/其他款项/授信还款"
+  - action: "尝试用非现金来源核销退款账单"
+assertions:
+  - kind: ui
+    expr: "货款账单（含补款）接受保证金/授信/余额/现金且保证金与授信可并用；保证金账单与其他款项接受授信/余额/现金；授信还款仅余额/现金；保证金只能核销货款"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "正向·来源矩阵"}
+  - kind: ui
+    expr: "不在允许集合内的核销来源被拦，退款账单仅现金流水认领"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.2 账单核销", note: "反向·非法来源"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, BL, 核销来源, 正向反向]

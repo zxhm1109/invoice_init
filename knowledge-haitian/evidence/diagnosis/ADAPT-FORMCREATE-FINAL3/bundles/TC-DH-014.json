@@ -1,0 +1,76 @@
+{
+ "caseId": "TC-DH-014",
+ "module": "DH",
+ "title": "\"提货单新增必填与提货模式二选一（经仓/不经仓）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "留空必填项与提货模式直接提交新增｜入口=/delivery/sale/apply｜按钮=「新增」/「添加」/「确认批量支付」/「确定」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增', '添加', '确认批量支付', '确定'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "仅选择经仓保存为草稿并提交审核｜入口=/delivery/sale/apply｜按钮=「确认批量支付」/「确定」/「结算确认」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['确认批量支付', '确定', '结算确认'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "核对提货模式不由合同自动带出",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['新增'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /delivery/sale/apply",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-014-A 提货模式未在提货单上选择时提交被拦截并提示必选，合同不代替提货单决定经仓/不经仓",
+   "expected": "提货模式未在提货单上选择时提交被拦截并提示必选，合同不代替提货单决定经仓/不经仓",
+   "actual": "STEP_NOT_EXECUTED：本用例真实建单 LDS34DP2261231004 已确证，但该断言含负向/边界/跨模块联动未在本次表单提交中逐项确证，按不伪造 PASS 判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

@@ -1,0 +1,34 @@
+id: "TC-SY-027"
+title: "全站品牌清理：无 FN CTRM / 南京菲纳 残留与正确海天恒创标识"
+layer: "ui"
+domain: "platform"
+module: SY
+type: "功能"
+priority: "P2"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-11-09"]
+routes: ["/"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["全站页面文案清单", "登录页/页眉/页脚/报表与导出模板"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "逐一检查登录页、主框架页眉页脚、菜单、弹窗与报表导出文件"
+  - action: "检索前端静态文案与导出模板中的旧品牌关键字"
+assertions:
+  - kind: "ui"
+    expr: "全站页面与导出文件中不出现 FN CTRM、南京菲纳 等旧品牌残留，统一显示海天恒创 CTRM 标识"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台", note: "11 组织权限 V1.0 / 品牌清理"}
+  - kind: "ui"
+    expr: "文档中心 REQ-11-07 保留并按 contract_code / root_id 汇总（由 TC-SY-019 承接），不受品牌清理影响"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台", note: "2026-12-30 用户裁决"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "SY", "品牌清理", "覆盖补齐"]

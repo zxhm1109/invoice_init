@@ -1,0 +1,45 @@
+id: TC-SY-002
+title: "权限交集模型/台账数据隔离/账号启停"
+layer: ui
+domain: platform
+module: SY
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-02]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/role"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在不同角色与业务范围账号"
+data:
+  needs: ["角色功能权限", "业务范围（公司+品类+采销）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "以不同角色登录检查功能与数据范围"
+    ui: {route: '/system/role', buttons: [], fields: [], unresolved: true}
+  - action: "查询各模块台账"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "停用账号后尝试登录与发起业务｜入口=/customer/user｜按钮=「新增用户」/「新增」｜控件=「账号」"
+    ui: {route: '/customer/user', buttons: ['新增用户', '新增'], fields: ['账号'], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "生效权限＝角色功能权限∩本地业务范围；各模块台账按业务范围隔离（A 公司角色只见本公司数据）；停用账号不可登录与发起业务、不影响存量单据"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, SY]
+

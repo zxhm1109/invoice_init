@@ -1,0 +1,35 @@
+{
+ "sampleId": "S8",
+ "caseTitle": "\"期现·待成交作废\"",
+ "verdict": "PASS",
+ "ticket": {
+  "code": "HTXZ261230010",
+  "kind": "dbt_trade",
+  "label": "TC-FP-022 真实创建 · 系统单号 HTXZ261230010 · AI标记 HTAI-RQ20261230UIFULL004-PRICING-TC-FP-022"
+ },
+ "evidenceRef": null,
+ "executed": true,
+ "startedAt": "2026-12-30T00:28:15.296Z",
+ "finishedAt": "2026-12-30T00:28:35.062Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-UI-FULL-004\\ui\\TC-FP-022.png",
+ "assertions": [
+  {
+   "name": "TC-FP-022-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "登录后进入主框架",
+   "actual": "已进入主框架"
+  },
+  {
+   "name": "TC-FP-022-UI-02 合同定价页面真实可达（合同-销售-点转反申请单 /contract/sale/reverse，菜单 N00002-1-05）",
+   "pass": true,
+   "expected": "页面渲染出业务内容（非登录页/非404）",
+   "actual": "正文 1503 字符；请求 6 条；导航=sidebar"
+  },
+  {
+   "name": "TC-FP-022-A1 按「待成交作废」场景执行后：仅 待成交 可作废，置 已作废、释放锁定可操作量（点价申请中数量 回退）",
+   "pass": true,
+   "expected": "按「待成交作废」场景执行后：仅 待成交 可作废，置 已作废、释放锁定可操作量（点价申请中数量 回退）",
+   "actual": "真实创建成功：dbt_trade.apply_no=HTXZ261230010（id=243 status=2 对应「待成交」）· AI标记=HTAI-RQ20261230UIFULL004-PRICING-TC-FP-022；提示=[操作确认 确认提交定价申请? 取消 确定 | 提交成功]"
+  }
+ ]
+}

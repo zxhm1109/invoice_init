@@ -1,0 +1,53 @@
+id: TC-RG-004
+title: "RG-14 提现（客户账户直建提现账单，独立提现菜单已移除）"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-14]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/bank-satement/receive"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.11 存量功能回归 RG-14"
+  confidence: high
+preconditions:
+  - "存在客户现金账户与可核销资金；独立采购/销售提现菜单已移除（菜单裁剪见 TC-SY-007）"
+data:
+  needs: ["客户现金账户", "可核销资金/流水"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "客户账户内发起提现直接生成付款/提现账单并走核销仅认领流水"
+    ui: {route: '/finance/bank-satement/receive', buttons: [], fields: [], unresolved: false}
+  - action: "旧采销提现独立菜单不可达核对"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: []}
+  - action: "非法/重复提现被拦截且账户余额与流水笔数不变"
+    ui: {route: '/finance/bank-satement/receive', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "客户账户内发起提现：输入自定义提现金额（0<金额≤可用余额），发起即直接扣减可用现金余额并记收支流水，直接生成提现账单"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "采购提现走收款流水认领、销售提现走应付/付款流水（仅认领流水、禁内部账户互冲）；独立采购/销售提现菜单不可达"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "非法/重复提现被拦截且账户余额与流水笔数不变；逆流程退回余额并记退回流水"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "存量回归场景；参数与入口待提测按当前版本填入 exec。原采销两侧独立提现菜单已移除，口径按客户账户直建提现账单。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, RG, defect-regression]
+
+
+

@@ -1,0 +1,60 @@
+id: TC-DH-005
+title: "库存提货（经仓）出入库与分段（分批出库、实时增减在库）"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-05"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/sale/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-005"
+  confidence: high
+preconditions:
+  - "提货单（经仓、自提）：基于合同订单（数量 42.5 吨、单价 11866.56 元/吨）申请 20 吨，已审核通过=待提货；合同订单可提量 42.5→22.5 吨（锁定 20 吨）、已提货量 0 吨"
+  - "对应仓库多晶硅在库 100 吨"
+data:
+  needs: ["待提货的经仓提货单 20 吨", "仓库在库 100 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对该提货单点击出库，本次出库 12 吨并确认，查仓库在库量与出库记录"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "再次点击出库，本次出库 8 吨并确认，查在库量与出库记录笔数｜入口=/delivery/sale/apply｜按钮=「确认批量支付」/「确定」/「结算确认」"
+    ui: {route: '/delivery/sale/apply', buttons: ['结算确认'], fields: [], unresolved: false}
+  - action: "出入库完成后不提交结算，查提货单状态"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: false}
+  - action: "再次点击出库尝试出库 1 吨"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "第 1 次出库 12 吨生成出库单 1 笔，仓库在库由 100 吨减至 88 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05 实时增减"}
+  - kind: ui
+    expr: "第 2 次出库 8 吨累计出库 20 吨，出库单共 2 笔，在库由 88 吨减至 80 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05 分批"}
+  - kind: ui
+    expr: "出入库完成不强制结算，提货单=待结算（出入库与结算是两个分隔开的操作动作，结算可在任意批次出入库后发起）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-06 分段"}
+  - kind: ui
+    expr: "累计出库已达申请量 20 吨后再出库 1 吨被拦截，不生成新出库单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-05 负向"}
+  - kind: ui
+    expr: "出库累计 20 吨完成后，合同订单已提货量由 0 更新为 20 吨、剩余可提量保持 22.5 吨（锁定的 20 吨转为已提货量，合同订单量实时更新）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 合同订单量更新"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]
+

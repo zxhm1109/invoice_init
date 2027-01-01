@@ -1,0 +1,27 @@
+id: E2E-PURCHASE-QUERY-01
+type: e2e
+title: 采购合同列表-按合同编号查询闭环（UI→接口→UI回显）
+status: active
+basis: UI-E2E执行体系落地-阶段2
+precondition:
+  - 测试站 headless 登录态已注入
+  - 只读查询，不改业务数据；查询条件最后清空恢复
+ui_steps:
+  - 打开首页 -> 点 tab「合同」 -> 进入 /contract/purchase/list
+  - 在「合同编号」搜索框填入 HT2026112015110401
+  - 点「查询」按钮
+  - 断言列表结果收敛到该合同
+  - 清空搜索框，点查询恢复
+api_side_effects:
+  - POST /huanghe/contract/query (页面自动发起，condition.contractCode)
+db_assert: 无（只读查询，无写库）
+ui_assert:
+  - 查询后列表仅含 HT2026112015110401
+  - 结果行数显著少于查询前全量
+locators:
+  - 合同tab: 'tab "合同"'
+  - 合同编号框: StaticText「合同编号」后的 textbox「请输入」
+  - 查询按钮: 'button "查询"'
+route_assert: /contract/purchase/list
+source: views/contract/purchase/contract/index.vue
+evidence: reports/ui-<timestamp>/

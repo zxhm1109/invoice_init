@@ -1,0 +1,46 @@
+id: TC-BL-001
+title: "系统自动生成账单与账单事件维度"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-01]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/account/customer"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-15"
+  confidence: high
+preconditions:
+  - "存在合同生效、定价 TT 审核完成、提货审核/结算、合同变更/拆分等触发场景"
+data:
+  needs: ["各自动生成来源"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "逐一触发各账单生成点并核对账单列表新增（账单类型/待核销状态）"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+  - action: "核对账单事件维度列与账单一一对应"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "需求待定（账单事件维度需求未明确、以开发为准，见 D-15；已定：初始保证金/货款/结算补款退款/伴生授信还款/点价保证金/变更拆分保证金/余额提现付款账单各自生成点正确、均生成待核销账单）"
+    oracle: {kind: exploratory, ref: "—", note: "账单事件维度"}
+  - kind: ui
+    expr: "待定项 D-15 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-15"}
+exec: []
+exec_note: "需求待定核心用例（D-15）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-15"
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, BL, 需求待定]
+

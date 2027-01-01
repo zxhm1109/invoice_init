@@ -1,0 +1,68 @@
+id: GEN-API-519
+title: CompanyController.saveCompany · POST /huanghe/company/saveCompany（CompanyController.saveCompany｜入参 SysCompanyEntity sysCompanyEntity）
+layer: api
+domain: common
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/CompanyController.java
+  locator: CompanyController.saveCompany @line 59
+  confidence: high
+  summary: CompanyController.saveCompany
+  params:
+    - SysCompanyEntity sysCompanyEntity
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 正向场景：按 @ApiOperation「CompanyController.saveCompany」构造合法入参调用 POST /huanghe/company/saveCompany（源码入参 SysCompanyEntity sysCompanyEntity），核对 HTTP 与业务码
+  - action: 反向场景：对写接口发送空/哨兵报文，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: CompanyController.saveCompany 正向场景 POST /huanghe/company/saveCompany 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/CompanyController.java#59"
+      note: @ApiOperation=CompanyController.saveCompany；入参 SysCompanyEntity sysCompanyEntity
+  - kind: api
+    expr: 反向场景：非法/空报文被拒绝（非 2xx 成功或非 0 业务码），且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/CompanyController.java#59"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-519
+      method: POST
+      path: /huanghe/company/saveCompany
+      rawPath: /huanghe/company/saveCompany
+      readLike: false
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/user/CompanyController.java
+      sourceLine: 59
+      controller: CompanyController
+      methodName: saveCompany
+      summary: CompanyController.saveCompany
+      tag: ""
+      params:
+        - SysCompanyEntity sysCompanyEntity
+      permissions:
+        - "system:company:add"
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

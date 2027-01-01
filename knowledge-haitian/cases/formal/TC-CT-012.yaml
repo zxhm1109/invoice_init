@@ -1,0 +1,50 @@
+id: TC-CT-012
+title: "TT 新增·客户银行账户选择与全链路透传"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "R-017/R-018（2026-12-31 人工评审）：银行账户默认规则（客户默认→资金对象优先）重写于 TC-CT-004；retired_ref: 人读版V1.6_全量人工评审意见台账 R-017/R-018"
+retired_ref: "reports/评审输入/人读版V1.6_全量人工评审意见台账_20261231.md"
+maturity: draft
+basis: 需求
+req: ["REQ-01-01", "REQ-09-02", REQ-09-08]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-012"
+  confidence: high
+preconditions:
+  - "客户「华东测试客户」名下维护 2 个银行账户：中国银行 尾号 0001、中国工商银行 尾号 0002"
+  - "另一客户「海天备用客户」名下维护 1 个银行账户"
+data:
+  needs: ["客户多银行账户", "2 个客户"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗中，选择客户=华东测试客户，展开银行账户选择框查看可选项"
+  - action: "选择银行账户=中国银行 尾号 0001，填写其余必填项后点击「保存草稿」并提交，经 OA 首次 APPROVAL 回调生效后"
+  - action: "进入合同账单、应付单、付款申请单及 OA 付款审批单查询收款账户显示值"
+assertions:
+  - kind: ui
+    expr: "TT 详情可保存并显示所选银行账户=中国银行 尾号 0001；该账户随账单、应付单、付款申请单、OA 付款审批单全链路透传且一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-09-02"}
+  - kind: ui
+    expr: "银行账户下拉仅显示华东测试客户名下 2 个账户，其他客户账户不可选"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-09-02"}
+  - kind: ui
+    expr: "客户名下启用中银行账户自动带出唯一默认账户，支持切换其他启用账户；停用账户不可选，历史单据账户快照不变"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "CR-008 独立银行账户默认带出"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: [retired-mapping: 并入 TC-CT-004（R-017/R-018：银行账户默认规则与资金对象联动重写于 004）,核心用例, CT, 合同, REQ-09关联]

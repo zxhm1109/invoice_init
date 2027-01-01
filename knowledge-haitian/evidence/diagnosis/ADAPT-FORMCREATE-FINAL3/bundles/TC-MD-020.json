@@ -1,0 +1,52 @@
+{
+ "caseId": "TC-MD-020",
+ "module": "MD",
+ "title": "\"市场价格台账附件上传与仅台账维护边界\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对价格记录上传来源文件附件并查看",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 2,
+   "action": "核对本期无 BI 视图与风控联动取价入口",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "核对一期是否存在 OA 追保审批入口",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "API 造数（POST /huanghe/marketPrice/save，与 UI 同接口同 token）",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对 + UI 列表核验",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-020-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "API 造数失败：http=200 resp={\"success\":false,\"message\":\"该报价日期、品类、期货合约、取价口径已存在市场价格记录\",\"code\":506,\"data\":null,\"pageNum\":0,\"pageSize\":0,\"totalCount\":0,\"totalPage\":0}"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

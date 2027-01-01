@@ -1,0 +1,416 @@
+# 由最新提交 3acca03（2026-11-20 "FIX 功能调整"）的真实 diff 生成，非注释推断。
+# 注释未提 inputType/作废校验/销售编码，均由 diff 结构信号识别。
+# AI 执行约定（务必遵守）：
+#   1. exec 为机器可执行的请求序列，method/path/query/body/auth 均为具体值，无占位符。
+#   2. expect 使用 tools/run.py 的 DSL：json / http=N / code=N / code!=N / msg~关键字 / has:字段 / list:字段 / no_leak。
+#   3. assertions.kind=db 的用例，run.py 只做请求，DB 断言需 AI 在执行后按 expr 查库核验（本环境无 DB MCP 时用 readonly 查询接口替代或标 blocked）。
+#   4. data.pool=writable/synthetic 的写操作用例，默认 status=active 但需 AI 在事务隔离的测试租户执行，清理见 data.cleanup；禁止对存量单据执行。
+#   5. 只读用例（pool=readonly）可安全批量自动执行。
+- id: BIZ-ITYPE-01
+  title: inputType 枚举合法性-人工录入提货单落库值恒为1（服务端强制覆盖）
+  domain: contract
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/save
+  - GET /huanghe/contractDelivery/getById
+  preconditions:
+  - 已登录 token 有效（run.py 自动登录）
+  - 使用 writable 池合同，禁止用 readonly 存量合同
+  data:
+    needs:
+    - 一张可提货的生效采购合同及其合同订单ID
+    pool: synthetic
+    refs:
+    - contract:238256
+    cleanup: 作废本次新建的提货单，不物理删除
+  steps:
+  - action: 提交提货单时显式传 inputType=2（AI录入），服务端应强制改为1（人工录入）
+    input: '{"body":{"contractId":238256,"contractOrderId":178177,"inputType":2,"deliveryDetailAddDTOList":[{"contractOrderId":178177,"contractId":238256,"applyNum":1,"deliveryPrice":2010}]}}'
+    expect: code=0，返回实体 id>0；落库 input_type=1
+  assertions:
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: has:id
+  - kind: db
+    sql: "SELECT input_type FROM dbt_contract_delivery WHERE id = (SELECT MAX(id) FROM dbt_contract_delivery WHERE contract_id = 238256)"
+    expect: eq=1
+    note: 提交 inputType=2，服务端强制覆盖；取该合同最新一条提货单核验落库值恒为1
+  known_issue:
+  - 当前测试环境 dbt_contract_delivery 写入触发 dbp_account_item.ref_biz_no (NOT NULL 无默认值) 报错，save 返回 SQL 异常，事务回滚（今天新增提货单0条），本用例判 FAIL 直到环境表结构修复
+  - 明细必须带 contractId（源码 ContractDeliveryService:780 getContractById(item.getContractId())），否则 NPE→网关401
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/save
+    body:
+      contractId: 238256
+      contractCode: HT2026111914271801
+      corporationCode: S34
+      corporationId: 2
+      categoryCode: DP
+      categoryId: 2
+      salesType: 2
+      buyerId: 1
+      deliveryMode: 2
+      deliveryType: 1
+      buCode: ST
+      inputType: 2
+      deliveryDetailAddDTOList:
+      - contractOrderId: 178177
+        contractId: 238256
+        applyNum: 1
+        deliveryPrice: 2010
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - has:id
+  tags: [pr, 3acca03, inputType, ai-executable, write-isolated]
+  review:
+    state: pending
+- id: BIZ-ITYPE-02
+  title: inputType 作为提货单查询条件-按值精确过滤（只读）
+  domain: contract
+  module: contractDelivery
+  type: 契约
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/query
+  preconditions:
+  - 已登录 token 有效
+  - 库中已有 inputType=1 的历史提货单（default 1）
+  data:
+    needs: []
+    pool: readonly
+    cleanup: 无（只读）
+  steps:
+  - action: 按 inputType=1 过滤查询
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"inputType":1}}}'
+    expect: 返回结果集非空，所有记录 inputType==1（实测 2026-11-20：命中多条，值集合={1}）
+  - action: 按 inputType=3 过滤查询
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"inputType":3}}}'
+    expect: 返回记录 inputType==3（实测命中1条 ERP录入，证明已上线数据存在）
+  - action: 按非法值 inputType=99 过滤
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"inputType":99}}}'
+    expect: 返回空列表（实测 2026-11-20：0条）
+  assertions:
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  - kind: body
+    expr: 遍历 records，每条 record.inputType == 查询值（AI 逐个判定，2/4/99 应为空集）
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/query
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition:
+        inputType: 1
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  tags: [pr, 3acca03, inputType, ai-executable, readonly]
+  review:
+    state: pending
+- id: BIZ-ITYPE-03
+  title: inputType 查询-不传该字段时不过滤（回归：新增过滤条件不能误伤全量查询）
+  domain: contract
+  module: contractDelivery
+  type: 契约
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/query
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: []
+    pool: readonly
+    cleanup: 无（只读）
+  steps:
+  - action: 不传 condition.inputType 查询
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{}}}'
+    expect: code=0，返回记录数 > 按 inputType=1 过滤的记录数（证明未误过滤）
+  assertions:
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/query
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition: {}
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  - list:records
+  tags: [pr, 3acca03, inputType, ai-executable, readonly]
+  review:
+    state: pending
+- id: BIZ-ITYPE-04
+  title: 录入方式字典项-4个枚举值可查询（数据准备校验）
+  domain: base
+  module: dict
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/dict/query
+  preconditions:
+  - 已登录 token 有效
+  - SQL 20261120_add_input_type_dict.sql 已执行（若未执行本用例应 fail，直接暴露数据未同步）
+  data:
+    needs: []
+    pool: readonly
+    cleanup: 无（只读）
+  steps:
+  - action: 按 dictCode=input_type 查询字典项
+    input: '{"body":{"pageNo":1,"pageSize":20,"condition":{"dictCode":"input_type"}}}'
+    expect: 返回5条（1父+4子）。父 dictValue=0/dictName=录入方式/parentId=0；4个子 dictValue=1/2/3/4，名称 人工录入/AI录入/ERP录入/移动端录入
+  assertions:
+  - kind: body
+    expr: code=0
+  - kind: body
+    expr: list:records
+  - kind: body
+    expr: 遍历 records：parentId==0 的有1条（父），parentId!=0 的有4条且 dictValue 集合=={1,2,3,4}（AI 遍历判定）
+  - kind: db
+    sql: "SELECT COUNT(*) FROM sys_dict WHERE dict_code='input_type' AND parent_id!=0"
+    expect: count=4
+    note: 4个子项，父节点parentId=0不计入（SQL文件写3200与库实际3700不符，以库为准）
+  - kind: db
+    sql: "SELECT dict_value FROM sys_dict WHERE dict_code='input_type' AND parent_id!=0 ORDER BY dict_value"
+    expect: set=1,2,3,4
+  exec:
+  - method: POST
+    path: /huanghe/dict/query
+    body:
+      pageNo: 1
+      pageSize: 20
+      condition:
+        dictCode: input_type
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code=0
+  tags: [pr, 3acca03, inputType, dict, ai-executable, readonly]
+  review:
+    state: pending
+- id: BIZ-ITYPE-05
+  title: 提货单导出含录入方式列-导出成功且不泄露SQL
+  domain: contract
+  module: contractDelivery
+  type: 契约
+  priority: P2
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/export
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: []
+    pool: readonly
+    cleanup: 无（只读导出）
+  steps:
+  - action: 带 inputType=2 过滤导出
+    input: '{"body":{"inputType":2}}'
+    expect: HTTP 200 返回文件流（binary），无 SQL/类名泄露
+  assertions:
+  - kind: http
+    expr: binary
+  - kind: http
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/export
+    body:
+      inputType: 2
+    auth: true
+  expect:
+  - http=200
+  - no_leak
+  tags: [pr, 3acca03, inputType, export, ai-executable, readonly]
+  review:
+    state: pending
+- id: BIZ-INVALID-01
+  title: 作废申请-原合同已作废时拒绝（msg可机器判定）
+  domain: contract
+  module: tradeTicket
+  type: 状态机
+  priority: P0
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/tradeTicket/save
+  preconditions:
+  - 已登录 token 有效
+  - 合同 176806 经 DB 核验 status=7(已作废) is_deleted=0（2026-11-20 17:01）
+  data:
+    needs:
+    - 已作废合同 176806（DB 查 dbt_contract status=7 共68条，取此ID）
+    pool: readonly
+    refs:
+    - contract:176806
+    cleanup: 无（用例应被拒绝，不产生写操作）
+  steps:
+  - action: 对已作废合同 176806 发起作废申请（applyType=5）
+    input: '{"body":{"applyType":5,"sourceContractId":176806,"status":1}}'
+    expect: code!=0，message 含「原合同已作废，无法再次发起作废申请」（实测原文）
+  assertions:
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~原合同已作废
+  exec:
+  - method: POST
+    path: /huanghe/tradeTicket/save
+    body:
+      applyType: 5
+      sourceContractId: 176806
+      status: 1
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~原合同已作废
+  tags: [pr, 3acca03, invalid-guard, ai-executable, verified-real-id]
+  review:
+    state: pending
+- id: BIZ-INVALID-02
+  title: 作废申请-原合同不存在时拒绝（用不存在的ID，可直接执行）
+  domain: contract
+  module: tradeTicket
+  type: 状态机
+  priority: P0
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/tradeTicket/save
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: []
+    pool: synthetic
+    cleanup: 无（用例应被拒绝）
+  steps:
+  - action: sourceContractId 传不存在的超大ID
+    input: '{"body":{"applyType":5,"sourceContractId":999999999,"status":1}}'
+    expect: code!=0，message 含「原合同不存在」
+  assertions:
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~原合同不存在
+  exec:
+  - method: POST
+    path: /huanghe/tradeTicket/save
+    body:
+      applyType: 5
+      sourceContractId: 999999999
+      status: 1
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  - msg~原合同不存在
+  tags: [pr, 3acca03, invalid-guard, ai-executable, readonly-effect]
+  review:
+    state: pending
+- id: BIZ-INVALID-03
+  title: 作废申请编辑-原合同正在作废中时拒绝（需构造 INVALIDING 状态合同）
+  domain: contract
+  module: tradeTicket
+  type: 状态机
+  priority: P1
+  status: draft
+  basis: PR变更
+  routes:
+  - PUT /huanghe/tradeTicket/update
+  preconditions:
+  - 需一张 status=14(作废中) 的合同及其作废申请单ID
+  - 当前数据池 state_pools.contract 无14态样本，需先构造
+  data:
+    needs:
+    - status=14 的合同 + 对应 tradeTicket id
+    pool: synthetic
+    cleanup: 无（用例应被拒绝）
+  steps:
+  - action: 编辑作废申请，sourceContractId 指向作废中合同
+    input: '{"body":{"id":"<作废申请单ID>","applyType":5,"sourceContractId":"<status=14的合同ID>"}}'
+    expect: code!=0，message 含「原合同正在作废中，请勿重复操作」
+  assertions:
+  - kind: body
+    expr: code!=0
+  - kind: body
+    expr: msg~正在作废中
+  exec:
+  - method: PUT
+    path: /huanghe/tradeTicket/update
+    body:
+      id: 0
+      applyType: 5
+      sourceContractId: 0
+    auth: true
+  expect:
+  - json
+  - http=200
+  - code!=0
+  tags: [pr, 3acca03, invalid-guard, draft-needs-data]
+  review:
+    state: pending
+- id: BIZ-SCODE-01
+  title: 销售合同创建时客户合同编号强制等于系统合同编码
+  domain: contract
+  module: contract
+  type: 数据一致性
+  priority: P1
+  status: draft
+  basis: PR变更
+  routes:
+  - POST /huanghe/tradeTicket/save
+  - GET /huanghe/contract/getContractById
+  preconditions:
+  - 需走销售合同创建链路（salesType=2），生效后核验
+  data:
+    needs:
+    - 销售买方/品类/商品主数据
+    pool: synthetic
+    cleanup: 作废本次新建销售合同
+  steps:
+  - action: 新建销售合同，customerContractCode 故意填另一个值
+    input: '{"body":{"salesType":2,"customerContractCode":"CUSTOM_XYZ",...}}'
+    expect: 生成合同后 customerContractCode == contractCode（服务端覆盖）
+  assertions:
+  - kind: db
+    sql: "SELECT COUNT(*) FROM dbt_contract WHERE sales_type=2 AND created_at>='2026-11-20 14:00:00' AND (customer_contract_code IS NULL OR customer_contract_code<>contract_code)"
+    expect: count=0
+    note: 规则在saveContract新建时强制覆盖(ContractService:684-686)，只校验提交后新建的合同；存量435条不等是历史遗留，不在本次规则范围
+  exec: []
+  expect:
+  - json
+  tags: [pr, 3acca03, sales-code, draft-needs-write]
+  review:
+    state: pending

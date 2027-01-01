@@ -1,0 +1,55 @@
+id: UT-DH-008
+title: settle_price 最终结算单价默认带出与手调解耦
+layer: unit
+domain: delivery
+module: DH
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-03-06
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+- '规则键待在 rules/RULES.yaml 登记 kind: formula 并确认非 draft 后升级 oracle 为 rule'
+data:
+  needs:
+  - 合同订单基准数据集（42.5/3.0/7.5/1.0/2.5/4.0/25.0/3.0/20.0）
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 合同 priced_avg_unit_price=12485.68 发起结算
+- action: 手调 settle_price=12500.00 保存
+- action: 回查合同 priced_avg_unit_price
+assertions:
+- kind: field
+  expr: 默认带出 settle_price=12485.68；手调后 settle_price=12500.00
+  oracle:
+    kind: spec
+    ref: requirements/source/CTRM需求与GAP改造说明书_20261215.md#第三章 3.2 提货订单关键变量清单
+    note: settle_price
+- kind: field
+  expr: 手调结算单价不改合同定价 priced_avg_unit_price 仍=12485.68
+  oracle:
+    kind: spec
+    ref: requirements/source/CTRM需求与GAP改造说明书_20261215.md#第三章 3.2 提货订单关键变量清单
+    note: 与合同定价解耦/负向
+exec: []
+exec_note: '纯计算规则，以 12-15 说明书第三章公式为 Oracle；待 RULES.yaml 登记对应 kind: formula 规则并确认后升级 rule。'
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- L1规则单元
+- 28公式

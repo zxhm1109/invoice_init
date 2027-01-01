@@ -1,0 +1,51 @@
+id: TC-BL-006
+title: "账单红冲与反向认领（恢复；认领流水后所有逆流程走反向认领，无自动解除认领）"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-06-04]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment/payOrder/purchase
+  - /finance/bank-satement/receive
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.6 / §8 D-16（已裁决关闭）"
+  confidence: high
+preconditions:
+  - "存在已核销且已认领银行流水的账单"
+data:
+  needs: ["已核销账单", "已认领银行流水", "支付方式分类"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对已核销（流水已认领）账单执行红冲，核对原账单状态与红冲退款账单"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['核销', '作废', '确定'], fields: []}
+  - action: "核对红冲是否生成反向认领记录/金额冲回原认领流水"
+    ui: {route: '/finance/bank-satement/receive', buttons: ['新增', '确定'], fields: []}
+  - action: "对认领流水后的其他逆流程（作废/回退）核对是否同样走反向认领"
+    ui: {route: '/finance/bank-satement/receive', buttons: ['作废', '确定'], fields: []}
+assertions:
+  - kind: ui
+    expr: "恢复反向认领：已核销账单红冲后原账单置已红冲、cancelPaidPayOrder 按支付方式分类生成红冲退款账单并冲回对应账户余额/额度，同时按原认领流水生成反向认领（金额与原认领一致），不自动解除原认领"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务", note: "用户 2026-12-25 裁决 D-16：恢复反向认领"}
+  - kind: ui
+    expr: "认领流水后所有逆流程均走反向认领冲回、不存在自动解除认领；反向认领后流水可用余额恢复、可再次被认领，重复/超额反向认领被拦（负向）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务", note: "用户 2026-12-25 裁决 D-16"}
+exec: []
+exec_note: "用户 2026-12-25 裁决 D-16 恢复反向认领、认领流水后所有逆流程走反向认领、不存在自动解除认领；推翻 2026-12-22「不新增反向认领」口径。反向认领字段/接口属改造范围，待提测按系统实际实现填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-25"
+tags: [核心用例, BL]
+
+

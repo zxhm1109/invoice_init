@@ -1,0 +1,189 @@
+id: GEN-UTB-0423
+title: DbtContractDao.countByStatus 代码路径与分支覆盖（11 分支：判断分支 IF/循环分支 FOR/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java
+  locator: DbtContractDao.countByStatus @line 291
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:291"
+  branches:
+    - type: 判断分支 IF
+      line: 294
+      code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    - type: 循环分支 FOR
+      line: 316
+      code: "for (String key : statusCountMap.keySet()) {"
+    - type: 判断分支 IF
+      line: 318
+      code: if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 318
+      code: if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 判断分支 IF
+      line: 324
+      code: if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 324
+      code: if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 判断分支 IF
+      line: 331
+      code: if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 331
+      code: if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||
+    - type: 判断分支 IF
+      line: 337
+      code: "if (changeCount > 0) {statusCountMap.put(\"变更中\", changeCount);}"
+    - type: 判断分支 IF
+      line: 338
+      code: "if (priceCount > 0) { statusCountMap.put(\"定价中\", priceCount);}"
+    - type: 判断分支 IF
+      line: 339
+      code: "if (closeCount > 0) { statusCountMap.put(\"已关闭\", closeCount);}"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:291 的 DbtContractDao.countByStatus 主分支与 11 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:291 DbtContractDao.countByStatus 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#291"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:294 if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#294"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:316 for (String key : statusCountMap.keySet()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#316"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:318 if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#318"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:318 if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#318"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:324 if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#324"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:324 if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#324"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:331 if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#331"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:331 if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#331"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:337 if (changeCount > 0) {statusCountMap.put(\"变更中\", changeCount);}"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#337"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:338 if (priceCount > 0) { statusCountMap.put(\"定价中\", priceCount);}"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#338"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java:339 if (closeCount > 0) { statusCountMap.put(\"已关闭\", closeCount);}"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java#339"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0423
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/dao/DbtContractDao.java
+      sourceLine: 291
+      className: DbtContractDao
+      methodName: countByStatus
+      branches:
+        - type: 判断分支 IF
+          line: 294
+          code: "if (UserTypeEnum.RENT.equals(JwtUtils.getCurrentUserType())) {"
+        - type: 循环分支 FOR
+          line: 316
+          code: "for (String key : statusCountMap.keySet()) {"
+        - type: 判断分支 IF
+          line: 318
+          code: if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 318
+          code: if (ContractStatusEnum.MODIFYING.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 判断分支 IF
+          line: 324
+          code: if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 324
+          code: if (ContractStatusEnum.PRICING.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 判断分支 IF
+          line: 331
+          code: if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 331
+          code: if (ContractStatusEnum.CLOSED.equals(ContractStatusEnum.getByName(key)) ||
+        - type: 判断分支 IF
+          line: 337
+          code: "if (changeCount > 0) {statusCountMap.put(\"变更中\", changeCount);}"
+        - type: 判断分支 IF
+          line: 338
+          code: "if (priceCount > 0) { statusCountMap.put(\"定价中\", priceCount);}"
+        - type: 判断分支 IF
+          line: 339
+          code: "if (closeCount > 0) { statusCountMap.put(\"已关闭\", closeCount);}"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

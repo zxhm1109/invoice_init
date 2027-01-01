@@ -1,0 +1,49 @@
+id: "UT-BL-001"
+title: "银行流水 40 无需认领状态机与撤销回退规则"
+layer: "unit"
+domain: "finance"
+module: "BL"
+type: "状态机"
+priority: "P1"
+criticality: "B"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-07-06"
+routes: []
+source:
+  file: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md"
+  locator: "§3.4 银行流水状态机（40 无需认领）"
+  confidence: "high"
+preconditions:
+- "dbp_bank_flow 按 06 V1.1 含 flow_biz_type/status=40（交易所身份由 customer_id 关联期货交易所类型客商承载，不冗余新增 exchange_code）"
+data:
+  needs:
+  - "10 待认领纯调拨流水"
+  - "20 部分认领流水"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "对 claimed_amount=0 的 10 待认领交易所出入金调拨流水标记无需认领"
+- action: "对 claimed_amount>0 的 20 部分认领交易所流水标记无需认领"
+- action: "分别撤销两条 40 无需认领流水，核对回退状态、claimed_amount 与核销关联量"
+assertions:
+- kind: "field"
+  expr: "status=40 无需认领仅由 10/20 状态的交易所出入金流水进入，用于结清纯调拨或部分认领余量；0 ≤ claimed_amount ≤ trade_amount 恒成立"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§3.4 银行流水状态机", note: "06 V1.1 CR-009"}
+- kind: "field"
+  expr: "撤销无需认领按当前 claimed_amount 回退：=0 → 10 待认领，>0 → 20 部分认领；已认领金额与核销关联量均不变，不新增红冲记录"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§6 单据状态机与级联拦截", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "纯状态机规则；接口路径与控件真源待开发提测后补齐，未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L1规则单元"
+- "CR-009"

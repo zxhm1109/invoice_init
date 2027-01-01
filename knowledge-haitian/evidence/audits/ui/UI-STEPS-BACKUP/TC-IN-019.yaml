@@ -1,0 +1,40 @@
+id: TC-IN-019
+title: "OA/诺税通联调隔离纪律（测试前缀/0.01元/严禁真实开票）"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P3
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 OA 转诺税通开票与回调"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["[CTRM联调测试] 前缀测试单", "0.01 元金额", "财务专人拦截"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "构造带 [CTRM联调测试] 前缀、金额 0.01 元的开票申请"
+  - action: "触发转诺税通流程并由财务专人在诺税通节点拦截"
+  - action: "核对无真实发票开出"
+assertions:
+  - kind: ui
+    expr: "测试单必须带 [CTRM联调测试] 前缀、金额 0.01 元、诺税通节点由财务专人拦截，严禁真实开票"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.3 OA 转诺税通开票与回调", note: "安全·联调隔离"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, 联调隔离]

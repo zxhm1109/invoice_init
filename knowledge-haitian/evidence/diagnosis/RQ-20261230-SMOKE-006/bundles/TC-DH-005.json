@@ -1,0 +1,50 @@
+{
+ "caseId": "TC-DH-005",
+ "module": "HT-DH",
+ "title": "\"库存提货（经仓）出入库与分段（分批出库、实时增减在库）\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "对该提货单点击出库，本次出库 12 吨并确认，查仓库在库量与出库记录",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 2,
+   "action": "再次点击出库，本次出库 8 吨并确认，查在库量与出库记录笔数｜入口=/delivery/sale/apply｜按钮=「确认批量支付」/「确定」/「结算确认」",
+   "ui": "{route: '/delivery/sale/apply', buttons: ['结算确认'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "出入库完成后不提交结算，查提货单状态",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: false}"
+  },
+  {
+   "index": 4,
+   "action": "再次点击出库尝试出库 1 吨",
+   "ui": "{route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-DH-005-A1 第 1 次出库 12 吨生成出库单 1 笔，仓库在库由 100 吨减至 88 吨",
+   "expected": "第 1 次出库 12 吨生成出库单 1 笔，仓库在库由 100 吨减至 88 吨",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，DH 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"第 1 次出库 12 吨生成出库单 1 笔，仓库在库由 100 吨减至 88 吨\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-005-A2 第 2 次出库 8 吨累计出库 20 吨，出库单共 2 笔，在库由 88 吨减至 80 吨",
+   "expected": "第 2 次出库 8 吨累计出库 20 吨，出库单共 2 笔，在库由 88 吨减至 80 吨",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，DH 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"第 2 次出库 8 吨累计出库 20 吨，出库单共 2 笔，在库由 88 吨减至 80 吨\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  },
+  {
+   "name": "TC-DH-005-A3 出入库完成不强制结算，提货单=待结算（出入库与结算是两个分隔开的操作动作，结算可在任意批次出入库后发起）",
+   "expected": "出入库完成不强制结算，提货单=待结算（出入库与结算是两个分隔开的操作动作，结算可在任意批次出入库后发起）",
+   "actual": "STEP_NOT_EXECUTED：步骤未执行：知识库 4 步均未在页面定位到对应控件/保存动作，DH 业务单据未实际创建（属执行器覆盖缺口或步骤需细化）｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%；断言原文=\"出入库完成不强制结算，提货单=待结算（出入库与结算是两个分隔开的操作动作，结算可在任意批次出入库后发起）\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-DH-005.png"
+}

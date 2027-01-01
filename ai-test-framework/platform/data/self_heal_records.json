@@ -1,0 +1,13 @@
+[
+  {
+    "id": "HEAL-0503f303",
+    "task_id": "HT-UI-PRICING-HEAL",
+    "ts": 1798261052.336,
+    "decision": "auto",
+    "confidence": 1.0,
+    "original_locator": ".step-actions > el-button:nth-child(4)",
+    "new_locator": "[data-qa=\"pricing-submit-btn\"]",
+    "reason": "角色/名称相似度 1.0 ≥ 0.85",
+    "reversible": true
+  }
+]

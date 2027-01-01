@@ -1,0 +1,55 @@
+id: TC-CT-044
+title: "多商品合同·点价（按商品行分别点价、逐行回写已定价量与加权均价、不拆合同）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-044"
+  confidence: high
+preconditions:
+  - "生效中多商品基差合同：第 1 行豆粕（张家港,喜盈盈,45%,片65kg）20 吨、暂定价 11866.56 元/吨；第 2 行豆粕（张家港,喜盈盈,45%,片65kg）17.25 吨、暂定价 12000.00 元/吨；合计 37.25 吨、总金额 444331.20 元，未点价"
+  - "期货合约「M2708」与客户保证金比例配置正常"
+data:
+  needs: ["生效中多商品基差合同", "两次按行点价申请"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表对该合同行点击「操作」→「点价」，在「采购定价申请」弹窗只勾选第 1 行商品（豆粕（张家港,喜盈盈,45%,片65kg））、填写操作量=12 吨并点击「下一步」，选择申请类型=点价、期货合约=M2708、挂单类型=限价、申请价格=12000 后点击「提交申请」并经 OA 首次 APPROVAL 回调生效后，查询合同条数、合同数量、两行已定价量与加权均价"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+  - action: "再次点击「操作」→「点价」，在弹窗只勾选第 2 行商品（豆粕（张家港,喜盈盈,45%,片65kg））、填写操作量=8 吨并点击「下一步」，选择申请类型=点价、期货合约=M2708、挂单类型=限价、申请价格=12300 后点击「提交申请」，经 OA 首次 APPROVAL 回调生效后查询合同条数、合同数量、两行已定价量与合同加权均价"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+  - action: "再次点击「操作」→「点价」，只勾选第 1 行商品并填写操作量=9 吨（超过该行剩余可定价量 8 吨）后点击「下一步」或提交，观察页面提示与合同已定价量"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "第 1 次点价 12 吨审批通过后不拆合同（合同仍 1 条、数量保持 37.25 吨）：第 1 行已定价量=12 吨、加权均价=12000.00 元/吨；第 2 行已定价量=0 吨；合同已定价量=12 吨、加权均价=12000.00 元/吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08 点价不拆合同"}
+  - kind: ui
+    expr: "第 2 次点价第 2 行 8 吨审批通过后合同仍 1 条、数量 37.25 吨：第 1 行已定价量 12 吨、加权均价 12000.00 元/吨不变；第 2 行已定价量 8 吨、加权均价 12300.00 元/吨；合同已定价量=20 吨、加权均价=12120.00 元/吨（(12×12000+8×12300)÷20）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08 已点价加权均价=Σ(点价量×点价单价)÷已定价量"}
+  - kind: ui
+    expr: "点价后两行剩余可定价量分别为第 1 行 8 吨、第 2 行 9.25 吨，第 2 行点价未覆盖或改变第 1 行的已定价量与加权均价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08 按合同订单行回写"}
+  - kind: ui
+    expr: "第 1 行操作量 9 吨超过剩余可定价量 8 吨时被拦截并提示，不生成定价申请，合同已定价量保持 20 吨、加权均价保持 12120.00 元/吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-08 / REQ-01-11 可点价量上限"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 多商品]
+

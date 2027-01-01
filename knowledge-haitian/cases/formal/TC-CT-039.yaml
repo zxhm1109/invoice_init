@@ -1,0 +1,55 @@
+id: TC-CT-039
+title: "销售合同单独创建（不自动生成采购合同）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-11"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-039"
+  confidence: high
+preconditions:
+  - "销售主体「海天销售主体」、客户「华东测试客户」、商品与仓库齐全"
+  - "客户保证金比例=5%"
+data:
+  needs: ["销售 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-销售-合同」列表点击「合同创建」，在「销售合同创建」弹窗填写采销=销售、主体=上海甜头菜供应链有限公司、客户=益海（泰州）粮油工业有限公司1，内贸完税现货（数量 42.5、单价 12485.68）后点击「保存草稿」，查询合同列表｜入口=/contract/sale/list｜按钮=「合同创建」/「保存草稿」/「提交」｜控件=「主体」/「客户」/「数量」/「单价」"
+    ui: {route: '/contract/sale/list', buttons: ['合同创建', '保存草稿', '提交'], fields: ['主体', '客户', '数量', '单价'], unresolved: false}
+  - action: "进入「合同-销售-申请单」列表对该草稿 TT 点击「操作」→「提交」并经 OA 首次 APPROVAL 回调生效后，查询合同状态、合同金额与初始保证金账单｜入口=/contract/sale/list｜按钮=「提交」/「保存草稿」｜控件=「操作」/「金额」"
+    ui: {route: '/contract/sale/list', buttons: ['提交', '保存草稿'], fields: ['操作', '金额'], unresolved: false}
+  - action: "进入采购合同列表查询是否自动生成采购合同"
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "销售 TT 草稿阶段合同列表无记录（不生成草稿合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 15 条"}
+  - kind: ui
+    expr: "提交后生成 1 条待生效销售合同，OA 首次 APPROVAL 回调生效后状态=生效中"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+  - kind: ui
+    expr: "销售合同总金额=530641.40 元，初始保证金账单=530641.40×5%=26532.07 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 第 35 条"}
+  - kind: ui
+    expr: "销售合同生效后不自动生成采购合同（采购合同列表 0 条）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 自动生成移除"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

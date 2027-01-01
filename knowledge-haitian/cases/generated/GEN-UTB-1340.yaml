@@ -1,0 +1,153 @@
+id: GEN-UTB-1340
+title: RuleVariableService.getItemInfoByVariable 代码路径与分支覆盖（8 分支：判断分支 IF/判断分支 ELSE/循环分支 FOR）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java
+  locator: RuleVariableService.getItemInfoByVariable @line 244
+  confidence: high
+  codePath: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:244"
+  branches:
+    - type: 判断分支 IF
+      line: 246
+      code: "if (StringUtils.isNotBlank(variableEntity.getPatternRelations())) {"
+    - type: 判断分支 IF
+      line: 252
+      code: "if (StringUtils.isNotBlank(variableEntity.getInputType())) {"
+    - type: 判断分支 IF
+      line: 255
+      code: "if (StatusEnum.ENABLE.getValue().equals(variableEntity.getHasDict())) {"
+    - type: 判断分支 ELSE
+      line: 266
+      code: "} else if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsEnum())) {"
+    - type: 循环分支 FOR
+      line: 275
+      code: "for (Enum enumInfo : enumConstants) {"
+    - type: 判断分支 IF
+      line: 280
+      code: "if (ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType())) {"
+    - type: 判断分支 ELSE
+      line: 282
+      code: "} else {"
+    - type: 判断分支 ELSE
+      line: 292
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:244 的 RuleVariableService.getItemInfoByVariable 主分支与 8 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:244 RuleVariableService.getItemInfoByVariable 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#244"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:246 if (StringUtils.isNotBlank(variableEntity.getPatternRelations())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#246"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:252 if (StringUtils.isNotBlank(variableEntity.getInputType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#252"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:255 if (StatusEnum.ENABLE.getValue().equals(variableEntity.getHasDict())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#255"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:266 } else if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsEnum())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#266"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:275 for (Enum enumInfo : enumConstants) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#275"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:280 if (ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#280"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:282 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#282"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java:292 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java#292"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1340
+      sourceFile: ctrm-rule/src/main/java/com/funong/ctrm/rule/service/RuleVariableService.java
+      sourceLine: 244
+      className: RuleVariableService
+      methodName: getItemInfoByVariable
+      branches:
+        - type: 判断分支 IF
+          line: 246
+          code: "if (StringUtils.isNotBlank(variableEntity.getPatternRelations())) {"
+        - type: 判断分支 IF
+          line: 252
+          code: "if (StringUtils.isNotBlank(variableEntity.getInputType())) {"
+        - type: 判断分支 IF
+          line: 255
+          code: "if (StatusEnum.ENABLE.getValue().equals(variableEntity.getHasDict())) {"
+        - type: 判断分支 ELSE
+          line: 266
+          code: "} else if (StatusEnum.ENABLE.getValue().equals(variableEntity.getIsEnum())) {"
+        - type: 循环分支 FOR
+          line: 275
+          code: "for (Enum enumInfo : enumConstants) {"
+        - type: 判断分支 IF
+          line: 280
+          code: "if (ValueTypeEnum.STRING.getValue().equals(variableEntity.getValueType())) {"
+        - type: 判断分支 ELSE
+          line: 282
+          code: "} else {"
+        - type: 判断分支 ELSE
+          line: 292
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

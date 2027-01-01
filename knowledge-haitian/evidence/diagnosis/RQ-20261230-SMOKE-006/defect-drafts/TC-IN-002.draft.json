@@ -1,0 +1,18 @@
+{
+ "id": "BUG-DRAFT-TC-IN-002",
+ "type": "疑似产品缺陷",
+ "severity": "待定",
+ "title": "[TC-IN-002] 发票匹配弹「请求的接口不存在」，manualMatchAsync 疑缺失",
+ "caseIds": [
+  "TC-IN-002"
+ ],
+ "discoveredIn": "RQ-20261230-SMOKE-006",
+ "source": "诊断员管线（意见，需人审）",
+ "actual": "发票匹配弹「请求的接口不存在」，manualMatchAsync 疑缺失",
+ "expected": "见诊断依据",
+ "evidence": [
+  "evidence/diagnosis/RQ-20261230-SMOKE-006/bundles/TC-IN-002.json"
+ ],
+ "evidenceCited": "",
+ "status": "DRAFT"
+}

@@ -1,0 +1,52 @@
+id: TC-WL-003
+title: "手动关联库存变更（跨库场景 1）到明细行（一运单一明细）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-003"
+  confidence: high
+preconditions:
+  - "库存变更单（场景 1 跨库调拨）1 张（=调拨中），明细 2 行：行 1 调出量 10 吨、行 2 调出量 5 吨"
+  - "同仓库存类型变更（场景 2~5）单 1 张"
+data:
+  needs: ["库存变更跨库场景单（2 明细行）", "同仓类型变更单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新建运单关联库存变更跨库场景明细行 1（业务类型=跨库库存变更、选行 1 调出量 10 吨）并保存｜入口=/logistics/waybill｜按钮=「新增」"
+    ui: {route: '/logistics/waybill', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "再建第 2 张运单关联同一库存变更单的明细行 2（5 吨）并保存"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "尝试将运单关联到同仓类型变更（场景 2~5）单"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "运单关联到库存变更跨库场景明细行 1 并显示该行调出量 10 吨（一运单一明细、非整单关联）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 ref_biz_type=2 关联明细行"}
+  - kind: ui
+    expr: "同一库存变更单 2 个明细行可分别建 2 张运单，各自指向对应明细行、互不影响"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 主从多明细"}
+  - kind: ui
+    expr: "运单无法关联同仓类型变更（场景 2~5）单（仅跨库场景关联运单）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "仅跨库场景关联运单 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, WL, 物流]
+

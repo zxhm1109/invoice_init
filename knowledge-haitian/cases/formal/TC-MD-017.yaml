@@ -1,0 +1,47 @@
+id: TC-MD-017
+title: "币种与汇率新增/编辑/启停及已发生业务币种不可物理删"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-08]
+routes: ["/setting/basic/exchange-rate"]
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["币种", "汇率", "已发生业务的币种"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增币种并录入汇率（留空汇率校验）｜入口=/setting/common/goods｜按钮=「新增」"
+    ui: {route: '/setting/basic/exchange-rate', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "编辑汇率并核对多币种记账｜入口=/setting/common/goods｜按钮=「修改」"
+    ui: {route: '/setting/basic/exchange-rate', buttons: ['修改'], fields: [], unresolved: false}
+  - action: "尝试物理删除已发生业务币种，改用停用"
+    ui: {route: '/setting/basic/exchange-rate', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "汇率为空时保存被拦截；汇率手动维护、录入后按多币种记账生效"
+    oracle: {kind: rule, ref: "rule:ExchangeRateAddDTO.exchangeRate.required", note: "正向+反向·必填与手动维护"}
+  - kind: ui
+    expr: "已发生业务币种不可物理删除、仅可停用，停用后历史数据可查"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "反向·删除保护"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, MD, 币种汇率, 正向反向]
+

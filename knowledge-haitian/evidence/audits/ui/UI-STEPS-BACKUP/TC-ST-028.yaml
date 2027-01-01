@@ -1,0 +1,43 @@
+id: TC-ST-028
+title: "盘点单新增审核生效（差异量/垛位/盘盈亏出库入库）与作废边界"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-05, REQ-05-09]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.3 盘点单闭环"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["草稿盘点单含账面数/实盘数", "盘盈与盘亏明细"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "录入账面数与实盘数核对自动算差异量及明细垛位号"
+  - action: "审核生效核对盘盈生成入库单+ΔQ、盘亏生成出库单-ΔQ且可溯源盘点单"
+  - action: "对草稿/待审核作废、对已生效已完成尝试作废与冲红"
+assertions:
+  - kind: ui
+    expr: "盘点草稿→待审核→已完成，自动计算差异量、明细落垛位；盘盈/盘亏分别自动生成对应出入库单并可溯源"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.3 盘点单闭环", note: "正向·盘点闭环"}
+  - kind: ui
+    expr: "未生效态可作废，已完成态禁作废、不做冲红，二次调账另建盘点/变更单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.3 盘点单闭环", note: "反向·作废边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 盘点, 正向反向]

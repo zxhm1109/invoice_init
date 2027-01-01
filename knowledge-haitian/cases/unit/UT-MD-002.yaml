@@ -1,0 +1,61 @@
+id: UT-MD-002
+title: "市场价格唯一键、取价口径与价格合法性校验"
+layer: unit
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-10-08
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "品类/合约月/币种主数据"
+  - "市场价格数据集"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "按 price_source_type=3（现货市场参考价）录入无期货合约记录，domain_code 置空字符串"
+- action: "以同报价日期+同品类+同 domain_code+同 price_source_type 重复录入"
+- action: "分别录入 market_price=0、负数、5 位小数"
+- action: "以 price_source_type=1/2 但 domain_code 为空录入"
+assertions:
+- kind: field
+  expr: "唯一索引 uk_date_cat_domain_type 生效；无期货合约时 domain_code 存空字符串 '' 不存 NULL"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_市场价格管理数据结构与业务流程说明_20261228.md#§1 业务唯一索引
+    note: "唯一键防重"
+- kind: field
+  expr: "market_price > 0 且小数不超过 4 位；0/负数/5 位小数均被拦截"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_市场价格管理数据结构与业务流程说明_20261228.md#§3.2 校验规则
+    note: "价格合法性"
+- kind: field
+  expr: "price_source_type=1/2 期货类取价口径 domain_code 必填，为空被拦截"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_市场价格管理数据结构与业务流程说明_20261228.md#§3.2 校验规则
+    note: "期货口径"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

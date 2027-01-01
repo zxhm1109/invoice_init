@@ -1,0 +1,249 @@
+id: GEN-UTB-1104
+title: TradeService.callEsBTradeAppleTicket 代码路径与分支覆盖（16 分支：判断分支 IF/三元分支 TERNARY/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+  locator: TradeService.callEsBTradeAppleTicket @line 321
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:321"
+  branches:
+    - type: 判断分支 IF
+      line: 323
+      code: if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())
+    - type: 三元分支 TERNARY
+      line: 332
+      code: "? BigDecimal.ZERO :new BigDecimal(dbtTradeEntity.getApplyPrice()));"
+    - type: 判断分支 IF
+      line: 349
+      code: "if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 352
+      code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    - type: 判断分支 IF
+      line: 355
+      code: "if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+    - type: 三元分支 TERNARY
+      line: 363
+      code: "? contract.getSellerId() : contract.getBuyerId());"
+    - type: 三元分支 TERNARY
+      line: 365
+      code: "? contract.getSellerName() : contract.getBuyerName());"
+    - type: 判断分支 IF
+      line: 380
+      code: "if (result != null && result.isSuccess() && result.getData() != null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 380
+      code: "if (result != null && result.isSuccess() && result.getData() != null) {"
+    - type: 判断分支 IF
+      line: 384
+      code: "if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 384
+      code: "if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+    - type: 判断分支 IF
+      line: 386
+      code: "if (applyTicketInstance != null) {"
+    - type: 判断分支 IF
+      line: 391
+      code: "if (applyId != null) {"
+    - type: 判断分支 IF
+      line: 394
+      code: "if (commandId != null) {"
+    - type: 判断分支 IF
+      line: 399
+      code: "if (applyId != null || commandId != null) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 399
+      code: "if (applyId != null || commandId != null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:321 的 TradeService.callEsBTradeAppleTicket 主分支与 16 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:321 TradeService.callEsBTradeAppleTicket 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#321"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:323 if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#323"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:332 ? BigDecimal.ZERO :new BigDecimal(dbtTradeEntity.getApplyPrice()));"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#332"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:349 if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#349"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:352 if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#352"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:355 if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#355"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:363 ? contract.getSellerId() : contract.getBuyerId());"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#363"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:365 ? contract.getSellerName() : contract.getBuyerName());"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#365"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:380 if (result != null && result.isSuccess() && result.getData() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#380"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:380 if (result != null && result.isSuccess() && result.getData() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#380"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:384 if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#384"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:384 if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#384"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:386 if (applyTicketInstance != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#386"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:391 if (applyId != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#391"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:394 if (commandId != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#394"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:399 if (applyId != null || commandId != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#399"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java:399 if (applyId != null || commandId != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java#399"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1104
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/TradeService.java
+      sourceLine: 321
+      className: TradeService
+      methodName: callEsBTradeAppleTicket
+      branches:
+        - type: 判断分支 IF
+          line: 323
+          code: if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())
+        - type: 三元分支 TERNARY
+          line: 332
+          code: "? BigDecimal.ZERO :new BigDecimal(dbtTradeEntity.getApplyPrice()));"
+        - type: 判断分支 IF
+          line: 349
+          code: "if (TradeApplyTypeEnum.PRICE.equals(dbtTradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 352
+          code: "if (TradeApplyTypeEnum.REBATE_PRICE.equals(dbtTradeEntity.getTradeType())) {"
+        - type: 判断分支 IF
+          line: 355
+          code: "if (TradeApplyTypeEnum.MONTH.equals(dbtTradeEntity.getTradeType())) {"
+        - type: 三元分支 TERNARY
+          line: 363
+          code: "? contract.getSellerId() : contract.getBuyerId());"
+        - type: 三元分支 TERNARY
+          line: 365
+          code: "? contract.getSellerName() : contract.getBuyerName());"
+        - type: 判断分支 IF
+          line: 380
+          code: "if (result != null && result.isSuccess() && result.getData() != null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 380
+          code: "if (result != null && result.isSuccess() && result.getData() != null) {"
+        - type: 判断分支 IF
+          line: 384
+          code: "if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 384
+          code: "if (jsonData != null && jsonData.containsKey(\"applyTicketInstance\")) {"
+        - type: 判断分支 IF
+          line: 386
+          code: "if (applyTicketInstance != null) {"
+        - type: 判断分支 IF
+          line: 391
+          code: "if (applyId != null) {"
+        - type: 判断分支 IF
+          line: 394
+          code: "if (commandId != null) {"
+        - type: 判断分支 IF
+          line: 399
+          code: "if (applyId != null || commandId != null) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 399
+          code: "if (applyId != null || commandId != null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

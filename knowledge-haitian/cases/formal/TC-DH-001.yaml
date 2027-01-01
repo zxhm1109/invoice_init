@@ -1,0 +1,51 @@
+id: TC-DH-001
+title: "提货单新增（选择合同订单（在结果列表中勾选目标行））·提交审核锁量、提货方式可改选与预付比例货款账单"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-03-01", "REQ-03-03"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/delivery/purchase/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.3 提货管理测试设计 / TC-DH-001"
+  confidence: high
+preconditions:
+  - "生效中采购基差合同生成的合同订单：数量 42.5 吨、单价 11866.56 元/吨、合同总金额 504328.80 元，剩余可提量 42.5 吨；已点价 21.25 吨、加权均价 12485.68 元/吨"
+  - "该合同订单对应合同：提货方式=自提、贸易方式=内贸、货物类型=完税现货"
+data:
+  needs: ["生效中合同（可提量 42.5 吨）", "提货申请量 20 吨/43 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[正向] 进入「提货-采购提货-提货单」点击新增提货单，选择该合同订单：申请量=20 吨、提货模式=经仓，查看提货方式与可提量显示后点击保存并提交审核，完成审核"
+  - action: "进入提货单详情查询提货单状态与货款账单"
+  - action: "[正向] 再次对该合同新增提货单：申请量=43 吨，点击保存"
+assertions:
+  - kind: ui
+    expr: "[正向] 申请量 20 吨≤合同订单可提量 42.5 吨保存成功，草稿态不锁量；提交审核时锁定 20 吨，合同订单可提量由 42.5 吨变为 22.5 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01"}
+  - kind: ui
+    expr: "提货方式=自提由合同订单对应合同带出且可改选；提货模式=经仓/不经仓二选一必填"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 提货方式继承"}
+  - kind: ui
+    expr: "[正向] 审核通过后提货单=待提货，按 payment_rate 自动生成货款账单 1 条：delivery_amount = HALF_UP(apply_num × delivery_price × payment_rate, 2)；payment_rate=100% 时为 237331.20 元（11866.56×20）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-03、REQ-03-01"}
+  - kind: ui
+    expr: "[反向] 申请量 43 吨>合同订单可提量 42.5 吨被拦截并提示超出可提量，不生成提货单，合同订单可提量保持 42.5 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "REQ-03-01 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-24"
+tags: [核心用例, DH, 提货]

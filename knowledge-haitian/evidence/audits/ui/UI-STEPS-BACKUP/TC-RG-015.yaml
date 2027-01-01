@@ -1,0 +1,40 @@
+id: TC-RG-015
+title: "RG-16 银行流水模板导入校验与手录水单作废保护"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-16]
+routes: []
+source:
+  file: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md"
+  locator: "§3.3 资金与账户存量（RG-12～RG-16）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["付款/收款流水标准模板", "手录水单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按模板导入含非法行的付款/收款流水"
+  - action: "核对手录水单作废"
+  - action: "核对回调日志对账"
+assertions:
+  - kind: ui
+    expr: "付款/收款流水按模板校验导入、非法行给行级提示；手录水单作废受保护、回调日志可对账"
+    oracle: {kind: spec, ref: "reports/模块方案/海天存量功能回归_模块测试方案与场景_20261218.md#§3.3 资金与账户存量（RG-12～RG-16）", note: "正向+反向·导入与作废保护"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, RG, RG-16]

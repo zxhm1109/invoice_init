@@ -1,0 +1,115 @@
+# 11-23 下午新提交回归（feature_20260929 / dev_jianong_delivery）
+# e7f294a 变更日志新增新旧业务合同编码 / 12bdbfc relationCode 改按父合同业务编码过滤
+# 16e3456 三处导出去掉录入方式 / c133cd9 溯源组件改业务编码key / 895f716 销售三页新增导出按钮
+# 执行证据：reports/commit-1123-20261124021206 + reports/commit-1123-20261124021350 + reports/commit-1123-export-20261124-101355
+- id: CM1123-01
+  title: 变更日志新增新旧业务合同编码落库+详情接口返回
+  domain: contract
+  module: contractTransaction
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 提交e7f294a
+  data:
+    needs: [新造一口价合同(当前写入路径), 该合同的变更申请]
+    pool: synthetic
+    refs: [contract:238330, TT:1515/1517]
+    cleanup: 保留（QA-COMMIT-*）
+  steps:
+    - action: 新造一口价采购合同→takeEffect→applyType=2变更→commit→takeEffect
+      expect: dbt_contract_transaction 新记录 customer_contract_code 与 original_customer_contract_code 均=业务合同编码；getDetailById.contractTransactionEntities 同名字段有值
+  assertions:
+    - kind: db
+      sql: "SELECT customer_contract_code,original_customer_contract_code FROM dbt_contract_transaction WHERE original_contract_id=238330 AND apply_type=2 ORDER BY id DESC LIMIT 1"
+      expect: 两列均='QA-COMMIT-20261124-C01'
+    - kind: api
+      path: GET /huanghe/contract/getDetailById?id=238330
+      expect: data.contractTransactionEntities[*].customerContractCode / originalCustomerContractCode 非空且与DB一致
+
+- id: CM1123-02
+  title: relationCode按父合同业务编码过滤（新数据+历史分布）
+  domain: contract
+  module: contractQuery
+  type: 功能
+  priority: P1
+  status: active
+  basis: 提交12bdbfc
+  data:
+    needs:
+      - 新数据：采购合同238330(业务编码QA-COMMIT-20261124-C01)+销售镜像238331(relation_code=采购系统编号)
+      - 历史数据：按父业务编码取值分布取样，relation_code=父业务编码(same)与不等(diff)各取
+    pool: readonly+synthetic
+    refs: [contract:238330/238331, contract:238323/238321/238319]
+    cleanup: 保留
+  steps:
+    - action: 按父业务编码QA-COMMIT-20261124-C01查销售合同
+      expect: code=0 且命中238331（旧 relation_code=HT2026112410121101 查不到）
+    - action: 历史样本按父业务编码查
+      expect: code=0 且命中对应子合同（same/diff 两种形态都命中）
+  assertions:
+    - kind: api
+      path: POST /huanghe/contract/query {condition:{salesType:2,relationCode:'QA-COMMIT-20261124-C01'}}
+      expect: data 含 id=238331
+    - kind: api
+      path: POST /huanghe/contract/query {condition:{salesType:2,relationCode:'HT2026112410121101'}}
+      expect: totalCount=0
+
+- id: CM1123-03
+  title: 三处导出xlsx表头不含录入方式
+  domain: delivery
+  module: export
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: 提交16e3456
+  data:
+    needs: [合同列表导出, 提货单列表导出, 提货明细导出]
+    pool: readonly
+    cleanup: 无（只读导出）
+  steps:
+    - action: 分别调 /contract/export、/contractDelivery/export、/contractDelivery/detail/export
+      expect: HTTP200且xlsx表头无"录入方式"，关键列(合同编号/提货单单号)存在，数据行>0
+  assertions:
+    - kind: xlsx
+      path: 上述三接口
+      expect: 表头不含录入方式
+
+- id: CM1123-04
+  title: 前端溯源组件字段key与接口返回一致（含跳转缺陷候选）
+  domain: contract
+  module: ui-traceability
+  type: UI
+  priority: P1
+  status: active
+  basis: 提交c133cd9
+  data:
+    needs: [有业务编码的变更日志数据]
+    pool: readonly
+    refs: [contract:238330]
+    cleanup: 无
+  steps:
+    - action: 核对 fieldList key=customerContractCode/originalCustomerContractCode 与 getDetailById 返回字段
+      expect: 字段名一致，表格可显示业务编码
+  known_issue:
+    - "缺陷候选：handleLink 仍判断 old key 'customerContractCode'/'originalContractCode'，父合同列新key='originalCustomerContractCode' 不匹配 → 点击父合同编号不跳转（子合同列可跳转）。UI headless 本轮会话超时未端到端验证，需补跑。"
+    - "UI 三处导出按钮（895f716）：已补跑通过（tools/ui_playwright_runner.mjs，9/9 PASS，reports/ui-pw-20261124025118）——销售合同/提货单/提货订单三页导出按钮可见，点击导出真实下载 xlsx 102KB。原 agent-browser 会话超时已定位为引擎故障+Chrome HttpsUpgrades 拦截，改用 playwright-core 直连 Chrome 解决。"
+
+- id: CM1123-05
+  title: 多父同业务编码导致合同查询505（既有缺陷，缺陷候选）
+  domain: contract
+  module: contractQuery
+  type: 缺陷回归
+  priority: P2
+  status: active
+  basis: 缺陷候选
+  data:
+    needs: [同一业务编码有多个父合同的历史样本 JC2026091116365401]
+    pool: readonly
+    refs: [contract:176835/176836/176837]
+    cleanup: 无
+  steps:
+    - action: 按父业务编码JC2026091116365401查销售合同
+      expect(期望): code=0
+      actual: code=505 TooManyResultsException
+  known_issue:
+    - "根因：dbp_contract_account.contract_id=176790/176837 各有2行，DbpContractAccountDao.getByContractId 用 getOne → TooManyResultsException；ContractService.queryContract 对每条结果调用该接口。非本次提交引入（旧代码用customerContractCode查同样报505），但新relationCode口径多父命中会触发。"

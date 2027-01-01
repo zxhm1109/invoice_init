@@ -1,0 +1,21 @@
+{
+  "id": "BUG-20261231-007",
+  "type": "功能缺陷",
+  "severity": "中",
+  "title": "【合同管理】OA 双节点回调·首次 APPROVAL 即生效、ARCHIVE 补归档、页面禁止提前审核——执行未通过",
+  "caseIds": [
+    "TC-CT-019"
+  ],
+  "discoveredIn": "full-par-20261231",
+  "actual": "【合同真实菜单可达且渲染】实际：已打开 url=http://public.inner.ai-xinke.com/trial-ctrm/contract/purchase/apply 正文1877字符 表格10行 JS错误=0 执行期异常=0 | POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/tradeTicket/query -> 0\n【订单 1 与订单 2 两种先后顺序经 OA 首次 APPROVAL 回调生效后，合同状态均变为生效中、TT 状态均为审批完成】实际：真实执行观测到产品异常：POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/tradeTicket/query -> 0；断言=订单 1 与订单 2 两种先后顺序经 OA 首次 APPROVAL 回调生效后，合同状态均变为生效中、TT 状态均为审批完成\n【订单 3 仅完成 APPROVAL 回调即生效为「生效中」、TT 置「审批完成」，生成初始保证金账单并放行下游点价与提货单；ARCHIVE 二次回调仅补双签 PDF 与归档编号，不二次生效、不重建账户/账单、不冲毁已发生业务】实际：真实执行观测到产品异常：POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/tradeTicket/query -> 0；断言=订单 3 仅完成 APPROVAL 回调即生效为「生效中」、TT 置「审批完成」，生成初始保证金账单并放行下游点价与提货单；ARCHIVE 二次回调仅补双签 PDF 与归档编号，不二次生效、不重建账户/账单、不冲毁已发生业务\n【正常启用 OA 态页面人工提前审核生效入口禁用（接口被拦），APPROVAL 回调到达前合同不得提前生效】实际：真实执行观测到产品异常：POST http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/tradeTicket/query -> 0；断言=正常启用 OA 态页面人工提前审核生效入口禁用（接口被拦），APPROVAL 回调到达前合同不得提前生效",
+  "expected": "采购方向合同路由 /contract/purchase/apply 可达、非登录页、无 JS 错误与 4xx/5xx 异常\n订单 1 与订单 2 两种先后顺序经 OA 首次 APPROVAL 回调生效后，合同状态均变为生效中、TT 状态均为审批完成\n订单 3 仅完成 APPROVAL 回调即生效为「生效中」、TT 置「审批完成」，生成初始保证金账单并放行下游点价与提货单；ARCHIVE 二次回调仅补双签 PDF 与归档编号，不二次生效、不重建账户/账单、不冲毁已发生业务\n正常启用 OA 态页面人工提前审核生效入口禁用（接口被拦），APPROVAL 回调到达前合同不得提前生效",
+  "evidence": [
+    "caselib/reports/ui/full-par-20261231/ui/TC-CT-019.png",
+    "caselib/reports/ui/full-par-20261231/evidence/TC-CT-019.json"
+  ],
+  "repro": "1. 前置：\"3 条已提交待审批 TT（订单 1、2、3），各自合同均为待生效；OA 总开关与场景开关均开启\"\n2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作",
+  "retestCriteria": "重新执行 TC-CT-019：上述失败断言全部 PASS 且业务单号落库",
+  "owner": "开发/产品",
+  "nextAction": "按复现步骤人工复核，确认为产品缺陷则修复后回归；若为执行器覆盖缺口请反馈测试组",
+  "status": "OPEN"
+}

@@ -1,0 +1,40 @@
+id: R-HT-001
+statement: 当创建合同时，系统应要求交易模式(trade_mode)与货物属性(bu_code)作为两个必填维度如实记录，二者组合构成业务上的「贸易形式」；贸易形式按产品需求收拢为 6 个合法组合，非法组合被拦截并提示；bu_code 为标准仓单时交易所代码必填；该两维组合决定库存按 bu_code 分账，出库只能扣减相同 bu_code 的库存
+domain: trade
+module: 合同管理 / 多贸易形式 / 交易模式与货物属性
+priority: P0
+criticality: B
+acceptance:
+  - 新建合同未填交易模式或货物属性时保存被拒并提示必填
+  - 6 个合法组合（内贸+ST、内贸+WT、外贸一般进口+ST、外贸保税进口+BD、外贸出口+BL、转口贸易+BL）均可保存成功并如实记录所选值
+  - 非法组合（如内贸+BD、内贸+BL、外贸一般进口+BD、转口贸易+ST 等）保存被拒并提示，系统联动约束可选 bu_code
+  - 保存成功后合同记录中交易模式与货物属性与所选值一致，该组合即业务上的「贸易形式」
+  - 货物属性为标准仓单时交易所代码必填；其他取值非必填
+  - 同一主体、同一仓库、同一商品下，货物属性不同的库存为各自独立的多条记录、彼此不混算；出库（含提货出库）只能扣减与出库单货物属性相同的库存，不得跨货物属性扣减或串账
+rules:
+  - "trade_mode 取值域={1 内贸,2 外贸一般进口(完税),3 外贸保税进口,4 外贸出口,5 转口贸易}"
+  - "bu_code 取值域={ST 完税现货,WT 标准仓单,BD 保税货,BL 海运提单}"
+  - "合法组合={内贸+ST, 内贸+WT, 外贸一般进口+ST, 外贸保税进口+BD, 外贸出口+BL, 转口贸易+BL}；其余 14 个组合非法、被拦截（负责人 2026-12-17 裁决，推翻 12-15「一期不收拢」）"
+  - "贸易形式=trade_mode × bu_code 的业务称谓，非独立字段；对系统的实际影响是库存按 bu_code 分账、出库只能匹配同 bu_code 的库存"
+state_machine:
+  []
+ambiguities:
+  - question: trade_mode 与 bu_code 是否允许任意组合？
+    status: resolved
+    resolution: 负责人 2026-12-17 裁决——贸易形式必须收拢，按 6 个合法组合约束；非法组合被拦。推翻 12-15「一期不收拢」旧裁决
+  - question: UI 货物属性下拉是否按交易模式过滤？
+    status: resolved
+    resolution: 收拢后下拉应按所选交易模式联动过滤为合法 bu_code 选项（内贸→ST/WT；外贸一般进口→ST；外贸保税进口→BD；外贸出口→BL；转口贸易→BL），非法组合不可选或选后被拒
+unmeasurable: []
+missing:
+  - 6 个合法组合与 14 个非法组合均需覆盖；非法组合按等价类抽样
+  - exchange_code 字段在 haitian-ctrm 后端源码与 SQL 均未命中，改造是否新增待开发设计确认
+source:
+  - file: evidence/EV-HAITIAN-INV-20261214.json
+    locator: trade_modes / bu_codes / matrix_6_scenarios / required_fields.contract
+    confidence: high
+status: draft
+req_refs: []
+owner: ""
+updated: 2026-12-17
+notes: 断言挂 rule(枚举与必填)与 spec(验收条款)。2026-12-17 起「贸易形式必须收拢」——合法组合 6 个可保存、非法组合被拦。旧 evidence 中 bu_code(联动) 等 12-14 旧表述以本需求为准。收拢依据：海天CTRM_多贸易形式模型与库表改造方案261214 §二「贸易方式 × 货物属性 × 库存口径矩阵」。

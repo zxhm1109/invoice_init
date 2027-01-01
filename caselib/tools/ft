@@ -1,0 +1,12 @@
+#!/bin/bash
+# 固定目录执行器：所有 caselib 工具统一从 qa/caselib 目录执行
+# 根治「bash 工作目录每次重置到 workspace root → node 找不到 mysql2/脚本」的空转
+# 用法: bash tools/ft <脚本相对caselib路径> [参数...]
+#   bash tools/ft tools/functional/recon.mjs
+#   bash tools/ft tools/functional/run_commit_1127_week.mjs --only=WK-G2
+#   bash tools/ft tools/regression/run_core_regression.mjs --trigger commit
+cd "$(dirname "$0")/.." || exit 1
+# 禁用 Git Bash 的 MSYS 路径转换（否则 /huanghe/xxx 接口路径参数会被转成 Windows 路径）
+export MSYS_NO_PATHCONV=1
+export MSYS2_ARG_CONV_EXCL='*'
+node "$@"

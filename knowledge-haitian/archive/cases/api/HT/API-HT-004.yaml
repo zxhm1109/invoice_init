@@ -1,0 +1,42 @@
+id: API-HT-004
+title: 库存变更单同仓属性互转的库存记录
+layer: api
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-005]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[4] / matrix_6_scenarios[1]"
+  confidence: high
+preconditions:
+  - 交割库存在标准仓单库存数量 Q
+data:
+  needs: [标准仓单库存, 交割库]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销变更单
+steps:
+  - action: 查询标准仓单在库数量记为 W0、完税现货在库数量记为 S0
+  - action: 提交库存变更单办理仓转现（标准仓单转完税现货），数量 Q
+  - action: 查询变更后标准仓单在库与完税现货在库数量
+expect:
+  - 标准仓单在库=W0-Q
+  - 完税现货在库=S0+Q
+assertions:
+  - kind: state
+    expr: 仓转现后标准仓单在库数量记录为W0-Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[0]"}
+  - kind: state
+    expr: 仓转现后完税现货在库数量记录为S0+Q
+    oracle: {kind: spec, ref: "R-HT-005#acceptance[0]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [库存变更单, 仓转现, pair_with:UI-HT-004]

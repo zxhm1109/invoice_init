@@ -1,0 +1,53 @@
+id: TC-IN-030
+title: "发票·销项红冲与作废区分（新增）"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["原口径将红冲与作废并列描述，用户质疑混淆", "已明确：红冲不是作废——蓝字发票状态为\"已红冲\"，与作废严格区分（2026-12-23 第 27 条）", "状态机 有效→已红冲/已作废，已按此落断言"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "打开「销项红冲与作废区分（新增）」对应功能页面，按场景要求准备前置数据并进入操作状态｜入口=/finance/account/customer｜按钮=「新增账单」｜控件=「操作」"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: ['操作'], unresolved: false}
+  - action: "按场景关注点逐项执行业务操作：原口径将红冲与作废并列描述，用户质疑混淆；已明确：红冲不是作废——蓝字发票状态为\"已红冲\"，与作废严格区分（2026-12-23 第 27 条）；状态机 有效→已红冲/已作废，已按此落断言；涉及新增/编辑的操作完成保存或提交｜入口=/finance/account/customer｜按钮=「新增账单」｜控件=「操作」"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: ['操作'], unresolved: false}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/finance/account/customer', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「销项红冲与作废区分（新增）」场景执行后：原口径将红冲与作废并列描述，用户质疑混淆"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「原口径将红冲与作废并列描述，用户质疑混淆」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「销项红冲与作废区分（新增）」场景执行后：已明确：红冲不是作废——蓝字发票状态为\"已红冲\"，与作废严格区分（2026-12-23 第 27 条）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「已明确：红冲不是作废——蓝字发票状态为\"」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「销项红冲与作废区分（新增）」场景执行后：状态机 有效→已红冲/已作废，已按此落断言"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「状态机 有效→已红冲/已作废，已按此落断」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：断言/步骤为修订日志或已关闭说明，不可判定（外部评审 P0-1）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: ''
+owner: "
+updated: 2026-12-29
+tags: [IN, 场景补充草案, 正向]
+

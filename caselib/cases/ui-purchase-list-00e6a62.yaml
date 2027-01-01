@@ -1,0 +1,29 @@
+id: UI-PURCHASE-LIST-01
+type: ui
+title: 采购合同列表-应用内导航加载与关键可见元素
+status: active
+basis: UI-E2E执行体系落地-阶段1
+precondition:
+  - 测试站 headless 登录态已注入（raw/uistate/logged.json）
+  - 仅只读，不改动任何业务数据
+steps:
+  - action: 打开测试站首页
+    assert_visible: StaticText "欢迎，ttc"（头部登录态标识）
+  - action: 点击顶部 tab「合同」
+    assert_visible: URL 变为 /contract/purchase/list
+  - action: 等待采购合同列表加载
+    assert_visible: 表头含「合同编号」「可操作量」「操作」
+    assert_value: 表格出现合同编号 HT2026xxxx（非空数据行）
+  - action: 断言列表数据真实存在
+    assert_value: 至少 1 个 cell 匹配正则 HT2026[0-9]+
+locators:
+  - 合同tab: 'tab "合同"'
+  - 合同编号cell: 'cell "HT2026..."'
+route_assert: /contract/purchase/list
+assert:
+  - 首页出现「欢迎，ttc」（登录态有效）
+  - 点击合同 tab 后 URL == /contract/purchase/list（路由断言）
+  - 列表表头含合同编号/可操作量/操作
+  - 列表至少 1 条 HT2026 合同编号
+source: router/modules/contract.js:145-160 / views/contract/purchase/contract/index.vue
+evidence: reports/ui-<timestamp>/

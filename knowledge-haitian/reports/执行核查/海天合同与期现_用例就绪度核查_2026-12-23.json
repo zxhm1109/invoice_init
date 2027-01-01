@@ -1,0 +1,809 @@
+{
+  "date": "2026-12-23",
+  "scope": "海天恒创 CTRM 一期 · 合同管理（CT）+ 期现管理（FP）",
+  "source": "cases/formal/（2026-12-23 最新正式核心用例集）",
+  "total": 26,
+  "contract": 16,
+  "forward": 10,
+  "pending_design": 4,
+  "ready": 0,
+  "not_executed": 26,
+  "guard": {
+    "ok": true,
+    "code": 0,
+    "output": "══════ 全局项目注册表（2 个项目）══════\n  ○ ctrm       甲农 CTRM（通用版） · 档位 ctrm-full/ctrm-api-only/yct-only · 库 ../knowledge · DB jianong-ctrm · 前缀 R-CT,API-CT,UI-CT,R-MD\n  ● haitian    海天恒创 CTRM 一期 · 档位 haitian-full · 库 ../knowledge-haitian · DB haitian-ctrm · 前缀 R-HT,API-HT,UI-HT,TC-\n\n══════ 当前项目指纹自检 ══════\n  项目 haitian · 档位 haitian-full · 知识库 F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\knowledge-haitian\n  后端 haitian-ctrm@c4cf0e12 · 前端 dev_haitian_ctrm_v1.0@b9cb739c · DB haitian-ctrm · API public.inner.ai-xinke.com\n  结论：OK（允许执行）"
+  },
+  "env": {
+    "ok": true,
+    "fails": [],
+    "output": "环境体检 2026-12-23 09:12:32  档位: haitian-full  总体: FAIL（fail 1 / warn 6 / ok 3）\n\nFAIL  db.delivery_pool     可跑干净提货单 0 张（不足 3 张，回归 A 链可能 SKIP；补数：bash tools/ft tools/qa.mjs seed）\nWARN  git.backend          c4cf0e12 (haitian-ctrm) 未提交0项，落后远端0/领先0 · origin=http://192.168.0.243:5580/git/funong/ctrm-base.git（与配置 remote 不一致：配置 http://192.168.0.243:5580/git/funong/haitian-ctrm.git）\nWARN  git.frontend         b9cb739c (dev_haitian_ctrm_v1.0) 未提交0项 · origin=http://192.168.0.243:5580/git/grp-yinlong/ctrm-base-html.git（与配置 remote 不一致：配置 http://192.168.0.243:5580/git/grp-yinlong/ctrn-base-html.git）\nWARN  api.token            账号 ttc，剩余 24.0 小时（exp=2026-12-24T09:12）\nWARN  ui.layer             当前档位关闭 UI 层（layers.ui=false），跳过 Chrome/登录态检查\nWARN  erp.env              当前档位未启用 ERP（layers.erp=false / systems.ERP.enabled=false），跳过\nWARN  server.logs          当前档位未启用日志服务器，跳过\nOK    config.profile       档位 haitian-full（海天恒创 CTRM 一期 · 需求预先设计（仅取证，不自动跑测），测试人 ttc）；系统 CTRM；层 st/dbassert\nOK    api.ping             http://public.inner.ai-xinke.com/trial-ctrm-api contract/query HTTP 200 code=0 返回 1 行，92ms\nOK    db.ping              连库 haitian-ctrm@192.168.1.20:3306 7ms；关键表 6/6\n\n证据: reports\\env\\2026-12-23\\env-171232.json\nfatal: ambiguous argument 'origin/dev_haitian_ctrm_v1.0...HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+  },
+  "verdict": "PARTIAL",
+  "cases": [
+    {
+      "id": "TC-CT-001",
+      "title": "TT 新增·内贸现货基本流程与必填校验",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 3,
+      "assertions": 2,
+      "oracleKinds": [
+        "spec",
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-001.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-002",
+      "title": "TT 新增·按合同类型（一口价/基差/暂定价）必填项校验",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-002.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-003",
+      "title": "TT 新增·内贸标准仓单（WT）交易所编码必填校验",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-003.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-004",
+      "title": "TT 新增·6 个合法组合保存与 14 个非法组合拦截",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-004.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-005",
+      "title": "TT 新增·提货方式与付款方式补齐",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-005.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-006",
+      "title": "草稿 TT 操作（不生成合同/编辑/删除/上传附件）",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-006.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-007",
+      "title": "TT 新增·客户银行账户选择与全链路透传",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": true,
+      "pending_ref": "D-01",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 2,
+      "oracleKinds": [
+        "pending",
+        "pending"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "需求待定核心用例（D-01）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-007.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-008",
+      "title": "草稿 TT 手动选模板生成未签署 PDF",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": true,
+      "pending_ref": "D-02",
+      "req": [
+        "REQ-01-02"
+      ],
+      "steps": 3,
+      "assertions": 2,
+      "oracleKinds": [
+        "pending",
+        "pending"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "需求待定核心用例（D-02）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-008.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-009",
+      "title": "草稿提交触发 OA 与附件选择（与哪方出合同脱钩）",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-03"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-009.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-010",
+      "title": "OA 审批通过回调与带附件用印二次回调",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-03"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-010.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-011",
+      "title": "双审批两次通过→合同生效中与初始保证金账单",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-011.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-012",
+      "title": "任一审批不通过→作废（普通/拆分/定价 TT 除外）",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-03"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-012.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-013",
+      "title": "OA 关闭降级下 TT 全流程（前期主测口径）",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-03"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-013.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-014",
+      "title": "合同变更（拆分/移库/全量修改）与保证金划转",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-04"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-014.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-015",
+      "title": "点价/换月/反点价（合同侧）与追加保证金公式精度",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": true,
+      "pending_ref": "D-03",
+      "req": [
+        "REQ-01-05"
+      ],
+      "steps": 3,
+      "assertions": 2,
+      "oracleKinds": [
+        "pending",
+        "pending"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "需求待定核心用例（D-03）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-015.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-CT-016",
+      "title": "尾量关闭/合同作废/合同关闭（Q3）与采销独立创建",
+      "layer": "api",
+      "module": "CT",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-01-06"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-CT-016.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-001",
+      "title": "期现申请新增·按合同订单发起",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-001.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-002",
+      "title": "期现申请新增·无合同发起",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-002.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-003",
+      "title": "期现申请新增·四类业务类型与成交方式",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-01"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-003.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-004",
+      "title": "手数↔吨数换算与手改留痕",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-01"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-004.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-005",
+      "title": "成交录入与成交提交（无磅单）",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-02"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-005.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-006",
+      "title": "单订单全量成交分配与部分量成交分配",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-02"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-006.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-007",
+      "title": "无合同发起成交后分配与多订单未预设比例分配",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-02"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-007.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-008",
+      "title": "分配量控制与已完成态不可调整",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-02"
+      ],
+      "steps": 2,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-008.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-009",
+      "title": "成交分配后生成定价 TT〔外部:OA〕与作废边界",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": false,
+      "pending_ref": "",
+      "req": [
+        "REQ-02-02"
+      ],
+      "steps": 3,
+      "assertions": 1,
+      "oracleKinds": [
+        "spec"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-009.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    },
+    {
+      "id": "TC-FP-010",
+      "title": "套保流程与套保后能否提货",
+      "layer": "api",
+      "module": "FP",
+      "priority": "P0",
+      "status": "draft",
+      "maturity": "draft",
+      "pending": true,
+      "pending_ref": "D-04",
+      "req": [
+        "REQ-02-03"
+      ],
+      "steps": 2,
+      "assertions": 2,
+      "oracleKinds": [
+        "pending",
+        "pending"
+      ],
+      "routes": [],
+      "exec": [],
+      "exec_note": "需求待定核心用例（D-04）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。",
+      "file": "cases/formal/TC-FP-010.yaml",
+      "blockers": [
+        "status=draft",
+        "exec为空",
+        "routes为空"
+      ],
+      "executable": false,
+      "verdict": "NOT_EXECUTED"
+    }
+  ]
+}

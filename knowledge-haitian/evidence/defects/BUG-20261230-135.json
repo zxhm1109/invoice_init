@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-135",
+  "type": "需求偏差",
+  "severity": "中",
+  "title": "「采购提现/销售提现」独立菜单仍存在且已授权，违反 RG-004/RG-15 移除口径",
+  "caseIds": ["TC-RG-004", "TC-RG-005"],
+  "discoveredIn": "RQ-20261230-ZJ-003",
+  "actual": "haitian-ctrm 真库 sys_menu 仍存在 N00005-1-02「采购提现」（url=withdraw）、N00005-1-03「销售提现」（url=withdraw-sales），status=1、is_deleted=0，且 sys_role_menu 中多角色已授权这两个菜单；V2.0 §4.11 口径为「旧采销提现菜单不可达/已移除」「手动还款菜单已移除」（RG-004/RG-005 验收点）。",
+  "expected": "按 RG-004/RG-15 口径：独立采购/销售提现菜单应移除或不可达，提现仅由客户账户内发起；手动上/下家还款菜单不再提供，还款账单由系统伴生生成。",
+  "evidence": ["haitian-ctrm.sys_menu N00005-1-02/03", "haitian-ctrm.sys_role_menu 授权记录", "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11"],
+  "repro": "SELECT code,name,url,status,is_deleted FROM sys_menu WHERE code IN ('N00005-1-02','N00005-1-03')；再查 sys_role_menu 对应授权与前端实际路由可达性。",
+  "retestCriteria": "1) sys_menu 中两个提现菜单 is_deleted=1 或 status=0，或前端路由不可达；2) TC-RG-004 复测「旧采销提现菜单不可达」断言 PASS。",
+  "owner": "产品确认 + 开发菜单下线",
+  "nextAction": "请产品确认提现菜单下线范围后由开发处理；处理前 TC-RG-004/RG-005 相关断言保持 FAIL 如实呈现。",
+  "status": "OPEN"
+}

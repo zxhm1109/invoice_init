@@ -1,0 +1,43 @@
+id: TC-ST-030
+title: "库存变更保税完税税额与现货转提单、属性转换矩阵校验"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["场景4保税完税、场景5现货转提单数据", "ST/WT/BD/BL转换场景"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "发起保税完税场景不填与填写完税税额"
+  - action: "执行现货转提单及ST↔WT/BD→ST/ST→BL属性转换"
+  - action: "核对WT场景交易所维度与数量不变、bu_code变化"
+assertions:
+  - kind: ui
+    expr: "保税完税场景必填完税税额并校验，缺税额被拦；现货转提单数量不变、货物属性变化正确"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向+反向·税额与场景5"}
+  - kind: ui
+    expr: "ST↔WT、BD→ST、ST→BL各场景数量不变、货物属性变化正确，WT场景核对交易所维度"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.4 库存变更闭环（2026-12-25 合并调拨单，名称统一「库存变更」）", note: "正向·属性矩阵"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 属性转换, 正向反向]

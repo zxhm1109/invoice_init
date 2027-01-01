@@ -1,0 +1,56 @@
+id: TC-FP-009
+title: "成交分配后生成定价 TT〔外部:OA〕与作废边界"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-02", "REQ-02-04"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-009"
+  confidence: high
+preconditions:
+  - "已完成成交分配的期现申请 1 条（分配 42.5 吨、成交价 11866.56 元/吨）"
+  - "待成交期现申请 1 条（锁定合同可点价量 18.75 吨）"
+  - "OA 开关分别开启与关闭"
+data:
+  needs: ["成交待分配单", "待成交单", "OA 开关"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "完成成交分配后进入定价 TT 查询生成结果与审批流程，分别测试带附件提交与不传附件提交"
+  - action: "模拟 OA 审批通过后查询定价是否生效；切换 OA 关闭环境重复成交分配并查询降级标记"
+  - action: "对待成交期现申请点击「作废」；对已成交期现申请点击「作废」或直接提交作废请求"
+assertions:
+  - kind: ui
+    expr: "成交分配后生成 1 条定价 TT 进入审批；传附件时审批中附带用印、不传附件时仅审批（无单独用印流程），审批通过后定价生效"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "OA 关闭环境下定价 TT 走降级本地通过并打「降级本地通过」标记"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02 降级"}
+  - kind: ui
+    expr: "仅待成交单可作废并释放锁定的合同可点价量 18.75 吨；已成交（状态=成交待分配或已完成）单据作废被拦截并提示"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+  - kind: ui
+    expr: "期现侧创建、成交、分配均不生成保证金账单"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02 保证金边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现]

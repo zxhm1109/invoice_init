@@ -1,0 +1,54 @@
+id: UI-HT-010
+title: 同客户多提货单合并出具委托与确认界面操作
+layer: ui
+domain: delivery
+type: 功能
+priority: P2
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-009]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: new_tables_reference_only
+  confidence: high
+preconditions:
+  - 测试账号已登录且有提货委托与确认权限
+  - 同一客户存在两张及以上提货单
+data:
+  needs: [同客户多张提货单]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束作废测试委托与确认单
+steps:
+  - action: 进入提货委托页，选择同一客户的两张提货单合并生成委托单
+  - action: 查看委托单关联的提货单明细
+  - action: 点击出具PDF
+  - action: 进入提货确认页，选择同样两张提货单生成确认单
+  - action: 查看确认单中的数量与金额
+  - action: 回到委托单点击作废，再查看提货单与确认单
+expect:
+  - 委托单与确认单各显示关联的两张提货单
+  - PDF可生成
+  - 确认单显示各提货数量与金额
+  - 作废后委托单显示已作废，提货单与确认单数据不变
+assertions:
+  - kind: ui
+    expr: 委托单显示关联两张提货单明细
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[0]"}
+  - kind: ui
+    expr: 点击出具PDF后页面显示PDF生成成功并可预览
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[1]"}
+  - kind: ui
+    expr: 提货确认单显示各提货数量与金额
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[3]"}
+  - kind: ui
+    expr: 委托单作废后提货单与提货确认单数据保持不变
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[4]"}
+exec: []
+exec_note: 改造未落地，UI 路径待开发提测后补；未填 routes 前不可执行。 一期=台账记录，只验界面记录可见与正确。
+owner: ""
+updated: 2026-12-15
+tags: [提货委托, 合并确认, pair_with:API-HT-010]

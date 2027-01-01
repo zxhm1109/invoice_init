@@ -1,0 +1,43 @@
+id: TC-WL-011
+title: "运单手动关联库存变更跨库明细行与同仓不关联"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-01, REQ-05-06]
+routes: []
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 运单新增与手动关联"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["跨库场景1多明细库存变更单", "同仓场景2~5库存变更单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对跨库库存变更单的多条明细分别建运单并关联对应明细行"
+  - action: "对同仓类型变更单尝试关联运单"
+  - action: "核对调拨运单台账按业务类型筛选"
+assertions:
+  - kind: ui
+    expr: "跨库场景一运单关联一条明细行、多明细可分别建运单，形态/审核流与普通运单一致；台账可按业务类型/单据类型区分普通运单与调拨运单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.1 运单新增与手动关联", note: "正向·明细级关联"}
+  - kind: ui
+    expr: "同仓库存类型变更不关联运单"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.1 运单新增与手动关联", note: "反向·同仓不关联"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, WL, 调拨运单]

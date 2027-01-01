@@ -1,0 +1,37 @@
+id: "UT-BL-004"
+title: "BankFlowFilterService 三层漏斗判定与户名标准化算法"
+layer: "unit"
+domain: "finance"
+module: "BL"
+type: "数据一致性"
+priority: "P1"
+criticality: "A"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: []
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§二～§三 过滤引擎", confidence: "high"}
+preconditions: ["测试数据集按 V2.0 §7 使用合成数据"]
+data: {needs: ["CBS 明细样例", "客商/账户主数据"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 执行前快照/逆序清理"}
+steps:
+  - action: "构造 evaluate(cbsDetail) 样例：PayApplyRemark2 命中/未命中、黑名单 6 类关键词、白名单账号/户名/特殊白名单、未命中兜底"
+  - action: "构造户名标准化样例：首尾/中间连续空格、全角括号（）→()、英文小写→大写"
+assertions:
+  - kind: "field"
+    expr: "判定流水线顺序：幂等查重→历史覆盖状态保护→PayApplyRemark2 最高优直通(targetStatus=30 绝不二次核销)→黑名单拦截(targetStatus=50 记 ruleCode/reason)→白名单准入(targetStatus=10 填 customerId/flowBizType)→兜底 50(customerId=NULL)；交易所客商按 flow_direction 自动打标 flow_biz_type=2/3、普通客商=1"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#二 总体架构与三层过滤漏斗", note: "CR-010 引擎顺序"}
+  - kind: "field"
+    expr: "黑名单关键词采用 2~5 字精确词组匹配：「手续费/结息/工资/社保/印花税」命中落 50；「仓储费/运费/检测费/保费/货款」不得误拦；标准化户名清洗后精确相等判命中，原样比对不命中"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.2 第二层：黑名单一票否决", note: "CR-010 防误伤/标准化"}
+  - kind: "field"
+    expr: "对方账号匹配前去全部空格与连字符 -；账号白名单优先于户名白名单；历史明细覆盖已人工转态流水(detail_type=2)不重跑过滤"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#3.3 第三层：业务白名单准入", note: "CR-010 账号标准化/覆盖保护"}
+exec: []
+exec_note: "改造未落地、实现位置待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [单元用例, BL, CR-010, 过滤引擎]

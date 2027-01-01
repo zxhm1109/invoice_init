@@ -1,0 +1,66 @@
+{
+ "caseId": "TC-CU-003",
+ "module": "CU",
+ "title": "\"集团档案维护/本地业务线参数维护/启停与黑白名单\"",
+ "verdict": "BLOCKED",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "维护集团档案并使客户归属集团",
+   "ui": "{route: '/setting/client_manage/group', buttons: ['新增集团'], fields: ['集团名称'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "维护本地业务线保证金参数",
+   "ui": "{route: '/setting/client_manage/customer', buttons: ['修改'], fields: ['一口价保证金比例'], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "停用客户并加入黑白名单后检查下游选择器",
+   "ui": "{route: '/setting/client_manage/customer', buttons: ['停用'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [],
+ "failedAssertions": [
+  {
+   "name": "TC-CU-003-A1 客户可归属集团支撑集团级授信；本地仅维护业务线保证金参数；停用后不可用于新合同/提货/资金/发票、存量不受影响；黑白名单生效、下游单据",
+   "expected": "客户可归属集团支撑集团级授信；本地仅维护业务线保证金参数；停用后不可用于新合同/提货/资金/发票、存量不受影响；黑白名单生效、下游单据客商选择器范围受控",
+   "actual": "PAGE_UNREACHABLE：页面不可达或渲染异常；CU 业务单据未实际创建｜｜真实交互=0次[] 真实请求=0条 提示=[无] DB变化=无；逐句证据覆盖=0%,0%,0%,0%；断言原文=\"客户可归属集团支撑集团级授信；本地仅维护业务线保证金参数；停用后不可用于新合同/提货/资金/发票、存量不受影响；黑白名单生效、下游单据客商选择器范围受控\"；未能完全确证，按不伪造 PASS 原则判未确证"
+  }
+ ],
+ "blockReason": "模块菜单页真实不可达：基础设置-客户:菜单导航失败：侧边栏链接不存在: /setting/customer",
+ "netErrors": [],
+ "requestsTail": [
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:58:05%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUserPremiseMenu?userId=2",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:58:05%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2018:58:06%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+   "postData": "",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/group/query",
+   "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{}}",
+   "status": 200
+  }
+ ],
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\aitf-haitian-RQ-20261230-SMOKE-006\\ui\\TC-CU-003.png"
+}

@@ -1,0 +1,91 @@
+{
+ "caseId": "TC-ST-019",
+ "module": "ST",
+ "title": "\"库存变更新增建单校验（跨库场景/货物属性/实时库存/库位）\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "进入「库存-库存变更」列表点击「新增」，选 change_scene=1 调拨改仓，调出仓与调入仓都选「海天一仓」、明细填商品=豆粕、货物属性=完税现货、数量=5 后点击「保存草稿」",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出仓', '调入仓', '商品', '货物属性', '数量', '调出库位'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "另建一张，调出仓=海天一仓、调入仓=海天二仓，明细货物属性改选「标准仓单」后保存",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出仓', '调入仓', '商品', '货物属性'], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "再建一张，跨仓与货物属性合规，明细数量填 9（大于实时库存 8 吨）保存",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出仓', '调入仓', '商品', '数量'], unresolved: true}"
+  },
+  {
+   "index": 4,
+   "action": "再建一张，跨仓与货物属性合规，明细商品改选「玉米」保存",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['商品'], unresolved: true}"
+  },
+  {
+   "index": 5,
+   "action": "再建一张，跨仓与货物属性合规，明细数量填 7.5 但不选调出库位保存",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增'], fields: ['调出库位'], unresolved: true}"
+  },
+  {
+   "index": 6,
+   "action": "最终按合规数据保存：调出仓=海天一仓、调入仓=海天二仓、商品=豆粕、货物属性=完税现货、数量=7.5、调出库位=A-01，保存草稿并提交审核",
+   "ui": "{route: '/warehouse/warrant', buttons: ['新增', '提交'], fields: ['调出仓', '调入仓', '商品', '货物属性', '数量', '调出库位'], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /warehouse/warrant",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^保存草稿$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-ST-019-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "表单提示：变更明细不能为空｜字段值=[{\"label\":\"公司主体:\",\"value\":\"上海甜头菜电子商务有限公司\"},{\"label\":\"变更日期:\",\"value\":\"2026-12-31\"},{\"label\":\"品类:\",\"value\":\"棕榈粕\"},{\"label\":\"备注:\",\"value\":\"HTAI-TCST019\"}]"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

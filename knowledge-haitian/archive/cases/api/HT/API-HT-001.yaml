@@ -1,0 +1,51 @@
+id: API-HT-001
+title: 内贸现货经仓采购入库与销售出库的库存记录
+layer: api
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-001, R-HT-003]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "matrix_6_scenarios[0] / inventory_change_actions[2,3]"
+  confidence: high
+preconditions:
+  - 存在完税现货商品、物理仓、采购与销售主体
+  - 测试账号有合同与出入库操作权限
+data:
+  needs: [内贸现货采购合同, 完税现货商品, 物理仓]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销出入库单据、恢复库存
+steps:
+  - action: 以贸易方式「内贸」、货物属性「完税现货」创建采购合同并生效
+  - action: 对该合同办理采购入库确认，入库数量 Q
+  - action: 查询该商品该仓的完税现货在库数量
+  - action: 办理销售出库确认，出库数量 Q1（Q1<=Q）
+  - action: 再次查询在库数量
+expect:
+  - 入库确认返回入库单号，查询在库数量=Q
+  - 出库确认返回出库单号，查询在库数量=Q-Q1
+assertions:
+  - kind: body
+    expr: 入库确认响应记为成功并返回入库单号且落库记录入库数量Q
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[0]"}
+  - kind: state
+    expr: 入库后在库数量记录为Q
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[0]"}
+  - kind: body
+    expr: 出库确认响应记为成功并返回出库单号且落库记录出库数量Q1
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[1]"}
+  - kind: state
+    expr: 出库后在库数量记录为Q-Q1
+    oracle: {kind: spec, ref: "R-HT-003#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [内贸现货, 在库库存, pair_with:UI-HT-001]

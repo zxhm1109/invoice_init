@@ -1,0 +1,56 @@
+id: API-HT-010
+title: 同客户多提货单合并出具提货委托与确认及三者独立
+layer: api
+domain: delivery
+type: 功能
+priority: P2
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-009]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: new_tables_reference_only
+  confidence: high
+preconditions:
+  - 同一客户存在两张及以上提货单
+data:
+  needs: [同客户多张提货单]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束作废测试委托与确认单
+steps:
+  - action: 选择同一客户的两张提货单合并生成提货委托单
+  - action: 查询委托单关联的提货单明细
+  - action: 对委托单出具 PDF
+  - action: 对同样两张提货单合并生成提货确认单并记录数量金额
+  - action: 作废该提货委托单
+  - action: 查询提货单、确认单数据是否变化
+expect:
+  - 委托单记录关联两张提货单明细
+  - PDF 可生成并返回文件
+  - 确认单记录各提货数量与金额
+  - 作废委托单后提货单与确认单数据不变
+assertions:
+  - kind: state
+    expr: 委托单关联记录两张提货单明细
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[0]"}
+  - kind: body
+    expr: 出具PDF成功并返回PDF文件流
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[1]"}
+  - kind: state
+    expr: 确认单记录各提货数量与金额
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[3]"}
+  - kind: state
+    expr: 作废委托单后提货单数据不变
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[4]"}
+  - kind: state
+    expr: 作废委托单后提货确认单数据不变
+    oracle: {kind: spec, ref: "R-HT-009#acceptance[4]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [提货委托, 合并确认, 三者独立, pair_with:UI-HT-010]

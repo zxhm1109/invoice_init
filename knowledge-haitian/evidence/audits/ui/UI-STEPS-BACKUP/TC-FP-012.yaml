@@ -1,0 +1,47 @@
+id: TC-FP-012
+title: "期现申请新增必填与按合同订单发起锁定可操作量"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-01]
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 期现申请新增"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["未定价合同订单", "点价申请"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按合同订单发起点价申请并留空必填项提交"
+  - action: "补全必填项生成待成交单"
+  - action: "核对合同订单锁定量 pricing_applying_num"
+assertions:
+  - kind: ui
+    expr: "必填项缺失时创建被拦截并提示必填"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.1 期现申请新增", note: "反向·必填"}
+  - kind: ui
+    expr: "生成待成交单、合同订单量锁定为 pricing_applying_num"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.1 期现申请新增", note: "正向·建单锁量"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, FP, 期现申请, 正向反向]

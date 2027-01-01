@@ -1,0 +1,54 @@
+id: UT-CU-001
+title: "客商性质企业/个人证件条件必填与状态正交"
+layer: unit
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-09-02
+- REQ-09-08
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "企业客户与个人客户数据集"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "以 customer_nature=1 建档并留空 credit_code"
+- action: "以 customer_nature=2 建档并留空 id_card_no，检查 group_id/credit_code/invoice_type"
+- action: "组合 status(1/0) 与 is_black(0/1) 启停与黑白名单并核对下游选择器"
+assertions:
+- kind: field
+  expr: "customer_nature=1 企业：credit_code 非空且全局唯一；customer_nature=2 个人：id_card_no 18 位校验且全局唯一，group_id 强制置空、invoice_type 默认 2"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2 客商主档
+    note: "CR-003 证件校验"
+- kind: field
+  expr: "status=1启用/0停用 与 is_black=0正常/1黑名单 正交；停用或黑名单客商在下游选择器不可新选"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2 客商主档
+    note: "GAP-32 状态"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L1规则单元

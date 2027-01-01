@@ -1,0 +1,61 @@
+id: API-ST-001
+title: 库存域三轴防空转与同仓/跨仓库存变更单（含调拨）契约
+layer: api
+domain: inventory
+module: ST
+type: 功能
+priority: P0
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-05-01
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试环境已部署被测版本；接口鉴权与 Swagger 规格已确认
+data:
+  needs:
+  - 契约测试数据与鉴权凭据（环境变量注入）
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 以「仓库×库位×货物属性」三轴全同提交库存变更单（含调拨）
+- action: 对已生成出入库单调用冲红/删除接口
+- action: 同仓库存变更单审核通过，查询源出库单、目标入库单与状态
+- action: 跨仓库存变更单审核通过并分批调拨入库，查询在途与状态
+assertions:
+- kind: http
+  expr: 三轴全同被唯一防空转不变量强拦截；无库位仓库 location_id=0（非 NULL），无 stack_no/enable_stack_coa 入口，无负库存行
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.2 R1 接口契约 + 历史 Bug 与高危 DTO 专项
+    note: 库存域契约
+- kind: body
+  expr: 出入库冲红/删除直调返回 403/404 且记录数不变
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.2 R1 接口契约 + 历史 Bug 与高危 DTO 专项
+    note: 永久有效不冲红/负向
+- kind: body
+  expr: 同仓审核通过事务内生成 1 出 1 入直达 40 已完成、无在途；跨仓仅生成调出仓出库单进入 35 调拨中，支持 1:N 分批调拨入库、在途归 0 自动 40 已完成
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§3.2 R1 接口契约 + 历史 Bug 与高危 DTO 专项
+    note: 05 定稿合二为一 / D-32 关闭 / 出入库不冲红
+exec: []
+exec_note: 需求口径已定、接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.0补建
+- L2接口契约
+- 契约

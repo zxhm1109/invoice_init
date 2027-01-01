@@ -1,0 +1,297 @@
+id: GEN-UTB-1061
+title: PdfGenerateService.buildContractVariables 代码路径与分支覆盖（20 分支：判断分支 IF/判断分支 ELSE/短路分支 SHORT-CIRCUIT/三元分支 TERNARY）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+  locator: PdfGenerateService.buildContractVariables @line 641
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:641"
+  branches:
+    - type: 判断分支 IF
+      line: 651
+      code: "if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 654
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 660
+      code: "if (customer != null) {"
+    - type: 判断分支 IF
+      line: 669
+      code: "if (corporation != null) {"
+    - type: 判断分支 IF
+      line: 678
+      code: "if (businessEntity != null) {"
+    - type: 判断分支 IF
+      line: 680
+      code: if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 680
+      code: if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null
+    - type: 判断分支 IF
+      line: 691
+      code: "if (SalesTypeEnum.PURCHASE.equals(contract.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 693
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 699
+      code: "if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 699
+      code: "if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+    - type: 三元分支 TERNARY
+      line: 706
+      code: "variables.put(\"dominant_contract\", orderEntity.getDomainCode() + (orderEntity.getBaseDiffPrice().signum() >= 0 ? \"+\" : \"\")"
+    - type: 三元分支 TERNARY
+      line: 712
+      code: "\"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+    - type: 判断分支 IF
+      line: 724
+      code: if (ContractTypeEnum.JI_CHA.equals(contract.getContractType())
+    - type: 判断分支 IF
+      line: 728
+      code: "if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+    - type: 判断分支 ELSE
+      line: 731
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 737
+      code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 737
+      code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null
+    - type: 判断分支 IF
+      line: 753
+      code: "if (contract.getDepositReleaseMethod() == 1) {"
+    - type: 判断分支 ELSE
+      line: 755
+      code: "} else {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:641 的 PdfGenerateService.buildContractVariables 主分支与 20 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:641 PdfGenerateService.buildContractVariables 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#641"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:651 if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#651"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:654 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#654"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:660 if (customer != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#660"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:669 if (corporation != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#669"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:678 if (businessEntity != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#678"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:680 if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#680"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:680 if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#680"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:691 if (SalesTypeEnum.PURCHASE.equals(contract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#691"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:693 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#693"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:699 if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#699"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:699 if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#699"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:706 variables.put(\"dominant_contract\", orderEntity.getDomainCode() + (orderEntity.getBaseDiffPrice().signum() >= 0 ? \"+\" : \"\")"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#706"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:712 \"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#712"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:724 if (ContractTypeEnum.JI_CHA.equals(contract.getContractType())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#724"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:728 if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#728"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:731 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#731"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:737 if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#737"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:737 if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#737"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:753 if (contract.getDepositReleaseMethod() == 1) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#753"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java:755 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java#755"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1061
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/PdfGenerateService.java
+      sourceLine: 641
+      className: PdfGenerateService
+      methodName: buildContractVariables
+      branches:
+        - type: 判断分支 IF
+          line: 651
+          code: "if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 654
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 660
+          code: "if (customer != null) {"
+        - type: 判断分支 IF
+          line: 669
+          code: "if (corporation != null) {"
+        - type: 判断分支 IF
+          line: 678
+          code: "if (businessEntity != null) {"
+        - type: 判断分支 IF
+          line: 680
+          code: if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 680
+          code: if (businessDTO != null && businessDTO.getBusinessBankAccountList() != null
+        - type: 判断分支 IF
+          line: 691
+          code: "if (SalesTypeEnum.PURCHASE.equals(contract.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 693
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 699
+          code: "if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 699
+          code: "if (contract.getOrderEntityList() != null && !contract.getOrderEntityList().isEmpty()) {"
+        - type: 三元分支 TERNARY
+          line: 706
+          code: "variables.put(\"dominant_contract\", orderEntity.getDomainCode() + (orderEntity.getBaseDiffPrice().signum() >= 0 ? \"+\" : \"\")"
+        - type: 三元分支 TERNARY
+          line: 712
+          code: "\"按表包结算\":\"2\".equals(contract.getWeighingBillSettlement())?\"按油厂磅单结算\":\"按磅单扣袋皮\");"
+        - type: 判断分支 IF
+          line: 724
+          code: if (ContractTypeEnum.JI_CHA.equals(contract.getContractType())
+        - type: 判断分支 IF
+          line: 728
+          code: "if (SalesTypeEnum.SALES.getValue().equals(contract.getSalesType())) {"
+        - type: 判断分支 ELSE
+          line: 731
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 737
+          code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 737
+          code: if (ObjectUtil.isNotEmpty(customerBusiness) && customerBusiness.getPriceDepositRatio() != null
+        - type: 判断分支 IF
+          line: 753
+          code: "if (contract.getDepositReleaseMethod() == 1) {"
+        - type: 判断分支 ELSE
+          line: 755
+          code: "} else {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

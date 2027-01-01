@@ -1,0 +1,47 @@
+id: TC-CU-028
+title: "客商联系人子表 dbb_contact 必填校验与提货指令手机号/地址复用"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§1.2 客商主档表（含个人/企业改造）·复用说明"
+  confidence: high
+preconditions:
+  - "已存在启用中客商档案且尚无联系人，测试账号具备联系人维护权限"
+  - "该客商可被用于新建提货指令"
+data:
+  needs: ["启用中客商", "联系人资料（contact_name/contact_phone/email）", "提货指令必填其余数据"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "为客商新增联系人，先留空 contact_name 或 contact_phone 保存，再填写完整联系人（含 email）保存"
+  - action: "为该客商新建提货指令，核对表单是否出现独立「手机号/通讯地址」输入项，以及提货手机号与通讯地址的带出值"
+  - action: "修改客商联系人的 contact_phone 后，再次新建提货指令核对带出值"
+assertions:
+  - kind: ui
+    expr: "联系人 contact_name 或 contact_phone 为空时保存被拦截；完整填写后 1:N 关联 dbb_customer.id 落库，email/position/remark 选填"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）", note: "反向·联系人必填 / 正向·1:N 维护"}
+  - kind: ui
+    expr: "提货指令不新增独立手机号/通讯地址字段，直接复用并带出该客商联系人的联系电话与地址"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）·复用说明", note: "正向·字段复用"}
+  - kind: ui
+    expr: "联系人电话变更后，新建提货指令带出的手机号为最新联系人电话（来源同一客商联系人字段）"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§1.2 客商主档表（含个人/企业改造）·复用说明", note: "正向·复用来源一致性"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：CR-003 客商性质改造未落地——\n· dbb_customer 无 customer_nature/id_card_no 列；dbb_contact 表不存在；后端无 customerNature 引用。\n· 本用例整体不可执行，置 pending 等待开发提测；提测后由代码分析回填 exec 并转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "联系人子表与客商性质改造未开发——本用例整体待开发提测后转可执行"
+owner: "
+updated: "2026-12-29"
+tags: [核心用例, CU, 联系人, 字段复用, 正向反向]

@@ -1,0 +1,58 @@
+id: "API-BL-002"
+title: "交易所出入金流水 1:N 认领与 40 无需认领接口契约"
+layer: "api"
+domain: "finance"
+module: "BL"
+type: "契约"
+priority: "P0"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-07-05"
+- "REQ-07-06"
+routes: []
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.6 账单与资金财务（CR-009 交易所出入金）"
+  confidence: "high"
+preconditions:
+- "交易所客商与仓单采销账单已备"
+- "CBS8 同步/模板导入测试通道可用"
+data:
+  needs:
+  - "flow_biz_type=2/3 流水"
+  - "仓单采销账单 ×4"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "分别以 flow_biz_type=2 收款方向、=3 付款方向及未绑定「期货交易所」类型客商调用流水创建/导入接口"
+- action: "将入金付款流水按同主体+同币种+同客商 1:N 拆分认领至 2 张仓单采购账单（含 1 张未发起 10 待支付应付单）"
+- action: "以普通客商货款付款流水（flow_biz_type=1）直调拆分认领接口"
+- action: "对 10/20 状态流水标记 40 无需认领，再撤销无需认领"
+assertions:
+- kind: "http"
+  expr: "flow_biz_type=2 须付款方向、=3 须收款方向，且须绑定「期货交易所」类型客商 customer_id；dbp_bank_flow 不冗余新增 exchange_code；方向或客商类型非法返回 400"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md#§2.4 银行收付款流水字段", note: "06 V1.1 CR-009"}
+- kind: "body"
+  expr: "交易所入金付款流水按三同 1:N 直认仓单采购账单并随账单核销自动完结未发起的 10 待支付应付单；出金收款流水按三同 1:N 核销仓单销售账单；逆流程直接扣减 dbp_bank_order_verify.verify_amount、不加红冲记录"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "2026-12-30 定稿对齐"}
+- kind: "body"
+  expr: "flow_biz_type=1 普通客商货款付款流水直调拆分认领返回 403/400，仍须应付单→付款申请单，防绕过 OA 审批"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "2026-12-30 定稿对齐"}
+- kind: "body"
+  expr: "10/20 标记 40 无需认领返回 200；撤销时 claimed_amount=0 回退 10、>0 回退 20，已认领金额与核销关联量不变"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§6 单据状态机与级联拦截", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "接口路径与入参待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L2接口契约"
+- "CR-009"

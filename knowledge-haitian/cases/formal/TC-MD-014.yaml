@@ -1,0 +1,47 @@
+id: TC-MD-014
+title: "品牌与型号规格维护及停用后不可被新单引用"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-05]
+routes: ["/setting/basic/model-spec"]
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["品牌", "型号规格", "引用该规格的商品"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增品牌与型号规格并编辑保存｜入口=/setting/basic/model-spec｜按钮=「新增」/「新增子项」/「修改」｜控件=「型号规格」/「规格」"
+    ui: {route: '/setting/basic/model-spec', buttons: ['新增', '新增子项', '修改'], fields: ['型号规格'], unresolved: false}
+  - action: "停用已被商品引用的型号规格"
+    ui: {route: '/setting/basic/model-spec', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "在商品与新单据中尝试引用停用规格"
+    ui: {route: '/setting/common/goods', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "品牌（厂商）与规格（型号等级包装）可新增编辑；定价与库存按型号规格维度落数"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "正向·规格层落数"}
+  - kind: ui
+    expr: "停用后不可被新引用并给出提示"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "反向·停用拦截"}
+exec: []
+exec_note: "弹窗内 label 以环境恢复后实测为准：真源目录 formLabels=[型号规格,操作,规格] 为页面级采集，执行留痕显示弹窗内该 label 未命中（字段结构待复核）；执行器 fields 仅保留已证实项，其余待补。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, MD, 品牌规格]
+

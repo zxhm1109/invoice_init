@@ -1,0 +1,416 @@
+{
+  "id": "HT-API-LOCAL-CONTRACT",
+  "type": "api",
+  "source": "haitian-swagger-check",
+  "priority": "P1",
+  "input": {
+    "requirement_clear": true,
+    "deps_modeled": true,
+    "execution_mode": "real",
+    "generation_mode": "rules",
+    "requirement": "基于海天 Swagger 2.0 统一 Result 包装契约校验本机受控接口契约闭环",
+    "api_base_url": "http://127.0.0.1:57359",
+    "operation_key": "getHealth",
+    "contract": {
+      "operations": {
+        "getHealth": {
+          "method": "GET",
+          "path": "/health",
+          "response_fields": [
+            "ok",
+            "stage",
+            "extended_stage",
+            "local_mode",
+            "storage",
+            "db_path",
+            "data_dir",
+            "model_provider",
+            "model_name",
+            "model_impl",
+            "default_execution_mode",
+            "workbench"
+          ],
+          "required": [
+            "ok",
+            "local_mode",
+            "storage"
+          ]
+        }
+      }
+    },
+    "expected_fields": {
+      "ok": true,
+      "local_mode": true
+    },
+    "priority": "P1"
+  },
+  "created_at": "2026-12-26T04:57:30.377053+00:00",
+  "status": "ACCEPTED",
+  "resume_keys": [],
+  "state": {
+    "task_id": "HT-API-LOCAL-CONTRACT",
+    "task_type": "api",
+    "priority": "P1",
+    "input": {
+      "requirement_clear": true,
+      "deps_modeled": true,
+      "execution_mode": "real",
+      "generation_mode": "rules",
+      "requirement": "基于海天 Swagger 2.0 统一 Result 包装契约校验本机受控接口契约闭环",
+      "api_base_url": "http://127.0.0.1:57359",
+      "operation_key": "getHealth",
+      "contract": {
+        "operations": {
+          "getHealth": {
+            "method": "GET",
+            "path": "/health",
+            "response_fields": [
+              "ok",
+              "stage",
+              "extended_stage",
+              "local_mode",
+              "storage",
+              "db_path",
+              "data_dir",
+              "model_provider",
+              "model_name",
+              "model_impl",
+              "default_execution_mode",
+              "workbench"
+            ],
+            "required": [
+              "ok",
+              "local_mode",
+              "storage"
+            ]
+          }
+        }
+      },
+      "expected_fields": {
+        "ok": true,
+        "local_mode": true
+      },
+      "priority": "P1"
+    },
+    "parsed_requirement": {
+      "summary": "基于海天 Swagger 2.0 统一 Result 包装契约校验本机受控接口契约闭环",
+      "clarity": "rules"
+    },
+    "explore_mode": "skip",
+    "plan": {
+      "source": "rules",
+      "case_count": 1
+    },
+    "candidates": [
+      {
+        "case_id": "TC-HT-API-LOCAL-CONTRACT-001",
+        "case": {
+          "id": "TC-HT-API-LOCAL-CONTRACT-001",
+          "title": "API getHealth",
+          "precondition": "环境可用，前置数据由用例通过真实 API 自建",
+          "steps": [
+            "GET /health",
+            "校验状态码与契约业务字段"
+          ],
+          "expected": "状态码符合预期且业务字段存在",
+          "priority": "P1",
+          "source": "rules:api"
+        },
+        "framework": "requests",
+        "code": "def test_api():\n    resp = client.request('GET', '/health', json={})\n    assert 'body.ok' in resp.json()\n    assert 'body.local_mode' in resp.json()\n    assert 'body.storage' in resp.json()\n",
+        "version": 1,
+        "allowed_scope": [
+          "script"
+        ],
+        "touched": [
+          "script"
+        ],
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:57359/health",
+          "headers": {}
+        },
+        "precondition": [],
+        "assertions": [
+          {
+            "field": "status_code",
+            "op": "eq",
+            "value": 200
+          },
+          {
+            "field": "body.ok",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "body.local_mode",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "body.storage",
+            "op": "exists",
+            "value": true
+          }
+        ],
+        "contract": {
+          "fields": [
+            "ok",
+            "stage",
+            "extended_stage",
+            "local_mode",
+            "storage",
+            "db_path",
+            "data_dir",
+            "model_provider",
+            "model_name",
+            "model_impl",
+            "default_execution_mode",
+            "workbench"
+          ],
+          "required": [
+            "ok",
+            "local_mode",
+            "storage"
+          ]
+        },
+        "meta": {
+          "contract_match": true,
+          "self_contained": true,
+          "business_fields": [
+            "body.ok",
+            "body.local_mode",
+            "body.storage"
+          ],
+          "unknown_fields": []
+        }
+      }
+    ],
+    "gate_results": [
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-API-LOCAL-CONTRACT-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "190B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "api_assertion_effectiveness",
+            "layer": "api",
+            "passed": true,
+            "detail": "业务字段=body.ok,body.local_mode,body.storage"
+          },
+          {
+            "gate_id": "api_contract",
+            "layer": "api",
+            "passed": true,
+            "detail": "contract_match=True"
+          },
+          {
+            "gate_id": "api_precondition_self_contained",
+            "layer": "api",
+            "passed": true,
+            "detail": "前置自包含=True（禁止假设环境既有数据）"
+          },
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-API-LOCAL-CONTRACT-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "190B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      }
+    ],
+    "gate_failures": 0,
+    "exec_seq": [
+      "pass"
+    ],
+    "exec_count": 1,
+    "exec_result": {
+      "status": "pass",
+      "failure_class": "pass",
+      "log_ref": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\work\\HT-API-LOCAL-CONTRACT\\api\\last-exec.json",
+      "detail": {
+        "response": {
+          "status_code": 200,
+          "body": {
+            "ok": true,
+            "stage": "1-3",
+            "extended_stage": "4-5",
+            "local_mode": true,
+            "storage": "sqlite3",
+            "db_path": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\aitf_local.db",
+            "data_dir": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data",
+            "model_provider": "mock",
+            "model_name": "mock-model",
+            "model_impl": "MockModel",
+            "default_execution_mode": "real",
+            "workbench": "/"
+          }
+        },
+        "case_id": "TC-HT-API-LOCAL-CONTRACT-001"
+      },
+      "metrics": {
+        "contract_match": true,
+        "self_contained": true,
+        "business_fields": [
+          "body.ok",
+          "body.local_mode",
+          "body.storage"
+        ],
+        "unknown_fields": []
+      },
+      "assertion_diff": "",
+      "stack": "",
+      "duration_ms": 72.95,
+      "token_cost": 0,
+      "self_heal_record": null
+    },
+    "failure_class": "pass",
+    "repair_round": 0,
+    "tokens": 0,
+    "budget": 15000,
+    "budget_exceeded": false,
+    "status": "ACCEPTED",
+    "reason": "",
+    "human_decision": null,
+    "idempotency_key": "",
+    "events": [
+      {
+        "node": "fetch",
+        "ts": 1798261050.641,
+        "detail": {
+          "tokens": 0,
+          "budget": 15000
+        }
+      },
+      {
+        "node": "route_explore",
+        "ts": 1798261050.725,
+        "detail": {
+          "mode": "skip"
+        }
+      },
+      {
+        "node": "plan",
+        "ts": 1798261050.808,
+        "detail": {
+          "tokens": 0
+        }
+      },
+      {
+        "node": "generate",
+        "ts": 1798261050.9,
+        "detail": {
+          "tokens": 0,
+          "source": "rules",
+          "attempt": 0
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261050.983,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261051.275,
+        "detail": {
+          "status": "pass",
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261051.358,
+        "detail": {
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "post_gate",
+        "ts": 1798261051.442,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "accept",
+        "ts": 1798261051.525,
+        "detail": {}
+      }
+    ]
+  },
+  "reason": ""
+}

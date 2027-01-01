@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "name": "AITF 五岗位受控任务流",
+  "external_states_frozen": true,
+  "external_states": [
+    "WAIT_CASE_REVIEW",
+    "READY",
+    "EXECUTING",
+    "WAIT_REPORT_REVIEW",
+    "ARCHIVED"
+  ],
+  "v1_compat_states": ["WAIT_ANALYSIS_REVIEW"],
+  "v1_compat_note": "contractVersion=1 的旧轮次仍使用 WAIT_ANALYSIS_REVIEW 三闸门语义（state.mjs GATES.analysis 保留）；v2 冻结状态机不含该态，仅存档兼容。",
+  "v2_note": "contractVersion=2 时需求分析/方案折叠进 N1·N2 内部，不设独立人工停顿；外部人审仅 cases（范围裁决）与 report（归档裁决）两处。contractVersion=1 保留 analysis 闸门以兼容既有轮次。",
+  "rework_state": "REWORK",
+  "single_entry": "next",
+  "human_gates": ["cases", "report"],
+  "ai_self_reviews": ["cases", "report"],
+  "self_review_layers": ["L0_deterministic", "L1_independent_ai", "L2_human"],
+  "approval_channel": {
+    "policy": "双通道人工裁决：①对话评审（chat，默认）——AI 在对话里呈交决策视图，用户明确回复后 CLI 以 --attest=<用户原话> 登记，via=chat；②审核页（review-page）——本地审核服务签名，交钥匙/多人场景使用",
+    "terminal_approve": "chat-attested（approve/reject 必须携带 --attest=用户原话，缺失即拒绝；无原话=用户未裁决，AI 不得登记）",
+    "mechanisms": [
+      "chat 通道：--attest 留痕用户原话（签名与 transitions 双记录），签名记录 via=chat",
+      "review-page 通道：一次性点击票据（绑定轮次+闸门+动作，重放拒绝）",
+      "Sec-Fetch-Site: same-origin 浏览器点击校验",
+      "audit-serve.log 全量审批留痕；AI/agent/auto/bot 等保留署名在核心层一律拒绝"
+    ],
+    "residual_boundary": "chat 通道的可信锚点是会话记录本身：AI 拥有终端权限时可伪造 --attest，但留痕永远可对照会话原文复核；密码学级隔离依赖平台侧沙箱。"
+  },
+  "budget": {
+    "formula": "soft = base + cases*per_case + steps*per_step + env_extra; hard = soft * hard_multiplier",
+    "stop_on": ["BUDGET_HARD_WALL", "STALL_NO_PROGRESS", "STALL_REPEAT_ERROR", "RETRY_LIMIT"],
+    "block_verdict": "BLOCKED",
+    "exit_code": 4
+  },
+  "stages": [
+    {
+      "id": "N1",
+      "name": "需求分析",
+      "external_state": "WAIT_CASE_REVIEW",
+      "external_state_note": "v2 下轮次创建即处于 WAIT_CASE_REVIEW；N1 在该外部态下内部推进，不设独立人工停顿（WAIT_ANALYSIS_REVIEW 仅为 v1 兼容态，不在本表）",
+      "internal_steps": ["只读消费外部真源并记指纹", "拆验收条款与歧义", "推导测试模型与覆盖项", "按工作量推导动态预算"],
+      "deliverables": ["0-analysis/需求分析.md", "0-analysis/requirements.json", "0-analysis/budget.json"],
+      "done_when": ["验收条款有来源定位", "歧义列清单待裁决", "预算单存在且硬墙 > 软预算"],
+      "on_fail": "BLOCKED + 归属 + 下一步动作"
+    },
+    {
+      "id": "N2",
+      "name": "方案与用例",
+      "external_state": "WAIT_CASE_REVIEW",
+      "internal_steps": ["按覆盖项推导用例", "补齐 Oracle/数据/前置/断言/技术字段", "执行 L0 机检", "生成 L1 干净会话评审包并登记结论"],
+      "deliverables": ["1-plan/cases/*", "1-plan/review-packet.json", "1-plan/self-review.json", "人读范围确认页"],
+      "done_when": ["L0 零必须改", "L1 零必须改", "自检后产物指纹未变"],
+      "on_fail": "不生成人读确认页；最多 1 轮修订 + 1 轮复核"
+    },
+    {
+      "id": "N3",
+      "name": "范围裁决",
+      "external_state": "READY",
+      "actor": "人",
+      "human_gate": "cases",
+      "approval_channel": "chat|review-page",
+      "internal_steps": ["人看中文范围页", "人裁决（对话回复或审核页点击）：确认或退回+原因", "签发一次性执行令牌"],
+      "deliverables": ["state.json.signatures.cases", "state.json.executionToken"],
+      "done_when": ["人裁决已登记且自检结论有效", "执行令牌已签发"],
+      "on_fail": "拒绝执行，退出码 3"
+    },
+    {
+      "id": "N4",
+      "name": "受控执行",
+      "external_state": "EXECUTING",
+      "internal_steps": ["校验证书与前置探齐", "消费执行令牌", "按数据依赖串行执行", "逐条证据门禁", "停滞/预算检测", "执行 L0 + L1 报告自检"],
+      "deliverables": ["2-execute/result.json", "2-execute/evidence/*", "2-execute/budget-trace.jsonl", "3-report/测试报告.md", "3-report/self-review.json"],
+      "done_when": ["令牌已消费", "无停滞与硬墙超限", "L0/L1 报告自检零必须改"],
+      "on_fail": "BLOCKED + 归属 + 下一步动作，不判 FAIL，不悬停"
+    },
+    {
+      "id": "N5",
+      "name": "报告归档",
+      "external_state": "ARCHIVED",
+      "actor": "人",
+      "human_gate": "report",
+      "approval_channel": "chat|review-page",
+      "internal_steps": ["人看中文报告页", "人裁决（对话回复或审核页点击）：归档或退回+原因"],
+      "deliverables": ["state.json.signatures.report"],
+      "done_when": ["报告自检有效且人已裁决"],
+      "on_fail": "不归档，退出码 3"
+    }
+  ],
+  "no_silent_healing": true,
+  "no_force_bypass": true,
+  "input_policy": "外部测试对象只读并记 SHA256 指纹，不复制、不落库、不内嵌到工具"
+}

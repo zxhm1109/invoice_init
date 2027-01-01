@@ -1,0 +1,365 @@
+{
+  "id": "HT-UI-CONTRACT-P0",
+  "type": "ui",
+  "source": "haitian-ctrm-frontend",
+  "priority": "P0",
+  "input": {
+    "requirement_clear": true,
+    "deps_modeled": true,
+    "execution_mode": "real",
+    "generation_mode": "rules",
+    "requirement": "P0 海天采购合同创建页「提交审批」按钮定位变更触发强制人工裁决断点",
+    "snapshot": {
+      "nodes": [
+        {
+          "selector": "[data-qa=\"contract-submit-approve\"]",
+          "role": "button",
+          "name": "提交审批",
+          "visible": true
+        }
+      ]
+    },
+    "ui_steps": [
+      {
+        "action": "click",
+        "locator": ".el-form > div:nth-child(9) > button.primary",
+        "role": "button",
+        "name": "提交审批"
+      }
+    ],
+    "priority": "P0"
+  },
+  "created_at": "2026-12-26T04:57:33.616170+00:00",
+  "status": "ACCEPTED",
+  "resume_keys": [
+    "ht-p0-approve-1"
+  ],
+  "state": {
+    "task_id": "HT-UI-CONTRACT-P0",
+    "task_type": "ui",
+    "priority": "P0",
+    "input": {
+      "requirement_clear": true,
+      "deps_modeled": true,
+      "execution_mode": "real",
+      "generation_mode": "rules",
+      "requirement": "P0 海天采购合同创建页「提交审批」按钮定位变更触发强制人工裁决断点",
+      "snapshot": {
+        "nodes": [
+          {
+            "selector": "[data-qa=\"contract-submit-approve\"]",
+            "role": "button",
+            "name": "提交审批",
+            "visible": true
+          }
+        ]
+      },
+      "ui_steps": [
+        {
+          "action": "click",
+          "locator": ".el-form > div:nth-child(9) > button.primary",
+          "role": "button",
+          "name": "提交审批"
+        }
+      ],
+      "priority": "P0"
+    },
+    "parsed_requirement": {
+      "summary": "P0 海天采购合同创建页「提交审批」按钮定位变更触发强制人工裁决断点",
+      "clarity": "rules"
+    },
+    "explore_mode": "skip",
+    "plan": {
+      "source": "rules",
+      "case_count": 1
+    },
+    "candidates": [
+      {
+        "case_id": "TC-HT-UI-CONTRACT-P0-001",
+        "case": {
+          "id": "TC-HT-UI-CONTRACT-P0-001",
+          "title": "UI 核心链路",
+          "precondition": "环境可用，前置数据由用例通过真实 API 自建",
+          "steps": [
+            "click .el-form > div:nth-child(9) > button.primary"
+          ],
+          "expected": "所有定位器均来自可访问性快照且可见",
+          "priority": "P0",
+          "source": "rules:ui"
+        },
+        "framework": "playwright",
+        "code": "async def test_ui(page):\n    await page.click('.el-form > div:nth-child(9) > button.primary')\n",
+        "version": 1,
+        "allowed_scope": [
+          "script"
+        ],
+        "touched": [
+          "script"
+        ],
+        "steps": [
+          {
+            "action": "click",
+            "locator": ".el-form > div:nth-child(9) > button.primary",
+            "role": "button",
+            "name": "提交审批"
+          }
+        ],
+        "meta": {
+          "snapshot_locs": [
+            "[data-qa=\"contract-submit-approve\"]"
+          ],
+          "locators": [
+            ".el-form > div:nth-child(9) > button.primary"
+          ],
+          "self_heal": true,
+          "self_heal_confidence": 1.0,
+          "locator_health": {
+            "health_index": 20.0,
+            "ok": false,
+            "recommend_data_qa": true,
+            "tier_distribution": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 0,
+              "L5": 1
+            },
+            "brittle_locators": [
+              ".el-form > div:nth-child(9) > button.primary"
+            ],
+            "items": [
+              {
+                "locator": ".el-form > div:nth-child(9) > button.primary",
+                "tier": "L5",
+                "score": 20,
+                "label": "xpath/dynamic/positional",
+                "brittle": true
+              }
+            ],
+            "recommendation": "定位健康度偏低 (20.0 < 65.0)，建议前端补充 data-qa / data-testid 属性以提升至 L1/L2"
+          }
+        }
+      }
+    ],
+    "gate_results": [
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-UI-CONTRACT-P0-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "94B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      }
+    ],
+    "gate_failures": 0,
+    "exec_seq": [
+      "pass"
+    ],
+    "exec_count": 1,
+    "exec_result": {
+      "status": "human_required",
+      "failure_class": "self_heal_human_confirm",
+      "log_ref": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\work\\HT-UI-CONTRACT-P0\\ui\\last-exec.json",
+      "detail": {
+        "heals": [
+          {
+            "decision": "human",
+            "confidence": 1.0,
+            "original_locator": ".el-form > div:nth-child(9) > button.primary",
+            "new_locator": "[data-qa=\"contract-submit-approve\"]",
+            "reason": "P0 自愈强制人工确认",
+            "reversible": true
+          }
+        ],
+        "original_steps": [
+          {
+            "action": "click",
+            "locator": ".el-form > div:nth-child(9) > button.primary",
+            "role": "button",
+            "name": "提交审批"
+          }
+        ],
+        "locator_health": {
+          "health_index": 20.0,
+          "ok": false,
+          "recommend_data_qa": true,
+          "tier_distribution": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0,
+            "L4": 0,
+            "L5": 1
+          },
+          "brittle_locators": [
+            ".el-form > div:nth-child(9) > button.primary"
+          ],
+          "items": [
+            {
+              "locator": ".el-form > div:nth-child(9) > button.primary",
+              "tier": "L5",
+              "score": 20,
+              "label": "xpath/dynamic/positional",
+              "brittle": true
+            }
+          ],
+          "recommendation": "定位健康度偏低 (20.0 < 65.0)，建议前端补充 data-qa / data-testid 属性以提升至 L1/L2"
+        },
+        "case_id": "TC-HT-UI-CONTRACT-P0-001"
+      },
+      "metrics": {
+        "snapshot_locs": [
+          "[data-qa=\"contract-submit-approve\"]"
+        ],
+        "locators": [
+          ".el-form > div:nth-child(9) > button.primary"
+        ],
+        "self_heal": true,
+        "self_heal_confidence": 1.0,
+        "locator_health": {
+          "health_index": 20.0,
+          "ok": false,
+          "recommend_data_qa": true,
+          "tier_distribution": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0,
+            "L4": 0,
+            "L5": 1
+          },
+          "brittle_locators": [
+            ".el-form > div:nth-child(9) > button.primary"
+          ],
+          "items": [
+            {
+              "locator": ".el-form > div:nth-child(9) > button.primary",
+              "tier": "L5",
+              "score": 20,
+              "label": "xpath/dynamic/positional",
+              "brittle": true
+            }
+          ],
+          "recommendation": "定位健康度偏低 (20.0 < 65.0)，建议前端补充 data-qa / data-testid 属性以提升至 L1/L2"
+        }
+      },
+      "assertion_diff": "",
+      "stack": "",
+      "duration_ms": 1.89,
+      "token_cost": 0,
+      "self_heal_record": {
+        "decision": "human",
+        "confidence": 1.0,
+        "original_locator": ".el-form > div:nth-child(9) > button.primary",
+        "new_locator": "[data-qa=\"contract-submit-approve\"]",
+        "reason": "P0 自愈强制人工确认",
+        "reversible": true
+      }
+    },
+    "failure_class": "human_required",
+    "repair_round": 0,
+    "tokens": 0,
+    "budget": 40000,
+    "budget_exceeded": false,
+    "status": "ACCEPTED",
+    "reason": "self_heal_human_confirm",
+    "human_decision": "accept",
+    "idempotency_key": "",
+    "events": [
+      {
+        "node": "fetch",
+        "ts": 1798261054.014,
+        "detail": {
+          "tokens": 0,
+          "budget": 40000
+        }
+      },
+      {
+        "node": "route_explore",
+        "ts": 1798261054.084,
+        "detail": {
+          "mode": "skip"
+        }
+      },
+      {
+        "node": "plan",
+        "ts": 1798261054.167,
+        "detail": {
+          "tokens": 0
+        }
+      },
+      {
+        "node": "generate",
+        "ts": 1798261054.251,
+        "detail": {
+          "tokens": 0,
+          "source": "rules",
+          "attempt": 0
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261054.334,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261054.584,
+        "detail": {
+          "status": "human_required",
+          "failure_class": "self_heal_human_confirm"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261054.668,
+        "detail": {
+          "failure_class": "human_required"
+        }
+      },
+      {
+        "node": "escalate",
+        "ts": 1798261054.76,
+        "detail": {
+          "reason": "self_heal_human_confirm"
+        }
+      }
+    ]
+  },
+  "reason": "self_heal_human_confirm",
+  "human_decision": "accept"
+}

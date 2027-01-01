@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "_readme": "全局项目注册表：一项目一条身份登记，用于防相近项目串台。所有脚本从本文件取知识库根、ID 前缀、源码分支、DB 与 API 身份；不含账号口令/令牌。新增项目先在此占 ID 前缀和 profiles，再建知识库与配置档。",
+  "projects": {
+    "ctrm": {
+      "name": "甲农 CTRM（通用版）",
+      "profiles": ["ctrm-full", "ctrm-api-only", "yct-only"],
+      "knowledgeRoot": "../knowledge",
+      "idPrefixes": ["R-CT", "API-CT", "UI-CT", "R-MD", "API-MD", "UI-MD", "R-SY", "API-SY", "UI-SY", "FC-CTRM"],
+      "backend": {
+        "branch": "feature_20260929",
+        "remote": "http://192.168.0.243:5580/git/funong/jianong-ctrm.git"
+      },
+      "frontend": {
+        "branch": "dev_jianong_delivery",
+        "remote": "http://192.168.0.243:5580/git/grp-yinlong/ctrm-base-html.git"
+      },
+      "db": "jianong-ctrm",
+      "apiHost": "public.inner.efunong.com",
+      "baselineIndexFile": "baseline-index.json",
+      "moduleRegistryFile": "module-registry.json"
+    },
+    "haitian": {
+      "name": "海天恒创 CTRM 一期",
+      "profiles": ["haitian-full"],
+      "knowledgeRoot": "../knowledge-haitian",
+      "idPrefixes": ["R-HT", "API-HT", "UI-HT", "TC-", "UT-", "API-CT", "API-MD", "API-SY", "API-BL", "API-DH", "API-FP", "API-IN", "API-R1", "API-SEC", "API-ST", "API-WL"],
+      "backend": {
+        "branch": "haitian-ctrm",
+        "remote": "http://192.168.0.243:5580/git/funong/haitian-ctrm.git"
+      },
+      "frontend": {
+        "branch": "dev_haitian_ctrm_v1.0",
+        "remote": "http://192.168.0.243:5580/git/grp-yinlong/ctrn-base-html.git"
+      },
+      "db": "haitian-ctrm",
+      "apiHost": "public.inner.ai-xinke.com",
+      "baselineIndexFile": "baseline-index.json",
+      "moduleRegistryFile": "module-registry.json"
+    }
+  }
+}

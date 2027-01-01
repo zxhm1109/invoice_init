@@ -1,0 +1,49 @@
+id: API-HT-002
+title: 采购运单发运与完结的在途记录及销售运单不影响在途
+layer: api
+domain: stock
+type: 功能
+priority: P0
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-002]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[0,1] / inventory_definition.in_transit"
+  confidence: high
+preconditions:
+  - 存在经仓采购合同、商品、承运方式
+data:
+  needs: [经仓采购合同, 完税现货商品]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束完结或冲销运单
+steps:
+  - action: 为采购合同生成采购运单并发运数量 Q
+  - action: 查询该商品在途数量记为 T0
+  - action: 创建该商品的销售侧运单并发运
+  - action: 再次查询在途数量
+  - action: 将采购运单完结
+  - action: 再次查询在途数量
+expect:
+  - 发运后在途=T0+Q
+  - 销售运单发运后在途仍=T0+Q
+  - 采购运单完结后在途回落至 T0
+assertions:
+  - kind: state
+    expr: 发运后在途数量记录为T0+Q
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[0]"}
+  - kind: state
+    expr: 销售运单发运后在途数量仍为T0+Q（销售侧运单不影响在途）
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[3]"}
+  - kind: state
+    expr: 采购运单完结后在途数量记录回落至T0
+    oracle: {kind: spec, ref: "R-HT-002#acceptance[1]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [在途库存, 采购运单, pair_with:UI-HT-002]

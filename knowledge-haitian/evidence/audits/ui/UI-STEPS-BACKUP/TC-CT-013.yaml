@@ -1,0 +1,54 @@
+id: TC-CT-013
+title: "草稿 TT·不生成合同 / 编辑 / 删除"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-013"
+  confidence: high
+preconditions:
+  - "测试账号有合同录入与草稿维护权限"
+data:
+  needs: ["草稿 TT 1 条"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗填写内贸完税现货采购 TT（数量 42.5、单价 11866.56）后点击「保存草稿」"
+  - action: "进入「合同-采购-合同」列表查询该 TT 对应合同记录"
+  - action: "进入「合同-采购-申请单」列表找到该草稿 TT 点击「操作」→「编辑」，将数量改为 47.25 后点击「保存」"
+  - action: "返回「合同-采购-申请单」列表点击该记录「操作」→「删除」并确认，再查询申请单列表与合同列表"
+assertions:
+  - kind: ui
+    expr: "保存草稿后合同列表无对应合同记录（草稿 TT 不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01 / 第 15 条"}
+  - kind: ui
+    expr: "编辑后草稿 TT 数量显示 47.25、金额重算为 560694.96 元（47.25×11866.56）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "删除后 TT 列表无该记录，合同列表仍为 0 条"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "已提交（非草稿）TT 列表不提供「删除」入口，直传删除请求被拒绝"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "草稿才可删除"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

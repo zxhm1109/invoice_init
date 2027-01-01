@@ -1,0 +1,52 @@
+id: TC-BL-026
+title: "付款流水覆盖水单保留认领、一笔流水认领多账单与作废边界"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-06]
+routes: ["/finance/account/bank-satement"]
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.6 付款流水"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已认领的OA回调或手录水单", "CBS同流水号真实流水", "一笔银行流水与多张账单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "付款流水覆盖水单保留认领"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "一笔流水认领多账单核对"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+  - action: "流水作废边界核对"
+    ui: {route: '/payment/payOrder/purchase', buttons: ['查询'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "仅未认领的手录/导入水单允许作废；CBS 自动推送、OA 回调生成及已部分/全额认领流水严禁作废"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "一笔流水按金额拆分认领到多张账单（N:N），Σ认领额≤流水剩余额"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+  - kind: ui
+    expr: "已核销账单逆流程时流水认领记录直接更新关联量（不加红冲记录），余量扣至 0 回退 待认领"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_资金数据结构与业务流程说明_20261230.md", note: "2026-12-30 定案口径对齐（评审整改）"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, BL, 付款流水, 正向反向]
+
+
+

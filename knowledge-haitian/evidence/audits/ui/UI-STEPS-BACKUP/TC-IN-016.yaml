@@ -1,0 +1,40 @@
+id: TC-IN-016
+title: "已开票或开票申请在途的提货单禁作废联动"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-02]
+routes: []
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.2 销项开票申请"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["已开票销售提货单", "开票申请在途销售提货单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对已开票的提货单尝试作废"
+  - action: "对开票申请在途的提货单尝试作废"
+  - action: "对未开票提货单执行作废"
+assertions:
+  - kind: ui
+    expr: "已开票/开票申请在途的提货单作废被级联拦截并提示；未开票提货单可作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.2 销项开票申请", note: "正向+反向·跨模块级联"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, IN, 跨模块联动]

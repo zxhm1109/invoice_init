@@ -1,0 +1,54 @@
+id: API-WL-002
+title: "物流运单双轨状态与关联对象接口契约"
+layer: api
+domain: logistics
+module: WL
+type: 契约
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-04-01
+routes: []
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4 各模块测试设计
+  confidence: high
+preconditions:
+- 测试数据集按 V2.0 §7 使用合成数据，执行前确认当日计数清零
+data:
+  needs:
+  - "运单请求体"
+  - "提货订单/库存变更明细"
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: "POST 运单新增并手动关联提货订单明细(ref_biz_type=1)"
+- action: "POST 关联跨库有效库存变更单明细行(ref_biz_type=2)"
+- action: "核对业务状态与物流状态双轨流转及与库存表在途联动"
+assertions:
+- kind: http
+  expr: "合法关联返回 200 code=0，非法 ref_biz_type 或超关联量返回 400"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.5 物流运单
+    note: "关联对象"
+- kind: body
+  expr: "运单业务状态与物流状态独立流转，一期定位运输执行台账，不增减库存表在途量"
+  oracle:
+    kind: spec
+    ref: requirements/source/海天CTRM一期_仓储与物流管理数据结构与业务流程说明_20261230.md#§2.5 物流运单
+    note: "双轨状态"
+exec: []
+exec_note: "需求口径已定，接口路径/参数待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-30'
+tags:
+- V2.2补充
+- L2接口契约

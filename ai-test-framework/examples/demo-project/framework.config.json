@@ -1,0 +1,12 @@
+{
+  "name": "demo-fixed-price-contract",
+  "version": 2,
+  "api": { "baseUrl": "", "tokenHeader": "token", "tokenFile": "" },
+  "sources": {
+    "frontend": { "dir": "frontend" },
+    "backend": { "dir": "backend" },
+    "tables": { "dir": "db" }
+  },
+  "stopWords": [],
+  "baselineIndexFile": "baseline-index.json"
+}

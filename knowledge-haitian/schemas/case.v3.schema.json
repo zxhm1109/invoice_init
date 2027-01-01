@@ -1,0 +1,315 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "海天恒创 CTRM 测试用例 schema v3（V2.0 §9.1 配套）",
+  "description": "在 v2 基础上正式纳入 core/pending/pending_ref/REQ-xx-xx/RG-xx 与模块域枚举；oracle.kind 仅 spec/rule/baseline/exploratory；assertions[].kind 仅 http/body/db/field/ui/manual；updated 为字符串日期。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "layer",
+    "domain",
+    "module",
+    "type",
+    "priority",
+    "criticality",
+    "core",
+    "status",
+    "maturity",
+    "basis",
+    "req",
+    "routes",
+    "source",
+    "preconditions",
+    "data",
+    "steps",
+    "assertions",
+    "exec",
+    "owner",
+    "updated"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(TC|UT|API)-[A-Z0-9]{1,5}-[0-9]{2,3}[A-Z]?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "layer": {
+      "enum": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "contract",
+        "delivery",
+        "logistics",
+        "inventory",
+        "finance",
+        "invoice",
+        "customer",
+        "master",
+        "system",
+        "fp",
+        "forward",
+        "regression",
+        "stock",
+        "platform",
+        "other"
+      ]
+    },
+    "module": {
+      "enum": [
+        "CT",
+        "FP",
+        "DH",
+        "WL",
+        "ST",
+        "BL",
+        "IN",
+        "CU",
+        "MD",
+        "SY",
+        "RG"
+      ]
+    },
+    "type": {
+      "enum": [
+        "功能",
+        "契约",
+        "数据一致性",
+        "状态机",
+        "权限",
+        "安全",
+        "性能",
+        "可用性",
+        "兼容"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "criticality": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "core": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "draft",
+        "deprecated",
+        "retired",
+        "executable"
+      ]
+    },
+    "maturity": {
+      "enum": [
+        "draft",
+        "reviewable",
+        "executable",
+        "verified",
+        "baseline",
+        "stale"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "源码",
+        "探索测试",
+        "缺陷回归",
+        "PR变更",
+        "需求",
+        "线上问题"
+      ]
+    },
+    "req": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(REQ-\\d{2}-\\d{2}|RG-\\d{2}|R-[A-Z]{2}-\\d{3})$"
+      }
+    },
+    "no_req_reason": {
+      "type": "string"
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file",
+        "locator",
+        "confidence"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pool": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array"
+        },
+        "cleanup": {
+          "type": "string"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "expr",
+          "oracle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "http",
+              "body",
+              "db",
+              "field",
+              "ui",
+              "manual",
+              "api"
+            ]
+          },
+          "expr": {
+            "type": "string",
+            "minLength": 4
+          },
+          "sql": {
+            "type": "string"
+          },
+          "oracle": {
+            "type": "object",
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "spec",
+                  "rule",
+                  "baseline",
+                  "exploratory"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "exec": {
+      "type": "array"
+    },
+    "exec_note": {
+      "type": "string"
+    },
+    "pending": {
+      "type": "boolean"
+    },
+    "pending_ref": {
+      "type": "string"
+    },
+    "retired_reason": {
+      "type": "string"
+    },
+    "retired_ref": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "BUG-20261231-043",
+  "type": "功能缺陷",
+  "severity": "高",
+  "title": "【库存管理】库存变更新增建单校验（跨库场景/货物属性/实时库存/库位）——执行未通过",
+  "caseIds": [
+    "TC-ST-019"
+  ],
+  "discoveredIn": "full-par-20261231",
+  "actual": "【真实表单填报与保存】实际：表单提示：变更明细不能为空｜字段值=[{\"label\":\"公司主体:\",\"value\":\"上海甜头菜电子商务有限公司\"},{\"label\":\"变更日期:\",\"value\":\"2026-12-31\"},{\"label\":\"品类:\",\"value\":\"棕榈粕\"},{\"label\":\"备注:\",\"value\":\"HTAI-TCST019\"}]",
+  "expected": "真实填表并点击保存，落库新增记录",
+  "evidence": [
+    "caselib/reports/ui/full-par-20261231/ui/TC-ST-019.png",
+    "caselib/reports/ui/full-par-20261231/evidence/TC-ST-019.json"
+  ],
+  "repro": "1. 前置：\"已维护两个启用中的物理仓「海天一仓」「海天二仓」（同公司主体、同品类 豆粕）；「海天一仓」维护启用库位「A-01」且豆粕完税现货在库 8 吨；商品「玉米」不属于品类「豆粕」\"；\"测试账号有库存变更操作权限\"\n2. 入口：登录 SIT（http://public.inner.ai-xinke.com/trial-ctrm，账号 ttc）→ 按用例路由操作",
+  "retestCriteria": "重新执行 TC-ST-019：上述失败断言全部 PASS 且业务单号落库",
+  "owner": "开发/产品",
+  "nextAction": "按复现步骤人工复核，确认为产品缺陷则修复后回归；若为执行器覆盖缺口请反馈测试组",
+  "status": "OPEN"
+}

@@ -1,0 +1,46 @@
+id: TC-BL-023
+title: "多应付合并付款同主体同币种校验（放开同客户）与付款中防重"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-04]
+routes: ["/payment/pay/payment"]
+source:
+  file: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md"
+  locator: "§3.4 应付单与付款申请单"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["同主体同客户同币种多张待付款应付", "不同主体/客户/币种应付"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "多应付合并付款同主体同客户同币种校验"
+    ui: {route: '/payment/pay/payment', buttons: ['合并支付', '确定'], fields: [], unresolved: false}
+  - action: "付款中防重核对"
+    ui: {route: '/finance/account/customer', buttons: ['新增账单'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "勾选N张合规待付款应付自动生成1张付款申请单（N:1）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "正向·合并付款"}
+  - kind: ui
+    expr: "合并付款仅校同主体+同币种、放开不同客户限制；不同付款主体或不同币种合并被拦；付款中禁止重复发起"
+    oracle: {kind: spec, ref: "reports/模块方案/海天资金财务_模块测试方案与场景_20261218.md#§3.4 应付单与付款申请单", note: "反向·合并校验与防重"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, BL, 合并付款, 正向反向]
+
+

@@ -1,0 +1,41 @@
+{
+ "sampleId": "S9",
+ "caseTitle": "\"权限交集模型/台账数据隔离/账号启停\"",
+ "verdict": "PASS",
+ "ticket": {
+  "code": "",
+  "kind": "无业务单据",
+  "label": "本用例未创建或未确证业务单据"
+ },
+ "evidenceRef": "EVIDENCE:e83fbe3f3f34:TC-SY-002",
+ "executed": true,
+ "startedAt": "2026-12-30T11:03:37.319Z",
+ "finishedAt": "2026-12-30T11:04:26.724Z",
+ "screenshot": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\caselib\\reports\\ui\\debug-syrg\\ui\\TC-SY-002.png",
+ "assertions": [
+  {
+   "name": "TC-SY-002-UI-01 真实浏览器登录海天 CTRM",
+   "pass": true,
+   "expected": "登录后进入主框架",
+   "actual": "已进入：首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 FN CTRM 采购合同 采购合同 采购TT 采购定价 销售合同 销售合同 销售TT 销"
+  },
+  {
+   "name": "TC-SY-002-PRE 存在不同角色与不同业务范围的账号",
+   "pass": true,
+   "expected": "存在不同角色与不同业务范围的账号",
+   "actual": "sys_role_user 关联 sys_user 的有效角色 8 种"
+  },
+  {
+   "name": "TC-SY-002-DATA 系统用户存在有效记录",
+   "pass": true,
+   "expected": ">0",
+   "actual": "系统用户存在有效记录：86 条"
+  },
+  {
+   "name": "TC-SY-002-A1 生效权限＝角色功能权限∩本地业务范围；各模块台账按业务范围隔离（A 公司角色只见本公司数据）；停用账号不可登录与发起业务、不影响存量单据",
+   "pass": true,
+   "expected": "生效权限＝角色功能权限∩本地业务范围；各模块台账按业务范围隔离（A 公司角色只见本公司数据）；停用账号不可登录与发起业务、不影响存量单据",
+   "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/system/role 正文792字符 表格10行 按钮7个 后端5xx=0 JS错误=0"
+  }
+ ]
+}

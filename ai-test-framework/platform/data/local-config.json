@@ -1,0 +1,22 @@
+{
+  "model_provider": "mock",
+  "model_base_url": "",
+  "model_api_key": "",
+  "model_name": "mock-model",
+  "model_timeout": 30,
+  "default_execution_mode": "real",
+  "default_generation_mode": "rules",
+  "default_project_root": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\knowledge-haitian",
+  "aitf_roots": [
+    "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\qa\\knowledge-haitian"
+  ],
+  "token_budget": {
+    "ut": 8000,
+    "api": 15000,
+    "ui": 40000,
+    "ai": 20000
+  },
+  "cost_regression_threshold": 0.15,
+  "ui_locator_health_min": 65.0,
+  "judge_min_kappa": 0.6
+}

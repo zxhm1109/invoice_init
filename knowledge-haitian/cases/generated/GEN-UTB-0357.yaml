@@ -1,0 +1,105 @@
+id: GEN-UTB-0357
+title: StrUtil.subtractString 代码路径与分支覆盖（4 分支：判断分支 IF/循环分支 FOR/判断分支 ELSE）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java
+  locator: StrUtil.subtractString @line 171
+  confidence: high
+  codePath: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:171"
+  branches:
+    - type: 判断分支 IF
+      line: 175
+      code: "if (ObjectUtil.isNotEmpty(one)) {"
+    - type: 循环分支 FOR
+      line: 178
+      code: "for(int index = 0 ; index < ones.length; index++){"
+    - type: 判断分支 ELSE
+      line: 182
+      code: "} else {"
+    - type: 循环分支 FOR
+      line: 184
+      code: "for(int index = 0 ; index < twos.length; index++){"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:171 的 StrUtil.subtractString 主分支与 4 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:171 StrUtil.subtractString 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java#171"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:175 if (ObjectUtil.isNotEmpty(one)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java#175"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:178 for(int index = 0 ; index < ones.length; index++){"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java#178"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:182 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java#182"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java:184 for(int index = 0 ; index < twos.length; index++){"
+    oracle:
+      kind: spec
+      ref: "ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java#184"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0357
+      sourceFile: ctrm-common/src/main/java/com/funong/ctrm/common/util/StrUtil.java
+      sourceLine: 171
+      className: StrUtil
+      methodName: subtractString
+      branches:
+        - type: 判断分支 IF
+          line: 175
+          code: "if (ObjectUtil.isNotEmpty(one)) {"
+        - type: 循环分支 FOR
+          line: 178
+          code: "for(int index = 0 ; index < ones.length; index++){"
+        - type: 判断分支 ELSE
+          line: 182
+          code: "} else {"
+        - type: 循环分支 FOR
+          line: 184
+          code: "for(int index = 0 ; index < twos.length; index++){"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

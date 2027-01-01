@@ -1,0 +1,51 @@
+id: TC-FP-002
+title: "期现申请新增·无合同发起"
+layer: ui
+domain: forward
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-02-01"]
+# routes 已按业务口径纠正（2026-12-29）：期现=合同定价，非 FTRM 域；真源=contract.js × sys_menu N00002-1-04/05、N00002-2-04/05
+routes:
+  - /contract/sale/pricing
+  - /contract/sale/reverse
+  - /contract/purchase/pricing
+  - /contract/purchase/reverse
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理测试设计 / TC-FP-002"
+  confidence: high
+preconditions:
+  - "存在可分配合同订单 1 条：可点价量 52.5 吨"
+data:
+  needs: ["无合同期现申请", "合同订单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「期现管理-期现申请」点击「新增」，不选择合同订单，业务类型=点价，填写手数=10、申请数量=42.5 吨后点击「保存」"
+  - action: "进入成交录入填写成交价格=11866.56 元/吨、成交数量=42.5 吨后点击「提交」"
+  - action: "进入分配环节不选择合同订单直接提交；再选择合同订单（可点价量 52.5 吨）并填写分配数量=42.5 吨后提交"
+assertions:
+  - kind: ui
+    expr: "不绑定合同订单即可保存成功，申请单状态=待成交"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-01"}
+  - kind: ui
+    expr: "成交提交后状态=成交待分配，选择合同订单并分配 42.5 吨后状态=已完成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-01 / REQ-02-02"}
+  - kind: ui
+    expr: "分配时不选择合同订单直接提交被拦截并提示须选择合同"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "REQ-02-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, FP, 期现]

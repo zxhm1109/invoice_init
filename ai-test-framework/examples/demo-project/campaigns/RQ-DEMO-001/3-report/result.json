@@ -1,0 +1,18 @@
+{
+  "id": "RQ-DEMO-001",
+  "title": "创建一口价采购合同",
+  "featureName": "创建一口价采购合同",
+  "conclusion": "通过",
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "DEFECT": 0,
+    "SKIP": 0,
+    "BLOCKED": 0
+  },
+  "reuse": "NEW",
+  "reuseRate": "0%（新功能）",
+  "generatedAt": "2026-12-22T02:46:08.341Z",
+  "evidenceFiles": 2,
+  "report": "# 测试报告 · 创建一口价采购合同\n\n- 轮次：RQ-DEMO-001｜结论：**通过**\n- 需求基准：需求文档 v1\n- 功能复用决策：NEW｜0%（新功能）\n- 证据文件数：2（含逐用例执行结果与片段留痕）\n\n## 1. 结果汇总\n\n| PASS | FAIL | DEFECT | SKIP | BLOCKED |\n|---|---|---|---|---|\n| 1 | 0 | 0 | 0 | 0 |\n\n## 2. 逐用例明细\n\n| 用例 | 标题 | 判定 | Oracle | 来源 | 证据 |\n|---|---|---|---|---|---|\n| TC-743990-01 | 创建一口价采购合同 | PASS | spec | 新增 | 2-execute/evidence/TC-743990-01.json |\n\n## 3. 人工评审闸门签名链\n\n| 闸门 | 署名 | 时间 | 已签文件数 |\n|---|---|---|---|\n| analysis | 测试负责人 | 2026-12-22T02:46:07.108Z | 4 |\n| cases | 测试负责人 | 2026-12-22T02:46:07.797Z | 1 |\n\n> 本报告为 AI 草稿，须经人署名（report:approve）后方可归档，AI 不代签。\n"
+}

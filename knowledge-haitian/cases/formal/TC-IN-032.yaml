@@ -1,0 +1,40 @@
+id: "TC-IN-032"
+title: "电税局原表直导解析与字段映射（信息汇总表 27 列）"
+layer: "ui"
+domain: "invoice"
+module: IN
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-08-01"]
+routes: ["/finance/invoice/income"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.7 发票管理（07 V1.1 电税局原表直导）", confidence: "high"}
+preconditions: ["电子税务局导出原始 .xlsx（含信息汇总表明细 27 列 + 发票基础信息汇总 19 列 + 末行合计行）", "CTRM 已建档供应商与我司启用公司主体"]
+data: {needs: ["电税局原表 xlsx", "蓝字/红字/专票/普票样例行"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "上传电税局原始文件并确认解析结果"
+    ui: {route: '/finance/invoice/income', buttons: ['导入'], fields: [], unresolved: true}
+  - action: "核对发票主表与明细行字段映射及聚合结果"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "[核对] 对照断言 1..3 逐项取证：1) 系统自动识别并解析信息汇总表 Sheet 按发票唯一号聚合成 dbp_invoi；2) 数电发票号码(20位)非空优先取号否则取发票号码并同步写 invoice_cod；3) 是否正数发票「是」→蓝字 1、「否」→红字 2（数量/金额/税额/价税合计为负、"
+assertions:
+  - kind: "ui"
+    expr: "系统自动识别并解析信息汇总表 Sheet 按发票唯一号聚合成 dbp_invoice 主表与多条 dbp_invoice_item 明细；自动忽略发票基础信息 Sheet 与末行合计行"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 双模兼容"}
+  - kind: "ui"
+    expr: "数电发票号码(20位)非空优先取号否则取发票号码并同步写 invoice_code；开票日期截取 YYYY-MM-DD；税率百分数转小数(9%→0.090000)；电税局单价为不含税单价、同步留存含税单价 tax_incl_unit_price=total_amount/invoice_num（4 位小数）；发票票种含「专用发票」→1/「普通发票」→2；数电票号非空或来源含「电子」→is_electronic=1"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_发票管理功能需求数据结构与业务流程说明_20261228_V1.1.md#2.1.1 进项发票导入方案", note: "07 V1.1 字段映射"}
+  - kind: "ui"
+    expr: "是否正数发票「是」→蓝字 1、「否」→红字 2（数量/金额/税额/价税合计为负、单价保持正数）；红字备注正则提取被红冲蓝字票号写入 orig_invoice_number；销方按税号/户名匹配供应商、未命中标「未建档客商」；购方须匹配我司启用主体否则拦截不可导"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.7 发票管理（REQ-08-01～06）", note: "07 V1.1 蓝红字与客商匹配"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "IN", "电税局直导"]

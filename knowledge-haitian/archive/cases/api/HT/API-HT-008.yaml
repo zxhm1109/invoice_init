@@ -1,0 +1,48 @@
+id: API-HT-008
+title: 仓库盘点盘盈与盘亏的库存记录
+layer: api
+domain: stock
+type: 功能
+priority: P1
+criticality: A
+status: draft
+maturity: draft
+basis: 需求
+req: [R-HT-007]
+routes: []
+source:
+  file: evidence/EV-HAITIAN-INV-20261214.json
+  locator: "inventory_change_actions[7]"
+  confidence: high
+preconditions:
+  - 存在某仓库某商品的在库记录
+data:
+  needs: [在库商品, 盘点单]
+  pool: synthetic
+  refs: []
+  cleanup: 测试结束冲销盘点单
+steps:
+  - action: 查询该商品在库数量记为 Q0
+  - action: 提交盘盈盘点单数量 ΔQ 并确认
+  - action: 查询在库数量
+  - action: 提交盘亏盘点单数量 ΔQ2 并确认
+  - action: 查询在库数量与在途数量
+expect:
+  - 盘盈后在库=Q0+ΔQ
+  - 盘亏后在库=Q0+ΔQ-ΔQ2
+  - 在途数量不变
+assertions:
+  - kind: state
+    expr: 盘盈后在库数量记录为Q0+ΔQ
+    oracle: {kind: spec, ref: "R-HT-007#acceptance[0]"}
+  - kind: state
+    expr: 盘亏后在库数量记录为Q0+ΔQ-ΔQ2
+    oracle: {kind: spec, ref: "R-HT-007#acceptance[1]"}
+  - kind: state
+    expr: 盘点前后在途数量不变
+    oracle: {kind: spec, ref: "R-HT-007#acceptance[2]"}
+exec: []
+exec_note: 改造未落地，接口路径与参数待开发提测后由代码分析填入；断言挂 spec/rule 追溯需求，落地后可补 db 核对。未填 exec 前不可执行。 一期=台账记录：只验数据被正确记录，不验守恒/超量拒绝/并发等复杂业务逻辑。
+owner: ""
+updated: 2026-12-15
+tags: [盘点, 盘盈盘亏, pair_with:UI-HT-008]

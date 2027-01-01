@@ -1,0 +1,60 @@
+id: TC-CT-003
+title: "合同创建·字段联动必填校验（贸易方式全集×货物类型×三类合同类型必填清单）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# 2026-12-31 全量人工评审重写（R-008 三项覆盖缺失；R-014 仓单交易所并入；R-045 编号口径）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-003"
+  confidence: high
+preconditions:
+  - "HTAI-TEST-* 主数据集已就绪；测试账号有合同录入权限"
+data:
+  needs: ["HTAI-TEST-主数据集", "贸易方式全集枚举", "三类合同类型"]
+  pool: synthetic
+  refs: ["TC-MD 数据准备用例（R-065）"]
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理
+steps:
+  - action: "[联动·贸易方式全集] 合同→采购→合同列表→点「合同创建」，逐一选择需求枚举的全部贸易方式（内贸/外贸一般进口/外贸转口/保税进口等，以需求真源枚举为准），每选一种核对货物类型可选项联动变化"
+    ui: {route: '/contract/purchase/list', buttons: ['合同创建'], fields: ['贸易方式', '货物类型'], unresolved: false}
+  - action: "[反向·仓单交易所] 贸易方式=内贸、货物类型=标准仓单（WT）时不选交易所直接保存，应被拦截提示必填（自 TC-CT-009 并入）"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['交易所编码'], unresolved: false}
+  - action: "[反向·一口价必填] 合同类型=一口价，逐项留空 商品/单价/数量 后保存，分别被拦截并提示对应必填"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['商品', '单价', '数量'], unresolved: false}
+  - action: "[反向·基差必填] 合同类型=基差，逐项留空 确价截至日期/点价后保证金比例/商品/期货合约/基差价/暂定价/数量 后保存，分别被拦截；其中点价后保证金比例验证「自动带出且不可编辑、缺失时因客户业务线配置缺失而拦截」（R-008 与 R-001② 关联）"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['确价截至日期', '点价后保证金比例', '商品', '期货合约', '基差价', '暂定价', '数量'], unresolved: false}
+  - action: "[反向·暂定价必填] 合同类型=暂定价，逐项留空 商品/暂定价/数量 后保存，分别被拦截"
+    ui: {route: '/contract/purchase/list', buttons: ['保存草稿'], fields: ['商品', '暂定价', '数量'], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 贸易方式全集逐项选择时货物类型可选项按需求联动变化，无遗漏枚举（R-008①）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·贸易方式联动"}
+  - kind: ui
+    expr: "[反向·拦截即预期] 标准仓单（WT）未选交易所保存被拦截提示必填（R-008②，自 TC-CT-009 并入）"
+    oracle: {kind: rule, ref: "rule:WT.exchangeCode.required", note: "反向·仓单必选交易所"}
+  - kind: ui
+    expr: "[反向·拦截即预期] 一口价缺 商品/单价/数量 任一项被拦截并提示对应必填（R-008③ 清单）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·一口价必填"}
+  - kind: ui
+    expr: "[反向·拦截即预期] 基差缺 确价截至日期/点价后保证金比例/商品/期货合约/基差价/暂定价/数量 任一项被拦截并提示对应必填；点价后保证金比例由客户业务线配置带出且不可编辑（R-008③）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·基差必填"}
+  - kind: ui
+    expr: "[反向·拦截即预期] 暂定价缺 商品/暂定价/数量 任一项被拦截并提示对应必填（R-008③）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·暂定价必填"}
+exec: []
+exec_note: "贸易方式全集以《合同管理数据结构与业务流程说明_20261230》枚举为准；环境恢复后与前端实际下拉选项核对补全。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同, 字段联动, 必填校验, 评审重写-20261231]

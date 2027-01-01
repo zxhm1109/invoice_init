@@ -1,0 +1,51 @@
+id: TC-CT-038
+title: "采购合同单独创建（不自动生成销售合同）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-11"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-038"
+  confidence: high
+preconditions:
+  - "采购主体「海天采购主体」与销售主体「海天销售主体」各 1、客户「华东测试客户」、商品与仓库齐全"
+data:
+  needs: ["采购 TT", "销售 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗填写采销=采购、主体=上海甜头菜供应链有限公司、客户=益海（泰州）粮油工业有限公司1，内贸完税现货（数量 42.5、单价 11866.56）后点击「保存草稿」，查询合同列表
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "进入「合同-采购-申请单」列表对该草稿 TT 点击「操作」→「提交」并经 OA 首次 APPROVAL 回调生效后，查询采购合同列表与销售合同列表
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+  - action: "进入「合同-销售-合同」列表点击「合同创建」，在「销售合同创建」弹窗建采销=销售、主体=上海甜头菜供应链有限公司、单价 12485.68 的销售 TT，提交并经 OA 首次 APPROVAL 回调生效后，查询采购与销售合同列表
+    ui: {route: '/contract/purchase/list', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "采购 TT 保存草稿后合同列表 0 条（草稿不生成合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 15 条 / REQ-01-02"}
+  - kind: ui
+    expr: "采购 TT 提交后仅生成 1 条待生效采购合同，OA 首次 APPROVAL 回调生效后状态=生效中；销售合同列表 0 条（不自动生成销售合同）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 自动生成销售合同移除"}
+  - kind: ui
+    expr: "销售 TT 走相同流程生成 1 条销售合同（合同总金额 530641.40 元），且不自动生成采购合同（采购合同仍 1 条）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

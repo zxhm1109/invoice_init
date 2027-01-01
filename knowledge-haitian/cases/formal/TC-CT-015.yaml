@@ -1,0 +1,51 @@
+id: TC-CT-015
+title: "草稿 TT·手动选模板生成未签署 PDF（待定 D-02）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "01_合同管理 V1.1 定稿：一期不做电子合同 PDF 在线生成与模板 CRUD，年后上线预置模板 0 改表；合同/协议附件在 TT 草稿态手工上传并按三态规则推 OA，D-02 关闭"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-30 定稿口径裁决；genmini 评审报告 P0-3 / P1-1 / P0-8"
+maturity: draft
+basis: 需求
+req: ["REQ-01-02"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-015"
+  confidence: high
+preconditions:
+  - "已配置附件类型合同模板「海天采购合同模板（我方）」「海天销售合同模板（我方）」"
+  - "存在内贸现货草稿 TT 1 条"
+data:
+  needs: ["合同模板", "草稿 TT"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "打开内贸现货草稿 TT 详情，点击「生成合同 PDF」打开合同模板选择弹窗"
+  - action: "手动选择模板「海天采购合同模板（我方）」后点击「生成」"
+  - action: "下载生成的未签署 PDF 并打开查看，进入 TT 附件列表查询"
+  - action: "不选择模板直接点击「生成」"
+assertions:
+  - kind: ui
+    expr: "手动选择模板后生成 1 份未签署合同 PDF 附件并挂在该 TT 下，文件名含合同编号且显示模板名称"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-02 / 第 2 条"}
+  - kind: ui
+    expr: "模板为手动单选，未选择模板直接生成被拦截并提示先选择模板"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 2 条"}
+  - kind: ui
+    expr: "需求待定（D-02：合同模板清单、未签署 PDF 内容与占位符映射、变更/修改与定价是否也选模板未明确，确认前不判通过或失败）"
+    oracle: {kind: exploratory, ref: "—", note: "D-02 合同模板清单与未签署 PDF 内容/占位符映射；确认后补可判定预期并升级 spec/rule"}
+exec: []
+exec_note: "需求待定核心用例（D-02）：对应断言写「需求待定」，待口径明确后补齐预期并升级 spec/rule；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同, 需求待定]

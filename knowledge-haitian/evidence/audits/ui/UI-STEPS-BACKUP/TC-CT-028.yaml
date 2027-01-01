@@ -1,0 +1,52 @@
+id: TC-CT-028
+title: "变更 TT·尾量关闭（尾量清零/合同关闭/保证金原路退回）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-09"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-028"
+  confidence: high
+preconditions:
+  - "生效中合同：数量 42.5 吨，已提货并结算 30.25 吨、剩余尾量 12.25 吨，合同保证金 25216.44 元"
+data:
+  needs: ["带尾量的生效中合同"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入「合同-采购-合同」列表，对该合同行点击「操作」→「尾量关闭」打开「合同关闭申请」弹窗，点击「提交」，完成双审批"
+  - action: "进入原合同详情查询状态、剩余可提量与已提量；进入合同账单与客户账户查询保证金退回"
+assertions:
+  - kind: ui
+    expr: "尾量关闭 TT 审批通过后合同状态=已关闭、剩余可提量清零为 0 吨"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+  - kind: ui
+    expr: "已提货并结算的 30.25 吨不受影响，保持原结算结果"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+  - kind: ui
+    expr: "保证金 25216.44 元原路退回客户账户，合同账户保证金余额为 0 元"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+  - kind: ui
+    expr: "已关闭合同不得再发起提货或定价"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-09"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

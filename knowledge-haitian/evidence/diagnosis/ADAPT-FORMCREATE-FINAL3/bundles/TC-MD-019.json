@@ -1,0 +1,52 @@
+{
+ "caseId": "TC-MD-019",
+ "module": "MD",
+ "title": "\"市场价格台账删除无边界与 Excel 导入取价口径以源数据为准\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "删除已被盯市/BI 引用的价格记录",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 2,
+   "action": "按标准模板 Excel 导入含取价口径的价格",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  },
+  {
+   "index": 3,
+   "action": "重复导入同一模板核对覆盖/校验与失败行级提示",
+   "ui": "{route: '/setting/common/marketPrice', buttons: [], fields: [], unresolved: true}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "API 造数（POST /huanghe/marketPrice/save，与 UI 同接口同 token）",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对 + UI 列表核验",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-019-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "API 造数失败：http=200 resp={\"success\":false,\"message\":\"该报价日期、品类、期货合约、取价口径已存在市场价格记录\",\"code\":506,\"data\":null,\"pageNum\":0,\"pageSize\":0,\"totalCount\":0,\"totalPage\":0}"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

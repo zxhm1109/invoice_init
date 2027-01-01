@@ -1,0 +1,43 @@
+id: TC-ST-035
+title: "质检单自动归档留档与严禁物理删除、归零后反查去向"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-10]
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["在库大于0与已归零的质检单", "下游销售出库单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在库时核对质检单状态，出库归零后核对状态变化与历史记录保留"
+  - action: "按绑定垛位号与入出库时间段从出入库记录反查下游去向"
+  - action: "尝试物理删除历史质检单"
+assertions:
+  - kind: ui
+    expr: "质检单状态实时读关联垛位在库量，大于0为在库、等于0为已出库归档；归零后按垛位号与时间段可反查下游销售出库去向"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "正向·归档与反查"}
+  - kind: ui
+    expr: "严禁物理删除历史质检单，物理删除入口不可用且直调被拒"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3.6 通用质检单（REQ-05-10，2026-12-21 专题新增）", note: "反向·历史留档"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, ST, 归档留档, 正向反向]

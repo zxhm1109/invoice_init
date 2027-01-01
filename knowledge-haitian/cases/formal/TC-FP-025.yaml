@@ -1,0 +1,53 @@
+id: TC-FP-025
+title: "期现·定价 TT 与协议用印（已裁决）"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["用户 2026-12-21 明确\"成交分配后生成定价 TT、走 OA 审批 + 定价协议用印\"", "已按用户 2026-12-22 裁决修正：定价 TT 走 OA 审批流程，传附件则审批中附带用印、不传则仅审批，本版本无单独用印流程", "已删\"双审批链路\"表述，§2/§3.2/§3.6 已改"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「定价 TT 与协议用印（已裁决）」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/contract/sale/agreement', buttons: [], fields: ['操作'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】按场景关注点逐项执行业务操作：用户 2026-12-21 明确\"成交分配后生成定价 TT、走 OA 审批 + 定价协议用印\"；已按用户 2026-12-22 裁决修正：定价 TT 走 OA 审批流程，传附件则审批中附带用印、不传则仅审批，本版本无单独用印流程；已删\"双审批链路\"表述，§2/§3.2/§3.6 已改；涉及新增/编辑的操作完成保存或提交"
+    ui: {route: '/contract/sale/agreement', buttons: [], fields: ['操作', '附件'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「定价 TT 与协议用印（已裁决）」场景执行后：用户 2026-12-21 明确\"成交分配后生成定价 TT、走 OA 审批 + 定价协议用印\"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「用户 2026-12-21 明确\"成交分」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「定价 TT 与协议用印（已裁决）」场景执行后：已按用户 2026-12-22 裁决修正：定价 TT 走 OA 审批流程，传附件则审批中附带用印、不传则仅审批，本版本无单独用印流程"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「已按用户 2026-12-22 裁决修正」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「定价 TT 与协议用印（已裁决）」场景执行后：已删\"双审批链路\"表述，§2/§3.2/§3.6 已改"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「已删\"双审批链路\"表述，§2/§3.2/」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：断言/步骤为修订日志或已关闭说明，不可判定（外部评审 P0-1）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: ''
+owner: "
+updated: 2026-12-29
+tags: [FP, 场景补充草案, 正向]
+

@@ -1,0 +1,47 @@
+id: TC-SY-015
+title: "4 套 OA 流程调 Workflow_save 记 requestid 且不含其他用印"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-04]
+routes: ["/system/menu"]
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.2 SSO 与 OA 底座"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["合同新增/合同变更/货款付款含LC/销项开票单据", "OA对接开启"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别发起合同新增、合同变更、货款付款（含LC）、销项开票四套流程"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "核对调用Workflow_save与requestid记录"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "核对是否存在额外用印流程推送"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "四套流程均调Workflow_save并记录requestid，仅覆盖合同新增/变更/货款付款含LC/销项开票"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.2 SSO 与 OA 底座", note: "正向·四套流程"}
+  - kind: ui
+    expr: "不含其他用印流程；OA对接路径后置待联调、对接字段可能变动"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.2 SSO 与 OA 底座", note: "反向·用印边界"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, SY, OA流程]
+

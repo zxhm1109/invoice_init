@@ -1,0 +1,48 @@
+id: TC-CU-021
+title: "客商主档编辑·已有存量单据禁切换 customer_nature（企业↔个人）"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.2 客商主档状态与操作矩阵"
+  confidence: high
+preconditions:
+  - "已存在 1 条启用中企业客商且已关联至少 1 条生效合同/账单/发票"
+  - "已存在 2 条无存量单据的启用中企业客商（B1、B2），另有 1 条企业客商占用 credit_code"
+data:
+  needs: ["有存量单据的企业客商", "无存量单据的企业客商 B1/B2", "18 位身份证号", "既有客商 credit_code"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "对有存量单据的企业客商编辑，尝试将 customer_nature 由 1（企业）改为 2（个人）并保存"
+  - action: "对无存量单据的企业客商 B1 编辑，将 customer_nature 由 1 改为 2 后不填 id_card_no 直接保存；再补填 18 位 id_card_no 保存，查看 credit_code、所属集团与发票类型"
+  - action: "对企业客商 B2 编辑，将 credit_code 改为与既有企业客商重复的值后保存"
+  - action: "查询有存量单据客商的历史单据快照与 B1 当前 customer_nature 值"
+assertions:
+  - kind: ui
+    expr: "已有存量合同/账单/发票的客商切换 customer_nature 被拦截并提示，customer_nature 保持 1，关联单据不变"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·存量禁切换"}
+  - kind: ui
+    expr: "切换为个人时 id_card_no 为空被拦截并提示必填；补填后切换成功，credit_code 自动置空、所属集团强制置空、发票类型默认普票；切换仅影响后续新建单据，不回改历史单据快照"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·切换证件必填 / 正向·切换与快照隔离"}
+  - kind: ui
+    expr: "编辑时 credit_code 与既有企业客商重复被拦截并提示，原 credit_code 保持不变"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·编辑唯一性校验"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：CR-003 客商性质改造未落地——\n· dbb_customer 无 customer_nature/id_card_no 列；dbb_contact 表不存在；后端无 customerNature 引用。\n· 本用例整体不可执行，置 pending 等待开发提测；提测后由代码分析回填 exec 并转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "客商性质（企业/个人）改造未开发（相关字段与联系人子表未建立）——本用例整体待开发提测后转可执行"
+owner: "
+updated: "2026-12-29"
+tags: [核心用例, CU, 客商主档, 反向]

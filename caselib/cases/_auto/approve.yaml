@@ -1,0 +1,501 @@
+# 回归用例（自动生成，基线 2026-11-20 11:47:34）—— 不要手改，重算会覆盖
+# 执行：python tools/run.py --all   单条：--id <用例ID>   按域：--domain contract,pay
+# 重新生成：python tools/probe_routes.py && python tools/gen_regression.py
+- id: API-APPROVE-001
+  title: 审批-ApprovalCallback-callbackFromWechat
+  domain: approve
+  module: ApprovalCallback
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/api/approvalCallback/callbackFromWechat
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/api/approvalCallback/callbackFromWechat
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/api/approvalCallback/callbackFromWechat
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：sha加密生成签名失败
+  _probe:
+    code: 403
+    http: 200
+    ms: 26
+    result: biz_reject
+- id: API-APPROVE-002
+  title: 审批-Approval-获取审批详情
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/api/approval/detail/{approvalId}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/api/approval/detail/{approvalId}
+    input: '{"query": {"approvalId": 999999999}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/api/approval/detail/{approvalId}
+    query:
+      approvalId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '低信息量错误：企业微信查询审批状态失败: 企业微信API调用失败: get approval '
+  _probe:
+    code: 505
+    http: 200
+    ms: 229
+    result: biz_reject
+- id: API-APPROVE-003
+  title: 审批-Approval-feedbackFromWxVerifyURL
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/api/approval/feedbackFromWx
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/api/approval/feedbackFromWx
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/api/approval/feedbackFromWx
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：sha加密生成签名失败
+  _probe:
+    code: 403
+    http: 200
+    ms: 29
+    result: biz_reject
+- id: API-APPROVE-004
+  title: 审批-Approval-查询审批状态
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/api/approval/status/{approvalId}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/api/approval/status/{approvalId}
+    input: '{"query": {"approvalId": 999999999}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/api/approval/status/{approvalId}
+    query:
+      approvalId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: '低信息量错误：企业微信查询审批状态失败: 企业微信API调用失败: get approval '
+  _probe:
+    code: 505
+    http: 200
+    ms: 159
+    result: biz_reject
+- id: API-APPROVE-005
+  title: 审批-Approval-获取企业微信审批模板详情
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - GET /huanghe/api/approval/wechat/detail/{templateId}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 GET /huanghe/api/approval/wechat/detail/{templateId}
+    input: '{"query": {"templateId": 999999999}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: GET
+    path: /huanghe/api/approval/wechat/detail/{templateId}
+    query:
+      templateId: 999999999
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：空消息
+  _probe:
+    code: null
+    http: 200
+    ms: 173
+    result: biz_reject
+- id: API-APPROVE-006
+  title: 审批-Approval-approvalCallback
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: draft
+  basis: 源码
+  routes:
+  - POST /huanghe/api/approval/approvalCallback
+  preconditions: []
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/api/approval/approvalCallback
+    input: '{"query": {}, "body": null}'
+    expect: 人工判定
+  assertions:
+  - kind: manual
+    expr: 待补充
+  exec: []
+  expect: []
+  review:
+    state: pending
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _probe:
+    code: null
+    http: 200
+    ms: 6
+    result: not_json
+- id: API-APPROVE-007
+  title: 审批-Approval-撤销审批
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/api/approval/cancel/{approvalId}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/api/approval/cancel/{approvalId}
+    input: '{"query": {"approvalId": 999999999, "reason": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/api/approval/cancel/{approvalId}
+    query:
+      approvalId: 999999999
+      reason: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：企业微信暂不支持通过API撤销审批，请在企业微信客户端手动操作
+  _probe:
+    code: 505
+    http: 200
+    ms: 30
+    result: biz_reject
+- id: API-APPROVE-008
+  title: 审批-Approval-提交审批
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/api/approval/submit
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/api/approval/submit
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/api/approval/submit
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 268
+    result: biz_reject
+- id: API-APPROVE-009
+  title: 审批-Approval-使用指定平台提交审批
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P1
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/api/approval/submit/{platform}
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/api/approval/submit/{platform}
+    input: '{"query": {"platform": "QA_PROBE"}, "body": null}'
+    expect: json；http=200；no_leak；code!=404
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  - kind: body
+    expr: code!=404
+  exec:
+  - method: POST
+    path: /huanghe/api/approval/submit/{platform}
+    query:
+      platform: QA_PROBE
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  - code!=404
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 查不到数据时返回网关 401/404，应为业务错误码
+  _probe:
+    code: 404
+    http: 401
+    ms: 254
+    result: biz_reject
+- id: API-APPROVE-010
+  title: 审批-Approval-提交审批
+  domain: approve
+  module: Approval
+  type: 契约
+  priority: P2
+  status: active
+  basis: 源码
+  routes:
+  - POST /huanghe/api/approval/submitBusinessApproval
+  preconditions:
+  - 已登录，token 有效
+  data:
+    needs:
+    - 该接口依赖的业务数据
+    pool: readonly
+  steps:
+  - action: 调用 POST /huanghe/api/approval/submitBusinessApproval
+    input: '{"query": {}, "body": null}'
+    expect: json；http=200；no_leak
+  assertions:
+  - kind: http
+    expr: json
+  - kind: http
+    expr: http=200
+  - kind: body
+    expr: no_leak
+  exec:
+  - method: POST
+    path: /huanghe/api/approval/submitBusinessApproval
+    query: {}
+    body: null
+    auth: true
+  expect:
+  - json
+  - http=200
+  - no_leak
+  review:
+    state: approved
+    by: probe-baseline
+    at: '2026-11-20'
+  tags:
+  - regression
+  - probe
+  _note: 低信息量错误：未找到审批模板，审批失败!
+  _probe:
+    code: 506
+    http: 200
+    ms: 11
+    result: biz_reject

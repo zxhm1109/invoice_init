@@ -1,0 +1,57 @@
+id: TC-CU-022
+title: "客商主档启停与黑白名单正交控制及下游单据引用拦截"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P2
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-03, REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.2 客商主档状态与操作矩阵"
+  confidence: high
+preconditions:
+  - "客商 A：启用中且有未了结合同，在下游新建单据选择器中可选"
+  - "客商 B：启用中、is_black=0、无存量单据"
+  - "客商 C：已被合同/提货/账单/付款/发票/银行账户中至少 1 类引用"
+  - "账号 U1 具备客商主数据维护权限；账号 U2 仅具业务操作权限、无客商主数据维护权限"
+data:
+  needs: ["启用中客商 A（含存量未了结业务）", "启用中客商 B", "被引用客商 C", "有/无主数据维护权限账号各 1 个"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "用 U1 对客商 A 执行停用（PUT /customer/updateStatus，status=0），在新建合同/提货/资金/开票单据中尝试选择 A，并查询 A 的存量未了结合同流转"
+  - action: "用 U1 对客商 B 执行加入黑名单（GET /customer/changBlack）后发起合同与授信；再停用 B 并执行移出黑名单（GET /customer/white），尝试新建单据选择 B；最后启用 B 再次尝试"
+  - action: "用 U2 分别对客商 B 调用 updateStatus 与 changBlack"
+  - action: "用 U1 对客商 C 执行删除"
+  - action: "用 U1 对无任何单据引用的客商 D 执行删除，再按 customer_code 查询确认"
+assertions:
+  - kind: ui
+    expr: "未被任何合同/提货/账单/付款/发票/账户引用的客商 D 删除成功（逻辑删），列表与下拉均不可见；被引用客商 C 删除仍被拦截"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵（删除行）", note: "正向·未引用允许删除 / 反向·引用禁删对照"}
+  - kind: ui
+    expr: "停用后 /customer/select 立即过滤、不可用于新建合同/提货/资金/开票单据，存量未了结业务正常流转与查询不受影响"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "正向·停用与存量隔离"}
+  - kind: ui
+    expr: "加入黑名单后 is_black=1，新签合同/授信按风控策略拦截，存量业务可正常履约结清；停用态下移出黑名单后 is_black=0 但 status=0 仍不可新选；启用后恢复可选"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·黑名单风控拦截 / 正向·启停与黑白名单正交"}
+  - kind: ui
+    expr: "无主数据维护权限的 U2 调用 updateStatus/changBlack 被拒绝（无权限提示），B 的 status 与 is_black 保持不变、无数据变更"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·权限拦截与零污染"}
+  - kind: ui
+    expr: "被任一合同/提货/账单/付款/发票/账户引用的客商 C 删除被拦截并提示改用停用"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.2 客商主档状态与操作矩阵", note: "反向·引用禁删"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-29"
+tags: [核心用例, CU, 启停, 黑白名单, 正交, 权限关键点]

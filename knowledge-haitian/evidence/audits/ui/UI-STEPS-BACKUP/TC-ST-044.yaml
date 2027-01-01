@@ -1,0 +1,41 @@
+id: TC-ST-044
+title: "库存·出入库记录一致性"
+layer: ui
+domain: 库存
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: draft
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["四类操作（提货出入库/盘点/调拨/库存变更）均生成出入库记录、字段口径一致、无漏记（V4 ST-12）"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "打开「出入库记录一致性」对应功能页面，按场景要求准备前置数据并进入操作状态"
+  - action: "按场景关注点逐项执行业务操作：四类操作（提货出入库/盘点/调拨/库存变更）均生成出入库记录、字段口径一致、无漏记（V4 ST-12）；涉及新增/编辑的操作完成保存或提交"
+  - action: "核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+assertions:
+  - kind: ui
+    expr: "按「出入库记录一致性」场景执行后：四类操作（提货出入库/盘点/调拨/库存变更）均生成出入库记录、字段口径一致、无漏记（V4 ST-12）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「四类操作（提货出入库/盘点/调拨/库存变」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: 2026-12-29
+tags: [ST, 场景补充草案, 正向]

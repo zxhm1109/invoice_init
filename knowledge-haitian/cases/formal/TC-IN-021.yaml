@@ -1,0 +1,47 @@
+id: TC-IN-021
+title: "销项红冲（≠作废）与原蓝字发票置已红冲、扣减已开票量额"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-03]
+routes: ["/finance/invoice/invoiceDetailPurchase/invoice"]
+source:
+  file: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 销项发票落库与红冲"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["有效蓝字销项发票", "红字开票申请"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "基于有效蓝字销项发票发起红字开票申请"
+    ui: {route: '/finance/invoice/invoiceDetailPurchase/invoice', buttons: [], fields: [], unresolved: true}
+  - action: "红字开票完结后查询原蓝字发票状态"
+    ui: {route: '/finance/invoice/output', buttons: [], fields: [], unresolved: true}
+  - action: "核对销售提货订单已开票量额与作废入口"
+    ui: {route: '/finance/invoice/output', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "红字开票完结后原蓝字发票置「已红冲」，与作废严格区分，不置已作废"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "正向·红冲状态"}
+  - kind: ui
+    expr: "红冲扣减对应销售提货订单已开票量额；已关联发票仍不可直接作废，须走红冲"
+    oracle: {kind: spec, ref: "reports/模块方案/海天发票管理_模块测试方案与场景_20261218.md#§3.4 销项发票落库与红冲", note: "正向+反向·量额与作废保护"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, IN, 销项红冲, defect-regression]
+

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "score": 1.0,
+  "violations": [],
+  "layers": {
+    "end_to_end": {
+      "passed": 4,
+      "total": 4
+    },
+    "trajectory": {
+      "passed": 6,
+      "total": 6
+    },
+    "component": {
+      "passed": 1,
+      "total": 1,
+      "groundedness": 0.5714
+    }
+  },
+  "metrics": {
+    "steps_count": 1,
+    "tools_called": [
+      "query_contract_by_code"
+    ],
+    "groundedness": 0.5714,
+    "tokens": 260,
+    "latency_ms": 310.0
+  }
+}

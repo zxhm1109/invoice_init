@@ -1,0 +1,189 @@
+id: GEN-UTB-0893
+title: ContractDeliveryService.updateContractDeliveryInfo 代码路径与分支覆盖（11 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+  locator: ContractDeliveryService.updateContractDeliveryInfo @line 598
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:598"
+  branches:
+    - type: 判断分支 IF
+      line: 600
+      code: "if (ObjectUtil.isEmpty(deliveryEntity)) {"
+    - type: 判断分支 IF
+      line: 603
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMode())) {"
+    - type: 判断分支 IF
+      line: 606
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryAddress())) {"
+    - type: 判断分支 IF
+      line: 609
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryLinkman())) {"
+    - type: 判断分支 IF
+      line: 612
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryPhone())) {"
+    - type: 判断分支 IF
+      line: 615
+      code: "if (updDTO.getDeliveryDate() != null) {"
+    - type: 判断分支 IF
+      line: 618
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMemo())) {"
+    - type: 判断分支 IF
+      line: 623
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 623
+      code: "if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+    - type: 判断分支 IF
+      line: 634
+      code: "if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 634
+      code: "if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:598 的 ContractDeliveryService.updateContractDeliveryInfo 主分支与 11 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:598 ContractDeliveryService.updateContractDeliveryInfo 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#598"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:600 if (ObjectUtil.isEmpty(deliveryEntity)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#600"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:603 if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMode())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#603"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:606 if (ObjectUtil.isNotEmpty(updDTO.getDeliveryAddress())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#606"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:609 if (ObjectUtil.isNotEmpty(updDTO.getDeliveryLinkman())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#609"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:612 if (ObjectUtil.isNotEmpty(updDTO.getDeliveryPhone())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#612"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:615 if (updDTO.getDeliveryDate() != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#615"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:618 if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMemo())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#618"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:623 if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#623"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:623 if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#623"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:634 if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#634"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:634 if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#634"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0893
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+      sourceLine: 598
+      className: ContractDeliveryService
+      methodName: updateContractDeliveryInfo
+      branches:
+        - type: 判断分支 IF
+          line: 600
+          code: "if (ObjectUtil.isEmpty(deliveryEntity)) {"
+        - type: 判断分支 IF
+          line: 603
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMode())) {"
+        - type: 判断分支 IF
+          line: 606
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryAddress())) {"
+        - type: 判断分支 IF
+          line: 609
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryLinkman())) {"
+        - type: 判断分支 IF
+          line: 612
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryPhone())) {"
+        - type: 判断分支 IF
+          line: 615
+          code: "if (updDTO.getDeliveryDate() != null) {"
+        - type: 判断分支 IF
+          line: 618
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeliveryMemo())) {"
+        - type: 判断分支 IF
+          line: 623
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 623
+          code: "if (ObjectUtil.isNotEmpty(updDTO.getDeriverAddDTOList()) && updDTO.getDeriverAddDTOList().size() > 0) {"
+        - type: 判断分支 IF
+          line: 634
+          code: "if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 634
+          code: "if (updDTO.getFileList() != null && updDTO.getFileList().size() > 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

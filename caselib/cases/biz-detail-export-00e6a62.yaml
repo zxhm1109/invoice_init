@@ -1,0 +1,219 @@
+# 由最新提交区间 3acca03..00e6a62（后端 4 个非merge提交）的真实 diff 生成，非注释推断。
+# 注释全是「FIX 功能调整」「fix: 提货订单」，零信息量；三功能簇均由 diff 结构信号识别：
+#   ① 77b90d4 提货明细导出新增4列（司机姓名/车牌号/销售平台固定值/客户名称取提货单buyer_name）
+#   ② 97fd52d+00e6a62 CompareFieldService 重写：合同变更日志对比主表+订单明细字段
+#   ③ f9e0a70 saveContractTransaction 前 fillOrderEntityList 补全明细
+# 环境已核实：新代码已部署（xlsx表头含4新列，2026-11-23 实测），DB 脚本无需变更（新列均为内存/DTO字段）。
+# AI 执行约定：exec 值具体无占位符；expect 用 run.py DSL；kind:db 用 dbcheck.py 查库判定。
+- id: BIZ-DEXP-01
+  title: 提货明细导出新增4列表头齐全（司机姓名/车牌号/销售平台/客户）
+  domain: delivery
+  module: contractDelivery
+  type: 契约
+  priority: P0
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  - 新代码已部署（否则表头缺列，全是假失败）
+  data:
+    needs: [提货明细导出数据]
+    pool: readonly
+    refs: []
+    cleanup: 无（只读导出）
+  steps:
+  - action: 导出提货明细xlsx，解析第1行表头
+    input: '{"body":{"pageNo":1,"pageSize":50,"condition":{}}}'
+    expect: HTTP200，二进制xlsx，表头含司机姓名/车牌号/销售平台/客户四列
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: body
+    expr: binary
+  - kind: field
+    expr: xlsx表头(第1行)含[司机姓名,车牌号,销售平台,客户]四列
+    note: AI 用 openpyxl 下载解析表头；本次实测26列含4新列
+  - kind: db
+    sql: "SELECT COUNT(*) FROM dbt_contract_deriver WHERE is_deleted=0 AND status=1 AND driver_name IS NOT NULL AND driver_name<>''"
+    expect: count>=1
+    note: 库中有当前司机记录，导出司机姓名列才有非空样本可核
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body:
+      pageNo: 1
+      pageSize: 50
+      condition: {}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [pr, 00e6a62, detail-export, readonly, ai-executable]
+
+- id: BIZ-DEXP-02
+  title: 提货明细导出销售平台列全为固定值
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: [提货明细导出数据]
+    pool: readonly
+    refs: []
+    cleanup: 无（只读导出）
+  steps:
+  - action: 导出xlsx，核验每行销售平台列
+    input: '{"body":{"pageNo":1,"pageSize":50,"condition":{}}}'
+    expect: 所有数据行销售平台==上海甜头菜电子商务有限公司（源码 SALES_PLATFORM 常量）
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: field
+    expr: xlsx所有数据行 销售平台列 == 上海甜头菜电子商务有限公司
+    note: 源码 ContractDeliveryService 第78行 private static final String SALES_PLATFORM；本次实测247行全该值
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body:
+      pageNo: 1
+      pageSize: 50
+      condition: {}
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [pr, 00e6a62, detail-export, readonly, ai-executable]
+
+- id: BIZ-DEXP-03
+  title: 提货明细导出客户列取提货单buyer_name而非明细buyer_name
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: [带司机的提货单4533]
+    pool: readonly
+    refs: [contractDelivery:4579]
+    cleanup: 无（只读导出）
+  steps:
+  - action: 按提货单deliveryNo=4533（对应delivery_id=4579）导出，核验客户列来源
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"deliveryNo":"4533"}}}'
+    expect: 客户列==提货单dbt_contract_delivery.buyer_name，非空样本与库一致
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: field
+    expr: 客户列值 == dbt_contract_delivery.buyer_name（特别注意与明细自身buyer_name区分）
+    note: 源码 Mapper 用 g.buyer_name；Service 第286行 item.setCustomerName(delivery.getBuyerName())
+  - kind: db
+    sql: "SELECT buyer_name FROM dbt_contract_delivery WHERE id=4579 AND is_deleted=0"
+    expect: not_empty
+    note: 样本deliveryNo=4533对应delivery_id=4579，实测客户=上海甜头菜电子商务有限公司、司机=刘波、车牌=鲁RN5731
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition:
+        deliveryNo: '4533'
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [pr, 00e6a62, detail-export, readonly, ai-executable]
+
+- id: BIZ-DEXP-04
+  title: 提货明细导出司机姓名与车牌号取当前status=1最新司机记录
+  domain: delivery
+  module: contractDelivery
+  type: 数据一致性
+  priority: P1
+  status: active
+  basis: PR变更
+  routes:
+  - POST /huanghe/contractDelivery/detail/export
+  preconditions:
+  - 已登录 token 有效
+  data:
+    needs: [带当前司机的提货单4533]
+    pool: readonly
+    refs: [contractDelivery:4579]
+    cleanup: 无（只读导出）
+  steps:
+  - action: 按提货单deliveryNo=4533（对应delivery_id=4579）导出，核验司机列与库内status=1最新记录一致
+    input: '{"body":{"pageNo":1,"pageSize":10,"condition":{"deliveryNo":"4533"}}}'
+    expect: 司机姓名==刘波、车牌号==鲁RN5731,鲁R183D挂（与库 status=1 ORDER BY created_at DESC LIMIT1 一致）
+  assertions:
+  - kind: body
+    expr: http=200
+  - kind: db
+    sql: "SELECT driver_name,license_plate FROM dbt_contract_deriver WHERE delivery_id=4579 AND is_deleted=0 AND status=1 ORDER BY created_at DESC LIMIT 1"
+    expect: rows>=1
+    note: 源码 Mapper 子查询 dr.delivery_id=g.id AND status=1 ORDER BY created_at DESC LIMIT1；deliveryNo=4533 对应 delivery_id=4579，实测=刘波/鲁RN5731
+  - kind: field
+    expr: xlsx司机姓名/车牌号列 == 上述DB查询的driver_name/license_plate
+  exec:
+  - method: POST
+    path: /huanghe/contractDelivery/detail/export
+    body:
+      pageNo: 1
+      pageSize: 10
+      condition:
+        deliveryNo: '4533'
+    auth: true
+  expect:
+  - http=200
+  - binary
+  tags: [pr, 00e6a62, detail-export, readonly, ai-executable]
+
+- id: BIZ-CMP-01
+  title: 合同变更日志写入明细字段差异（change_context含商品名-字段变更）
+  domain: contract
+  module: compareField
+  type: 数据一致性
+  priority: P1
+  status: draft
+  basis: PR变更
+  routes:
+  - POST /huanghe/tradeTicket/save
+  preconditions:
+  - 已登录 token 有效
+  - 需一张可变更的生效合同及新商品ID（构造明细单价/数量变更）
+  data:
+    needs:
+    - 可变更采购合同 + 变更申请（含订单明细变化）
+    pool: writable
+    refs: [contract:238152]
+    cleanup: 变更可逆则回滚；否则标注不可逆
+  steps:
+  - action: 对生效合同发起变更，改订单明细单价
+    input: '{"body":{"applyType":<变更类型>,"sourceContractId":238152,"goodsList":[{"goodsId":<真实商品ID>,"unitPrice":<新价>}]}}'
+    expect: '变更成功后 dbt_contract_transaction.change_context 含「单价: 由 [旧值] 变更为 [新值]」'
+  assertions:
+  - kind: db
+    sql: "SELECT change_context FROM dbt_contract_transaction WHERE contract_id=238152 ORDER BY created_at DESC LIMIT 1"
+    expect: not_empty
+    note: CompareFieldService 重写后明细字段(单价/暂定价/基差价/商品名称/期货合约)写入变更日志；需真实变更触发
+  - kind: field
+    expr: change_context 含 ORDER_FIELD_NAMES 映射的中文名（单价/暂定价/基差价/商品名称/期货合约）
+  exec: []
+  expect: []
+  tags: [pr, 00e6a62, compare-field, needs-real-id, draft, needs-real-data]
+  review:
+    state: draft
+    note: 需真实合同变更事务触发，占位符 applyType/goodsId 未填；构造真实变更后转 active

@@ -1,0 +1,47 @@
+id: TC-WL-009
+title: "按物流服务商建运单草稿与必填校验"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-04-01]
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 运单新增与手动关联"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["物流服务商", "运输方式/车船号/起止地/数量"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按物流服务商建运单并留空服务商名称保存"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "补全运输方式/车船号/起止地/数量保存为草稿"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "编辑草稿运单信息"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "物流服务商名称为空时保存被拦截并提示必填"
+    oracle: {kind: rule, ref: "rule:LogisticsAddDTO.companyName.required", note: "反向·必填（修复历史根据服务商建单 Bug）"}
+  - kind: ui
+    expr: "合规运单生成草稿、记录运输方式/车船号/起止地/数量且可编辑"
+    oracle: {kind: spec, ref: "reports/模块方案/海天物流管理_模块测试方案与场景_20261218.md#§3.1 运单新增与手动关联", note: "正向·建单"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, WL, 运单, 正向反向]
+

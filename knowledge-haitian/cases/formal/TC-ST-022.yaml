@@ -1,0 +1,44 @@
+id: TC-ST-022
+title: "库存变更同仓库内移位（biz_scene=2）与纯数量调账边界"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 库存变更 / 05 定稿同仓移位 biz_scene=2"
+  confidence: high
+preconditions:
+  - "「海天一仓」多晶硅完税现货在库 10 吨、启用库位 A-01（有库存）与 B-01（0 库存）；测试账号有库存变更操作权限"
+data:
+  needs: ["同仓在库 10 吨", "启用库位 A-01/B-01", "换库位库存变更单", "数量变更库存变更单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "新增库存变更单：调出仓与调入仓均选「海天一仓」、商品=多晶硅、货物属性=完税现货、数量=10、调出库位=A-01、目标库位=B-01（仅换库位、不改属性），提交审核并走完两步式流程"
+  - action: "纯数量调账不走库存变更单，改由盘点单生成盘盈/盘亏出入库单；尝试以库存变更单提交三轴坐标不变的单据验证防空转拦截"
+  - action: "核对两张单据生效后 A-01/B-01 库位在库、在库台账与出入库记录变化"
+assertions:
+  - kind: ui
+    expr: "同仓换库位按 biz_scene=2 库内移位处理，审核通过事务内自动生成 1 张源出库单 + 1 张目标入库单、直达 40 已完成、无在途；纯数量调账须走盘点单，库存变更单防空转不变量 (out_stock_id, out_location_id, out_bu_code) != (in_stock_id, in_location_id, in_bu_code) 强拦截"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "05 定稿 biz_scene=2"}
+  - kind: ui
+    expr: "出入库单永久生效、严禁冲红；库内移位不改变库存总量"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 仓储与库存（REQ-05-01～10）", note: "防空转不变量"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, ST, 库存变更, 需求待定]

@@ -1,0 +1,45 @@
+id: TC-ST-005
+title: "经仓提货出入库生成/来源唯一性/永久有效不冲红"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-05-02", "REQ-05-04"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在经仓提货单"
+data:
+  needs: ["出入库类型字典"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "经仓出入库并检查生成单与 dbs_stock_log 及 location_id"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: true}
+  - action: "尝试手工新增出入库单"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: false}
+  - action: "尝试冲红已生成出入库单"
+    ui: {route: '/warehouse/warrant', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "仅经仓业务可生成；+Q/-Q 记 dbs_stock_log、明细落 location_id（无库位固定 0）；来源仅提货单操作与变更/盘点生效；无冲红入口（界面与两层）、实库差错另建单据调平"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, ST, defect-regression]
+

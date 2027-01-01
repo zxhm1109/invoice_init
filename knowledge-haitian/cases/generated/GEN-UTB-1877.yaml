@@ -1,0 +1,165 @@
+id: GEN-UTB-1877
+title: FileController.isImageSuffix 代码路径与分支覆盖（9 分支：判断分支 IF/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java
+  locator: FileController.isImageSuffix @line 378
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:378"
+  branches:
+    - type: 判断分支 IF
+      line: 411
+      code: "if (originalFilename != null && isPathTraversal(originalFilename)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 411
+      code: "if (originalFilename != null && isPathTraversal(originalFilename)) {"
+    - type: 判断分支 IF
+      line: 416
+      code: "if (!isAllowedFileType(file)) {"
+    - type: 判断分支 IF
+      line: 422
+      code: "if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 422
+      code: "if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+    - type: 判断分支 IF
+      line: 428
+      code: "if (fileBaseInfoDTO == null) {"
+    - type: 判断分支 IF
+      line: 436
+      code: "if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 436
+      code: "if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+    - type: 判断分支 IF
+      line: 440
+      code: "if (ossStrategy != null) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:378 的 FileController.isImageSuffix 主分支与 9 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:378 FileController.isImageSuffix 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#378"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:411 if (originalFilename != null && isPathTraversal(originalFilename)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#411"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:411 if (originalFilename != null && isPathTraversal(originalFilename)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#411"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:416 if (!isAllowedFileType(file)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#416"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:422 if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#422"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:422 if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#422"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:428 if (fileBaseInfoDTO == null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#428"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:436 if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#436"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:436 if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#436"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java:440 if (ossStrategy != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java#440"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1877
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/system/FileController.java
+      sourceLine: 378
+      className: FileController
+      methodName: isImageSuffix
+      branches:
+        - type: 判断分支 IF
+          line: 411
+          code: "if (originalFilename != null && isPathTraversal(originalFilename)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 411
+          code: "if (originalFilename != null && isPathTraversal(originalFilename)) {"
+        - type: 判断分支 IF
+          line: 416
+          code: "if (!isAllowedFileType(file)) {"
+        - type: 判断分支 IF
+          line: 422
+          code: "if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 422
+          code: "if (originalFilename != null && !isImageSuffix(originalFilename)) {"
+        - type: 判断分支 IF
+          line: 428
+          code: "if (fileBaseInfoDTO == null) {"
+        - type: 判断分支 IF
+          line: 436
+          code: "if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 436
+          code: "if (fileBaseInfoDTO.getFsType() != null && fileBaseInfoDTO.getFsType() == 1) {"
+        - type: 判断分支 IF
+          line: 440
+          code: "if (ossStrategy != null) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

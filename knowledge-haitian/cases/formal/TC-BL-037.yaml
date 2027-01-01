@@ -1,0 +1,41 @@
+id: "TC-BL-037"
+title: "CR-010 转入待认领/一键重新匹配/移入其他流水闭环"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P1"
+criticality: "A"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-06"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md", locator: "§4.2 闭环操作 / §6.1 接口 / §7.1 TC-09 TC-10", confidence: "high"}
+preconditions: ["status=50 且系统可自动匹配客商的流水", "status=50 且无法匹配的流水", "新客户先打款落 50、后补建客商档案", "status=10 且 claimed_amount=0 的误放行流水"]
+data: {needs: ["50 流水", "待认领流水", "新客商档案"], pool: "synthetic", refs: [], cleanup: "按 V2.0 §7 逆序清理"}
+steps:
+  - action: "补建新客户档案后在 50 流水上点击「重新匹配」，核对自动回填客商并跳入 10"
+    ui: {route: '/finance/account/bank-satement', buttons: ['重新匹配'], fields: [], unresolved: true}
+  - action: "单条「转入待认领」弹窗指定客商；批量转入勾选记录，观察结果弹窗"
+    ui: {route: '/finance/account/bank-satement', buttons: ['转入待认领'], fields: ['客商'], unresolved: true}
+  - action: "在待认领 Tab 对 claimed_amount=0 流水点击「移入其他流水」并填原因"
+    ui: {route: '/finance/account/bank-satement', buttons: ['移入其他流水'], fields: ['原因'], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "POST /bankFlow/rematchOtherFlows 重跑过滤引擎（默认全量 L2+L3）：补建档客商后自动匹配回填 customer_id 并置 10 待认领，返回成功转入条数"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#6.1 后端服务改造点", note: "CR-010 TC-09"}
+  - kind: "ui"
+    expr: "POST /bankFlow/transferToWaitClaim 校验原状态必须为 50：单条先自动重匹配，命中带出 customer_id 与推荐 flow_biz_type，未匹配弹窗必选客商；批量仅对自动匹配到客商的行执行、未匹配行提示需单条指定客商；置 10 后可正常拆分认领账单；记录 manual_transfer_by/time"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.2 其他流水状态栏隔离与核心操作", note: "CR-010 TC-10"}
+  - kind: "ui"
+    expr: "POST /bankFlow/moveToOther 校验原状态必须为 10 且 claimed_amount=0，置 50 并写 filter_reason='人工移入：'+原因，即时从业务待认领列表移除；claimed_amount>0 的流水不可移入"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_银行流水非业务款项过滤专项方案_CR-010_20261231.md#4.2 其他流水状态栏隔离与核心操作", note: "CR-010 反向移入"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-31"
+tags: ["核心用例", "BL", "CR-010"]

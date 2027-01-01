@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-22T02:46:06.702Z",
+  "featureId": "FEAT-F307743990",
+  "featureName": "创建一口价采购合同",
+  "fingerprint": "fe5bd3db4432c7dedd6ea646f6d8114254c5c290c36e19cfe6decf9acbb6b0ba",
+  "sources": [
+    "examples/demo-project/backend/FixedPriceController.java",
+    "examples/demo-project/db/schema.sql",
+    "examples/demo-project/frontend/routes.js"
+  ],
+  "decision": "NEW",
+  "reused": {
+    "cases": [],
+    "ui": [],
+    "api": [],
+    "steps": []
+  },
+  "changedSources": [],
+  "reason": "无基线，按新功能设计"
+}

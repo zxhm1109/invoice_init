@@ -1,0 +1,45 @@
+id: TC-MD-002
+title: "品类/商品/品牌规格/计量单位/合约月维护"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-03]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/basic/category"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在品类与品牌规格"
+data:
+  needs: ["期现系数", "合约月"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "维护品类期货代码/期现系数（必填）/税率/交易所"
+    ui: {route: '/setting/basic/category', buttons: [], fields: [], unresolved: true}
+  - action: "维护商品与品牌规格、计量单位、合约月"
+    ui: {route: '/setting/common/goods', buttons: [], fields: [], unresolved: true}
+  - action: "停用后检查下游引用"
+    ui: {route: '/setting/common/goods', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "期现系数品类维护且必填不可缺失、驱动期现手数换算；定价与库存按型号规格维度落数；品类/商品/计量单位停用后不可新签合同、出入库或新引用；合约月与品类期货代码组合生成期货合约"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, MD]
+

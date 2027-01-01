@@ -1,0 +1,56 @@
+id: TC-ST-058
+title: "库存·垛位品类开关（已移除，2026-12-23 第 22 条）"
+layer: ui
+domain: inventory
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["2026-12-21 专题设品类开关 垛位 COA 启用开关（仅多晶硅开启）", "用户 2026-12-23 明确\"库存去掉库位的品类开关\"", "已移除品类开关：垛位为通用能力、所有品类可维护垛位"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「垛位品类开关（已移除，2026-12-23 第 22 条）」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/setting/common/quote', buttons: [], fields: ['品类', '状态', '操作'], unresolved: true}
+  - action: "按场景关注点逐项执行业务操作：2026-12-21 专题设品类开关 垛位 COA 启用开关（仅豆粕开启）；用户 2026-12-23 明确\"库存去掉库位的品类开关\"；已移除品类开关：垛位为通用能力、所有品类可维护垛位；§2/§3.1 已改；V4 §0 第 39 条同步；涉及新增/编辑的操作完成保存或提交｜入口=/setting/basic/category｜按钮=「新增」/「修改」｜控件=「操作」"
+    ui: {route: '/setting/basic/category', buttons: ['新增', '修改'], fields: ['操作'], unresolved: false}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「垛位品类开关（已移除，2026-12-23 第 22 条）」场景执行后：2026-12-21 专题设品类开关 垛位 COA 启用开关（仅多晶硅开启）"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「2026-12-21 专题设品类开关 垛」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「垛位品类开关（已移除，2026-12-23 第 22 条）」场景执行后：用户 2026-12-23 明确\"库存去掉库位的品类开关\"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「用户 2026-12-23 明确\"库存去」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「垛位品类开关（已移除，2026-12-23 第 22 条）」场景执行后：已移除品类开关：垛位为通用能力、所有品类可维护垛位"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「已移除品类开关：垛位为通用能力、所有品类」场景覆盖差异扫描补充草案"}
+  - kind: ui
+    expr: "按「垛位品类开关（已移除，2026-12-23 第 22 条）」场景执行后：§2/§3.1 已改"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「§2/§3.1 已改」场景覆盖差异扫描补充草案"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：断言/步骤为修订日志或已关闭说明，不可判定（外部评审 P0-1）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: ''
+owner: "
+updated: 2026-12-29
+tags: [ST, 场景补充草案, 正向]
+

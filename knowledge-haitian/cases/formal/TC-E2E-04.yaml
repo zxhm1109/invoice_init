@@ -1,0 +1,62 @@
+id: TC-E2E-04
+title: E2E-04 标准仓单跨卖方合并付款
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-06-02
+- REQ-07-01
+- REQ-07-06
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/account/bank-satement"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §5.1 E2E 黄金链路清单
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 建立 2 家供应商 WT 合同并完成过户入库
+- action: 生成 2 张应付单并合并发起 1 张付款申请单（付款对象＝期货交易所客商）
+- action: 触发 OA 通过回调两步闭环，再导入 CBS 同流水号覆盖水单
+assertions:
+- kind: ui
+  expr: 2 张应付→1 张付款申请单，付款对象=期货交易所客商，核销与流水按两步闭环落账
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-04
+    note: E2E-04
+- kind: ui
+  expr: CBS 同号覆盖仅补银行摘要/交易时间，不重置已认领、不重复核销
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§5.1 E2E-04
+    note: 同号覆盖
+- kind: manual
+  expr: 合并付款仅校同主体+同币种、放开不同客户限制；不同付款主体或不同币种被拦；WT 合同资金对象可设交易所，交易所入金付款流水按同主体+同币种+同客商 1:N 直认核销仓单采购账单
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务
+    note: 负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- E2E
+- 黄金链路

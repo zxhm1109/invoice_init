@@ -1,0 +1,53 @@
+id: TC-SY-007
+title: 平台裁剪：报表下线/FTRM 隐藏/脏菜单清理
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req:
+- REQ-11-08
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md
+  locator: §4.10 组织权限与 OA 容灾平台
+  confidence: high
+preconditions:
+- 测试账号具备对应业务范围权限；前置主数据已按 V2.0 §7 造数
+data:
+  needs: []
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记单据编号与回滚顺序
+steps:
+- action: 逐一访问 5 张已下线润乾报表入口与 FTRM 菜单
+- action: 检查 7 条空名脏菜单
+- action: 已下线接口
+assertions:
+- kind: ui
+  expr: 5 张报表下线无报错入口、FTRM 菜单隐藏仅留期现申请单与期货成交记录、7 条脏菜单已清理
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台
+    note: REQ-11-08
+- kind: manual
+  expr: 已下线入口与接口被拦且无写库副作用
+  oracle:
+    kind: spec
+    ref: reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台
+    note: 负向
+exec: []
+exec_note: 需求口径已定、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。
+pending: false
+pending_ref: ''
+owner: ''
+updated: '2026-12-24'
+tags:
+- V2.0补建
+- SY

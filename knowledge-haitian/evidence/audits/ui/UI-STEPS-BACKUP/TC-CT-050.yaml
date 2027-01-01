@@ -1,0 +1,52 @@
+id: TC-CT-050
+title: "同一合同·并发互斥 TT 与重复提交（同时发起竞态、仅一单生效）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P3
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-06"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-050"
+  confidence: high
+preconditions:
+  - "生效中采购基差合同 1 条，无任何在途互斥 TT（变更/修改/关闭/作废）"
+  - "操作员甲、乙两个账号均有该合同的操作权限"
+data:
+  needs: ["生效中合同", "两个操作账号"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "操作员甲对该合同发起「变更拆分」TT 填写完毕暂不提交；操作员乙同时对该合同发起「全量修改」TT 填写完毕"
+  - action: "甲点击「提交」并完成双审批，查询原合同状态、子合同与 TT 列表"
+  - action: "乙对其已打开的全量修改弹窗点击「提交」，观察页面提示与 TT 列表变化"
+  - action: "甲对该变更拆分 TT 连续快速点击两次「提交」按钮，查询 TT 列表中该合同新增 TT 条数"
+assertions:
+  - kind: ui
+    expr: "拆分 TT 提交并双审批通过后原合同保持生效中、拆出子合同；乙的全量修改提交被拦截并提示存在互斥在途 TT，未生成全量修改 TT"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 并发互斥"}
+  - kind: ui
+    expr: "乙被拦截的提交不产生任何单据，TT 列表中该合同除拆分 TT 外新增 0 条"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 负向：拦截不落单"}
+  - kind: ui
+    expr: "甲重复连续提交仅生成 1 条变更拆分 TT，无重复单据；子合同数量与原合同扣减量正确"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-06 幂等与拆分正确性"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。顺序互斥（先修改中后发拆分）由 TC-CT-027 覆盖，本用例补同时发起竞态与重复提交幂等。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同, 并发互斥, 评审增补]

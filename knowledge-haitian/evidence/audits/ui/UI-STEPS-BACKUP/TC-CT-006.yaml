@@ -1,0 +1,56 @@
+id: TC-CT-006
+title: "TT 新增·14 个非法组合拦截（场景法·异常流）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /contract
+  - /contract/sale
+  - /contract/list
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-006"
+  confidence: high
+preconditions:
+  - "贸易方式字典含 5 类、货物类型字典含 4 类"
+data:
+  needs: ["14 个非法组合"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "场景 1~2：在「合同-采购-合同」列表点击「合同创建」，在「采购合同创建」弹窗选择贸易方式=内贸，分别尝试选择货物类型=保税货、海运提单 并点击「保存草稿」"
+  - action: "场景 3~5：再次点击「合同创建」，选择贸易方式=外贸一般进口，分别尝试选择货物类型=标准仓单、保税货、海运提单 并点击「保存草稿」"
+  - action: "场景 6~8：再次点击「合同创建」，选择贸易方式=外贸保税进口，分别尝试选择货物类型=完税现货、标准仓单、海运提单 并点击「保存草稿」"
+  - action: "场景 9~11：再次点击「合同创建」，选择贸易方式=外贸出口，分别尝试选择货物类型=完税现货、标准仓单、保税货 并点击「保存草稿」"
+  - action: "场景 12~14：再次点击「合同创建」，选择贸易方式=转口贸易，分别尝试选择货物类型=完税现货、标准仓单、保税货 并点击「保存草稿」"
+  - action: "对任一非法组合绕过页面下拉直传保存请求"
+assertions:
+  - kind: ui
+    expr: "14 个非法组合场景全部被拦截并提示非法组合：内贸+保税货、内贸+海运提单、外贸一般进口+标准仓单、外贸一般进口+保税货、外贸一般进口+海运提单、外贸保税进口+完税现货、外贸保税进口+标准仓单、外贸保税进口+海运提单、外贸出口+完税现货、外贸出口+标准仓单、外贸出口+保税货、转口贸易+完税现货、转口贸易+标准仓单、转口贸易+保税货"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock", note: "20−6=14 个非法组合"}
+  - kind: ui
+    expr: "14 个非法组合均不生成 TT，草稿列表新增 0 条"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01"}
+  - kind: ui
+    expr: "绕过页面下拉直传非法组合同样被拒绝并返回业务错误提示"
+    oracle: {kind: rule, ref: "rule:Contract.tradeModeBuCode.comboBlock", note: "界面与接口双层一致"}
+  - kind: ui
+    expr: "代表性组合的拦截提示可辨识：内贸+保税货、外贸一般进口+标准仓单、外贸保税进口+完税现货 的提示文案包含对应贸易方式或货物类型名称（或明确写内贸不可选保税货等组合约束），不得为统一无信息量的「操作失败」"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "评审增补：代表性组合文案级断言"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, CT, 合同]

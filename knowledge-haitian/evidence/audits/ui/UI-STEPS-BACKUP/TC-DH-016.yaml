@@ -1,0 +1,42 @@
+id: TC-DH-016
+title: "按合同业务类型新增正向/反向分流与规格变动实时算库存"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-01]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.1 提货单新增（按类型）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["一口价/已定价基差/移库子合同/普通基差未定价合同", "提货明细规格"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别按一口价、已定价基差、移库子合同、普通基差未定价合同新增提货单"
+  - action: "在新增页切换提货明细规格并核对库存量实时刷新"
+assertions:
+  - kind: ui
+    expr: "一口价与已定价基差可提，移库子合同允许未定价提货并带暂定价，普通基差未定价被拦截"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "正向+反向·定价分流"}
+  - kind: ui
+    expr: "切换明细规格时实时重算对应SKU可提库存量，避免超库存提交"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.1 提货单新增（按类型）", note: "正向·规格联动"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 业务类型, 正向反向]

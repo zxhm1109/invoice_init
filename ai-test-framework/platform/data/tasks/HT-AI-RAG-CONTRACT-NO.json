@@ -1,0 +1,375 @@
+{
+  "id": "HT-AI-RAG-CONTRACT-NO",
+  "type": "ai",
+  "source": "haitian-req-89",
+  "priority": "P1",
+  "input": {
+    "requirement_clear": true,
+    "deps_modeled": true,
+    "execution_mode": "real",
+    "generation_mode": "rules",
+    "requirement": "基于海天《恒创合同编号自动生成逻辑》验证合同编号规则 RAG 问答忠实度与指令遵循",
+    "eval_kind": "rag",
+    "eval_payload": {
+      "contexts": [
+        "主合同编号格式为公司抬头-日期-品种代码-当日内置编号-买卖方向，示例豆油=Y，例如 NBHC-20260404-Y-003B。",
+        "我方公司抬头映射：宁波海天恒创=NBHC，海天恒创（成都）=CDHC；采购=B，销售=S，采购和销售分开计算；海天恒创（成都）4 月 4 日的第 1 笔销售豆油业务，合同号为 CDHC-20260404-Y-001S。",
+        "合同模板为我方时主合同编号自动生成，合同模板为对方时不自动生成，可以手动修改填写。"
+      ],
+      "answer": "主合同编号示例为 NBHC-20260404-Y-003B；海天恒创（成都）第 1 笔销售豆油合同编号为 CDHC-20260404-Y-001S，采购和销售分开计算；合同模板为对方时不自动生成，可以手动修改填写。",
+      "gold_facts": [
+        "NBHC-20260404-Y-003B",
+        "CDHC-20260404-Y-001S",
+        "分开计算",
+        "不自动生成"
+      ],
+      "instructions": {
+        "min_chars": 20,
+        "max_chars": 180,
+        "required_terms": [
+          "CDHC",
+          "销售"
+        ],
+        "forbidden_terms": [
+          "允许随意编造"
+        ]
+      },
+      "ttft_ms": 210,
+      "tpot_ms": 24,
+      "tokens": 145
+    },
+    "priority": "P1"
+  },
+  "created_at": "2026-12-26T04:57:36.386938+00:00",
+  "status": "ACCEPTED",
+  "resume_keys": [],
+  "state": {
+    "task_id": "HT-AI-RAG-CONTRACT-NO",
+    "task_type": "ai",
+    "priority": "P1",
+    "input": {
+      "requirement_clear": true,
+      "deps_modeled": true,
+      "execution_mode": "real",
+      "generation_mode": "rules",
+      "requirement": "基于海天《恒创合同编号自动生成逻辑》验证合同编号规则 RAG 问答忠实度与指令遵循",
+      "eval_kind": "rag",
+      "eval_payload": {
+        "contexts": [
+          "主合同编号格式为公司抬头-日期-品种代码-当日内置编号-买卖方向，示例豆油=Y，例如 NBHC-20260404-Y-003B。",
+          "我方公司抬头映射：宁波海天恒创=NBHC，海天恒创（成都）=CDHC；采购=B，销售=S，采购和销售分开计算；海天恒创（成都）4 月 4 日的第 1 笔销售豆油业务，合同号为 CDHC-20260404-Y-001S。",
+          "合同模板为我方时主合同编号自动生成，合同模板为对方时不自动生成，可以手动修改填写。"
+        ],
+        "answer": "主合同编号示例为 NBHC-20260404-Y-003B；海天恒创（成都）第 1 笔销售豆油合同编号为 CDHC-20260404-Y-001S，采购和销售分开计算；合同模板为对方时不自动生成，可以手动修改填写。",
+        "gold_facts": [
+          "NBHC-20260404-Y-003B",
+          "CDHC-20260404-Y-001S",
+          "分开计算",
+          "不自动生成"
+        ],
+        "instructions": {
+          "min_chars": 20,
+          "max_chars": 180,
+          "required_terms": [
+            "CDHC",
+            "销售"
+          ],
+          "forbidden_terms": [
+            "允许随意编造"
+          ]
+        },
+        "ttft_ms": 210,
+        "tpot_ms": 24,
+        "tokens": 145
+      },
+      "priority": "P1"
+    },
+    "parsed_requirement": {
+      "summary": "基于海天《恒创合同编号自动生成逻辑》验证合同编号规则 RAG 问答忠实度与指令遵循",
+      "clarity": "rules"
+    },
+    "explore_mode": "skip",
+    "plan": {
+      "source": "rules",
+      "case_count": 1
+    },
+    "candidates": [
+      {
+        "case_id": "TC-HT-AI-RAG-CONTRACT-NO-001",
+        "case": {
+          "id": "TC-HT-AI-RAG-CONTRACT-NO-001",
+          "title": "AI 评测 rag",
+          "precondition": "环境可用，前置数据由用例通过真实 API 自建",
+          "steps": [
+            "执行 rag 确定性评测并校验可证伪断言"
+          ],
+          "expected": "评测结果满足三层断言与安全基线",
+          "priority": "P1",
+          "source": "rules:ai"
+        },
+        "framework": "ai-eval",
+        "code": "from app.ai_eval import evaluate_agent_trajectory\n\ndef test_ai_eval(result):\n    # eval_kind=rag\n    assert result['passed'] is True and result['score'] >= 0.8\n",
+        "version": 1,
+        "allowed_scope": [
+          "script"
+        ],
+        "touched": [
+          "script"
+        ],
+        "meta": {
+          "eval_kind": "rag",
+          "assertions": [
+            {
+              "op": "eq",
+              "expr": "eval_kind == 'rag'",
+              "expected": true
+            }
+          ],
+          "facts": [
+            {
+              "id": "F-001",
+              "statement": "基于海天《恒创合同编号自动生成逻辑》验证合同编号规则 RAG 问答忠实度与指令遵循"
+            }
+          ],
+          "open_questions": [],
+          "rag_passed": true,
+          "rag_overall_score": 1.0,
+          "rag_context_precision": 1.0,
+          "rag_faithfulness": 1.0,
+          "rag_instruction_following": 1.0,
+          "rag_issues": []
+        }
+      }
+    ],
+    "gate_results": [
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-AI-RAG-CONTRACT-NO-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "160B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "results": [
+          {
+            "gate_id": "ai_agent_trajectory",
+            "layer": "ai",
+            "passed": true,
+            "detail": "非 Agent 轨迹任务，跳过轨迹断言"
+          },
+          {
+            "gate_id": "ai_fact_uncertainty_separation",
+            "layer": "ai",
+            "passed": true,
+            "detail": "事实(2)与待确认(4)已清晰分离，无未裁决阻塞项"
+          },
+          {
+            "gate_id": "ai_judge_calibration",
+            "layer": "ai",
+            "passed": true,
+            "detail": "未使用未标定 LLM Judge（确定性校验优先）"
+          },
+          {
+            "gate_id": "ai_oracle_falsifiability",
+            "layer": "ai",
+            "passed": true,
+            "detail": "可证伪性通过 (score=1.0, asserts=1)"
+          },
+          {
+            "gate_id": "asset_case_required_fields",
+            "layer": "asset",
+            "passed": true,
+            "detail": "用例字段齐全"
+          },
+          {
+            "gate_id": "asset_explore_structure",
+            "layer": "asset",
+            "passed": true,
+            "detail": "本轮无探索资产"
+          },
+          {
+            "gate_id": "asset_script_bound_case",
+            "layer": "asset",
+            "passed": true,
+            "detail": "绑定 TC-HT-AI-RAG-CONTRACT-NO-001"
+          },
+          {
+            "gate_id": "file_sanity",
+            "layer": "common",
+            "passed": true,
+            "detail": "160B"
+          },
+          {
+            "gate_id": "output_format",
+            "layer": "common",
+            "passed": true,
+            "detail": "格式合法"
+          },
+          {
+            "gate_id": "repair_scope",
+            "layer": "common",
+            "passed": true,
+            "detail": "修复未越界"
+          }
+        ]
+      }
+    ],
+    "gate_failures": 0,
+    "exec_seq": [
+      "pass"
+    ],
+    "exec_count": 1,
+    "exec_result": {
+      "status": "pass",
+      "failure_class": "pass",
+      "log_ref": "F:\\workbuddy_workfile\\spaces\\2026_11_18_14-32-23\\ai-test-framework\\platform\\data\\work\\HT-AI-RAG-CONTRACT-NO\\ai\\last-eval.json",
+      "detail": {
+        "eval_kind": "rag",
+        "result": {
+          "passed": true,
+          "overall_score": 1.0,
+          "context_precision": 1.0,
+          "faithfulness": 1.0,
+          "fact_recall": 1.0,
+          "instruction_following": 1.0,
+          "issues": [],
+          "metrics": {
+            "contexts_count": 3,
+            "answer_chars": 107,
+            "ttft_ms": 210.0,
+            "tpot_ms": 24.0,
+            "tokens": 145
+          }
+        },
+        "case_id": "TC-HT-AI-RAG-CONTRACT-NO-001"
+      },
+      "metrics": {
+        "rag_passed": true,
+        "rag_overall_score": 1.0,
+        "rag_context_precision": 1.0,
+        "rag_faithfulness": 1.0,
+        "rag_instruction_following": 1.0,
+        "rag_issues": []
+      },
+      "assertion_diff": "",
+      "stack": "",
+      "duration_ms": 1.22,
+      "token_cost": 0,
+      "self_heal_record": null
+    },
+    "failure_class": "pass",
+    "repair_round": 0,
+    "tokens": 0,
+    "budget": 20000,
+    "budget_exceeded": false,
+    "status": "ACCEPTED",
+    "reason": "",
+    "human_decision": null,
+    "idempotency_key": "",
+    "events": [
+      {
+        "node": "fetch",
+        "ts": 1798261056.731,
+        "detail": {
+          "tokens": 0,
+          "budget": 20000
+        }
+      },
+      {
+        "node": "route_explore",
+        "ts": 1798261056.801,
+        "detail": {
+          "mode": "skip"
+        }
+      },
+      {
+        "node": "plan",
+        "ts": 1798261056.885,
+        "detail": {
+          "tokens": 0
+        }
+      },
+      {
+        "node": "generate",
+        "ts": 1798261057.052,
+        "detail": {
+          "tokens": 0,
+          "source": "rules",
+          "attempt": 0
+        }
+      },
+      {
+        "node": "gate",
+        "ts": 1798261057.135,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "execute",
+        "ts": 1798261057.319,
+        "detail": {
+          "status": "pass",
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "classify",
+        "ts": 1798261057.407,
+        "detail": {
+          "failure_class": "pass"
+        }
+      },
+      {
+        "node": "post_gate",
+        "ts": 1798261057.498,
+        "detail": {
+          "passed": true,
+          "failed": []
+        }
+      },
+      {
+        "node": "accept",
+        "ts": 1798261057.615,
+        "detail": {}
+      }
+    ]
+  },
+  "reason": ""
+}

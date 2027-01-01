@@ -1,0 +1,75 @@
+id: GEN-DIR-001
+title: "[采购] AI 标记合同与提货单创建及采购方向生效验证（sales_type=1）"
+layer: api
+domain: contract
+module: CT
+direction: 采购
+type: 功能
+priority: P0
+criticality: A
+core: true
+smoke: true
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  - /contract/purchase/apply
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/entity/dto/ContractAddDTO.java
+  locator: customerContractCode @line 499；ContractDeliveryAddDTO.memo @line 307
+  confidence: high
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 通过真实 API 创建并生效采购方向合同（sales_type=1），通过 customerContractCode 写入 AITF- 标记
+  - action: 以该合同订单创建采购方向提货单，通过 memo/deliveryMemo 写入同一套 AITF- 标记
+  - action: 核对合同与提货单采销方向一致、AI 标记落库、且同方向库内 AI 与人工单据可区分
+assertions:
+  - kind: api
+    expr: 采购方向生效合同通过真实 API 自建且 sales_type=1
+    oracle:
+      kind: spec
+      ref: dbt_contract.sales_type
+      note: 1=采购 2=销售
+  - kind: api
+    expr: 合同 customerContractCode（业务合同编号）写入 AITF- 标记，与人工合同系统合同号区分
+    oracle:
+      kind: spec
+      ref: ContractAddDTO.customerContractCode
+      note: 系统原生字段，不手工改库
+  - kind: api
+    expr: 采购方向提货单创建成功且 memo/deliveryMemo 写入 AITF- 标记
+    oracle:
+      kind: spec
+      ref: ContractDeliveryAddDTO.memo
+      note: 系统原生备注字段
+  - kind: api
+    expr: 提货单采销方向与合同一致
+    oracle:
+      kind: spec
+      ref: dbt_contract_delivery.sales_type
+      note: 1=采购 2=销售
+  - kind: api
+    expr: 同方向库内同时存在 AITF- 标记合同与人工形态合同，可区分 AI 与人工数据
+    oracle:
+      kind: spec
+      ref: dbt_contract.customer_contract_code
+      note: AI/人工分账真源核对
+exec:
+  - use: HT-API/direction
+    args:
+      caseId: GEN-DIR-001
+      salesType: 1
+exec_note: 采购方向真实 API 自建生效合同与提货单；系统原生字段写入 AITF- AI 标记并核对采购/销售方向与 AI/人工区分
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 采销双方向
+  - 采购
+  - AI标记

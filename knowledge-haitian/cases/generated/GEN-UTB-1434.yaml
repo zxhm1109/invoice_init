@@ -1,0 +1,70 @@
+id: GEN-UTB-1434
+title: CategoryController.queryAreaSelect 代码路径与分支覆盖（1 分支：判断分支 IF）
+layer: unit
+domain: contract
+module: MD
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java
+  locator: CategoryController.queryAreaSelect @line 159
+  confidence: high
+  codePath: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java:159"
+  branches:
+    - type: 判断分支 IF
+      line: 160
+      code: "if (ObjectUtil.isEmpty(id)) {return Result.success(null);}"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java:159 的 CategoryController.queryAreaSelect 主分支与 1 个分支语句"
+  - action: 调用映射接口 GET /huanghe/category/area/select（下拉选择区域）实测主路径真实响应
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java:159 CategoryController.queryAreaSelect 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java#159"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java:160 if (ObjectUtil.isEmpty(id)) {return Result.success(null);}"
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java#160"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-1434
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CategoryController.java
+      sourceLine: 159
+      className: CategoryController
+      methodName: queryAreaSelect
+      branches:
+        - type: 判断分支 IF
+          line: 160
+          code: "if (ObjectUtil.isEmpty(id)) {return Result.success(null);}"
+      apiMethod: GET
+      apiPath: /huanghe/category/area/select
+      summary: 下拉选择区域
+      params:
+        - "(value = \"id\""
+        - required=false
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

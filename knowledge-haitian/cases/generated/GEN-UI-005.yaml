@@ -1,0 +1,44 @@
+id: GEN-UI-005
+title: 报价中心 页面可达与真实渲染
+layer: ui
+domain: common
+module: GEN
+type: 功能
+priority: P2
+criticality: C
+core: false
+status: draft
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  - /market/quote
+source:
+  file: ../../src/router/modules/quotation.js
+  locator: path=/market/quote @line 18
+  confidence: high
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态
+  - 当前账号具备该菜单权限
+steps:
+  - action: 以真实浏览器进入菜单 报价中心（/market/quote）并等待页面渲染
+  - action: 点击页面查询/新增入口，记录真实响应、提示与截图
+assertions:
+  - kind: ui
+    expr: 路由 /market/quote 真实可达、非登录页、无 JS 崩溃与后端 5xx
+    oracle:
+      kind: spec
+      ref: "../../src/router/modules/quotation.js#18"
+      note: 前端路由真源
+exec:
+  []
+exec_note: 前端路由覆盖缺口草案；需评审补充具体业务数据前置与操作步骤
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 路由真源
+  - 待评审

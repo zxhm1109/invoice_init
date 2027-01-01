@@ -1,0 +1,41 @@
+id: "TC-DH-052"
+title: "CR-007 weight_bill_num 磅单数量与结算量差/磅差双分支"
+layer: "ui"
+domain: "delivery"
+module: DH
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-03-05", "REQ-03-06"]
+routes: ["/delivery/sale/apply"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.3 提货管理（CR-007 双分支）", confidence: "high"}
+preconditions: ["已审核待结算提货单（申请量、结算量、磅单数量已备）"]
+data: {needs: ["提货单", "结算量", "磅单数量"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "发起结算，填写结算单价 delivery_price 与结算量（与申请量不等），不录磅单数量，观察补退款账单"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "另一提货单填写磅单数量 weight_bill_num 与结算量不等，观察磅差分支补退款账单与合同量"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+  - action: "构造磅差恰好 2‰ 边界值提交结算，核对仅展示标签、补退款仍按 settle_num × settle_price 计算"
+    ui: {route: '/delivery/sale/apply', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "结算量差分支：settle_num≠apply_num 只生成结算退款/补款账单，不改合同量与可提量"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "04 定稿 CR-007"}
+  - kind: "ui"
+    expr: "磅差分支：填写 weight_bill_num 时页面差异标签由「结算量差」切换展示为「磅差」，支持一键快捷填入 settle_num；无论是否填写 weight_bill_num，结算补退款金额一律按 settle_num × settle_price 与已生货款之差计算，绝不按 weight_bill_num − settle_num 计算，不改合同量；2‰ 仅作前端提示标签，不触发自动拆账或拦截；结算单价取 delivery_price"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "04 定稿 CR-007"}
+  - kind: "ui"
+    expr: "背靠背关联仅记录 relation_id / relation_code，客户字段在提货订单明细层维护"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.3 提货管理（REQ-03-01～10）", note: "04 定稿 V1.3"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "DH", "CR-007", defect-regression]

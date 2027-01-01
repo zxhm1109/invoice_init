@@ -1,0 +1,46 @@
+id: TC-MD-012
+title: "品类垛位开关 enable_stack_coa 开关前后垛位列与 stack_no 行为"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: retired
+retired_reason: "01 定稿彻底取消 enable_stack_coa 品类垛位开关与仓库级开关，仓库扩展为 5 类仓型并新建 dbb_stock_location；场景由 TC-MD-025 与 TC-ST-061~063 覆盖"
+retired_ref: "SOURCE-OF-TRUTH.md#2026-12-30 定稿口径裁决"
+maturity: draft
+basis: 需求
+req: [REQ-05-09, REQ-10-03]
+routes: []
+source:
+  file: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md"
+  locator: "§3.1 主数据 CRUD 与启停校验"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["开启垛位开关品类（多晶硅）", "未开启垛位开关品类"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】对豆粕品类开启垛位开关并查看库存垛位视图"
+    ui: {route: '/setting/basic/category', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】对未开启品类查看库存垛位列与明细 stack_no 落值"
+    ui: {route: '/setting/basic/category', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】关闭再开启垛位开关后复查"
+    ui: {route: '/setting/common/goods', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "垛位为通用能力、无品类开关阶段已全品类可用；品类维度开关取值仅 0=否/1=是，未开启品类库存隐藏垛位列且 stack_no 固定为空串"
+    oracle: {kind: spec, ref: "reports/模块方案/海天基础主数据与市场价格_模块测试方案与场景_20261218.md#§3.1 主数据 CRUD 与启停校验", note: "正向·前后对照"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, MD, 品类, 垛位]
+

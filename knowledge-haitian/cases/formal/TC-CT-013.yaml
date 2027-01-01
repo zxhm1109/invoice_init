@@ -1,0 +1,55 @@
+id: TC-CT-013
+title: "草稿 TT 操作矩阵（直接提交 / 编辑+保存 / 编辑+提交 / 删除）与草稿不生成合同"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-01"]
+# 2026-12-31 全量人工评审重写（R-019：草稿 TT 支持 提交/编辑/删除，场景矩阵=直接提交、编辑+保存、编辑+提交、删除）
+routes: ["/contract/purchase/apply"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-013"
+  confidence: high
+preconditions:
+  - "HTAI-TEST-* 主数据集已就绪；测试账号有合同录入权限"
+data:
+  needs: ["HTAI-TEST-主数据集"]
+  pool: synthetic
+  refs: ["TC-MD 数据准备用例（R-065）"]
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理
+steps:
+  - action: "[场景1·直接提交] 创建草稿 TT 后不做编辑，直接点击「提交」，核对状态流转"
+    ui: {route: '/contract/purchase/apply', buttons: ['提交'], fields: [], unresolved: false}
+  - action: "[场景2·编辑+保存] 打开草稿 TT 编辑字段后点击「保存草稿」，重新打开核对编辑值已保存"
+    ui: {route: '/contract/purchase/apply', buttons: ['保存草稿'], fields: [], unresolved: false}
+  - action: "[场景3·编辑+提交] 打开草稿 TT 编辑字段后点击「提交」，核对按编辑后值流转"
+    ui: {route: '/contract/purchase/apply', buttons: ['提交'], fields: [], unresolved: false}
+  - action: "[场景4·删除] 创建草稿 TT 点击「删除」，核对列表消失且库内该 TT 无合同生成"
+    ui: {route: '/contract/purchase/apply', buttons: ['删除'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "[正向] 场景1 直接提交：TT 草稿→待审核，合同列表仍无合同记录（提交≠生效）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·直接提交"}
+  - kind: ui
+    expr: "[正向] 场景2 编辑+保存：编辑值持久化，TT 仍为草稿态"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·编辑保存"}
+  - kind: ui
+    expr: "[正向] 场景3 编辑+提交：以编辑后值提交进入待审核"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·编辑提交"}
+  - kind: ui
+    expr: "[正向] 场景4 删除：草稿 TT 从列表移除、库内无对应合同；已提交 TT 无删除入口（R-019）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "REQ-01-01·删除"}
+exec: []
+exec_note: "草稿 TT 操作矩阵=直接提交/编辑+保存/编辑+提交/删除（R-019 用户裁决）。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-31"
+tags: [核心用例, CT, 合同, 草稿TT, 场景矩阵, 评审重写-20261231]

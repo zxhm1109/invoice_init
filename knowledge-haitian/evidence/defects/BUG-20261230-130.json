@@ -1,0 +1,16 @@
+{
+  "id": "BUG-20261230-130",
+  "type": "平台缺陷",
+  "severity": "中",
+  "title": "6 条 PASS 用例的业务动作已真执行但步骤覆盖审计为 0%（contract_ui/fp_ui 未产出兼容 stepResults）",
+  "caseIds": ["TC-CT-017", "TC-CT-019", "TC-CT-021", "TC-CT-022", "TC-CT-048", "TC-FP-022"],
+  "discoveredIn": "RQ-20261230-UI-FULL-004",
+  "actual": "这 6 条用例均由 contract_ui.mjs / fp_ui.mjs 真实创建业务单据并有 3~11 条实测断言、真实系统单号与截图（AITF R05 全通过），但 auditStepCoverage 只消费 runKbFormStep 产出的 stepResults，无法识别专用执行器的真实交互，导致 stepCoverage=0~33%、issueCodes=STEP_DETAIL_INSUFFICIENT，全量打勾清单对这 6 条标 ⚠️（passStrict=false）。",
+  "expected": "专用执行器（contract_ui/fp_ui）应产出与知识库步骤一一对应的 stepResults 或等价执行映射，使步骤覆盖审计基于真实业务动作而非空白输入；在补齐前，这 6 条不得静默打 ✅。",
+  "evidence": ["evidence/audits/ui/UI-FULL-CHECKLIST.json", "caselib/tools/ui/cases-haitian/ui_failure.mjs:10", "caselib/tools/ui/cases-haitian/kb_all_cases.mjs:164"],
+  "repro": "检查 6 条用例的 *-step-coverage.json 与 evidence/<id>.json，对比断言与真实 DB 单号。",
+  "retestCriteria": "1) contract_ui/fp_ui 输出可审计的逐步执行映射；2) 6 条用例 stepCoverage=1 且 issueCodes=[]；3) 打勾清单 checkedOk=469/469、needFix=0，且 R05 仍 blocking=[]。",
+  "owner": "AITF 测试平台",
+  "nextAction": "待补专用执行器步骤映射后新轮次复测；本轮如实保留 6 条 ⚠️，不放水打勾。",
+  "status": "OPEN"
+}

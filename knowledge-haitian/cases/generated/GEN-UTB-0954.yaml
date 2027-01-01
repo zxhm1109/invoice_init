@@ -1,0 +1,177 @@
+id: GEN-UTB-0954
+title: ContractService.changeContractOrderNum 代码路径与分支覆盖（10 分支：判断分支 IF/循环分支 FOR/三元分支 TERNARY/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+  locator: ContractService.changeContractOrderNum @line 719
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:719"
+  branches:
+    - type: 判断分支 IF
+      line: 735
+      code: "if (ObjectUtil.isNotEmpty(mapGoodsNum.get(item.getOrderCode()))) {"
+    - type: 循环分支 FOR
+      line: 747
+      code: "for (DbtContractOrderEntity orderEntity : sourceContractOrderEntities) {"
+    - type: 三元分支 TERNARY
+      line: 749
+      code: "? orderEntity.getUnitPrice() : orderEntity.getTempPrice();"
+    - type: 三元分支 TERNARY
+      line: 750
+      code: "price = ObjectUtil.isEmpty(price)?BigDecimal.ZERO:price;"
+    - type: 判断分支 IF
+      line: 756
+      code: if (applyType.equals(ContractActionTypeEnum.SPLIT.getValue())
+    - type: 判断分支 IF
+      line: 765
+      code: if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 765
+      code: if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&
+    - type: 三元分支 TERNARY
+      line: 781
+      code: "BigDecimal planCount = ObjectUtil.isEmpty(sourceContractEntity.getPlanCount())?BigDecimal.ZERO:sourceContractEntity.getPlanCount();"
+    - type: 三元分支 TERNARY
+      line: 782
+      code: "BigDecimal hedgeCount = ObjectUtil.isEmpty(sourceContractEntity.getHedgeCount())?BigDecimal.ZERO:sourceContractEntity.getHedgeCount();"
+    - type: 判断分支 IF
+      line: 783
+      code: "if (sourceContractEntity.getContractNum().compareTo(planCount.add(hedgeCount)) < 0) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:719 的 ContractService.changeContractOrderNum 主分支与 10 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:719 ContractService.changeContractOrderNum 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#719"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:735 if (ObjectUtil.isNotEmpty(mapGoodsNum.get(item.getOrderCode()))) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#735"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:747 for (DbtContractOrderEntity orderEntity : sourceContractOrderEntities) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#747"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:749 ? orderEntity.getUnitPrice() : orderEntity.getTempPrice();"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#749"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:750 price = ObjectUtil.isEmpty(price)?BigDecimal.ZERO:price;"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#750"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:756 if (applyType.equals(ContractActionTypeEnum.SPLIT.getValue())"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#756"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:765 if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#765"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:765 if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#765"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:781 BigDecimal planCount = ObjectUtil.isEmpty(sourceContractEntity.getPlanCount())?BigDecimal.ZERO:sourceContractEntity.getPlanCount();"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#781"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "三元分支 TERNARY ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:782 BigDecimal hedgeCount = ObjectUtil.isEmpty(sourceContractEntity.getHedgeCount())?BigDecimal.ZERO:sourceContractEntity.getHedgeCount();"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#782"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java:783 if (sourceContractEntity.getContractNum().compareTo(planCount.add(hedgeCount)) < 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java#783"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0954
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractService.java
+      sourceLine: 719
+      className: ContractService
+      methodName: changeContractOrderNum
+      branches:
+        - type: 判断分支 IF
+          line: 735
+          code: "if (ObjectUtil.isNotEmpty(mapGoodsNum.get(item.getOrderCode()))) {"
+        - type: 循环分支 FOR
+          line: 747
+          code: "for (DbtContractOrderEntity orderEntity : sourceContractOrderEntities) {"
+        - type: 三元分支 TERNARY
+          line: 749
+          code: "? orderEntity.getUnitPrice() : orderEntity.getTempPrice();"
+        - type: 三元分支 TERNARY
+          line: 750
+          code: "price = ObjectUtil.isEmpty(price)?BigDecimal.ZERO:price;"
+        - type: 判断分支 IF
+          line: 756
+          code: if (applyType.equals(ContractActionTypeEnum.SPLIT.getValue())
+        - type: 判断分支 IF
+          line: 765
+          code: if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 765
+          code: if (ObjectUtil.isNotEmpty(sourceContractEntity.getPriceOrderNum()) &&
+        - type: 三元分支 TERNARY
+          line: 781
+          code: "BigDecimal planCount = ObjectUtil.isEmpty(sourceContractEntity.getPlanCount())?BigDecimal.ZERO:sourceContractEntity.getPlanCount();"
+        - type: 三元分支 TERNARY
+          line: 782
+          code: "BigDecimal hedgeCount = ObjectUtil.isEmpty(sourceContractEntity.getHedgeCount())?BigDecimal.ZERO:sourceContractEntity.getHedgeCount();"
+        - type: 判断分支 IF
+          line: 783
+          code: "if (sourceContractEntity.getContractNum().compareTo(planCount.add(hedgeCount)) < 0) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

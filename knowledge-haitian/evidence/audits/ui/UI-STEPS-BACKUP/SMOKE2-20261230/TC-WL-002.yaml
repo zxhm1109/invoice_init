@@ -1,0 +1,50 @@
+id: TC-WL-002
+title: "手动关联提货订单（ref_biz_type=1、不自动生成、不反向改动）"
+layer: ui
+domain: logistics
+module: WL
+type: 功能
+priority: P0
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-04-01"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/logistics/waybill"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.4 物流管理测试设计 / TC-WL-002"
+  confidence: high
+preconditions:
+  - "草稿运单 1 张（车船号=沪A12345、数量 10 吨）"
+  - "待提货提货单 1 张（申请量 10 吨、=待提货）"
+data:
+  needs: ["草稿运单", "待提货提货单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在草稿运单上手动关联该提货订单（业务类型=提货订单）并保存，查关联显示"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+  - action: "查提货单详情的关联运单信息与提货单状态"
+    ui: {route: '/logistics/waybill', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "关联保存成功，运单关联业务类型=提货订单且指向正确提货订单，运单显示该提货订单号"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 ref_biz_type=1"}
+  - kind: ui
+    expr: "运单由运单侧手动关联创建，提货单侧无自动生成的运单；关联关系双向可查"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 不自动生成"}
+  - kind: ui
+    expr: "关联运单后提货单状态保持=待提货不变，运单操作不反向改动提货单状态"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.4 物流管理（REQ-04-01～04）", note: "REQ-04-01 负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-24"
+tags: [核心用例, WL, 物流]
+

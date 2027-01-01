@@ -1,0 +1,48 @@
+id: TC-BL-008
+title: "应付单独立菜单与生成/单笔应付触发付款申请单"
+layer: ui
+domain: finance
+module: BL
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-07-01]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes:
+  - /payment/pay
+  - /payment/payment
+  - /payment/payment-detail
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在待付款应付单"
+data:
+  needs: ["待付款应付单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "【控件真源未匹配，待补真实控件】检查前端应付单菜单与 1:1 派生"
+    ui: {route: '/payment/pay/payment', buttons: [], fields: [], unresolved: true}
+  - action: "对单张应付发起支付｜入口=/payment/pay/payment｜按钮=「新增」"
+    ui: {route: '/payment/pay/payment', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "检查付款申请单字段与人工新建入口｜入口=/contract/sale/apply｜按钮=「合同创建」"
+    ui: {route: '/contract/sale/apply', buttons: ['合同创建'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "前端独立露出应付单菜单；应付与账单 1:1、非每账单都有应付；单笔应付发起支付自动生成 1:1 付款申请单、进入付款中、无人工新建入口；核心字段＝关联应付单/账单 ID/requestid/OA 审批 ID/OA 回调付款流水号"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-23"
+tags: [核心用例, BL]
+

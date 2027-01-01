@@ -1,0 +1,76 @@
+{
+ "caseId": "TC-MD-007",
+ "module": "MD",
+ "title": "\"公司主体新增/编辑必填校验与重复名称拦截\"",
+ "verdict": "FAIL",
+ "stepsPlanned": [
+  {
+   "index": 1,
+   "action": "进入主数据-公司主体新增页，不填主体名称直接保存｜入口=/setting/common/corporation｜按钮=「新增主体」｜控件=「主体名称」",
+   "ui": "{route: '/setting/common/corporation', buttons: ['新增主体'], fields: ['主体名称'], unresolved: false}"
+  },
+  {
+   "index": 2,
+   "action": "填写主体名称后保存，再以相同名称重复新增｜入口=/setting/common/goods｜按钮=「新增」",
+   "ui": "{route: '/setting/common/goods', buttons: ['新增'], fields: [], unresolved: false}"
+  },
+  {
+   "index": 3,
+   "action": "编辑既有主体名称并保存，核对列表更新｜入口=/setting/common/goods｜按钮=「修改」",
+   "ui": "{route: '/setting/common/goods', buttons: ['修改'], fields: [], unresolved: false}"
+  }
+ ],
+ "stepResults": [
+  {
+   "action": "导航至 /setting/common/corporation",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^新增主体$」",
+   "clicked": [],
+   "ok": true,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "填报表单",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "点击「^确定$」",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  },
+  {
+   "action": "落库核对",
+   "clicked": [],
+   "ok": false,
+   "submit": null,
+   "error": "",
+   "messages": []
+  }
+ ],
+ "failedAssertions": [
+  {
+   "name": "TC-MD-007-FORM 真实表单填报与保存",
+   "expected": "真实填表并点击保存，落库新增记录",
+   "actual": "未点击保存/提交"
+  }
+ ],
+ "blockReason": "",
+ "netErrors": [],
+ "requestsTail": [],
+ "screenshot": null
+}

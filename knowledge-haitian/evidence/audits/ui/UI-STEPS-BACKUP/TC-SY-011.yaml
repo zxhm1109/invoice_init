@@ -1,0 +1,43 @@
+id: TC-SY-011
+title: "权限交集模型：角色功能权限与本地业务范围（公司+品类+采销）"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-02]
+routes: []
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.1 组织与权限"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["不同角色与不同业务范围账号", "公司/品类/采销组合"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "以交集内账号登录核对可见功能与数据"
+  - action: "以功能有权限但业务范围不含目标公司的账号查询并直调接口"
+  - action: "核对角色权限与业务范围变更后的实时收敛"
+assertions:
+  - kind: ui
+    expr: "生效权限等于角色功能权限与本地业务范围（公司+品类+采销）的交集，不同角色登录只见交集内功能与数据"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "正向·交集可见"}
+  - kind: ui
+    expr: "超出交集的功能菜单不可见、数据不可查、接口直调被拒；权限收窄后已缓存视图同步收敛"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "反向·越权拦截"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, SY, 权限交集, 正向反向]

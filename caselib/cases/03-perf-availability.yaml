@@ -1,0 +1,194 @@
+# 性能与可用性（F/G 组）
+- id: F-01
+  title: 登录响应时间
+  domain: perf
+  module: user
+  type: 性能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/user/userLogin]
+  steps:
+    - action: 10 次采样，取 P50/P95
+  assertions:
+    - {kind: field, expr: "P95 < 500ms"}
+  result: {status: pass, at: "2026-11-18", note: "P50 209ms / P95 226ms"}
+  tags: [perf]
+
+- id: F-02
+  title: 列表查询响应
+  domain: perf
+  module: settlePeriod
+  type: 性能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 10 次采样
+  assertions:
+    - {kind: field, expr: "P95 < 200ms"}
+  result: {status: pass, at: "2026-11-18", note: "P50 20ms / P95 34ms"}
+  tags: [perf]
+
+- id: F-03
+  title: 详情查询响应
+  domain: perf
+  module: settlePeriod
+  type: 性能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/settlePeriod/getById]
+  steps:
+    - action: 10 次采样
+  assertions:
+    - {kind: field, expr: "P95 < 200ms"}
+  result: {status: pass, at: "2026-11-18", note: "P50 10ms / P95 32ms"}
+  tags: [perf]
+
+- id: F-04
+  title: 菜单权限接口
+  domain: perf
+  module: user
+  type: 性能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: [GET /huanghe/user/queryUserPremiseMenu]
+  steps:
+    - action: 10 次采样
+  assertions:
+    - {kind: field, expr: "P95 < 300ms"}
+  result: {status: pass, at: "2026-11-18", note: "P50 95ms / P95 120ms"}
+  tags: [perf]
+
+- id: F-05
+  title: 20 并发查询稳定性
+  domain: perf
+  module: settlePeriod
+  type: 性能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/settlePeriod/query]
+  steps:
+    - action: 20 线程 × 7 次
+  assertions:
+    - {kind: field, expr: "失败数 == 0"}
+  result: {status: pass, at: "2026-11-18", note: "140/140 成功，QPS 438，P95 68ms"}
+  tags: [perf, concurrency]
+
+- id: F-06
+  title: 20 并发提货确认单列表
+  domain: perf
+  module: deliveryConfirm
+  type: 性能
+  priority: P1
+  status: active
+  basis: 探索测试
+  routes: [POST /huanghe/deliveryConfirm/page]
+  steps:
+    - action: 20 线程 × 7 次
+  assertions:
+    - {kind: field, expr: "失败数 == 0 且 P95 < 单请求的 2 倍"}
+  result: {status: fail, at: "2026-11-18", note: "140/140 成功但耗时 2.2s，QPS 63，P95 438ms（单请求 87ms 的 5 倍）"}
+  defects: [P3-15]
+  tags: [perf, concurrency]
+
+- id: F-07
+  title: 首屏资源体积
+  domain: perf
+  module: platform
+  type: 性能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 统计主包与分包 JS 体积
+  assertions:
+    - {kind: field, expr: "首屏所需 JS < 1MB（gzip 前）"}
+  result: {status: fail, at: "2026-11-18", note: "主包 1.83MB + 206 分包 ≈ 2.5MB"}
+  tags: [perf, frontend]
+
+- id: F-08
+  title: 静态资源缓存策略
+  domain: perf
+  module: platform
+  type: 性能
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 检查首页与 assets 的 Cache-Control / ETag
+  assertions:
+    - {kind: http, expr: "长缓存 + 内容哈希"}
+  result: {status: blocked, at: "2026-11-18", note: "首页仅 ETag/Last-Modified；需结合 CDN 配置确认"}
+  tags: [perf, frontend, blocked]
+
+- id: G-01
+  title: 首页可访问
+  domain: availability
+  module: platform
+  type: 可用性
+  priority: P0
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 访问 SPA 入口
+      input: 'GET /ctrm-base-01/index'
+  assertions:
+    - {kind: http, expr: "status == 200 且 返回 SPA 入口 HTML"}
+  result: {status: pass, at: "2026-11-18", note: "200，5.4KB，24ms"}
+  tags: [availability, smoke]
+
+- id: G-02
+  title: 404 页面资源
+  domain: availability
+  module: platform
+  type: 可用性
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 检查 assets/404.*.js 是否存在
+  assertions:
+    - {kind: field, expr: "资源存在"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [availability]
+
+- id: G-03
+  title: 401 页面资源
+  domain: availability
+  module: platform
+  type: 可用性
+  priority: P2
+  status: active
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 检查 assets/401.*.js 是否存在
+  assertions:
+    - {kind: field, expr: "资源存在"}
+  result: {status: pass, at: "2026-11-18"}
+  tags: [availability]
+
+- id: G-04
+  title: IE11 降级分支
+  domain: availability
+  module: platform
+  type: 兼容
+  priority: P3
+  status: deprecated
+  basis: 探索测试
+  routes: []
+  steps:
+    - action: 用 IE11 访问，检查条件注释跳转 /html/ie.html
+  assertions:
+    - {kind: manual, expr: "提示页可用"}
+  result: {status: blocked, at: "2026-11-18", note: "无 IE 环境；Element Plus 不支持 IE11，分支已无实际意义"}
+  tags: [compatibility]

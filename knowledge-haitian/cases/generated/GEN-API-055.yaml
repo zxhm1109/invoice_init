@@ -1,0 +1,72 @@
+id: GEN-API-055
+title: 查询公司主体关联的仓库信息 · GET /huanghe/corporation/queryStockHouse（CorporationController.queryStockHouse｜入参 Integer id / Integer stockType / Integer isStoreTransfer）
+layer: api
+domain: common
+module: ST
+type: 功能
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationController.java
+  locator: CorporationController.queryStockHouse @line 117
+  confidence: high
+  summary: 查询公司主体关联的仓库信息
+  params:
+    - Integer id
+    - Integer stockType
+    - Integer isStoreTransfer
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态，仅访问 trial-ctrm-api，不触达 ERP/YCT
+steps:
+  - action: 正向场景：按 @ApiOperation「查询公司主体关联的仓库信息」构造合法入参调用 GET /huanghe/corporation/queryStockHouse（源码入参 Integer id / Integer stockType / Integer isStoreTransfer），核对 HTTP 与业务码
+  - action: 反向场景：对只读接口发送非法类型/哨兵条件，核对被拒且核心业务表无脏写
+assertions:
+  - kind: api
+    expr: 查询公司主体关联的仓库信息 正向场景 GET /huanghe/corporation/queryStockHouse 真实响应非 5xx 且业务 code 可解析
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationController.java#117"
+      note: @ApiOperation=查询公司主体关联的仓库信息；入参 Integer id / Integer stockType / Integer isStoreTransfer
+  - kind: api
+    expr: 反向场景：非法参数不触发产品未处理异常堆栈，且核心业务表无脏写
+    oracle:
+      kind: spec
+      ref: "ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationController.java#117"
+      note: 反向边界与关联表一致性
+exec:
+  - use: HT-API/generated
+    args:
+      caseId: GEN-API-055
+      method: GET
+      path: /huanghe/corporation/queryStockHouse
+      rawPath: /huanghe/corporation/queryStockHouse
+      readLike: true
+      sourceFile: ctrm-web/ctrm-web-huanghe/src/main/java/com/funong/ctrm/huanghe/controller/base/CorporationController.java
+      sourceLine: 117
+      controller: CorporationController
+      methodName: queryStockHouse
+      summary: 查询公司主体关联的仓库信息
+      tag: 公司主体
+      params:
+        - Integer id
+        - Integer stockType
+        - Integer isStoreTransfer
+      permissions:
+        []
+exec_note: 后端 Controller 映射真源自动绑定；正向业务参数实测 + 反向非法参数边界 + 关联表无脏写核对
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - 源码真源
+  - 全量接口覆盖

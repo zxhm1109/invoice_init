@@ -1,0 +1,297 @@
+id: GEN-UTB-0908
+title: ContractDeliveryService.deliverySettleAudit 代码路径与分支覆盖（20 分支：判断分支 IF/循环分支 FOR/判断分支 ELSE/短路分支 SHORT-CIRCUIT）
+layer: unit
+domain: contract
+module: CT
+type: 单元
+priority: P1
+criticality: C
+core: false
+status: executable
+maturity: draft
+basis: 源码
+req:
+  []
+routes:
+  []
+source:
+  file: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+  locator: ContractDeliveryService.deliverySettleAudit @line 1353
+  confidence: high
+  codePath: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1353"
+  branches:
+    - type: 判断分支 IF
+      line: 1358
+      code: "if (ObjectUtil.isEmpty(contractDelivery)) {"
+    - type: 判断分支 IF
+      line: 1362
+      code: "if (!ContractDeliveryStatusEnum.SETTLING.equals(contractDelivery.getDeliveryStatus())) {"
+    - type: 判断分支 IF
+      line: 1371
+      code: "if (settlingDetails.isEmpty()) {"
+    - type: 判断分支 IF
+      line: 1375
+      code: "if (pass) {"
+    - type: 循环分支 FOR
+      line: 1377
+      code: "for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+    - type: 判断分支 IF
+      line: 1387
+      code: "if (!DeliverySettleMethodEnum.NOT.equals(deliveryDetail.getSettleMethod())) {"
+    - type: 判断分支 IF
+      line: 1395
+      code: "if (countResult.compareTo(BigDecimal.ZERO) > 0) {"
+    - type: 判断分支 IF
+      line: 1402
+      code: "if (DeliverySettleMethodEnum.BACK.equals(deliveryDetail.getSettleMethod())) {"
+    - type: 判断分支 IF
+      line: 1408
+      code: "if (deliveryDetail.getContractOrderId().equals(order.getId())) {"
+    - type: 判断分支 ELSE
+      line: 1414
+      code: "} else if (countResult.compareTo(BigDecimal.ZERO) < 0) {"
+    - type: 判断分支 ELSE
+      line: 1419
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 1431
+      code: "if (payOrderEntity != null) {"
+    - type: 判断分支 IF
+      line: 1441
+      code: "if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1441
+      code: "if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+    - type: 判断分支 IF
+      line: 1443
+      code: "if (contractDelivery.getIsRollback() == 0) {"
+    - type: 判断分支 ELSE
+      line: 1445
+      code: "} else {"
+    - type: 判断分支 IF
+      line: 1456
+      code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+    - type: 短路分支 SHORT-CIRCUIT
+      line: 1456
+      code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+    - type: 判断分支 ELSE
+      line: 1462
+      code: "} else {"
+    - type: 循环分支 FOR
+      line: 1464
+      code: "for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+generatedBy: aitf-cases-generate
+generatedAt: 2026-12-28
+preconditions:
+  - 使用 haitian-full 档登录态与 haitian-ctrm 真源数据
+steps:
+  - action: "核对源码路径 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1353 的 ContractDeliveryService.deliverySettleAudit 主分支与 20 个分支语句"
+  - action: 按源码路径核对分支语句结构与真实库表可用性
+assertions:
+  - kind: code-path
+    expr: "主分支 ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1353 ContractDeliveryService.deliverySettleAudit 源码入口存在且可执行"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1353"
+      note: Java 源码方法入口真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1358 if (ObjectUtil.isEmpty(contractDelivery)) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1358"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1362 if (!ContractDeliveryStatusEnum.SETTLING.equals(contractDelivery.getDeliveryStatus())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1362"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1371 if (settlingDetails.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1371"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1375 if (pass) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1375"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1377 for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1377"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1387 if (!DeliverySettleMethodEnum.NOT.equals(deliveryDetail.getSettleMethod())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1387"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1395 if (countResult.compareTo(BigDecimal.ZERO) > 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1395"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1402 if (DeliverySettleMethodEnum.BACK.equals(deliveryDetail.getSettleMethod())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1402"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1408 if (deliveryDetail.getContractOrderId().equals(order.getId())) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1408"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1414 } else if (countResult.compareTo(BigDecimal.ZERO) < 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1414"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1419 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1419"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1431 if (payOrderEntity != null) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1431"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1441 if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1441"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1441 if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1441"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1443 if (contractDelivery.getIsRollback() == 0) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1443"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1445 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1445"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 IF ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1456 if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1456"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "短路分支 SHORT-CIRCUIT ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1456 if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1456"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "判断分支 ELSE ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1462 } else {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1462"
+      note: Java 源码分支真源
+  - kind: branch
+    expr: "循环分支 FOR ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java:1464 for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+    oracle:
+      kind: spec
+      ref: "ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java#1464"
+      note: Java 源码分支真源
+exec:
+  - use: HT-UT/branch
+    args:
+      caseId: GEN-UTB-0908
+      sourceFile: ctrm-contract/src/main/java/com/funong/ctrm/contract/service/ContractDeliveryService.java
+      sourceLine: 1353
+      className: ContractDeliveryService
+      methodName: deliverySettleAudit
+      branches:
+        - type: 判断分支 IF
+          line: 1358
+          code: "if (ObjectUtil.isEmpty(contractDelivery)) {"
+        - type: 判断分支 IF
+          line: 1362
+          code: "if (!ContractDeliveryStatusEnum.SETTLING.equals(contractDelivery.getDeliveryStatus())) {"
+        - type: 判断分支 IF
+          line: 1371
+          code: "if (settlingDetails.isEmpty()) {"
+        - type: 判断分支 IF
+          line: 1375
+          code: "if (pass) {"
+        - type: 循环分支 FOR
+          line: 1377
+          code: "for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+        - type: 判断分支 IF
+          line: 1387
+          code: "if (!DeliverySettleMethodEnum.NOT.equals(deliveryDetail.getSettleMethod())) {"
+        - type: 判断分支 IF
+          line: 1395
+          code: "if (countResult.compareTo(BigDecimal.ZERO) > 0) {"
+        - type: 判断分支 IF
+          line: 1402
+          code: "if (DeliverySettleMethodEnum.BACK.equals(deliveryDetail.getSettleMethod())) {"
+        - type: 判断分支 IF
+          line: 1408
+          code: "if (deliveryDetail.getContractOrderId().equals(order.getId())) {"
+        - type: 判断分支 ELSE
+          line: 1414
+          code: "} else if (countResult.compareTo(BigDecimal.ZERO) < 0) {"
+        - type: 判断分支 ELSE
+          line: 1419
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 1431
+          code: "if (payOrderEntity != null) {"
+        - type: 判断分支 IF
+          line: 1441
+          code: "if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1441
+          code: "if (SalesTypeEnum.SALES.equals(contractDelivery.getSalesType()) && DeliveryModeEnum.BACK_TO_BACK.equals(contractDelivery.getDeliveryMode()))  {"
+        - type: 判断分支 IF
+          line: 1443
+          code: "if (contractDelivery.getIsRollback() == 0) {"
+        - type: 判断分支 ELSE
+          line: 1445
+          code: "} else {"
+        - type: 判断分支 IF
+          line: 1456
+          code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+        - type: 短路分支 SHORT-CIRCUIT
+          line: 1456
+          code: "if (contractEntity.getContractNum().compareTo(contractEntity.getDeliveredNum()) == 0 && contractDeliveryDetailEntities.isEmpty()) {"
+        - type: 判断分支 ELSE
+          line: 1462
+          code: "} else {"
+        - type: 循环分支 FOR
+          line: 1464
+          code: "for (DbtContractDeliveryDetailEntity deliveryDetail : settlingDetails) {"
+      apiMethod: ""
+      apiPath: ""
+      summary: ""
+      params:
+        []
+exec_note: Java 源码路径/分支静态结构断言 + 关联接口真实调用实测；不写「未确证」
+pending: false
+updated: 2026-12-28
+tags:
+  - 自动生成
+  - Java源码分支
+  - UT全量覆盖

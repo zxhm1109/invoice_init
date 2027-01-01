@@ -1,0 +1,25 @@
+{
+  "id": "TC-743990-01",
+  "title": "创建一口价采购合同",
+  "oracle": "spec",
+  "reused": true,
+  "verdict": "PASS",
+  "evidence": "2-execute/evidence/TC-743990-01.json",
+  "steps": [
+    {
+      "id": "M-FP-CREATE/create",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "vars": {
+          "contractCode": "QA-FP-001"
+        },
+        "result": {
+          "contractCode": "QA-FP-001",
+          "priceType": "fixed",
+          "action": "create"
+        }
+      }
+    }
+  ]
+}

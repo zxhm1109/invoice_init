@@ -1,0 +1,47 @@
+id: TC-SY-010
+title: "组织降级态留存量手录与恢复后按编码覆盖对齐"
+layer: ui
+domain: system
+module: SY
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-01, REQ-11-05]
+routes: ["/customer/user"]
+source:
+  file: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md"
+  locator: "§3.1 组织与权限"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["OA不可用开关状态", "管理员手录组织人员", "恢复后的OA组织编码"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "关闭组织同步功能开关核对留存量并临时放开管理员手录"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "恢复OA同步核对按编码覆盖对齐"
+    ui: {route: '/system/menu', buttons: [], fields: [], unresolved: true}
+  - action: "核对是否产生重复用户或错位绑定"
+    ui: {route: '/customer/user', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "OA不可用保留存量组织人员，临时放开管理员手录以维持业务"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "正向·降级手录"}
+  - kind: ui
+    expr: "OA恢复后按编码覆盖/对齐，不产生重复账号或错误人员映射"
+    oracle: {kind: spec, ref: "reports/模块方案/海天组织权限与OA平台_模块测试方案与场景_20261218.md#§3.1 组织与权限", note: "反向·恢复对齐"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, SY, 组织降级, 正向反向]
+

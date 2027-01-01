@@ -1,0 +1,46 @@
+id: TC-MD-006
+title: "字典扩展对新单字典值合法性与非法值拦截（无历史数据）"
+layer: ui
+domain: master
+module: MD
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-10-09]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/setting/basic/category"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.9 / §8；新单字典合法性"
+  confidence: high
+preconditions:
+  - "字典扩展已落库，存在可新建的合同/库存/出入库单据入口"
+data:
+  needs: ["字典扩展值", "新单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "用扩展后的字典值新建合同/库存/出入库单据并保存"
+    ui: {route: '/setting/basic/category', buttons: ['新增'], fields: [], unresolved: false}
+  - action: "尝试以字典中不存在或已删除的枚举值新建/提交单据｜入口=/setting/common/goods｜按钮=「新增」"
+    ui: {route: '/setting/basic/category', buttons: ['新增'], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "扩展后的字典值在新单表单可选、保存与路由正确；非法/不存在的字典值被拦截且新单未生成"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "新单合法性/负向"}
+  - kind: ui
+    expr: "删除或缩窄正在被新单使用的字典枚举值被拦（无历史数据，不涉及旧单据兼容）"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "兼容约束/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。存量/旧单据兼容项按用户 2026-12-25 确认无历史数据已关闭，本用例改验新单字典合法性。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-25"
+tags: [核心用例, MD]
+

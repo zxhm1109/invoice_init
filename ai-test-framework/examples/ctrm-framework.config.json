@@ -1,0 +1,19 @@
+{
+  "name": "ctrm-qa-adapter",
+  "version": 1,
+  "api": {
+    "baseUrl": "",
+    "tokenHeader": "token",
+    "tokenFile": "raw/ui_auth.json"
+  },
+  "ctrm": {
+    "caselibRoot": "../qa/caselib"
+  },
+  "sources": {
+    "frontend": { "dir": "F:/ctrm-src/frontend/src/router/modules" },
+    "backend": { "dir": "F:/ctrm-src/backend" },
+    "tables": { "dir": "F:/ctrm-src/backend" }
+  },
+  "baselineIndexFile": "baseline-index.json",
+  "note": "接入现有 CTRM 资产示例：复用 qa/caselib 执行器与 qa/knowledge/module-registry.json，不重造测试轮子；本文件仅为配置样例，未改动既有资产。"
+}

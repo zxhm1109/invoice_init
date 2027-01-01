@@ -1,0 +1,47 @@
+id: TC-FP-019
+title: "定价 TT OA 审批/降级与传附件附带用印口径"
+layer: ui
+domain: fp
+module: FP
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-02-03]
+routes: ["/contract/sale/reverse"]
+source:
+  file: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md"
+  locator: "§3.6 降级路径（前期提测）"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["成交分配后生成的定价 TT", "用印附件"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "成交分配后生成定价 TT 并传附件走 OA 审批"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "不传附件仅审批核对无单独用印流程"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+  - action: "OA 关闭走降级核对降级本地通过打标"
+    ui: {route: '/contract/sale/reverse', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "成交分配后生成定价 TT 走 OA：传附件审批中附带用印、不传则仅审批（本版本无单独用印流程）；审批通过后定价生效回写合同"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.6 降级路径（前期提测）", note: "正向·OA 审批"}
+  - kind: ui
+    expr: "OA 关闭走降级、本地通过打标降级本地通过"
+    oracle: {kind: spec, ref: "reports/模块方案/海天期现管理_模块测试方案与场景_20261218.md#§3.6 降级路径（前期提测）", note: "正向·降级"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-28"
+tags: [核心用例, FP, OA降级]
+

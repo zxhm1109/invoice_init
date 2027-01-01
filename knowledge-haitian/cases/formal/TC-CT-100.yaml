@@ -1,0 +1,35 @@
+id: "TC-CT-100"
+title: "初始保证金未核销（账户余额=0）时合同拆分/转月禁扣负与已关闭合同可提量清零"
+layer: "ui"
+domain: "contract"
+module: CT
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "缺陷回归"
+req: ["REQ-01-03", "RG-02"]
+routes: ["/contract/sale/list"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4 各模块测试设计", confidence: "high"}
+preconditions: ["测试账号具备相应操作权限且基础主数据已就绪"]
+data: {needs: ["初始保证金账单 10 待核销且现金账户可用余额=0 的生效合同", "合同拆分/转月 TT"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序"}
+steps:
+  - action: "以初始保证金未核销（现金账户余额=0）的生效合同发起拆分 TT 与转月 TT"
+  - action: "观察保证金扣减、账户余额与合同可提量变化"
+  - action: "关闭合同后查询已关闭合同的可提量与可操作量"
+assertions:
+  - kind: "ui"
+    expr: "未核销保证金不得强行扣减导致账户余额或保证金为负，拆分/转月须按保证金足额校验拦截或按已核销口径处理，账户余额与账单状态守恒"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-004 P0 回归"}
+  - kind: "ui"
+    expr: "已关闭合同可提量与可操作量均为 0，不残留可提货开放量"
+    oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_合同管理数据结构与业务流程说明_20261230.md", note: "BUG-004 P0 回归"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "CT", "BUG-004", "高危回归"]

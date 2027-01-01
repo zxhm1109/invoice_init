@@ -1,0 +1,40 @@
+id: TC-CU-013
+title: "按业务线开立客户现金账户与收支明细两类区分"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-04]
+routes: []
+source:
+  file: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md"
+  locator: "§3.2 客户现金账户"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["品类+主体+采销+币种业务线", "业务收支与划转明细"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按业务线开立方户并核对维度与海天业务线对齐"
+  - action: "登记业务类与划转类收支明细"
+  - action: "核对可用余额实时展示与账单核销/退款入账"
+assertions:
+  - kind: ui
+    expr: "按业务线（品类+主体+采销+币种）开立成功，区分业务与划转两类收支明细，可用余额实时准确、支持核销与退款入账"
+    oracle: {kind: spec, ref: "reports/模块方案/海天客商与账户体系_模块测试方案与场景_20261218.md#§3.2 客户现金账户", note: "正向·开户与收支"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, CU, 现金账户]

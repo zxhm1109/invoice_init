@@ -1,0 +1,50 @@
+id: TC-ST-051
+title: "库存·解耦验证"
+layer: ui
+domain: inventory
+module: ST
+type: 功能
+priority: P1
+criticality: B
+core: false
+status: retired
+maturity: draft
+basis: 需求
+req: []
+routes: []
+source:
+  file: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md"
+  locator: "§3 测试场景（2026-12-29 场景覆盖差异扫描补充 v2）"
+  confidence: medium
+preconditions:
+  - "按模块方案 §3 场景前置准备（真源数据以海天系统现有主数据/自达成链路构造）"
+  - "测试账号具备相应模块操作权限"
+data:
+  needs: ["跨库调拨/盘点/库存变更后仅垛位库存量变化，质检单不发生自动迁移", "手动换绑后查询立即指向新位置"]
+  pool: synthetic
+  refs: []
+  cleanup: "按 V2.0 §7 执行前快照/逆序清理"
+steps:
+  - action: "【控件真源未匹配，待补真实控件】打开「解耦验证」对应功能页面，按场景要求准备前置数据并进入操作状态"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】按场景关注点逐项执行业务操作：跨库调拨/盘点/库存变更后仅垛位库存量变化，质检单不发生自动迁移；手动换绑后查询立即指向新位置；涉及新增/编辑的操作完成保存或提交"
+    ui: {route: '/warehouse/query', buttons: [], fields: ['库存'], unresolved: true}
+  - action: "【控件真源未匹配，待补真实控件】核对页面提示、列表/详情状态与数据落库结果，采集执行证据（截图与单据号）"
+    ui: {route: '/warehouse/query', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "按「解耦验证」场景执行后：跨库调拨/盘点/库存变更后仅垛位库存量变化，质检单不发生自动迁移"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「跨库调拨/盘点/库存变更后仅垛位库存量变」已退役占位（P0-1）"}
+  - kind: ui
+    expr: "按「解耦验证」场景执行后：手动换绑后查询立即指向新位置"
+    oracle: {kind: spec, ref: "reports/模块方案/海天库存管理_模块测试方案与场景_20261218.md#§3 测试场景", note: "正向·关注点「手动换绑后查询立即指向新位置」已退役占位（P0-1）"}
+exec: []
+exec_note: "场景覆盖差异扫描 v2（2026-12-29）生成的补充草案；评审转正后按模块绑定通用/表单级执行器；开发未提测的功能转 pending。"
+retired_reason: "空壳占位：通用质检单（CR-006）按 05 定稿一期暂不做；垛位品类开关与 enable_stack_coa 按 01 定稿彻底取消（P0-1 / P0-3 / P0-4）"
+retired_ref: "reports/评审输入/海天恒创CTRM一期_核心用例集评审报告_20261230.md P0-1"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [ST, 场景补充草案, 正向]
+

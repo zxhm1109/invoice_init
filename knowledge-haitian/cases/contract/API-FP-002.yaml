@@ -1,0 +1,58 @@
+id: "API-FP-002"
+title: "期现申请单含税手数、一次性成交与独立期货台账接口契约"
+layer: "api"
+domain: "fp"
+module: "FP"
+type: "契约"
+priority: "P0"
+criticality: "C"
+core: true
+status: "draft"
+maturity: "draft"
+basis: "需求"
+req:
+- "REQ-02-01"
+- "REQ-02-03"
+routes: []
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.2 期现管理（03 定稿）"
+  confidence: "high"
+preconditions:
+- "合约乘数与品类税率系数已配置"
+- "期现申请单/期货成交台账测试通道可用"
+data:
+  needs:
+  - "期现申请单样本 ×2"
+  - "独立期货成交记录"
+  pool: "synthetic"
+  refs: []
+  cleanup: "按 V2.1 §7 执行前快照/逆序清理"
+steps:
+- action: "以 confirm_price_type=2 但缺 apply_price 直调期现申请单创建接口，再以合法指定价创建"
+- action: "读取响应 calc_lots 并与 HALF_UP(apply_num / (future_rate * (1 + tax_rate)), 0) 比对"
+- action: "提交一次性成交（0 < deal_num <= apply_num），分别查询自动分配与 20 成交待分配两类结果"
+- action: "在期现申请单待成交/成交待分配/已完成各状态下直调独立期货成交台账新增/作废接口"
+assertions:
+- kind: "http"
+  expr: "confirm_price_type 必填且仅 1/2；=2 缺 apply_price 或 apply_price<=0（非转月）返回 400；旧 /contractPriceOrder、/priceApply、/hedgeApply 与 FTRM 直调返回 404/410"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "2026-12-30 定稿对齐"}
+- kind: "body"
+  expr: "calc_lots 严格等于 HALF_UP(apply_num / (future_rate * (1 + tax_rate)), 0)，request_lots 默认=calc_lots 且允许微调正整数；旧 *(1-tax_rate) 或漏除税率结果不出现"
+  oracle: {kind: "spec", ref: "requirements/source/海天CTRM一期_期现管理数据结构与业务流程说明_20261230.md#§3.1 含税手数换算", note: "03 定稿"}
+- kind: "body"
+  expr: "成交一次性完结无部分成交中间态，未成交余量自动释放；仅建单已关联单条合同订单且全量成交自动分配直达 30 已完成，其余落 20 成交待分配且禁作废、分配生成定价 TT 并经 OA APPROVAL 回写定价量"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.2 期现管理（REQ-02-01～06）", note: "2026-12-30 定稿对齐"}
+- kind: "body"
+  expr: "dbt_future_deal 独立期货成交台账新增/编辑/逻辑作废/查询导出不受期现申请单状态拦截，不产生关联校验"
+  oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "2026-12-30 定稿对齐"}
+exec: []
+exec_note: "接口路径与入参待开发提测与 8 域规格补采后填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-30"
+tags:
+- "V2.1补强"
+- "L2接口契约"
+- "03定稿"

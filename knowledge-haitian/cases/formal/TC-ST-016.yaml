@@ -1,0 +1,45 @@
+id: TC-ST-016
+title: "库存变更跨仓 1:N 分批调拨入库（实入必填/库位/超额拦截）"
+layer: ui
+domain: stock
+module: ST
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-05-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/warehouse/warrant"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.5 库存变更 / 05 定稿 1:N 分批与超额强拦"
+  confidence: high
+preconditions:
+  - "存在调拨中库存变更单（跨库场景 1）：调出仓 10 吨已出库、调拨在途 10 吨、调入仓有启用库位"
+data:
+  needs: ["调拨中库存变更单", "一次全部实入 10 吨", "超额实入 12 吨"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "操作调拨入库，不填实入数量提交"
+  - action: "另建调拨中单据，尝试实入数量填 0 与负数提交"
+  - action: "按 40+35+25 分 3 批操作调拨入库、入库库位选调入仓任一启用库位（含 0 库存库位），核对在途按 60/25/0 递减与末批自动完成"
+  - action: "另建调拨中单据，尝试单次实入数量填 12（大于调出量 10）提交"
+assertions:
+  - kind: ui
+    expr: "单次实入未填/为 0/负数/超过剩余待入量提交被拦截；1:N 分批实入（40+35+25）各生成调入仓入库单、在途按 60/25/0 递减，末批实入达调出量后在途归 0、单据自动流转 40 已完成"
+    oracle: {kind: rule, ref: "rule:StockAllocate.complete.autoOnFullReceipt", note: "用户 2026-12-25 两条裁决"}
+  - kind: ui
+    expr: "单次实入超过调出量或剩余待入量时强拦截并提示超额"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.5 库存变更状态机", note: "05 定稿 1:N 分批 / 超额强拦"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, ST, 库存变更, 需求待定]

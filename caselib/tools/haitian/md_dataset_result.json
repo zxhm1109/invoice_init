@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-31T11:59:59.369Z",
+  "results": [
+    {
+      "key": "brand",
+      "name": "品牌",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "spec",
+      "name": "规格+子项",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "unit",
+      "name": "单位",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "category",
+      "name": "品类",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "wh",
+      "name": "HTAI-TEST-仓库1",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "wh",
+      "name": "HTAI-TEST-仓库2",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "corp",
+      "name": "主体",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "group",
+      "name": "集团",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "customer",
+      "name": "客户",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "goods",
+      "name": "HTAI-TEST-商品1",
+      "status": "SKIP",
+      "detail": "已存在"
+    },
+    {
+      "key": "goods",
+      "name": "HTAI-TEST-商品2",
+      "status": "FAIL",
+      "detail": "请选择型号规格",
+      "steps": [
+        "仓库",
+        "品类",
+        "品牌",
+        "规格",
+        "预保存",
+        "规格值",
+        "终验"
+      ],
+      "preSave": [
+        {
+          "label": "商品名称:",
+          "val": "",
+          "err": ""
+        },
+        {
+          "label": "商品编号:",
+          "val": "GHTAI0002",
+          "err": ""
+        },
+        {
+          "label": "所属仓库:",
+          "val": "HTAI-TEST-仓库1",
+          "err": ""
+        },
+        {
+          "label": "品类:",
+          "val": "HTAI-TEST-品类",
+          "err": ""
+        },
+        {
+          "label": "品牌:",
+          "val": "HTAI-TEST-品牌",
+          "err": ""
+        },
+        {
+          "label": "计量单位:",
+          "val": "HTAI-TEST-单位",
+          "err": ""
+        },
+        {
+          "label": "型号规格:",
+          "val": "HTAI-TEST-规格",
+          "err": "请选择型号规格"
+        },
+        {
+          "label": "型号规格值:",
+          "val": "HTAI-TEST-规格值",
+          "err": ""
+        },
+        {
+          "label": "状态:",
+          "val": "1",
+          "err": ""
+        }
+      ]
+    }
+  ]
+}

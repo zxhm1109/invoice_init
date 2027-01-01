@@ -1,0 +1,47 @@
+id: TC-SY-005
+title: "OA 对接路径（后置待联调）"
+layer: ui
+domain: platform
+module: SY
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-11-04]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/system/menu"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 D-30"
+  confidence: high
+preconditions:
+  - "OA 对接环境就绪"
+data:
+  needs: ["OA 真发起/回调"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "[核对] 对照断言 1..3 逐项取证：1) 需求待定（OA 对接路径待真正对接完再说、对接可能有变动，见 D-30；联调遵循；2) 待定项 D-30 澄清后补齐可判定预期与断言；3) §3.5 六项隔离控制任一未满足即判 BLOCKED，禁止进入真实 OA 联调；"
+  - action: "触发 OA 真发起与回调"
+  - action: "记录对接差异"
+assertions:
+  - kind: ui
+    expr: "需求待定（OA 对接路径待真正对接完再说、对接可能有变动，见 D-30；联调遵循 §3.5 生产环境隔离纪律）"
+    oracle: {kind: exploratory, ref: "—", note: "OA 对接路径（后置待联调、对接可能有变动）"}
+  - kind: ui
+    expr: "待定项 D-30 澄清后补齐可判定预期与断言"
+    oracle: {kind: exploratory, ref: "—", note: "需求待定 D-30"}
+  - kind: ui
+    expr: "§3.5 六项隔离控制任一未满足即判 BLOCKED，禁止进入真实 OA 联调；未经授权不触生产"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.10 组织权限与 OA 容灾平台（REQ-11-01～09）", note: "隔离门禁/负向"}
+exec: []
+exec_note: "需求待定核心用例（D-30）：断言写「需求待定」，待口径明确后补齐预期；改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: true
+pending_ref: "D-30"
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, SY, 需求待定]

@@ -1,0 +1,51 @@
+id: TC-CU-027
+title: "下游单据自动带出默认银行账户与个人/企业客商模板、开票、集团授信隔离"
+layer: ui
+domain: customer
+module: CU
+type: 功能
+priority: P1
+criticality: C
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-09-08]
+routes: ["/setting/client_manage/customer", "/setting/client_manage/customer-form", "/setting/client_manage/customer-detail"]
+source:
+  file: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md"
+  locator: "§2.4 启停、个人/企业与默认账户对下游单据的影响汇总"
+  confidence: high
+preconditions:
+  - "已存在企业客户与个人客户各 1 条，均配置了启用中默认银行账户；个人客户含 12 位联行号"
+  - "对应企业/个人预置合同模板已配置；企业客户另有 1 笔存量应付未核销"
+data:
+  needs: ["企业客户+默认银行账户", "个人客户+默认银行账户（含 bank_code）", "企业/个人合同模板", "企业客户存量应付 1 笔"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "分别选择企业客户与个人客户新建合同/TT 申请单，观察带出的银行账户、合同模板与集团字段"
+  - action: "对两类客户分别发起应付合并付款/付款申请单与销项开票申请，观察带出的开户行、账号、联行号与发票类型"
+  - action: "停用个人客户的默认银行账户并切换企业客户的默认账户后，在新建合同/付款申请单/开票申请中查看可选账户；再停用企业客户尝试新建单据，并对其存量应付执行核销"
+  - action: "查询此前已生成单据的银行账户快照"
+assertions:
+  - kind: ui
+    expr: "选定客户/主体后自动带出启用中默认银行账户（可切换其他启用账户）；合同/TT 按 customer_nature 隔离匹配企业/个人预置合同模板；应付合并付款/付款申请单带出默认账户含联行号"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "正向·默认账户带出与模板隔离"}
+  - kind: ui
+    expr: "个人客户（customer_nature=2）销项开票默认增值税普通发票、放行购方税号与开户行非必填，所属集团隐藏/禁用且授信管控锁定「控到客户」"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "正向·个人客户开票与授信隔离"}
+  - kind: ui
+    expr: "停用账户与停用客商不可在新单据中选中，新单据带出的是切换后的新默认账户；停用客商的存量应付仍可正常核销"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "反向·停用不可新选 / 正向·存量应付可核销"}
+  - kind: ui
+    expr: "客商停用、银行账户停用/编辑/切换默认均不回改历史单据快照，存量业务流转与查询不受影响"
+    oracle: {kind: spec, ref: "requirements/source/海天CTRM一期_客商主档与银行账户数据结构及状态操作说明_20261229.md#§2.4 启停、个人/企业与默认账户对下游单据的影响汇总", note: "正向·历史快照隔离"}
+exec: []
+exec_note: "落地状态实测（2026-12-29）：\n· 已落地：dbb_business_bank_account 表；/huanghe/businessBankAccount 的 query/getById/save/select/customer/select/corporation 6 接口；客商管理前端页 /setting/client_manage/customer 可达。\n· 未落地（执行时将如实 BLOCKED）：编辑/停用(updateStatus)/设默认/取消默认/删除接口未暴露（§2.3 状态矩阵操作）；select 接口无 currency 参数（§2.4 币种过滤）；银行账户无独立管理页面（嵌主体/客商编辑弹窗）。\n· CR-003 依赖断言（个人/企业模板隔离、nature 字段）待客商性质改造提测后转可执行。\n原备注：改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-29"
+tags: [核心用例, CU, 下游联动, 个人企业隔离, 资金关键点]

@@ -1,0 +1,127 @@
+{
+  "case_id": "TC-SY-007",
+  "name": "TC-SY-007 平台裁剪：报表下线/FTRM 隐藏/脏菜单清理",
+  "layer": "ui",
+  "feature": "SY",
+  "module": "SY",
+  "executed": true,
+  "verdict": "PASS",
+  "assertions": [
+    {
+      "name": "TC-SY-007-UI-01 真实浏览器登录海天 CTRM",
+      "pass": true,
+      "expected": "登录后进入主框架",
+      "actual": "已进入：FN CTRM 首页 合同 提货 物流 库存 账单 财务 基础设置 系统管理 消息管理 用户管理 角色管理 权限管理 公司管理 字典管理 部门管理 菜单管理 租"
+    },
+    {
+      "name": "TC-SY-007-DATA 系统用户存在有效记录",
+      "pass": true,
+      "expected": ">0",
+      "actual": "86 条"
+    },
+    {
+      "name": "TC-SY-007-A1 5 张报表下线无报错入口、FTRM 菜单隐藏仅留期现申请单与期货成交记录、7 条脏菜单已清理",
+      "pass": true,
+      "expected": "5 张报表下线无报错入口、FTRM 菜单隐藏仅留期现申请单与期货成交记录、7 条脏菜单已清理",
+      "actual": "真实请求=6条 失败=0 后端5xx=0 JS错误=0 页面异常=0"
+    },
+    {
+      "name": "TC-SY-007-A2 已下线入口与接口直调被拦且无写库副作用",
+      "pass": true,
+      "expected": "已下线入口与接口直调被拦且无写库副作用",
+      "actual": "url=http://public.inner.ai-xinke.com/trial-ctrm/system/user 正文1152字符 表格10行 按钮10个 后端5xx=0 JS错误=0"
+    }
+  ],
+  "ticket": {
+    "code": "",
+    "kind": "无业务单据",
+    "system": "CTRM",
+    "id": null,
+    "label": "本用例未创建或未确证业务单据"
+  },
+  "screenshot": "ui/TC-SY-007.png",
+  "shot_sha256": "e145e15742366731c20b5e2dc3a48409645c2c356e9d89ec15170f0b27583eed",
+  "shot_kind": "browser",
+  "blocked": false,
+  "block_reason": "",
+  "started_at": "2026-12-30T02:00:43.774Z",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2010:00:44%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+      "postData": "",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUserPremiseMenu?userId=2",
+      "postData": "",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2010:00:44%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+      "postData": "",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm/version.json?t=Wed%20Dec%2030%202026%2010:00:44%20GMT+0800%20(%E4%B8%AD%E5%9B%BD%E6%A0%87%E5%87%86%E6%97%B6%E9%97%B4)",
+      "postData": "",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/company/queryCompanyDept",
+      "postData": "{\"name\":\"\",\"status\":\"\"}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://public.inner.ai-xinke.com/trial-ctrm-api/huanghe/user/queryUser",
+      "postData": "{\"pageNo\":1,\"pageSize\":10,\"condition\":{\"name\":\"\",\"status\":\"\",\"companyId\":120,\"companyCode\":\"C00007\"}}",
+      "status": 200
+    }
+  ],
+  "netErrors": [],
+  "finished_at": "2026-12-30T02:00:54.644Z",
+  "assertions_sha256": "be7b512dbffcb66a72760614396f57a93b962d06c80b6f1cf295a24606488ea9",
+  "evidenceRef": "EVIDENCE:930452ffdc7a:TC-SY-007",
+  "evidenceKind": "no-business-document"
+}

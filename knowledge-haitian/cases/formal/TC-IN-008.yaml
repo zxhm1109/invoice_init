@@ -1,0 +1,46 @@
+id: TC-IN-008
+title: "进/销项列表查询导出与财务对账一致性"
+layer: ui
+domain: invoice
+module: IN
+type: 功能
+priority: P1
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-08-06]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/finance/invoice/income"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在进/销项发票数据"
+data:
+  needs: ["进/销项台账"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "按业务范围筛选导出进/销项台账"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+  - action: "核对已收票/已开票量额与提货订单、资金财务口径"
+    ui: {route: '/finance/invoice/income', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "进/销项分台账按业务范围隔离展示、多维筛选与导出；已收票量额/已开票量额与提货订单执行状态、资金财务应收/应付口径一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "跨业务范围查询台账返回空集、直开他人台账详情被拦；导出列与筛选口径一致"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.7 发票管理（REQ-08-01～06）", note: "隔离/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, IN]
+

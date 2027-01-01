@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "steps": {
+    "M-FP-CREATE/create": {
+      "id": "M-FP-CREATE/create",
+      "module_id": "M-FP-CREATE",
+      "action": "create",
+      "layer": "api",
+      "params": [
+        "code"
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "impl": "steps/create-fixed-price-contract.mjs",
+      "sha256": "56f650ff71905caf8b81a9f9a9fef224d4acd2dc70b06facb803649e62071df9",
+      "updatedAt": "2026-12-22T02:46:06.438Z"
+    }
+  }
+}

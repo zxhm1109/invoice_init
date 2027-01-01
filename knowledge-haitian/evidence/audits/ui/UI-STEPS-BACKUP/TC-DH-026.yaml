@@ -1,0 +1,43 @@
+id: TC-DH-026
+title: "磅差补退款与结算退还合同入口隐藏、不支持再次结算"
+layer: ui
+domain: delivery
+module: DH
+type: 功能
+priority: P2
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [REQ-03-06]
+routes: []
+source:
+  file: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md"
+  locator: "§3.4 结算"
+  confidence: high
+preconditions:
+  - "测试账号具备相应操作权限且基础主数据已就绪"
+data:
+  needs: ["结算量与申请量存在磅差的提货单", "已完成提货单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "提交结算量小于/大于申请量核对结算退款/补款账单与合同量"
+  - action: "核对结算界面是否露出退还合同入口"
+  - action: "对已完成提货单尝试再次结算与改磅单数量后再次结算"
+assertions:
+  - kind: ui
+    expr: "磅差只生成结算退款或结算补款账单、按2‰容忍度口径处理超耗，不改变合同量与合同可提量"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.4 结算", note: "正向·磅差资金结算"}
+  - kind: ui
+    expr: "结算界面不露出退还合同入口；已完成单据不可直接再次结算，无改磅单数量后再次结算路径"
+    oracle: {kind: spec, ref: "reports/模块方案/海天提货管理_模块测试方案与场景_20261218.md#§3.4 结算", note: "反向·入口与再次结算"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: ""
+owner: ""
+updated: "2026-12-28"
+tags: [核心用例, DH, 磅差, 正向反向]

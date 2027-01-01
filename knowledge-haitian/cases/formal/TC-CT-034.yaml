@@ -1,0 +1,51 @@
+id: TC-CT-034
+title: "定价 TT 禁作废/驳回（成交分配即不可逆）"
+layer: ui
+domain: contract
+module: CT
+type: 功能
+priority: P1
+criticality: B
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: ["REQ-01-08"]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/sale/list"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4.1 合同管理测试设计 / TC-CT-034"
+  confidence: high
+preconditions:
+  - "成交分配后生成的定价 TT 1 条（待审批）"
+data:
+  needs: ["定价 TT（待审批）"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "进入定价 TT 详情页查看操作区，查找「取消」「驳回」入口｜入口=/contract/sale/list｜按钮=「取消」｜控件=「操作」"
+    ui: {route: '/contract/sale/list', buttons: ['取消'], fields: ['操作'], unresolved: false}
+  - action: "绕过页面直接提交定价 TT 作废请求，查询 TT 状态｜入口=/contract/sale/list｜按钮=「取消」/「保存草稿」/「提交」"
+    ui: {route: '/contract/sale/list', buttons: ['取消', '保存草稿', '提交'], fields: [], unresolved: false}
+  - action: "模拟 OA 对定价 TT 执行驳回并回调，查询 TT 状态与异常标记"
+    ui: {route: '/contract/sale/list', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: ui
+    expr: "定价 TT 详情不提供「作废」「驳回」操作入口，页面不可执行作废或驳回"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 18 条"}
+  - kind: ui
+    expr: "绕过页面提交作废请求被拒绝并提示定价 TT 不允许作废，TT 状态保持待审批不变"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 18 条"}
+  - kind: ui
+    expr: "OA 驳回回调不改变定价 TT 有效状态，系统登记 1 条 OA 驳回异常标记并保留人工处理记录"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.1 合同管理（REQ-01-01～11）", note: "第 18 条"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: [核心用例, CT, 合同]
+

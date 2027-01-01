@@ -1,0 +1,46 @@
+id: "TC-BL-029"
+title: "CR-009 交易所出入金流水承接与仓单采销账单双向 1:N 核销"
+layer: "ui"
+domain: "finance"
+module: BL
+type: "功能"
+priority: "P0"
+criticality: "C"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-07-05", "REQ-07-06", "REQ-07-07"]
+routes: ["/finance/account/bank-satement"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.6 账单与资金财务（CR-009 交易所出入金）", confidence: "high"}
+preconditions: ["期货交易所客商已建档", "资金对象为该交易所的仓单采购/销售账单各 2 张", "CBS8/导入模板已备"]
+data: {needs: ["交易所入金付款流水", "交易所出金收款流水", "仓单采销账单 ×4"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "通过 CBS8 同步/手工录入/Excel 模板导入交易所入金付款流水（flow_biz_type=2），绑定「期货交易所」类型客商 customer_id"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "将入金付款流水按同主体+同币种+同客商 1:N 拆分认领到 2 张仓单采购账单（其中 1 张已有未发起的 10 待支付应付单）"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "导入交易所出金收款流水（flow_biz_type=3），同三同 1:N 认领到 2 张仓单销售账单"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+  - action: "对普通客商货款付款流水尝试直接进入拆分认领绕过应付→付款申请单，观察拦截"
+    ui: {route: '/finance/account/bank-satement', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "flow_biz_type=2 须为付款方向、=3 须为收款方向，交易所身份由 customer_id 关联「期货交易所」类型客商承载，dbp_bank_flow 不冗余新增 exchange_code 字段"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "06 V1.1 CR-009"}
+  - kind: "ui"
+    expr: "交易所入金付款流水按同主体+同币种+同客商 1:N 直认仓单采购账单，未发起的 10 待支付应付单随账单核销同步自动完结/释放，无重复付款"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "06 V1.1 §3.4"}
+  - kind: "ui"
+    expr: "交易所出金收款流水按同三同 1:N 核销仓单销售账单；普通客商货款禁走付款流水直认，仍须应付单→付款申请单"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.6 账单与资金财务（REQ-06-01～05 + REQ-07-01～08）", note: "防绕过 OA 审批"}
+  - kind: "ui"
+    expr: "被交易所出入金流水认领核销的账单逆流程时，严格按账单状态裁决并直接扣减 dbp_bank_order_verify.verify_amount、不加红冲记录"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "逆流程统一裁决"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "BL", "CR-009"]

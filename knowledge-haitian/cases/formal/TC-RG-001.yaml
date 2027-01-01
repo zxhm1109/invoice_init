@@ -1,0 +1,46 @@
+id: TC-RG-001
+title: "RG-08 点转反申请单"
+layer: ui
+domain: regression
+module: RG
+type: 功能
+priority: P0
+criticality: A
+core: true
+status: draft
+maturity: draft
+basis: 需求
+req: [RG-08]
+# routes 由 aitf-cases-review 按前端路由真源补充（2026-12-27）
+routes: ["/contract/purchase/reverse", "/contract/sale/reverse"]
+source:
+  file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md"
+  locator: "§4 / §8 已定口径"
+  confidence: high
+preconditions:
+  - "存在生效中合同"
+data:
+  needs: ["点价/转月/反点价申请单"]
+  pool: synthetic
+  refs: []
+  cleanup: 按 V2.0 §7 执行前快照/逆序清理；登记本次单据编号与回滚顺序
+steps:
+  - action: "在点转反申请单页按合同点价新增申请单并在生效前改单/撤单｜入口=/contract/purchase/reverse｜按钮=「点价」"
+    ui: {route: '/contract/purchase/reverse', buttons: ['点价'], fields: [], unresolved: false}
+  - action: "核对商品明细、成交记录、部分量控制与合同回写"
+    ui: {route: '/contract/purchase/reverse', buttons: [], fields: [], unresolved: false}
+assertions:
+  - kind: ui
+    expr: "申请单与合同关联正确、状态流转草稿→提交→生效→改撤；生效前可改单/撤单并释放合同对应量；申请量≤合同可操作量；生效后合同 priced_num/priced_avg_unit_price 回写一致、作废/撤销同步释放"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4 各模块测试设计"}
+  - kind: ui
+    expr: "申请单生效后不可改单/撤单，撤销已生效申请被拦；申请量超合同可操作量被拦"
+    oracle: {kind: spec, ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.11 存量功能回归（10 个有效场景，1:1 建用例）", note: "生效边界/负向"}
+exec: []
+exec_note: "改造未落地、接口路径与参数待开发提测后由代码分析填入；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-23"
+tags: [核心用例, RG, defect-regression]
+

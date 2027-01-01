@@ -1,0 +1,35 @@
+# 需求条目模板 —— 复制后改名 R-<域码>-NNN.yaml，按 CONVENTIONS.md 填写
+# 一条需求 = 一个可独立验收的业务行为，不要写实现细节
+id: R-CT-001
+statement: 当采购合同被冻结时，系统应拒绝该合同新增提货单，解冻后恢复可提货
+domain: contract
+module: 合同管理 / 合同冻结与解冻
+priority: P0
+acceptance:
+  - 冻结成功后，合同状态显示为「已冻结」
+  - 对该合同新建提货单时，返回业务错误且不生成提货单数据
+  - 解冻成功后，同一合同可再次新建提货单
+rules:
+  - 冻结不修改合同金额与已提货数量
+  - 冻结仅阻止新增提货，不影响已存在的提货单
+state_machine:
+  - 执行中 → 已冻结（冻结成功）
+  - 已冻结 → 执行中（解冻成功）
+ambiguities:
+  - question: 冻结前已提交但尚未审批的提货单是否一并拦截？
+    status: open
+    resolution: ""
+unmeasurable: []
+missing: []
+source:
+  - file: evidence/sheets/EV-XLS-20261211-001.xlsx
+    locator: 合同状态sheet 第12行
+    confidence: medium
+  - file: evidence/code/EV-CODE-20261211-001.json
+    locator: ContractController#frozen
+    confidence: high
+status: draft
+req_refs: []
+owner: ""
+updated: 2026-12-11
+notes: ""

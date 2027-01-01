@@ -1,0 +1,41 @@
+id: "TC-MD-025"
+title: "REQ-10-11 仓库库位管理与停用强校在库归零"
+layer: "ui"
+domain: "master"
+module: MD
+type: "功能"
+priority: "P1"
+criticality: "B"
+core: true
+status: draft
+maturity: "draft"
+basis: "需求"
+req: ["REQ-10-11", "REQ-10-02"]
+routes: ["/setting/common/location"]
+source: {file: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md", locator: "§4.9 基础主数据与市场价格（REQ-10-11）", confidence: "high"}
+preconditions: ["仓库 5 类仓型已备", "库位有在库与无在库两种场景"]
+data: {needs: ["启用库位", "在库>0 的库位"], pool: "synthetic", refs: [], cleanup: "按 V2.1 §7 逆序清理"}
+steps:
+  - action: "在仓库库位管理新增库位、编辑名称并停用无在库库位，查询新单据下拉"
+    ui: {route: '/setting/common/warehouse', buttons: [], fields: [], unresolved: true}
+  - action: "对存在在库（Σ existing_num > 0）的库位尝试停用，观察拦截提示"
+    ui: {route: '/setting/common/warehouse', buttons: [], fields: [], unresolved: true}
+  - action: "在无库位仓库新建业务单据，查询 location_id 落值与库位字段显隐"
+    ui: {route: '/setting/common/warehouse', buttons: [], fields: [], unresolved: true}
+assertions:
+  - kind: "ui"
+    expr: "库位新增/编辑/启停生效，统一落 dbb_stock_location；品类垛位开关与仓库级开关无入口"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "01 定稿 / REQ-10-11"}
+  - kind: "ui"
+    expr: "库位停用强校该库位 Σ existing_num == 0，在库>0 禁止停用；停用库位不出现在新单据下拉、存量单据不变"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§2.2 全局关键口径基线", note: "01 定稿"}
+  - kind: "ui"
+    expr: "无库位仓库业务单据 location_id 固定为 0（非 NULL），库位字段隐藏"
+    oracle: {kind: "spec", ref: "reports/海天恒创CTRM一期_测试方案_V2.0_20261224.md#§4.9 基础主数据与市场价格（REQ-10-01～10）", note: "01 定稿"}
+exec: []
+exec_note: "接口路径与控件真源待开发提测后补齐；未填 exec 前不可执行。"
+pending: false
+pending_ref: "
+owner: "
+updated: "2026-12-30"
+tags: ["核心用例", "MD", "REQ-10-11"]
